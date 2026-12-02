@@ -26,10 +26,17 @@ const between = (a, b) => {
   return script.slice(i, j);
 };
 const data = between('const BRANCHES=[', '/* ---------- أدوات');
-const checker = between('/* check:start', '/* check:end */');
+// every block between "/* check:start" and "/* check:end */" is pure code (no DOM) and runs here as is
+const blocks = script.split('/* check:start').slice(1).map(b => {
+  const j = b.indexOf('/* check:end */');
+  if (j < 0) { console.error('check:start without check:end'); process.exit(1); }
+  return '/* check:start' + b.slice(0, j);
+});
+if (blocks.length < 3) { console.error(`expected 3 check blocks, found ${blocks.length}`); process.exit(1); }
 const app = new Function(
-  `'use strict';${data}\n${checker}\nreturn {BRANCHES,TOPICS,WHY,TR,norm,accepts,fullSentence};`)();
-const { BRANCHES, TOPICS, WHY, TR, norm, accepts, fullSentence } = app;
+  `'use strict';${data}\n${blocks.join('\n')}\n` +
+  'return {BRANCHES,TOPICS,WHY,TR,norm,accepts,fullSentence,typoFix,itemsOf,gradeItem,ruleState,testOutPass,lapse,arNorm};')();
+const { BRANCHES, TOPICS, WHY, TR, norm, accepts, fullSentence, typoFix, itemsOf, gradeItem, ruleState, testOutPass, lapse, arNorm } = app;
 const rule = id => TOPICS.find(t => t.id === id);
 
 // ---- 1. shape of every rule -------------------------------------------------------------
@@ -134,6 +141,125 @@ for (const t of TOPICS) t.qz.forEach((q, i) => {
   if (s.includes('___')) fail('model sentence', `blank left in ${where}`);
 });
 section('quiz model sentences from fullSentence()', qzTotal, mark);
+
+// ---- 5. a wrong answer moves a card down one step (v1.2) ----------------------------------
+mark = fails.length;
+const T = 20000, eq = (group, got, want, msg) => {
+  const g = JSON.stringify(got), w = JSON.stringify(want);
+  if (g !== w) fail(group, `${msg}: got ${g}, want ${w}`);
+};
+let n5 = 0;
+const card = (r, steps) => { const items = { c: r && { ...r } }; if (!r) delete items.c;
+  steps.forEach(([ok, day]) => gradeItem(items, 'c', ok, day)); n5++; return items.c; };
+eq('grade', card({ b: 3, d: T, r: 3, w: 0 }, [[false, T]]), { b: 2, d: T, r: 3, w: 1, x: 1 }, 'b3 wrong -> b2, due today');
+eq('grade', card({ b: 4, d: T, r: 5, w: 0 }, [[false, T]]).b, 3, 'b4 wrong -> b3');
+eq('grade', card({ b: 0, d: T, r: 0, w: 1, x: 1 }, [[false, T + 1]]).b, 0, 'b0 wrong stays b0');
+eq('grade', card(null, [[false, T]]), { b: 0, d: T, r: 0, w: 1, x: 1 }, 'new card wrong');
+eq('grade', card({ b: 3, d: T, r: 3, w: 0 }, [[false, T], [false, T]]).b, 2, 'two slips on the same day cost one step');
+eq('grade', card({ b: 3, d: T, r: 3, w: 0 }, [[false, T], [true, T]]), { b: 2, d: T + 1, r: 4, w: 1, x: 2 }, 'same-day retry: back tomorrow, step kept');
+eq('grade', card({ b: 3, d: T, r: 3, w: 0 }, [[false, T], [true, T], [true, T + 1]]), { b: 3, d: T + 8, r: 5, w: 1 }, 'next-day review clears the slip');
+eq('grade', card({ b: 3, d: T, r: 3, w: 0 }, [[false, T], [true, T], [false, T + 1]]).b, 1, 'wrong again the next day costs another step');
+eq('grade', card({ b: 1, d: T + 1, r: 1, w: 0 }, [[true, T]]).b, 1, 'right answer before the due day does not move the card');
+eq('grade', card(null, [[true, T], [true, T + 1]]), { b: 2, d: T + 4, r: 2, w: 0 }, 'two right answers on two days -> b2');
+// old saves have no x: b0 with w>0 meant "last answer wrong"
+eq('grade', [lapse({ b: 0, d: T, r: 0, w: 2 }), lapse({ b: 1, d: T, r: 1, w: 2 }), lapse({ b: 0, d: T, r: 0, w: 0 })], [1, 0, 0], 'lapse() on v1.1 records');
+eq('grade', card({ b: 0, d: T - 3, r: 0, w: 2 }, [[true, T]]), { b: 1, d: T + 1, r: 1, w: 2 }, 'v1.1 missed card answered right later');
+section('grading: a wrong answer moves a card down one step', n5, mark);
+
+// ---- 6. rule mastery: 85% of cards at b>=2 and no slip in the last review -------------------
+mark = fails.length;
+let n6 = 0;
+const R1 = rule(1), ids1 = itemsOf(R1).map(x => x.id);   // 9 cards
+const rs = (items, want, msg) => { n6++; eq('mastery', ruleState(R1, items, T).state === 'mastered', want, msg); };
+const fill = (k, rec) => Object.fromEntries(ids1.slice(0, k).map(id => [id, { ...rec }]));
+rs(fill(9, { b: 3, d: T + 5, r: 3, w: 0 }), true, 'v1.1 mastered rule (all b3) stays mastered');
+rs(fill(9, { b: 2, d: T + 2, r: 2, w: 0 }), true, 'all cards b2');
+rs(fill(8, { b: 2, d: T + 2, r: 2, w: 0 }), true, '8 of 9 cards b2 (89%)');
+rs(fill(7, { b: 2, d: T + 2, r: 2, w: 0 }), false, '7 of 9 cards b2 (78%)');
+rs({ ...fill(9, { b: 2, d: T + 2, r: 2, w: 0 }), [ids1[4]]: { b: 2, d: T, r: 2, w: 1, x: 1 } }, false, 'a slip in the last review blocks mastery');
+rs({ ...fill(9, { b: 3, d: T + 2, r: 3, w: 0 }), [ids1[4]]: { b: 2, d: T + 1, r: 3, w: 1, x: 2 } }, false, 'slip corrected the same day still blocks until the next review');
+rs({ ...fill(8, { b: 2, d: T + 2, r: 2, w: 0 }), [ids1[8]]: { b: 0, d: T - 2, r: 0, w: 1 } }, false, 'v1.1 record b0 w1 counts as a slip');
+const R17 = rule(17), n17 = itemsOf(R17).length;   // 11 cards: 10 needed
+eq('mastery', [9, 10].map(k => ruleState(R17, Object.fromEntries(itemsOf(R17).slice(0, k).map(x => [x.id, { b: 2, d: T + 3, r: 2, w: 0 }])), T).state), ['learning', 'mastered'], `rule 17 (${n17} cards): 9 vs 10 at b2`);
+n6++;
+eq('mastery', ruleState(R1, {}, T).pct, 0, 'empty rule pct'); n6++;
+section('rule mastery (85% at b>=2, no slip)', n6, mark);
+
+// ---- 7. test-out 5/5 masters the whole rule ---------------------------------------------
+mark = fails.length;
+let n7 = 0;
+for (const tp of TOPICS) {
+  const items = {};
+  testOutPass(tp, items, T); n7++;
+  const ids = itemsOf(tp).map(x => x.id);
+  if (!ids.every(id => items[id] && items[id].b >= 2 && items[id].d === T + 7)) fail('test-out', `rule ${tp.id}: not every card b>=2 and due in 7 days`);
+  if (ruleState(tp, items, T).state !== 'mastered') fail('test-out', `rule ${tp.id}: not mastered after a pass`);
+}
+{
+  const items = { [ids1[0]]: { b: 1, d: T, r: 1, w: 3, x: 1 }, [ids1[1]]: { b: 4, d: T + 20, r: 6, w: 0 }, [ids1[2]]: { b: 3, d: T + 2, r: 4, w: 1 } };
+  testOutPass(R1, items, T); n7++;
+  eq('test-out', items[ids1[0]], { b: 2, d: T + 7, r: 1, w: 3 }, 'old slip cleared, counts kept');
+  eq('test-out', items[ids1[1]], { b: 4, d: T + 20, r: 6, w: 0 }, 'a later review date is kept');
+  eq('test-out', items[ids1[2]], { b: 3, d: T + 7, r: 4, w: 1 }, 'an earlier review date moves to +7');
+  // the one review after 7 days: right keeps it mastered, wrong drops it
+  const ok = JSON.parse(JSON.stringify(items)), bad = JSON.parse(JSON.stringify(items));
+  gradeItem(ok, ids1[0], true, T + 7); gradeItem(bad, ids1[0], false, T + 7); n7 += 2;
+  eq('test-out', [ruleState(R1, ok, T + 7).state, ruleState(R1, bad, T + 7).state], ['mastered', 'due'], 'review after 7 days');
+}
+section('test-out pass masters the whole rule', n7, mark);
+
+// ---- 8. typo tolerance ---------------------------------------------------------------------
+mark = fails.length;
+const typoCases = [
+  // [typed, accepted answers, wrong sentence, strict, expected correction or '' for "still wrong"]
+  ['The nurse hleped me with the forms.', ['The nurse helped me with the forms.'], 'The nurse help me with the forms.', false, 'helped'],
+];
+const fromRule = (id, i, typed, want) => { const p = rule(id).fx[i]; typoCases.push([typed, [].concat(p[1]), p[0], !!rule(id).strict, want]); };
+fromRule(1, 0, 'He wroks in the hospital every day.', 'works');
+fromRule(1, 0, 'He works in the hospitl every day.', 'hospital');
+fromRule(1, 0, 'He works in the hosiptal every day.', 'hospital');
+fromRule(1, 0, 'He work in the hospital every day.', '');           // the grammar itself
+fromRule(1, 0, 'He workss in the hospital every day.', '');         // letter inside the -s ending
+fromRule(1, 3, 'She doesnt work on Fridays.', "doesn't");
+fromRule(1, 3, 'She does nto work on Fridays.', '');                // "not" is a grammar word
+fromRule(3, 2, 'I sent the reprot two days ago.', 'report');
+fromRule(3, 2, 'I send the report two days ago.', '');              // send / sent
+fromRule(3, 5, 'The patient leaved the clinic an hour ago.', '');   // = the wrong sentence
+fromRule(6, 2, 'She has workd here for three years.', '');          // -ed ending
+fromRule(9, 3, 'I could not log in because I had forgoten my password.', 'forgotten');
+fromRule(15, 1, 'She is an doctor at the hospital.', '');           // a / an
+fromRule(16, 1, 'We bought new equipments.', '');                   // plural s
+fromRule(19, 3, 'The new system is better thn the old one.', '');   // then / than
+fromRule(19, 4, 'Today is the busyest day of the week.', '');       // y -> iest
+fromRule(26, 3, 'The files is stored on the server.', '');          // is / are
+fromRule(30, 5, "The hospital changed it's logo.", '');
+fromRule(39, 3, 'Either the printer nor the scanner works.', '');   // either / neither
+fromRule(44, 0, 'This is the doctors office.', '');                 // possessive apostrophe
+fromRule(47, 0, 'It depends of the manager.', '');                  // short preposition
+fromRule(22, 2, 'The meeting starst at 9 AM.', '');                 // strict rule: never
+fromRule(22, 4, 'The system was down. We callde IT.', '');
+for (const [typed, goods, bad, strict, want] of typoCases) {
+  const got = accepts(typed, goods, strict) ? '(exact)' : typoFix(typed, goods, strict, bad);
+  if (got !== want) fail('typo', `"${typed}" -> ${JSON.stringify(got)}, want ${want ? JSON.stringify(want) : 'still wrong'}`);
+}
+// no wrong sentence may pass as a typo of its own correction
+for (const t of TOPICS) t.fx.forEach((p, i) => {
+  if (typoFix(p[0], p[1], !!t.strict, p[0])) fail('typo', `rule ${t.id} fx[${i}]: wrong sentence passes as a typo`);
+});
+section('typo tolerance (one letter in one word)', typoCases.length + fxTotal, mark);
+
+// ---- 9. Arabic search normalisation -------------------------------------------------------
+mark = fails.length;
+const hay = r => arNorm([r.ar, r.en, r.ex, r.key, r.f.join(' ')].join(' '));
+const search = [['الازمنه', 27], ['أدوات', 15], ['اداه', 0], ['الإلزام', 12], ['الالزام', 12], ['المبنى للمجهول', 26], ['صحح', 0], ['شرطيه', 24]];
+let n9 = 0;
+for (const [q, id] of search) {
+  n9++;
+  const hits = TOPICS.filter(r => hay(r).includes(arNorm(q))).map(r => r.id);
+  if (id && !hits.includes(id)) fail('search', `"${q}" does not find rule ${id}`);
+}
+eq('search', arNorm('أإآةىـّ'), 'اااهي', 'arNorm letters'); n9++;
+section('Arabic search normalisation', n9, mark);
 
 // ---- result -------------------------------------------------------------------------------
 console.log(`\n${TOPICS.length} rules, ${fxTotal} correction sentences, ${qzTotal} quiz questions.`);
