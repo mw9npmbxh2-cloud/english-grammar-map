@@ -310,6 +310,7 @@ bdi.en{font-weight:500}
 .fb-title{margin:0;font-family:var(--font-d);font-weight:700;font-size:19px}
 .fb.good .fb-title{color:var(--ok)} .fb.bad .fb-title{color:var(--bad)}
 .fb.aside{background:var(--sunken)} .fb.aside .fb-title{color:var(--muted)}
+.fb .spell{margin:0;font-size:16px;font-weight:600;color:var(--due)}
 .fb-label{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .fb .sent{color:var(--ink)} .fb .sent.was{color:var(--bad)} .fb .sent.now{color:var(--ok)}
 .rule{margin:8px 0 0;font-size:15.5px;border-top:1px solid var(--line);padding-top:10px}
@@ -381,7 +382,7 @@ bdi.en{font-weight:500}
     <span id="sync">التقدّم محفوظ على هذا الجهاز.</span>
     <span>موقع تدريب على قواعد الإنجليزية من <bdi dir="ltr">A2</bdi> إلى <bdi dir="ltr">B1</bdi>. قائمة القواعد تتبع قوائم القواعد في اختباري <bdi dir="ltr">Cambridge A2 Key</bdi> و <bdi dir="ltr">B1 Preliminary</bdi>، ولم يراجع المحتوى معلّم متخصص بعد.</span>
     <span>بعض ما يُحسب خطأ هنا مقبول في الكلام الأمريكي اليومي.</span>
-    <span>الإصدار <bdi dir="ltr">v1.1</bdi></span>
+    <span>الإصدار <bdi dir="ltr">v1.2</bdi></span>
   </footer>
 </div>
 
@@ -1532,7 +1533,6 @@ const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
-const IV=[0,1,3,7,21];           /* أيام الانتظار بعد كل إجابة صحيحة */
 /* العدد والمعدود: مفرد مع 1، مثنى مع 2، جمع من 3 إلى 10، ومفرد من 11. كل قائمة = [مفرد، مثنى، جمع، واحد] */
 const NOUN={
   card:['بطاقة','بطاقتين','بطاقات','بطاقة واحدة'],
@@ -1591,18 +1591,20 @@ const ICON={
   chk:'<svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
 
+/* check:start — بطاقات القاعدة. رقم البطاقة حسب موقعها: t<id>k، t<id>f<i>، t<id>q<i> */
 function itemsOf(tp){
   const a=[{id:'t'+tp.id+'k',t:tp,kind:'k',i:0}];
   tp.fx.forEach((_,i)=>a.push({id:'t'+tp.id+'f'+i,t:tp,kind:'f',i:i}));
   tp.qz.forEach((_,i)=>a.push({id:'t'+tp.id+'q'+i,t:tp,kind:'q',i:i}));
   return a;
 }
+/* check:end */
 const ALL=TOPICS.reduce((a,tp)=>a.concat(itemsOf(tp)),[]);
 const SEQ={};TOPICS.forEach((t,i)=>{SEQ[t.id]=i+1;});
 
 /* ---------- الحفظ ---------- */
 const KEY='grammar_map_v2';
-let S={items:{},sound:true,updatedAt:0,log:{},theme:null,voice:'gb'};   /* voice: حقل مضاف في v1.1 */
+let S={items:{},sound:true,updatedAt:0,log:{},theme:null,voice:'gb'};   /* voice: حقل مضاف في v1.1 · وفي v1.2 حقل اختياري x داخل البطاقة (انظر lapse) */
 function loadLocal(){
   try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'&&o.items)S=Object.assign(S,o);}}catch(e){}
   if(!S.log||typeof S.log!=='object')S.log={};
@@ -1652,33 +1654,65 @@ async function cloudInit(){
 }
 
 /* ---------- المظهر ---------- */
-function currentTheme(){return document.documentElement.getAttribute('data-theme')||'dark';}
+/* بدون اختيار محفوظ يتبع المظهر إعداد الجهاز. أول ما تضغط زر المظهر ينحفظ اختيارك ويبقى */
+const SYS_DARK=window.matchMedia('(prefers-color-scheme: dark)');
+function currentTheme(){return document.documentElement.getAttribute('data-theme')||(SYS_DARK.matches?'dark':'light');}
 function applyTheme(){
-  const t=S.theme||document.documentElement.getAttribute('data-theme')||'dark';
+  const t=S.theme==='light'||S.theme==='dark'?S.theme:SYS_DARK.matches?'dark':'light';
   document.documentElement.setAttribute('data-theme',t);
   const b=$('#btn-theme');if(b)b.innerHTML=t==='dark'?ICON.sun:ICON.moon;
 }
 
 /* ---------- التقدّم ---------- */
+/* check:start — الدرجات والإتقان. كل بطاقة {b,d,r,w}: b الدرجة 0..4، d يوم المراجعة القادمة، r عدد الصح، w عدد الغلط */
+const IV=[0,1,3,7,21];           /* أيام الانتظار بعد كل إجابة صحيحة، حسب الدرجة الجديدة */
+const MASTER_B=2;                /* البطاقة متقنة من الدرجة 2: صح في يومين مختلفين */
+const MASTER_PCT=85;             /* القاعدة متقنة إذا 85% من بطاقاتها متقنة وما فيها غلط في آخر مراجعة */
+/* x حقل اختياري في البطاقة (v1.2): 1 = آخر مراجعة غلط وما تصححت، 2 = غلط اليوم وتصحح في نفس الجلسة.
+   البيانات القديمة ما فيها x، وهناك b=0 مع w>0 كان معناها أن آخر إجابة غلط. */
+function lapse(r){return !r?0:r.x===1||r.x===2?r.x:r.b===0&&r.w>0?1:0;}
+function gradeItem(items,id,ok,t){
+  let r=items[id];const fresh=!r;
+  if(!r)r=items[id]={b:0,d:t,r:0,w:0};
+  const x=lapse(r),slipToday=(x===1&&r.d===t)||(x===2&&r.d===t+1);
+  if(ok){
+    r.r++;
+    if(x===1&&r.d===t){r.x=2;r.d=t+1;}   /* صحّحها بعد ما شاف الحل في نفس الجلسة: ترجع بكرة والدرجة كما هي */
+    else if(fresh||r.d<=t){r.b=Math.min(r.b+1,4);r.d=t+IV[r.b];delete r.x;}
+  }else{
+    r.w++;
+    if(!slipToday)r.b=Math.max(r.b-1,0);  /* الغلط ينزّل البطاقة درجة وحدة، مرة وحدة في اليوم */
+    r.x=1;r.d=t;
+  }
+  return r;
+}
+function ruleState(tp,items,t){
+  const its=itemsOf(tp),n=its.length;let sum=0,seen=0,due=0,wrong=0,good=0,slip=false;
+  its.forEach(it=>{const r=items[it.id];if(!r)return;
+    seen++;sum+=Math.min(r.b,MASTER_B);if(r.d<=t)due++;wrong+=r.w;if(r.b>=MASTER_B)good++;if(lapse(r))slip=true;});
+  const mastered=!slip&&good*100>=MASTER_PCT*n;
+  return {pct:mastered?1:Math.min(sum/(MASTER_B*n),.99),seen:seen,due:due,wrong:wrong,good:good,n:n,
+          state:mastered?'mastered':seen===0?'new':due>0?'due':'learning'};
+}
+/* نجاح «أعرفها، اختبرني» من أول محاولة: كل بطاقات القاعدة متقنة، وترجع مراجعة وحدة بعد 7 أيام */
+function testOutPass(tp,items,t){
+  itemsOf(tp).forEach(it=>{
+    const r=items[it.id]||{b:0,d:t,r:0,w:0};
+    items[it.id]={b:Math.max(r.b,MASTER_B),d:r.b>MASTER_B&&r.d>t+7?r.d:t+7,r:r.r,w:r.w};
+  });
+}
+/* check:end */
 function grade(id,ok){
-  const t=today();let r=S.items[id];const fresh=!r;
-  if(!r)r=S.items[id]={b:0,d:t,r:0,w:0};
-  if(ok){r.r++;if(fresh||r.d<=t){r.b=Math.min(r.b+1,4);r.d=t+IV[r.b];}}
-  else{r.w++;r.b=0;r.d=t;}
+  const t=today();gradeItem(S.items,id,ok,t);
   const L=S.log[t]||(S.log[t]=[0,0]);L[0]++;if(ok)L[1]++;
   save();
 }
-function stat(tp){
-  const t=today(),its=itemsOf(tp);let sum=0,seen=0,due=0,wrong=0,all=true;
-  its.forEach(it=>{const r=S.items[it.id];
-    if(r){seen++;sum+=Math.min(r.b,3);if(r.d<=t)due++;wrong+=r.w;if(r.b<3)all=false;}else all=false;});
-  return {pct:sum/(3*its.length),seen:seen,due:due,wrong:wrong,n:its.length,
-          state:all?'mastered':seen===0?'new':due>0?'due':'learning'};
-}
+const activeErr=r=>lapse(r)===1;   /* «خطأ ما اختفى»: غلط وما تصحح بعد */
+function stat(tp){return ruleState(tp,S.items,today());}
 function totals(){
   const t=today();let mastered=0,due=0,active=0,seen=0,sum=0;
   TOPICS.forEach(tp=>{const st=stat(tp);if(st.state==='mastered')mastered++;sum+=st.pct;});
-  ALL.forEach(it=>{const r=S.items[it.id];if(r){seen++;if(r.d<=t)due++;if(r.b===0&&r.w>0)active++;}});
+  ALL.forEach(it=>{const r=S.items[it.id];if(r){seen++;if(r.d<=t)due++;if(activeErr(r))active++;}});
   return {mastered:mastered,due:due,active:active,seen:seen,overall:Math.round(sum/TOPICS.length*100)};
 }
 function streak(){let n=0,d=today();if(!S.log[d])d--;while(S.log[d]&&S.log[d][0]>0){n++;d--;}return n;}
@@ -1768,7 +1802,7 @@ function matches(tp,st){
           (filter==='due'&&st.due>0)||(filter==='mastered'&&st.state==='mastered');
   if(!f)return false;
   if(!query)return true;
-  return (tp.ar+' '+tp.en+' '+tp.ex+' '+tp.key+' '+tp.f.join(' ')).toLowerCase().indexOf(query)>-1;
+  return arNorm(tp.ar+' '+tp.en+' '+tp.ex+' '+tp.key+' '+tp.f.join(' ')).indexOf(query)>-1;
 }
 function renderMap(){
   const tt=totals(),nx=nextTopic(),filtering=!!query||filter!=='all';
@@ -1871,7 +1905,7 @@ function renderProgress(){
     week+='<div class="day'+(L[0]?' on':'')+(d===t?' today':'')+'"><i>'+(L[0]||'')+'</i><span>'+wd[dow]+'</span></div>';
   }
   const rows=TOPICS.map(tp=>({tp:tp,w:stat(tp).wrong})).filter(x=>x.w>0).sort((a,b)=>b.w-a.w);
-  const active=ALL.filter(it=>{const r=S.items[it.id];return r&&r.b===0&&r.w>0;});
+  const active=ALL.filter(it=>activeErr(S.items[it.id]));
   let h='<h2>آخر 7 أيام</h2><div class="card"><div class="week">'+week+'</div>'+
     '<p class="weekline">'+(wn?'جاوبت '+count(wn,'card',true)+' هذا الأسبوع، <b class="num-ltr">'+Math.round(wok/wn*100)+'%</b> منها صح. سلسلتك: '+count(streak(),'day',true)+'.':'ما سجّلت تدريب هذا الأسبوع. جلسة قصيرة اليوم تبدأ السلسلة.')+'</p></div>';
   h+='<h2>وين تغلط أكثر</h2><p class="sub">عدد مرات الخطأ في كل قاعدة. اضغط القاعدة لمراجعتها.</p>';
@@ -2081,6 +2115,55 @@ function accepts(val,goods,strict){
   const r=readings(val,strict);
   return [].concat(goods).some(g=>r.indexOf(norm(g,strict))>-1);
 }
+/* أخطاء الإملاء: حرف زايد أو ناقص أو مختلف، أو حرفين متبادلين، في كلمة وحدة فقط.
+   ترجع الكلمة الصحيحة، أو '' إذا الفرق ممكن يكون هو القاعدة نفسها. ولا تُستخدم في القواعد الدقيقة. */
+function osa(a,b){
+  if(Math.abs(a.length-b.length)>1)return 2;
+  const D=[];for(let i=0;i<=a.length;i++){D.push([i]);for(let j=1;j<=b.length;j++)D[i].push(i?0:j);}
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])D[i][j]=Math.min(D[i][j],D[i-2][j-2]+1);
+  }
+  return D[a.length][b.length];
+}
+/* كلمات القواعد نفسها: حرف واحد فيها يغيّر المعنى (than/then، a/an، either/neither، come/came...) */
+const FUNC=new Set(('a an the this that these those there their theirs they them he him his she her hers we us our ours you your yours '+
+  'it its i me my mine myself himself herself who whom whose which what where when why how than then so such too to two of off on in '+
+  'at by for from with into onto about as and or nor but if not no none any some many much few little more most less either neither '+
+  'both each every all one is are am was were be been being has have had do does did done will would shall should can could may might '+
+  'must ought use used get got let lets yet still just already ever never also only very well good better best').split(' '));
+const IRREG=new Set(('go went come came become became begin began break broke bring buy build catch choose chose drink drank drive drove '+
+  'eat ate fall fell feel find fly flew forget forgot give gave grow grew hear hold keep know knew lead leave lend lose make meet pay '+
+  'ride rode ring rang rise rose run ran say see saw sell send sing sang sit sat sleep speak spoke spend stand swim swam take took teach '+
+  'tell think throw threw wake woke wear wore win write wrote').split(' '));
+const ENDS=['iest','ing','ied','ies','est','ier','ed','es','er','ly','s','d'];
+const stemLen=w=>{for(const e of ENDS)if(w.length-e.length>=2&&w.slice(-e.length)===e)return w.length-e.length;return w.length;};
+function slipOK(T,W,badOnly){
+  if(W.length<4||!/^[a-z']+$/.test(T)||!/^[a-z']+$/.test(W)||osa(T,W)!==1)return false;
+  if(FUNC.has(W)||FUNC.has(T)||IRREG.has(T)||V3.has(T))return false;   /* الكلمة المكتوبة كلمة قواعد حقيقية */
+  if(badOnly.some(x=>osa(T,x)<=1))return false;                       /* قريبة من الكلمة الغلط في السؤال */
+  let i=0;while(i<T.length&&T[i]===W[i])i++;
+  return i<Math.min(stemLen(T),stemLen(W));                            /* الفرق قبل نهاية الكلمة (-s, -ed, -ing...) */
+}
+function typoFix(val,goods,strict,bad){
+  if(strict)return '';
+  const low=x=>strip(clean(x,false).toLowerCase()),tok=x=>x?x.split(' '):[];
+  const badT=tok(low(bad)).concat(tok(norm(bad,false)));
+  for(const g of [].concat(goods)){
+    const pairs=[[tok(low(val)),tok(low(g)),tok(strip(clean(g,false)))]];
+    readings(val,false).forEach(rd=>{const n=tok(norm(g,false));pairs.push([tok(rd),n,n]);});
+    for(const [a,b,show] of pairs){
+      if(a.length!==b.length)continue;
+      const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);
+      if(diff.length!==1)continue;
+      const k=diff[0];
+      if(slipOK(a[k],b[k],badT.filter(x=>b.indexOf(x)<0)))return show[k];
+    }
+  }
+  return '';
+}
+/* البحث العربي: أ إ آ = ا، ة = ه، ى = ي، وبدون تشكيل أو تطويل */
+const arNorm=x=>String(x).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640\u200E\u200F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 /* الجملة النموذجية بعد سؤال الاختيار: بدون مسافة قبل علامة الترقيم */
 function fullSentence(q,opt){
   if(q.indexOf('______')<0)return opt;
@@ -2148,12 +2231,13 @@ function afterAnswer(){
   const nb=$('[data-act="next"]');if(nb)nb.focus({preventScroll:true});
   $('#fb').scrollIntoView({block:'nearest'});
 }
-function fixFeedback(ok,val,revealed){
+function fixFeedback(ok,val,revealed,typo){
   const it=cur(),tp=it.t,pair=tp.fx[it.i],bad=pair[0],goods=[].concat(pair[1]);
   D.answered=true;D.pending=ok;
   const d=diffWords(bad.split(' '),goods[0].split(' '));
   let h='<div class="fb '+(ok?'good':'bad')+'" role="status"><p class="fb-title">'+(ok?'صحيح':revealed?'هذا التصحيح':'مو صحيح')+'</p>';
-  if(!ok&&!revealed)h+='<p class="fb-label">كتبت</p><p class="sent"'+(tp.strict?' style="white-space:pre-wrap"':'')+'>'+esc(val)+'</p>';
+  if(typo)h+='<p class="spell">انتبه للإملاء: <bdi class="en" dir="ltr">'+esc(typo)+'</bdi></p>';
+  if((!ok&&!revealed)||typo)h+='<p class="fb-label">كتبت</p><p class="sent"'+(tp.strict?' style="white-space:pre-wrap"':'')+'>'+esc(val)+'</p>';
   h+='<p class="fb-label">الخطأ ثم التصحيح</p><p class="sent was"><span class="mk">✕</span>'+line(d[0],'del')+'</p><p class="sent now"><span class="mk">✓</span>'+line(d[1],'ins')+spk(goods[0])+'</p>';
   h+=whyHtml(tp,it.i);
   if(goods.length>1)h+='<p class="fb-label">ومقبول أيضاً</p>'+goods.slice(1).map(g=>'<p class="sent">'+esc(g)+'</p>').join('');
@@ -2171,7 +2255,9 @@ function checkFix(){
   const tp=it.t,pair=tp.fx[it.i],strict=!!tp.strict,val=$('#ans').value;
   if(!val.trim())return;
   if(norm(val,strict)===norm(pair[0],strict)){$('#hint').textContent='ما غيّرت شي. في الجملة خطأ، عدّله ثم اضغط تحقق.';return;}
-  fixFeedback(accepts(val,pair[1],strict),val,false);
+  if(accepts(val,pair[1],strict)){fixFeedback(true,val,false);return;}
+  const fix=typoFix(val,pair[1],strict,pair[0]);
+  fixFeedback(!!fix,val,false,fix);
 }
 function keyReveal(){
   if(!D||D.answered)return;
@@ -2211,18 +2297,8 @@ function commit(){
 }
 function nextItem(){if(!D)return;commit();D.pos++;renderDrill();}
 function topicBtn(tp){return '<button type="button" class="btn" data-act="open-topic" data-t="'+tp.id+'"><span class="en" dir="ltr">'+esc(tp.en)+'</span> · '+esc(tp.ar)+'</button>';}
-/* نجاح «أعرفها، اختبرني»: بطاقات الاختبار الصحيحة تصير متقنة، وبقية بطاقات القاعدة تنتظر تأكيداً بعد 3 أيام */
-const TEST_MIN=4;
-function passTestOut(tp,okIds){
-  const t=today();let left=0;
-  itemsOf(tp).forEach(it=>{
-    const r=S.items[it.id]||{b:0,d:t,r:0,w:0};
-    if(okIds.indexOf(it.id)>-1)S.items[it.id]={b:3,d:t+7,r:r.r,w:r.w};
-    else if(r.b<3){S.items[it.id]={b:2,d:t+3,r:r.r,w:r.w};left++;}
-  });
-  save();
-  return left;
-}
+const TEST_MIN=4;   /* أسئلة محسوبة على الأقل (5، أو 4 إذا استبعدت سؤال) وكلها صح */
+function passTestOut(tp){testOutPass(tp,S.items,today());save();}
 function renderSummary(){
   const miss=D.missed.map(id=>TOPICS.find(t=>t.id===id));
   let h='<div class="d-top"><span class="d-title">'+mix(D.title)+'</span><button type="button" class="x" data-act="close-drill" aria-label="إغلاق">✕</button></div>'+
@@ -2230,10 +2306,8 @@ function renderSummary(){
   if(D.aside)h+='<p class="kicker" style="font-weight:400">استبعدت '+count(D.aside,'ques')+'، وما انحسبت في النتيجة.</p>';
   if(D.mode==='testout'){
     if(D.first>=TEST_MIN&&D.firstOk===D.first){
-      const left=passTestOut(D.topic,D.okIds);
-      h+='<p class="verdict ok">نجحت في الاختبار.</p><p class="kicker" style="font-weight:400">'+
-        (left?'اللي جاوبتها صح انحسبت متقنة. باقي '+count(left,'card')+' من القاعدة تحتاج تأكيد: بترجع لك بعد 3 أيام، وإذا جاوبتها صح تصير القاعدة متقنة.':
-              'القاعدة انحسبت متقنة. بطاقات الاختبار بترجع لك بعد أسبوع للتأكيد.')+'</p>';
+      passTestOut(D.topic);
+      h+='<p class="verdict ok">نجحت. القاعدة كاملة انحسبت متقنة.</p><p class="kicker" style="font-weight:400">بترجع لك مراجعة وحدة بعد أسبوع للتأكيد.</p>';
     }else if(D.first<TEST_MIN&&D.firstOk===D.first){
       h+='<p class="verdict no">الاختبار ما اكتمل.</p><p class="kicker" style="font-weight:400">النجاح يحتاج '+count(TEST_MIN,'ques')+' محسوبة على الأقل وكلها صح. جرّب الاختبار مرة ثانية.</p>'+
         '<div class="miss">'+topicBtn(D.topic)+'</div>';
@@ -2305,7 +2379,7 @@ document.addEventListener('click',e=>{
   else if(act==='review'){const t=today();startDrill('مراجعة اليوم',shuffle(ALL.filter(it=>{const r=S.items[it.id];return r&&r.d<=t;})).slice(0,20));}
   else if(act==='mixed'){startDrill('تدريب مختلط',pickMixed(10));}
   else if(act==='diag'){startDrill('تشخيص سريع',pickDiagnostic(13),'diag');}
-  else if(act==='drill-active'){startDrill('أخطاء ما اختفت',shuffle(ALL.filter(it=>{const r=S.items[it.id];return r&&r.b===0&&r.w>0;})).slice(0,20));}
+  else if(act==='drill-active'){startDrill('أخطاء ما اختفت',shuffle(ALL.filter(it=>activeErr(S.items[it.id]))).slice(0,20));}
   else if(act==='drill-topic'){if(sheetTopic){const its=itemsOf(sheetTopic);startDrill(sheetTopic.en,[its[0]].concat(shuffle(its.slice(1))));}}
   else if(act==='test-out'){if(sheetTopic)startDrill('اختبار: '+sheetTopic.en,pickTestOut(sheetTopic),'testout',sheetTopic);}
   else if(act==='reset-topic'){
@@ -2341,10 +2415,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'){trapTab(e);return;}
   if(e.key==='Enter'&&e.target.id==='ans'&&!e.shiftKey){e.preventDefault();checkFix();}
 });
-$('#search').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();renderMap();});
+$('#search').addEventListener('input',e=>{query=arNorm(e.target.value).replace(/\s+/g,' ').trim();renderMap();});
 if(window.ResizeObserver)new ResizeObserver(queueWires).observe($('#map'));
 window.addEventListener('resize',queueWires);
 if(WIDE.addEventListener)WIDE.addEventListener('change',queueWires);
+const onSystemTheme=()=>{if(!S.theme){applyTheme();if(!$('#menu').hidden)openMenu('','theme');}};
+if(SYS_DARK.addEventListener)SYS_DARK.addEventListener('change',onSystemTheme);else if(SYS_DARK.addListener)SYS_DARK.addListener(onSystemTheme);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueWires);
 
 loadLocal();
