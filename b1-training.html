@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>B1 practice</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7f8;--card:#ffffff;--ink:#15181b;--soft:#586069;--line:#cbd2d8;--nav:#e9ecee;--top:#2b3238;--topink:#ffffff;
+ --acc:#006d77;--accbg:#dff2f4;--focus:#1456c8;--ok:#17713a;--okbg:#e2f4e8;--bad:#b3261e;--badbg:#fdeceb;--warn:#7a5500;--warnbg:#fff4d1;
+ --lat:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--ar:"Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14171a;--card:#1e2226;--ink:#e9ecee;--soft:#a7afb7;--line:#3d444b;--nav:#23282d;--top:#0d0f11;--topink:#e9ecee;
+ --acc:#5cc9d3;--accbg:#12363a;--focus:#9cc2ff;--ok:#62d08b;--okbg:#173021;--bad:#ff958b;--badbg:#3b201e;--warn:#f0c15a;--warnbg:#3a2f12}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--lat)}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.btn:disabled{opacity:.55}
+.link{background:none;border:0;padding:8px 4px;color:var(--acc);text-decoration:underline;min-height:44px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.pill.no{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ---------- home ---------- */
+.home{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+.hlink{display:inline-block;padding:10px 0;color:var(--acc);font-weight:600}
+.home h1{font-size:30px;line-height:1.2;margin:6px 0 4px}
+.disc{color:var(--soft);font-size:14px}
+.how{margin:14px 0 0;color:var(--soft);font-size:14px}
+.paper{margin-top:26px}
+.paper h2{font-size:20px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.prow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.pmain{flex:1 1 260px;min-width:0}
+.prow h3{font-size:17px}
+.prow h3 span{font-weight:400;color:var(--soft)}
+.pmeta{color:var(--soft);font-size:14px}
+.pstat{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:14px}
+.scores{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.scores li{border:1px solid var(--line);border-radius:4px;padding:1px 8px;font-size:14px;background:var(--card);font-variant-numeric:tabular-nums}
+.scores li.ok{border-color:var(--ok);color:var(--ok)}
+.scores li.no{border-color:var(--warn);color:var(--warn)}
+.scores li.new{color:var(--soft);border-style:dashed}
+.nosave{margin-top:14px;padding:8px 12px;background:var(--warnbg);border:1px solid var(--warn);border-radius:6px;font-size:14px}
+
+/* ---------- exam frame ---------- */
+.exam{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--top);color:var(--topink);padding:6px 10px;min-height:52px}
+.tbtn{min-height:40px;padding:6px 10px;border:1px solid rgba(255,255,255,.45);border-radius:6px;background:transparent;color:inherit;font-weight:600;white-space:nowrap}
+.ttl{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{font-weight:400;opacity:.85}
+.timer{min-height:40px;padding:6px 10px;border:0;border-radius:6px;background:transparent;color:inherit;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timer.low{background:#fff;color:#b3261e}
+.top :focus-visible{outline-color:#fff}
+.pstrip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:6px 12px;background:var(--nav);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.setb{min-width:40px;min-height:36px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.setb small{font-weight:400;color:var(--soft)}
+.setb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:var(--accbg)}
+.stage{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:12px 12px 28px}
+.rubric{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-bottom:14px}
+.rubric b.rq{display:block;margin-bottom:4px}
+.tips{margin:0 0 14px;font-size:14px}
+.tips summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0;min-height:36px}
+.tips ol{list-style:arabic-indic;padding:6px 26px 6px 10px}
+.ar{direction:rtl;text-align:right;font-family:var(--ar);font-size:16px;line-height:1.9}
+.ar [lang=en]{font-family:var(--lat);unicode-bidi:isolate;direction:ltr;font-size:15px}
+
+/* ---------- texts and gaps ---------- */
+.text,.notes{font-size:17px;line-height:2.15;max-width:800px}
+.text h2,.notes h2{font-size:22px;line-height:1.3;margin-bottom:2px}
+.by{color:var(--soft);font-size:15px;line-height:1.4}
+.text p{margin:10px 0}
+.notes p{margin:6px 0}
+.gw{white-space:nowrap}
+.gap{display:inline-block;vertical-align:baseline;min-width:112px;min-height:32px;padding:1px 8px;margin:0 2px;border:1px solid var(--soft);border-radius:3px;background:var(--card);color:var(--ink);text-align:center;font-weight:700;line-height:1.5;font-size:16px}
+input.gap{width:132px;font-weight:600}
+input.gap::placeholder{color:var(--ink);opacity:1;font-weight:700}
+input.gap:focus::placeholder{opacity:.35}
+.gap.pick.filled{font-weight:600}
+.bank-gap{border-style:dashed;min-width:150px}
+.bank-gap.filled{white-space:normal;text-align:left;max-width:100%;border-style:solid;line-height:1.45;padding:4px 8px;margin:4px 0}
+.gap.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.gap.over{background:var(--accbg)}
+.gap.ok{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok);background:var(--okbg)}
+.gap.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad);background:var(--badbg)}
+.gap:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.mk{display:inline-block;font-weight:700;margin-inline-start:2px}
+.mk.ok{color:var(--ok)}.mk.bad{color:var(--bad)}
+.gnum{display:inline-block;min-width:22px;padding:0 4px;margin-inline-end:2px;border:1px solid var(--soft);border-radius:3px;font-size:13px;font-weight:700;text-align:center;line-height:1.5}
+.split{display:grid;gap:20px}
+.bank ul{display:grid;gap:8px}
+.chip{display:block;width:100%;text-align:left;padding:8px 10px;min-height:40px;border:1px solid var(--soft);border-radius:4px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.4}
+.chip[draggable=true]{cursor:grab}
+.bank li.static{padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);line-height:1.4}
+.bank .tag{color:var(--soft);font-size:14px;white-space:nowrap}
+.bank .empty{color:var(--soft);font-size:14px}
+@media (min-width:900px){
+ .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:28px}
+ .split>:last-child{position:sticky;top:64px}
+ .split.w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* ---------- multiple choice ---------- */
+.q{border:0;margin:0 0 18px;padding:0;min-width:0;max-width:800px}
+.qh{display:flex;gap:8px;align-items:flex-start;font-weight:700;margin-bottom:6px}
+.qn{flex:none;min-width:30px;padding:0 4px;border:2px solid transparent;border-radius:3px;text-align:center}
+.q.cur .qn{border-color:var(--acc);background:var(--accbg)}
+.qt span{display:block}
+.qt .ask{margin-top:6px}
+.itext{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 8px 38px;white-space:pre-line}
+.opts{display:grid;gap:2px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;background:var(--card);cursor:pointer;border:2px solid transparent;border-radius:3px}
+.opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.opt span.ot{flex:1;min-width:0}
+.opt svg{max-width:150px;height:auto;display:block}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt .note{font-size:13px;font-weight:700;white-space:nowrap}
+.opt.ok .note{color:var(--ok)}.opt.bad .note{color:var(--bad)}
+.why{margin-top:8px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--soft);border-radius:4px}
+.script{margin-top:8px;padding:10px 12px;border:1px dashed var(--soft);border-radius:4px;font-size:15px;line-height:1.6;max-width:800px}
+.script p{margin:0 0 4px}
+.script h3{font-size:14px;color:var(--soft);margin-bottom:4px;font-weight:600}
+
+/* ---------- audio ---------- */
+.audio{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;min-height:60px;margin-bottom:14px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:4px}
+.audio p{color:var(--soft);font-size:14px;flex:1 1 220px}
+.playing{display:flex;align-items:center;gap:10px;font-weight:700}
+.playing small{display:block;font-weight:400;color:var(--soft)}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:22px}
+.eq i{width:4px;height:100%;background:var(--acc);transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.6)}}
+
+/* ---------- writing and speaking ---------- */
+.lead{margin-bottom:10px}
+.email{background:var(--nav);border:1px solid var(--line);padding:10px;max-width:560px}
+.email h3{font-size:14px;letter-spacing:.04em;margin-bottom:8px}
+.eh{display:grid;grid-template-columns:70px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:6px;font-weight:700}
+.eh span{font-weight:400;background:var(--card);border:1.5px solid var(--ink);padding:2px 8px}
+.ebody{background:var(--card);border:1.5px solid var(--ink);padding:6px 10px;margin-top:8px}
+.el{display:grid;grid-template-columns:minmax(0,1fr) minmax(74px,30%);gap:10px;align-items:center;padding:6px 0}
+.el .note{font-style:italic;border-inline-start:2px solid var(--ink);padding-inline-start:8px;line-height:1.3}
+.notice{background:var(--card);border:1.5px solid var(--ink);padding:14px;text-align:center;max-width:560px}
+.notice h3{font-size:17px}
+.notice b{display:block;margin:8px 0}
+.do{margin-top:12px;font-weight:700}
+.wtxt{display:block;width:100%;min-height:300px;padding:12px;border:1px solid var(--soft);border-radius:3px;background:var(--card);color:var(--ink);font:16px/1.6 var(--lat);resize:vertical}
+.wtxt.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.wc{text-align:right;font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.photo{background:var(--card);border:1px solid var(--line);padding:6px}
+.photo svg{display:block;width:100%;height:auto}
+.talk{margin-bottom:12px}
+.plabel{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.wtxt.short{min-height:170px}
+
+/* ---------- practice layer ---------- */
+.practice{margin-top:22px;padding-top:14px;border-top:2px dashed var(--line);max-width:800px}
+.ptag{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.score{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:17px}
+.score b{font-size:26px;font-variant-numeric:tabular-nums}
+.counted{margin:6px 0 12px;font-size:14px;color:var(--soft)}
+.pwarn{font-size:14px;color:var(--warn);font-weight:600}
+.fb{margin-top:16px;display:grid;gap:10px}
+.fb li{display:flex;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--bad);border-radius:4px}
+.fb li.ok{border-inline-start-color:var(--ok)}
+.fb .fbn{flex:none;min-width:28px;font-weight:700}
+.fb .fbb{flex:1;min-width:0}
+.fb .ans{overflow-wrap:anywhere}
+.fb .rep{margin-top:4px;padding:4px 10px;background:var(--okbg);border-radius:4px}
+.checks{margin-top:12px;display:grid;gap:6px}
+.checks li{padding-inline-start:26px;position:relative}
+.checks li::before{content:"○";position:absolute;inset-inline-start:4px}
+.checks li.y::before{content:"✓";color:var(--ok);font-weight:700}
+.model{margin-top:12px}
+
+/* ---------- bottom navigation ---------- */
+.qnav{position:sticky;bottom:0;z-index:5;display:flex;align-items:stretch;background:var(--nav);border-top:1px solid var(--line)}
+.tabs{flex:1;min-width:0;display:flex;flex-wrap:wrap}
+.np{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 10px;border:0;border-inline-end:1px solid var(--line);background:transparent;color:var(--soft);white-space:nowrap}
+.np b{font-weight:600}
+.np .tick{color:var(--ok);font-weight:700}
+.np.on{background:var(--card);color:var(--ink);flex:0 1 auto}
+.np.on b{font-weight:700}
+.nums{display:flex;align-items:center;gap:2px;padding:4px 8px;background:var(--card);border-inline-end:1px solid var(--line)}
+.nb{min-width:34px;min-height:36px;padding:0 4px;border:2px solid transparent;border-radius:4px;background:transparent;color:var(--ink);font-variant-numeric:tabular-nums}
+.nb.done{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nb.cur{border-color:var(--acc);background:var(--accbg);font-weight:700}
+.arrows{flex:none;display:flex;gap:4px;padding:4px;align-items:center}
+.arrows button{width:44px;height:44px;border:0;border-radius:4px;background:var(--acc);color:var(--card);font-size:22px;font-weight:700;line-height:1}
+.arrows button:first-child{background:var(--soft)}
+.arrows button:disabled{opacity:.4}
+@media (max-width:719px){
+ .np{flex:1 1 0;flex-direction:column;gap:0;font-size:14px;line-height:1.2;padding:4px 6px}
+ .np.on{flex:1 1 0}
+ .nums{order:9;flex:1 0 100%;justify-content:center;border-top:1px solid var(--line);border-inline-end:0}
+ .nb{flex:1 1 30px;min-width:28px;max-width:46px;min-height:40px}
+ .arrows{align-items:flex-start}
+}
+
+/* ---------- choice list ---------- */
+.shbg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.35)}
+.sh{position:fixed;z-index:21;left:0;right:0;bottom:0;max-height:75vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--soft);border-radius:10px 10px 0 0;padding:8px;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+.shh{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 6px;font-weight:700}
+.shh button{width:44px;height:44px;border:0;background:transparent;font-size:24px;line-height:1}
+.shl{display:grid;gap:4px}
+.shl button{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;text-align:left;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);line-height:1.4}
+.shl button[aria-selected=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:var(--accbg);font-weight:600}
+.shl small{color:var(--soft);white-space:nowrap}
+@media (min-width:720px){
+ .shbg{background:transparent}
+ .sh{position:absolute;right:auto;bottom:auto;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-height:60vh}
+}
+.err{max-width:700px;margin:40px auto;padding:16px;border:2px solid var(--bad);border-radius:6px;background:var(--badbg)}
+</style>
+</head>
+<body>
+<div id="home" class="home"></div>
+
+<div id="exam" class="exam" hidden>
+ <header class="top">
+  <button type="button" class="tbtn" id="xhome">‹ Home</button>
+  <div class="ttl" id="xttl"></div>
+  <button type="button" class="timer" id="xtimer" title="Hide or show the time"></button>
+ </header>
+ <div class="pstrip" id="pstrip"></div>
+ <main class="stage" id="stage"></main>
+ <nav class="qnav" id="qnav" aria-label="Parts and questions"></nav>
+</div>
+<div id="sheet" hidden></div>
+
+<!-- =====================================================================
+     CONTENT (the teacher's). Everything the learner reads or hears is in
+     this one JSON block; the code below holds no exam content.
+     To add material, add a set to a part's array or add a new array named
+     <paper>_part<number> (for example "reading_part1"). Then run:
+     node tests/b1-check.mjs
+     ===================================================================== -->
+<script type="application/json" id="b1-content">
+{
+ "about": "Teacher's content for b1-training.html. Original texts in the B1 Preliminary format (not Cambridge material). One array of sets per part, named <paper>_part<number>; the page shows a part only when it has sets here. Gaps are written {question number}. key = index of the correct option (0 = A) or the option letter. accept = every answer accepted for a gap (matching ignores capitals and punctuation). why_ar = the teacher's Arabic explanation shown after checking. Speakers: M = man's voice, F = woman's voice.",
+ "repeat_note_ar": "صح. في الاختبار اكتب الكلمة الناقصة بس.",
+ "tips_ar": {
+  "reading_part4": ["اقرأ الجملة اللي قبل الفراغ واللي بعده.", "دوّر كلمات الإشارة والربط: he, it, this, that, so, however, also.", "فيه 3 جمل زيادة ما تستخدمها."],
+  "reading_part5": ["الخيارات الأربعة معناها قريب، بس وحدة بس تمشي مع الكلمات اللي حولها.", "انتبه للكلمات اللي تجي مع بعض: pay attention، save time، take a break."],
+  "reading_part6": ["اقرأ النص كامل أول.", "شوف الكلمة اللي قبل الفراغ واللي بعده: وش نوع الكلمة الناقصة؟ (a/the، to/at/for، which/who، is/are/have، than، so، if)", "كلمة وحدة بس في كل فراغ."],
+  "listening_part2": ["اقرأ السؤال والخيارات قبل ما تسمع.", "المتكلمين يذكرون الخيارات الثلاثة كلها، فلا تختار أول شي تسمعه.", "الجواب غالباً بعد but و actually، أو لما واحد يقول I agree / Exactly.", "تسمع كل حوار مرتين بس، زي الاختبار. بعد التصحيح تقدر تسمع وتقرأ النص."],
+  "listening_part3": ["اقرأ الجمل أول، وخمن نوع الجواب: رقم؟ وقت؟ شي؟", "اكتب الكلمة الناقصة بس، كلمة أو كلمتين أو رقم. لا تكرر كلمات موجودة في الجملة."],
+  "writing_part1": ["غطّ كل الملاحظات، وزد شرح على نفس الملاحظة بدل أفكار جديدة.", "نقطة بعد كل فكرة، والجملة اللي بعدها بحرف كبير.", "شيّك قبل ما ترسل: الـ -s (he works)، و a/an، و it قبل الفعل."],
+  "writing_part2": ["نقطة بعد كل فكرة، والجملة اللي بعدها بحرف كبير.", "شيّك قبل ما ترسل: الـ -s (he works)، و a/an، و it قبل الفعل."],
+  "speaking_part2": ["ابدأ بالمكان: In this picture I can see…", "كل شخص وش يسوي بـ is + ing: a man is reading…", "وين مكانه: on the left, on the right, in the middle, at the back, next to…", "اختم برأيك: I think they are…"]
+ },
+ "reading_part4": [
+  {
+   "id": "r4-a",
+   "title": "Learning to swim at 40",
+   "byline": "by Ahmed",
+   "text": "I never learned to swim when I was a child. My parents were always busy, and there was no pool near our house. {16} For years, I felt embarrassed about it. When my son started swimming lessons last year, I watched him from the side of the pool every week. {17} So I decided it was time to learn too. The first lesson was really difficult. I was afraid to put my face in the water, and I held on to the side of the pool the whole time. {18} He told me that most adults feel the same way at first. After a month, I could swim from one side of the pool to the other. {19} Now my son and I swim together every Friday. {20} I wish I had started years ago!",
+   "options": {
+    "A": "However, my teacher was very patient with me.",
+    "B": "One day he asked me why I never joined him in the water.",
+    "C": "So I just never had the chance.",
+    "D": "It was only ten metres, but I was very proud of myself.",
+    "E": "He is still a much faster swimmer than me, though.",
+    "F": "The water in the pool was too cold for me.",
+    "G": "My son found his lessons boring after a while.",
+    "H": "That’s why I decided to stop the lessons."
+   },
+   "key": ["C", "B", "A", "D", "E"],
+   "why_ar": ["قبلها السبب (أهله مشغولين وما فيه مسبح) → So I just never had the chance", "بعدها «So I decided»: سؤال ولده هو اللي خلاه يقرر → B", "بعدها «He told me»: لازم قبلها نعرف مين He → المدرب في A", "«from one side to the other» = عشرة أمتار بس → D", "قبلها «my son and I swim together»، و He = ولده → E"]
+  },
+  {
+   "id": "r4-b",
+   "title": "My summer as a hospital volunteer",
+   "byline": "by Sara, aged 17",
+   "text": "Last summer I decided to work as a volunteer at our local hospital. I had always wanted to help people, but I had no idea what volunteers actually did. {16} She explained that my job was to welcome visitors and show them where to go.\n\nOn my first morning, I felt very nervous. The hospital was huge, and every corridor looked the same. {17} After that, I always carried a small map in my pocket.\n\nMost visitors were friendly, but some were worried or upset. One elderly man was looking for his wife's room and could not remember the number. {18} When we finally found her, he thanked me again and again.\n\nThe work was sometimes tiring because I was on my feet all day. {19} They made me feel like part of the team from the very beginning.\n\nI only planned to volunteer for one month. {20} Now I am thinking about studying nursing when I finish school.",
+   "options": {
+    "A": "So I walked with him to the front desk and we checked the list together.",
+    "B": "That is why I decided to leave after the first week.",
+    "C": "In fact, I got lost twice before lunch.",
+    "D": "The visitors usually arrived late in the evening.",
+    "E": "But I enjoyed it so much that I stayed for the whole summer.",
+    "F": "On the first day, a nurse called Huda met me at the entrance.",
+    "G": "He told me that the food in the hospital was terrible.",
+    "H": "However, the nurses and the other volunteers were always kind to me."
+   },
+   "key": ["F", "C", "A", "H", "E"],
+   "why_ar": ["بعدها She explained: لازم قبلها نعرف مين She، وهي الممرضة هدى في F.", "قبلها الممرات كلها تشبه بعض، وبعدها صارت تشيل خريطة: يعني ضاعت (got lost) في C.", "بعدها When we finally found her: يعني دوروا عليها سوا، وهذا في A (walked with him… checked the list).", "بعدها They made me feel: لازم قبلها ناس (جمع)، وهم الممرضات والمتطوعين في H. و However تقابل التعب اللي قبلها.", "قبلها خططت لشهر واحد بس، و But تعطي العكس: بقيت الصيف كله. وبعدها صارت تفكر تدرس تمريض."]
+  },
+  {
+   "id": "r4-c",
+   "title": "A weekend without my phone",
+   "byline": "by Yousef, aged 19",
+   "text": "My friends always say that I spend too much time on my phone. Last month, my brother gave me a challenge: two days without it. {16} I was sure it would be easy, so I agreed immediately.\n\nOn Saturday morning, I put my phone in a drawer and locked it. The first few hours were the hardest. {17} Each time, I remembered that it was not there and felt a little silly.\n\nIn the afternoon, I had to meet a friend at a new café. Normally I would use a map on my phone to find the way. {18} A man selling newspapers told me exactly where to go, and I arrived only five minutes late.\n\nThat evening, something surprising happened. Instead of watching videos alone in my room, I sat with my family in the living room. {19} I had forgotten how funny my grandfather's stories were.\n\nOn Sunday night, my brother gave me my phone back. There were more than a hundred messages waiting for me. {20} I realised that most of them were not important at all.",
+   "options": {
+    "A": "We talked and laughed for hours.",
+    "B": "So I decided to buy a newer phone the next day.",
+    "C": "If I lost, I would have to wash his car for a month.",
+    "D": "This time, I had to stop and ask someone in the street.",
+    "E": "My friend was already inside the café when it started to rain.",
+    "F": "However, I did not feel that I had to answer them straight away.",
+    "G": "I kept putting my hand in my pocket to check it.",
+    "H": "That was the reason why I never accepted his challenges."
+   },
+   "key": ["C", "G", "D", "A", "F"],
+   "why_ar": ["قبلها challenge (تحدي)، و C تقول وش يصير لو خسر. وبعدها وافق لأنه متأكد إنها سهلة.", "بعدها Each time (كل مرة): لازم قبلها شي يتكرر، وهو kept putting my hand in my pocket في G.", "قبلها Normally (بالعادة) يستخدم الخريطة، و This time (هالمرة) سأل أحد. وبعدها رجل دله على الطريق.", "قبلها جلس مع أهله، وبعدها قصص جده المضحكة: يعني سولفوا وضحكوا في A.", "قبلها مئة رسالة، و them في F ترجع عليها. وبعدها عرف إن أغلبها مو مهمة."]
+  }
+ ],
+ "reading_part5": [
+  {
+   "id": "r5-a",
+   "title": "Working from home",
+   "text": "More and more companies now {21} their staff to work from home. Many workers say it {22} them a lot of time because they don’t have to travel. However, some people find it hard to {23} attention when their children are at home. Experts {24} that workers should have a quiet place and clear working hours. It is also important to take short {25} during the day. Working from home is not {26} everyone, but for many people it is the best choice.",
+   "options": [
+    ["let", "allow", "make", "agree"],
+    ["keeps", "spends", "saves", "takes"],
+    ["pay", "give", "make", "take"],
+    ["tell", "speak", "talk", "suggest"],
+    ["holidays", "breaks", "trips", "leaves"],
+    ["to", "with", "for", "of"]
+   ],
+   "key": [1, 2, 0, 3, 1, 2],
+   "why_ar": ["allow + شخص + to (let و make بدون to)", "save time = يوفر وقت (takes time عكس المعنى)", "pay attention = ينتبه", "suggest that… (tell لازم بعدها شخص)", "take a break = استراحة قصيرة", "not for everyone = مو مناسب للكل"]
+  }
+ ],
+ "reading_part6": [
+  {
+   "id": "r6-a",
+   "title": "My first week in a new job",
+   "text": "Last month I started a new job at a big hospital in the city. On my first day, I was more nervous {27} I expected. My manager, {28} name is Sara, showed me around the building. She told me exactly {29} I had to do every morning. I have {30} working there for three weeks now. The work is hard, but my colleagues are very kind. If I have a problem, I can ask anyone {31} help. I think this is {32} best job I have ever had.",
+   "accept": [
+    ["than"],
+    ["whose"],
+    ["what"],
+    ["been", "enjoyed"],
+    ["for", "to"],
+    ["the"]
+   ],
+   "why_ar": ["بعد more ومقارنة → than", "اسم مين؟ ملكية لشخص → whose", "«الشي اللي» لازم أسويه → what", "have been + ing مع for three weeks → have been working. وصح كذلك: have enjoyed working (enjoy + ing)", "ask for help (نطلب مساعدة). وصح كذلك: ask anyone to help (ask + شخص + to + فعل)", "أعلى درجة مع ever → the best"]
+  },
+  {
+   "id": "r6-b",
+   "title": "A trip to Abha",
+   "text": "Last summer my family and I travelled {27} Abha in the south of Saudi Arabia. We went by car, {28} took us about ten hours. We stayed in a small hotel near {29} top of a mountain. Every morning we walked in the park, and in the evening we ate at local restaurants. The food was {30} good that we went back to the same place three times. My children loved the trip, and now they {31} already asking me to go again next year. {32} you have never been to Abha, you should visit it!",
+   "accept": [
+    ["to"],
+    ["which"],
+    ["the"],
+    ["so"],
+    ["are"],
+    ["if", "since", "as"]
+   ],
+   "why_ar": ["travel to + مكان", "بعد فاصلة ويرجع على الرحلة → which (that ما تجي بعد فاصلة)", "the top of = قمة", "so + صفة + that = لدرجة إن", "now + ing → are asking", "شرط: إذا ما رحت… لازم تزور → If. وصح كذلك: Since أو As (بما إنك ما رحت)"]
+  },
+  {
+   "id": "r6-c",
+   "title": "Email from the hospital",
+   "text": "Dear Mr Khalid, Thank you {27} your email. Your appointment with Dr Hassan is on Monday 14 December {28} 9.30 am. Please arrive fifteen minutes early {29} that you have time to fill in a form. Please bring your ID card and a list of the medicines {30} you are taking now. If you cannot come, please call us {31} least 24 hours before. The car park is behind the main building, {32} is free for patients.",
+   "accept": [
+    ["for"],
+    ["at"],
+    ["so"],
+    ["that", "which"],
+    ["at"],
+    ["which", "and"]
+   ],
+   "why_ar": ["Thank you for", "at + وقت (at 9.30)", "so that = عشان", "الأدوية اللي تاخذها → that أو which", "at least = على الأقل", "بعد فاصلة ويرجع على car park → which. وصح كذلك: and (تربط الجملتين: خلف المبنى ومجاني)"]
+  }
+ ],
+ "listening_part2": [
+  {
+   "id": "l2-a",
+   "items": [
+    {
+     "q": "Two friends are talking about a new restaurant. What do they both like about it?",
+     "options": ["the prices", "the service", "the food"],
+     "key": 2,
+     "script": [
+      ["M", "Have you tried the new Lebanese restaurant on King Fahd Road?"],
+      ["F", "Yes, I went on Thursday. The prices are a bit high, aren’t they?"],
+      ["M", "I thought so too at first, but actually the portions are really big, so it’s not bad."],
+      ["F", "Maybe. What I really loved was the grilled chicken. It was amazing."],
+      ["M", "Oh, I agree. Everything I ate was delicious. The waiter was quite slow, though."],
+      ["F", "Yes, we waited forty minutes for our drinks!"]
+     ],
+     "why_ar": "الاثنين قالوا الأكل لذيذ (loved… / I agree, delicious). الأسعار: هي قالت غالية. الخدمة: الاثنين قالوا بطيئة."
+    },
+    {
+     "q": "A woman is telling a colleague about a training course. What does she think about it?",
+     "options": ["It was too long.", "It was useful for her job.", "The teacher wasn’t clear."],
+     "key": 1,
+     "script": [
+      ["M", "How was the English course they sent you on?"],
+      ["F", "Well, it was five days, which felt like a lot at first."],
+      ["M", "Five days! That sounds tiring."],
+      ["F", "It was, but actually the days went quickly. The teacher explained everything really clearly, and I’m already using the new phrases in my meetings."],
+      ["M", "Great, so it was worth it."],
+      ["F", "Definitely."]
+     ],
+     "why_ar": "«felt like a lot at first» فخ، وبعدها «but actually» الأيام راحت بسرعة. وتستخدم العبارات في اجتماعاتها → مفيد لشغلها. والمعلمة شرحت بوضوح."
+    },
+    {
+     "q": "Two colleagues are talking about a new office. Why is the man unhappy about it?",
+     "options": ["It’s smaller.", "It’s noisier.", "It’s further from his home."],
+     "key": 2,
+     "script": [
+      ["F", "So, are you looking forward to moving to the new office next month?"],
+      ["M", "Not really."],
+      ["F", "Why not? It’s much bigger than this one."],
+      ["M", "I know, and it’s in a quiet street too. The problem is the drive. It’ll take me forty-five minutes instead of ten."],
+      ["F", "Oh, that’s a pity."]
+     ],
+     "why_ar": "المكتب أكبر وهادي (فخين). المشكلة «the drive»: 45 دقيقة بدل 10 → أبعد عن بيته."
+    },
+    {
+     "q": "Two friends are talking about a football match. They agree that…",
+     "options": ["the match was exciting.", "the referee made mistakes.", "their team played badly."],
+     "key": 0,
+     "script": [
+      ["M", "Did you watch the match last night?"],
+      ["F", "Of course! What a game! Four goals in the second half."],
+      ["M", "I know, I couldn’t sit down! Some people are saying the referee was terrible."],
+      ["F", "Really? I thought he was fine."],
+      ["M", "Hmm, maybe. Anyway, our team played brilliantly."],
+      ["F", "Absolutely."]
+     ],
+     "why_ar": "«What a game» و «I couldn’t sit down» = مباراة حماسية. الحكم: هي قالت كان كويس، فما اتفقوا. وفريقهم لعب ممتاز، مو سيء."
+    },
+    {
+     "q": "A man and a woman are talking about a hotel. What didn’t the woman like?",
+     "options": ["the room", "the breakfast", "the location"],
+     "key": 1,
+     "script": [
+      ["M", "How was your hotel in Dubai?"],
+      ["F", "The location was perfect. We could walk to the beach."],
+      ["M", "And the rooms?"],
+      ["F", "Big and very clean. The only thing was the breakfast. Every day it was the same cold eggs and bread."],
+      ["M", "Oh no, breakfast is the most important part for me!"]
+     ],
+     "why_ar": "«The only thing was…» يعني الشي الوحيد السيء: الفطور. المكان والغرف مدحتهم."
+    },
+    {
+     "q": "Two nurses are talking about night shifts. How does the man feel about them?",
+     "options": ["He’s pleased about the extra money.", "He’s worried about sleeping.", "He thinks they’ll be boring."],
+     "key": 0,
+     "script": [
+      ["F", "I heard you’re starting night shifts next week."],
+      ["M", "Yes, for two months."],
+      ["F", "Are you worried? Some people find it hard to sleep during the day."],
+      ["M", "Not really. I have thick curtains, and I’ve done it before. And to be honest, the extra pay is great. I’m saving for a new car."],
+      ["F", "Good for you."],
+      ["M", "And the nights are quite busy, so the time goes fast."]
+     ],
+     "why_ar": "النوم: قال «Not really». الملل: قال الليل مشغول والوقت يمشي. «the extra pay is great» = مبسوط بالفلوس الزيادة."
+    }
+   ]
+  },
+  {
+   "id": "l2-b",
+   "items": [
+    {
+     "q": "You will hear two friends talking about a film they saw. What did they both think about it?",
+     "options": ["The story was hard to follow.", "The actors were excellent.", "It was too long."],
+     "key": 1,
+     "script": [
+      ["F", "So, what did you think of the film?"],
+      ["M", "Well, it was nearly three hours, but honestly I didn't notice the time."],
+      ["F", "Me neither. I thought the story was a bit confusing in the middle, though."],
+      ["M", "Really? I followed it easily. What I loved was the acting, especially the young woman who played the doctor."],
+      ["F", "Oh yes, she was amazing. All of them were, actually."]
+     ],
+     "why_ar": "الطول: الاثنين ما حسوا بالوقت. القصة: هي بس قالت صعبة، وهو قال فهمتها. التمثيل: هو قال loved the acting وهي قالت amazing، فاتفقوا عليه."
+    },
+    {
+     "q": "You will hear a man telling a friend about his new flat. What does he like most about it?",
+     "options": ["the price", "the size", "the location"],
+     "key": 2,
+     "script": [
+      ["M", "I finally moved into the new flat last weekend."],
+      ["F", "Great! Was it cheap?"],
+      ["M", "Not at all. I'm paying more than before. And it's actually a bit smaller than my old place."],
+      ["F", "So why did you take it?"],
+      ["M", "It's five minutes on foot from my office. No more traffic, no more looking for parking. That's worth every riyal."]
+     ],
+     "why_ar": "السعر أغلى، والحجم أصغر (فخين). السبب: خمس دقايق مشي من مكتبه، يعني الموقع."
+    },
+    {
+     "q": "You will hear a woman talking to a colleague about a presentation she gave. How does she feel now?",
+     "options": ["relieved that it is over", "worried about her manager's opinion", "disappointed with the questions"],
+     "key": 0,
+     "script": [
+      ["M", "How did your presentation go?"],
+      ["F", "I was so nervous this morning. I couldn't eat anything."],
+      ["M", "Did the manager say anything?"],
+      ["F", "He smiled and said well done, so I'm not worried about that. And people asked good questions at the end."],
+      ["M", "So you're happy?"],
+      ["F", "Mostly I'm just glad it's finished. Now I can sleep tonight!"]
+     ],
+     "why_ar": "المدير قال well done فمو قلقانة. الأسئلة كانت زينة. آخر جملة: glad it's finished = مرتاحة إنه خلص (relieved)."
+    },
+    {
+     "q": "You will hear two friends planning a weekend trip. What do they decide to do?",
+     "options": ["go camping in the desert", "stay in a hotel by the sea", "visit a relative in another city"],
+     "key": 2,
+     "script": [
+      ["F", "Shall we go camping in the desert this weekend?"],
+      ["M", "I'd love to, but the weather report says it will be very windy."],
+      ["F", "Oh. What about that hotel by the sea, then?"],
+      ["M", "I checked. It's full until next month."],
+      ["F", "That's a pity. Well, my aunt in Taif keeps inviting us."],
+      ["M", "Good idea. Let's go and see her. It's cooler there anyway."]
+     ],
+     "why_ar": "التخييم: فيه هوا قوي. الفندق: مليان. آخر اقتراح: خالتها في الطائف، وهو قال Good idea. القرار دايماً آخر شي يتفقون عليه."
+    },
+    {
+     "q": "You will hear a customer talking to a shop assistant. Why is the man returning the jacket?",
+     "options": ["It doesn't fit him.", "He doesn't like the colour.", "It is damaged."],
+     "key": 0,
+     "script": [
+      ["M", "Good morning. I'd like to return this jacket, please."],
+      ["F", "Of course. Is something wrong with it? Is it damaged?"],
+      ["M", "No, no, it's in perfect condition, and the colour is exactly what I wanted. It's just too tight across the shoulders."],
+      ["F", "I see. Would you like to try a larger one?"],
+      ["M", "Yes, please."]
+     ],
+     "why_ar": "قال الجاكيت سليم واللون نفس اللي يبيه (فخين). المشكلة too tight = ضيق عليه، يعني المقاس ما يناسبه (doesn't fit)."
+    },
+    {
+     "q": "You will hear two colleagues talking about working from home. They agree that",
+     "options": ["it saves time.", "it is lonely.", "it is hard to concentrate."],
+     "key": 0,
+     "script": [
+      ["F", "Do you like working from home?"],
+      ["M", "Yes and no. I miss talking to people. It feels a bit lonely sometimes."],
+      ["F", "Really? I don't mind that. I talk to everyone online anyway."],
+      ["M", "And don't you find it hard to concentrate with the children around?"],
+      ["F", "Not really. They're at school most of the day. But the best thing is not driving for an hour every morning."],
+      ["M", "That's true. I get so much more done without the journey."]
+     ],
+     "why_ar": "الوحدة: هو بس. التركيز: هي قالت Not really. المشوار: هي قالت أحسن شي ما أسوق ساعة، وهو قال That's true. اتفقوا إنه يوفر وقت."
+    }
+   ]
+  },
+  {
+   "id": "l2-c",
+   "items": [
+    {
+     "q": "You will hear a woman talking to a friend about her new job. What is the best thing about it?",
+     "options": ["the salary", "her colleagues", "the working hours"],
+     "key": 1,
+     "script": [
+      ["M", "How's the new job going?"],
+      ["F", "I'm really enjoying it."],
+      ["M", "Is the money better?"],
+      ["F", "It's about the same, and the hours are longer, to be honest. But the team is wonderful. Everyone helps each other, and we even have lunch together every day."],
+      ["M", "That makes a big difference."]
+     ],
+     "why_ar": "الراتب نفسه والدوام أطول (فخين). بعد But: the team is wonderful، يعني زملاءها."
+    },
+    {
+     "q": "You will hear two friends talking about a meal in a restaurant. What was the problem?",
+     "options": ["The food was cold.", "The bill was wrong.", "They waited a long time."],
+     "key": 1,
+     "script": [
+      ["F", "I'm not going back to that restaurant."],
+      ["M", "Why? I thought the food was fine. My soup was hot and tasty."],
+      ["F", "The food was OK, and it came quickly. But did you look at the bill? They charged us for three desserts and we only had one!"],
+      ["M", "Oh! I didn't notice. Did they change it?"],
+      ["F", "Yes, but only after I complained twice."]
+     ],
+     "why_ar": "الأكل حار وزين، وجاء بسرعة (فخين). بعد But: حاسبوهم على ثلاث حلا وهم أكلوا واحد، يعني الفاتورة غلط."
+    },
+    {
+     "q": "You will hear a man phoning a hotel. What does he want to do?",
+     "options": ["change the date of his booking", "book an extra room", "cancel his booking"],
+     "key": 0,
+     "script": [
+      ["F", "Good afternoon, Seaview Hotel."],
+      ["M", "Hello. I have a booking for two rooms next Friday, under the name Hassan."],
+      ["F", "Yes, I can see it. Would you like to cancel?"],
+      ["M", "No, not at all. My flight has changed, so we will arrive on Saturday, not Friday. Is that possible?"],
+      ["F", "Let me check. Yes, that's fine. Still two rooms?"],
+      ["M", "Yes, two is enough, thank you."]
+     ],
+     "why_ar": "الإلغاء: قال No, not at all. الغرف: غرفتين تكفي. المطلوب: يوصل السبت بدل الجمعة، يعني يغير التاريخ."
+    },
+    {
+     "q": "You will hear two students talking about their English course. They agree that",
+     "options": ["the teacher speaks too fast.", "there is too much homework.", "the lessons are interesting."],
+     "key": 2,
+     "script": [
+      ["M", "What do you think of the course so far?"],
+      ["F", "The teacher speaks so fast! I miss half of what she says."],
+      ["M", "Do you think so? I can understand her quite well. But she gives us a lot of homework."],
+      ["F", "I don't mind the homework. It helps me remember things."],
+      ["M", "Well, at least the lessons are never boring."],
+      ["F", "That's true. I love the discussions we have."]
+     ],
+     "why_ar": "السرعة: هي بس. الواجبات: هو بس. الدروس: هو قال never boring وهي قالت That's true. اتفقوا إنها ممتعة."
+    },
+    {
+     "q": "You will hear a woman talking about her journey to work. How does she usually travel?",
+     "options": ["by car", "by bus", "by metro"],
+     "key": 2,
+     "script": [
+      ["M", "You look tired. Did you drive in today?"],
+      ["F", "No, my car is at the garage this week. Actually, I hardly ever drive to work. Parking is too expensive."],
+      ["M", "So you take the bus?"],
+      ["F", "I tried the bus once, but it took an hour and a half. I normally take the metro. It's fast, and I can read on the way."]
+     ],
+     "why_ar": "السيارة: hardly ever = نادر. الباص: جربته مرة وحدة. normally = بالعادة، المترو. السؤال فيه usually فدور كلمة مثلها."
+    },
+    {
+     "q": "You will hear a father and his daughter talking about a present for her mother. What will they buy?",
+     "options": ["a handbag", "a watch", "some perfume"],
+     "key": 0,
+     "script": [
+      ["F", "Dad, what shall we get Mum for her birthday? What about a watch?"],
+      ["M", "She already has three watches, and she never wears them."],
+      ["F", "Perfume, then? She loves perfume."],
+      ["M", "Yes, but I gave her perfume last year. I'd like something different."],
+      ["F", "Hmm. She said her handbag is getting old."],
+      ["M", "Perfect. Let's choose a nice one together on Saturday."]
+     ],
+     "why_ar": "الساعة: عندها ثلاث. العطر: جابه لها السنة اللي راحت. الشنطة: قال Perfect. القرار آخر شي يتفقون عليه."
+    }
+   ]
+  }
+ ],
+ "listening_part3": [
+  {
+   "id": "l3-a",
+   "title": "City Science Museum tour",
+   "intro": "You will hear a guide talking to visitors at a museum.",
+   "voice": "F",
+   "script": "Good morning, everyone, and welcome to the City Science Museum. My name is Laila, and I’ll be your guide today. Our tour will last about ninety minutes. We’ll start on the ground floor, where you can see our collection of old cars. Then we’ll go up to the first floor to visit the space room, which is the most popular part of the museum. Please don’t take photos in the space room, because the light can damage some of the objects. At eleven thirty, we’ll stop for a short break in the café. The café sells sandwiches and fresh juice, and today there’s a special price on coffee. After the break, you’re free to visit the gift shop on the second floor. The museum closes at five o’clock today. If you have any questions, please ask me at any time. Thank you.",
+   "lines": ["The tour lasts about {14} minutes.", "On the ground floor, visitors can see old {15}.", "The most popular part of the museum is the {16}.", "Visitors must not take {17} in the space room.", "The break starts at {18}.", "Today the museum closes at {19}."],
+   "accept": [
+    ["90", "ninety"],
+    ["cars"],
+    ["space room"],
+    ["photos", "photographs", "pictures"],
+    ["11.30", "eleven thirty", "half past eleven", "half past 11", "11.30 am", "11.30am"],
+    ["5", "five", "5 o'clock", "five o'clock", "5 pm", "5pm", "five pm", "5.00", "17.00", "5.00 pm", "5.00pm"]
+   ],
+   "why_ar": ["«about ninety minutes» → 90", "«our collection of old cars» → cars", "«the space room, which is the most popular» → space room (كلمتين)", "«Please don’t take photos» → photos. وصح كذلك: photographs أو pictures (نفس المعنى)", "«At eleven thirty» → 11.30", "«closes at five o’clock» → 5"]
+  }
+ ],
+ "listening_part4": [
+  {
+   "id": "l4-a",
+   "instruction": "You will hear a radio interview with a nurse called Reem, who works in a children's hospital. For each question, choose the correct answer.",
+   "script": [
+    ["M", "Today I'm talking to Reem Al-Harbi, a nurse at a children's hospital. Reem, did you always want to be a nurse?"],
+    ["F", "Not at all. As a child, I wanted to be a pilot. Then, when I was sixteen, my little brother spent two weeks in hospital. I watched the nurses looking after him, and I thought: that's what I want to do. My parents were surprised, but they supported me."],
+    ["M", "What was the most difficult thing when you started?"],
+    ["F", "People think it's the long hours, or seeing children in pain. Those are hard, of course. But for me, the biggest problem was talking to worried parents. I didn't know what to say to them. I learned that slowly, by watching the older nurses."],
+    ["M", "What does a normal day look like?"],
+    ["F", "I start at seven. First, I read the notes from the night team. Then I visit every child, check their temperature and give them their medicine. After lunch, it's usually quieter, so that's when I have time to play games or read stories with them. That's my favourite part of the day."],
+    ["M", "How do you help children who are afraid?"],
+    ["F", "Some nurses give them sweets or toys, but I don't think that's the best way. I explain everything before I do it, in simple words. I show them the equipment and let them touch it. When children understand what is happening, they are much less afraid."],
+    ["M", "Is there a moment you will never forget?"],
+    ["F", "Yes. Last year, a girl called Noor stayed with us for three months. On the day she went home, I expected a card, or maybe a photo. But she gave me a drawing of the two of us. It's still on my fridge at home."],
+    ["M", "And what are your plans for the future?"],
+    ["F", "My manager wants me to become head nurse, but that means more paperwork and less time with the children, so I said no. What I'd really like to do is teach. Next year, I'm starting a course so that I can train new nurses. I'll still work at the hospital two days a week."]
+   ],
+   "questions": [
+    {
+     "q": "Why did Reem decide to become a nurse?",
+     "options": ["Her parents wanted her to.", "She saw nurses caring for her brother.", "She had always dreamed about it."],
+     "key": 1,
+     "why_ar": "كانت تبي تصير طيارة، وأهلها تفاجؤوا (فخين). السبب: شافت الممرضات يهتمون بأخوها."
+    },
+    {
+     "q": "What did Reem find hardest at first?",
+     "options": ["speaking to the children's parents", "working long hours", "seeing children in pain"],
+     "key": 0,
+     "why_ar": "ذكرت الساعات الطويلة وألم الأطفال، وبعدها But for me, the biggest problem: الكلام مع الأهل القلقانين."
+    },
+    {
+     "q": "What does Reem enjoy most in her working day?",
+     "options": ["reading the night team's notes", "giving the children their medicine", "playing with the children"],
+     "key": 2,
+     "why_ar": "ذكرت الثلاثة بالترتيب، وقالت عن اللعب والقصص: That's my favourite part of the day."
+    },
+    {
+     "q": "How does Reem help children who are afraid?",
+     "options": ["She gives them small presents.", "She explains what she is going to do.", "She asks their parents to stay."],
+     "key": 1,
+     "why_ar": "الحلويات والألعاب: قالت مو أحسن طريقة. هي تشرح كل شي قبل ما تسويه (I explain everything before I do it)."
+    },
+    {
+     "q": "What did Noor give Reem when she left?",
+     "options": ["a card", "a photo", "a drawing"],
+     "key": 2,
+     "why_ar": "توقعت كرت أو صورة (I expected)، وبعد But: أعطتها رسمة (a drawing)."
+    },
+    {
+     "q": "What is Reem going to do next year?",
+     "options": ["become head nurse", "start learning to train nurses", "leave the hospital"],
+     "key": 1,
+     "why_ar": "رئيسة تمريض: قالت لا. تترك المستشفى: لا، بتشتغل يومين بالأسبوع. السنة الجاية تبدأ دورة عشان تدرب الممرضات الجدد."
+    }
+   ]
+  },
+  {
+   "id": "l4-b",
+   "instruction": "You will hear a radio interview with a man called Tariq, who owns three coffee shops. For each question, choose the correct answer.",
+   "script": [
+    ["F", "My guest today is Tariq Mansour, who owns three coffee shops. Tariq, how did it all begin?"],
+    ["M", "Well, I studied engineering, and I worked in an office for five years. I was good at my job, but I was bored. One day, a friend asked me to help in his café for a weekend, and I loved it. Six months later, I left my job and opened my own place."],
+    ["F", "Was it easy at the beginning?"],
+    ["M", "No! I thought money would be the main problem, but my family helped me with that. Finding a good location was actually quite easy too. The real difficulty was finding staff who cared about coffee as much as I did. It took me almost a year to build a good team."],
+    ["F", "What makes your shops different?"],
+    ["M", "Our prices are about the same as other cafés, and many places have nice furniture now. What's different is that we roast our own coffee in the shop, in front of the customers. People love the smell, and they ask questions about it."],
+    ["F", "You opened your second shop very quickly."],
+    ["M", "Too quickly! It was only eight months after the first one, and I wasn't ready. I was running between the two shops all day, and the quality went down. If I could go back, I would wait at least two years."],
+    ["F", "What do you do when a customer complains?"],
+    ["M", "Some owners give a free drink, or give the money back immediately. I prefer to listen first. I ask the customer to tell me exactly what happened, and I write it down. Then I call them a week later to tell them what we changed. People are always surprised by that call."],
+    ["F", "Any advice for young people who want to start a business?"],
+    ["M", "People always say: find a lot of money first, or: have a perfect plan. I don't agree. Start small, and work in that kind of business for someone else first. You will learn more in three months there than in three years of planning."]
+   ],
+   "questions": [
+    {
+     "q": "Why did Tariq leave his office job?",
+     "options": ["He had lost interest in it.", "He wasn't good at it.", "His friend offered him a job."],
+     "key": 0,
+     "why_ar": "قال I was good at my job, but I was bored: يعني طفش منه. صديقه طلب مساعدة ويكند واحد بس، ما عرض عليه وظيفة."
+    },
+    {
+     "q": "What was Tariq's biggest problem at the beginning?",
+     "options": ["getting enough money", "finding a good place", "finding the right staff"],
+     "key": 2,
+     "why_ar": "الفلوس: أهله ساعدوه. الموقع: كان سهل. The real difficulty: يلقى موظفين يهتمون بالقهوة."
+    },
+    {
+     "q": "What is special about Tariq's coffee shops?",
+     "options": ["The coffee is cheaper.", "The coffee is roasted there.", "The furniture is unusual."],
+     "key": 1,
+     "why_ar": "الأسعار مثل غيرهم، والأثاث موجود عند كثير. What's different: يحمصون القهوة داخل المحل."
+    },
+    {
+     "q": "What does Tariq say about opening his second shop?",
+     "options": ["He should have waited longer.", "It improved the quality.", "It was his best decision."],
+     "key": 0,
+     "why_ar": "قال Too quickly، والجودة نزلت، ولو رجع كان انتظر سنتين. يعني كان المفروض ينتظر أكثر."
+    },
+    {
+     "q": "What does Tariq do when a customer complains?",
+     "options": ["He offers a free drink.", "He gives the money back.", "He phones the customer later."],
+     "key": 2,
+     "why_ar": "المشروب المجاني ورد الفلوس: هذا اللي يسويه غيره (Some owners). هو يسمع ويكتب، وبعد أسبوع يتصل على العميل."
+    },
+    {
+     "q": "What advice does Tariq give to young people?",
+     "options": ["Save a lot of money first.", "Get experience working for someone else.", "Write a detailed plan."],
+     "key": 1,
+     "why_ar": "الفلوس والخطة: قال I don't agree. نصيحته: ابدأ صغير، واشتغل عند غيرك في نفس المجال أول."
+    }
+   ]
+  },
+  {
+   "id": "l4-c",
+   "instruction": "You will hear a radio interview with a woman called Maha, who writes about travel. For each question, choose the correct answer.",
+   "script": [
+    ["M", "Today's guest is Maha Saleh, who writes about travel. Maha, when did you start travelling?"],
+    ["F", "Quite late, actually. My family never travelled when I was young, and at university I had no money. My first trip abroad was at twenty-six, when my company sent me to Malaysia for a conference. I stayed three extra days, and I've never stopped travelling since."],
+    ["M", "How do you choose where to go?"],
+    ["F", "Most people look at photos online, or read guidebooks. I do something different. I ask taxi drivers and shop owners in each place where they go on their days off. Their answers take me to places that tourists never see."],
+    ["M", "What do you always take with you?"],
+    ["F", "Not a big camera. My phone takes good pictures now. And I stopped carrying books because they're heavy. The one thing I never forget is a small notebook. I write in it every evening. If I don't, I forget the little details."],
+    ["M", "Have you ever had a bad experience?"],
+    ["F", "Of course. Once, in Italy, the airline lost my suitcase for five days. Strangely, that became my best trip. I bought two T-shirts, and I realised how little I really need. Since then, I travel with only one small bag."],
+    ["M", "Do you prefer travelling alone or with other people?"],
+    ["F", "I used to travel with friends, and it was fun. With my family, it's relaxing, but I can't write. So for work, I go alone. I meet more people that way, because I have to talk to strangers."],
+    ["M", "What's next for you?"],
+    ["F", "A publisher asked me to write a book about my travels, and I may do that one day. A TV channel also offered me a programme, but I'm too shy for television. This year, I want to finish visiting every region of Saudi Arabia. I have four left."]
+   ],
+   "questions": [
+    {
+     "q": "Maha first travelled abroad",
+     "options": ["with her family as a child.", "when she was a student.", "because of her job."],
+     "key": 2,
+     "why_ar": "أهلها ما سافروا، وفي الجامعة ما عندها فلوس (فخين). أول سفرة: شركتها أرسلتها لماليزيا."
+    },
+    {
+     "q": "How does Maha decide where to go?",
+     "options": ["She asks local people.", "She looks at photos online.", "She reads guidebooks."],
+     "key": 0,
+     "why_ar": "الصور والكتب: هذا اللي يسويه أغلب الناس (Most people). هي تسأل سواقين التاكسي وأصحاب المحلات، يعني أهل المكان."
+    },
+    {
+     "q": "What does Maha always take with her?",
+     "options": ["a camera", "a notebook", "a book to read"],
+     "key": 1,
+     "why_ar": "الكاميرا: Not a big camera. الكتب: وقفت تشيلها. The one thing I never forget: دفتر صغير."
+    },
+    {
+     "q": "What does Maha say about losing her suitcase?",
+     "options": ["It changed the way she packs.", "It spoiled the trip.", "It cost her a lot of money."],
+     "key": 0,
+     "why_ar": "قالت صارت أحسن رحلة (مو خربتها)، واشترت قطعتين بس. ومن وقتها تسافر بشنطة صغيرة وحدة: تغيرت طريقتها."
+    },
+    {
+     "q": "Why does Maha travel alone when she is working?",
+     "options": ["It is more relaxing.", "She meets more people.", "It costs less."],
+     "key": 1,
+     "why_ar": "relaxing قالتها عن السفر مع أهلها (فخ). السبب اللي قالته: I meet more people that way."
+    },
+    {
+     "q": "What does Maha plan to do this year?",
+     "options": ["write a book", "make a TV programme", "travel around her own country"],
+     "key": 2,
+     "why_ar": "الكتاب: one day (يوم من الأيام). التلفزيون: خجولة. This year: تكمل مناطق السعودية كلها."
+    }
+   ]
+  }
+ ],
+ "writing_part1": [
+  {
+   "id": "w1-a",
+   "draft_key": "omar_b1_w1",
+   "lead": "Read this email from your manager, Ms Noura, and the notes you have made.",
+   "from": "Ms Noura",
+   "subject": "Team training day",
+   "email": [
+    {"t": "Hi,"},
+    {"t": "We’re planning a training day for our team next month.", "note": "Great idea!"},
+    {"t": "Would you prefer a workshop in the office or a visit to a training centre?", "note": "Explain"},
+    {"t": "What topics should we include?", "note": "Suggest…"},
+    {"t": "Is there anything you need for the day?", "note": "Tell Noura"},
+    {"t": "Thanks,"},
+    {"t": "Noura"}
+   ],
+   "task": "Write your email to Ms Noura using all the notes."
+  }
+ ],
+ "writing_part2": [
+  {
+   "id": "w2-a",
+   "draft_key": "omar_b1_w2",
+   "kind": "article",
+   "lead": "You see this notice on an English-language website.",
+   "notice": {
+    "head": "Articles wanted!",
+    "title": "MY FAVOURITE DAY OF THE WEEK",
+    "body": "Which day of the week do you like most? What do you usually do on that day? Why is it special for you?"
+   },
+   "task": "Write your article."
+  }
+ ],
+ "speaking_part2": [
+  {
+   "id": "s2-a",
+   "name": "Park",
+   "shows": "some people in a park",
+   "svg": "<svg viewBox='0 0 380 290' role='img' aria-label='A family in a park'><rect width='380' height='175' fill='#bfe3f5'/><circle cx='330' cy='42' r='18' fill='#f6c343'/><ellipse cx='95' cy='48' rx='22' ry='11' fill='#fff'/><ellipse cx='118' cy='42' rx='20' ry='13' fill='#fff'/><ellipse cx='140' cy='50' rx='18' ry='10' fill='#fff'/><rect y='170' width='380' height='120' fill='#8cc46b'/><rect x='40' y='110' width='14' height='82' fill='#8a5a2b'/><circle cx='47' cy='98' r='34' fill='#4f9a3b'/><circle cx='24' cy='116' r='22' fill='#4f9a3b'/><circle cx='72' cy='114' r='22' fill='#4f9a3b'/><polygon points='252,38 268,60 252,82 236,60' fill='#e4572e'/><path d='M252 82 Q300 140 292 196' fill='none' stroke='#555' stroke-width='0.8'/><circle cx='296' cy='182' r='8' fill='#e0b08a'/><rect x='290' y='190' width='12' height='22' rx='3' fill='#3a7bd5'/><line x1='293' y1='212' x2='290' y2='230' stroke='#333' stroke-width='3'/><line x1='299' y1='212' x2='303' y2='230' stroke='#333' stroke-width='3'/><ellipse cx='170' cy='242' rx='80' ry='22' fill='#d94f6b'/><circle cx='140' cy='204' r='9' fill='#c98e65'/><rect x='131' y='213' width='18' height='22' rx='3' fill='#2f9c8f'/><rect x='146' y='215' width='14' height='10' fill='#f4f4f4' stroke='#555' stroke-width='0.5'/><circle cx='198' cy='204' r='9' fill='#e0b08a'/><path d='M188 206 Q189 192 198 193 Q208 192 208 206 L206 214 L190 214 Z' fill='#3d2a1f'/><circle cx='198' cy='205' r='6' fill='#e0b08a'/><rect x='189' y='213' width='18' height='22' rx='3' fill='#9b59b6'/><rect x='209' y='210' width='7' height='16' rx='2' fill='#c0392b'/><rect x='160' y='230' width='22' height='12' rx='2' fill='#b07a3a'/><ellipse cx='88' cy='246' rx='17' ry='8' fill='#a0522d'/><circle cx='106' cy='239' r='7' fill='#a0522d'/><line x1='78' y1='252' x2='77' y2='262' stroke='#7a3b1c' stroke-width='3'/><line x1='96' y1='252' x2='97' y2='262' stroke='#7a3b1c' stroke-width='3'/><circle cx='326' cy='252' r='12' fill='none' stroke='#333' stroke-width='2'/><circle cx='358' cy='252' r='12' fill='none' stroke='#333' stroke-width='2'/><path d='M326 252 L338 236 L352 236 L358 252 M338 236 L342 252 L326 252' fill='none' stroke='#2e86c1' stroke-width='2.5'/></svg>",
+   "model": "In this picture I can see a family in a park. The sun is shining. On the left, there is a big tree, and a brown dog is standing on the grass. In the middle, a man and a woman are sitting on a red blanket. The man is reading a book. There is a small basket between them. On the right, a boy is flying a red kite, and there is a blue bicycle near him. I think they are having a relaxing day."
+  },
+  {
+   "id": "s2-b",
+   "name": "Café",
+   "shows": "people in a café",
+   "svg": "<svg viewBox='0 0 380 290' role='img' aria-label='A busy cafe'><rect width='380' height='200' fill='#f3e3c3'/><rect y='200' width='380' height='90' fill='#b9875a'/><rect x='18' y='22' width='110' height='80' rx='3' fill='#9fc3d9' stroke='#7a5a3a' stroke-width='4'/><path d='M30 32 L26 44 M50 30 L46 42 M40 52 L36 64 M88 34 L84 46 M108 30 L104 42 M98 56 L94 68 M60 70 L56 82' stroke='#4a7fa8' stroke-width='1.5'/><circle cx='190' cy='40' r='15' fill='#fff' stroke='#5a4030' stroke-width='2'/><rect x='262' y='120' width='118' height='80' fill='#7a5a3a'/><rect x='330' y='88' width='34' height='28' rx='3' fill='#8f9aa3'/><circle cx='300' cy='78' r='9' fill='#c98e65'/><rect x='291' y='87' width='18' height='28' rx='3' fill='#2e7d4f'/><rect x='20' y='168' width='70' height='7' fill='#6b4a2f'/><line x1='55' y1='175' x2='55' y2='222' stroke='#6b4a2f' stroke-width='4'/><circle cx='40' cy='128' r='9' fill='#e0b08a'/><rect x='31' y='137' width='18' height='30' rx='3' fill='#34495e'/><rect x='45' y='152' width='26' height='16' fill='#bfc6cc'/><rect x='47' y='154' width='22' height='11' fill='#5dade2'/><rect x='132' y='178' width='96' height='7' fill='#6b4a2f'/><line x1='180' y1='185' x2='180' y2='232' stroke='#6b4a2f' stroke-width='4'/><circle cx='150' cy='138' r='9' fill='#e8bf9a'/><rect x='141' y='147' width='18' height='30' rx='3' fill='#c0392b'/><rect x='157' y='150' width='14' height='18' fill='#fdf2e9' stroke='#b9875a' stroke-width='0.8'/><circle cx='212' cy='152' r='7' fill='#e0b08a'/><rect x='205' y='159' width='14' height='19' rx='3' fill='#f1c40f'/><polygon points='196,150 202,150 199,162' fill='#d4a056'/><circle cx='199' cy='147' r='4' fill='#f5b7c5'/><circle cx='246' cy='150' r='9' fill='#c98e65'/><rect x='237' y='159' width='18' height='34' rx='3' fill='#2c3e50'/><line x1='240' y1='193' x2='238' y2='226' stroke='#1f1f1f' stroke-width='3.5'/><line x1='252' y1='193' x2='257' y2='226' stroke='#1f1f1f' stroke-width='3.5'/><ellipse cx='270' cy='156' rx='14' ry='3' fill='#bdc3c7'/><rect x='104' y='196' width='16' height='16' fill='#a0522d'/><circle cx='112' cy='190' r='9' fill='#58a55c'/></svg>",
+   "model": "In this picture I can see a café. It is raining outside. On the left, a man is sitting at a table and he is working on a laptop. In the middle, a woman is reading the menu, and a little girl is eating an ice cream next to her. On the right, a waiter is carrying a tray. At the back, a man in green is standing behind the counter. There is a plant on the floor. I think the café is busy today."
+  }
+ ]
+}
+</script>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+
+/* ================= 1. Content ================= */
+var CONTENT={};
+try{CONTENT=JSON.parse($('#b1-content').textContent)||{}}
+catch(e){$('#home').innerHTML='<div class="err"><b>The content block could not be read.</b><br>'+esc(e.message)+'</div>';return}
+
+/* ================= 2. Format: parts of the exam (no content here) ================= */
+var CHOOSE='For each question, choose the correct answer.';
+var PAPERS=[['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
+var PARTS=[
+ {id:'r1',paper:'reading',n:1,first:1,type:'mcq',name:'Short texts',ins:CHOOSE},
+ {id:'r2',paper:'reading',n:2,first:6,type:null,name:'Matching'},
+ {id:'r3',paper:'reading',n:3,first:11,type:'mcq',name:'Long text',ins:CHOOSE},
+ {id:'r4',paper:'reading',n:4,first:16,type:'bank',name:'Gapped text',mins:10,ins:'Five sentences have been removed from the text below. For each question, choose the correct answer. There are three extra sentences which you do not need to use.'},
+ {id:'r5',paper:'reading',n:5,first:21,type:'cloze',name:'Multiple-choice cloze',mins:6,ins:CHOOSE},
+ {id:'r6',paper:'reading',n:6,first:27,type:'open',name:'Open cloze',mins:6,ins:'For each question, write the correct answer. Write one word for each gap.'},
+ {id:'l1',paper:'listening',n:1,first:1,type:'mcq',audio:'each',paged:true,name:'Short recordings',ins:CHOOSE},
+ {id:'l2',paper:'listening',n:2,first:8,type:'mcq',audio:'each',paged:true,name:'Short dialogues',ins:CHOOSE},
+ {id:'l3',paper:'listening',n:3,first:14,type:'notes',audio:'one',name:'Gap fill',ins:'For each question, write the correct answer in the gap. Write <b>one</b> or <b>two words</b> or a <b>number</b> or a <b>date</b> or a <b>time</b>.'},
+ {id:'l4',paper:'listening',n:4,first:20,type:'mcq',audio:'one',name:'Interview',ins:CHOOSE},
+ {id:'w1',paper:'writing',n:1,first:1,type:'write',name:'Email',mins:20},
+ {id:'w2',paper:'writing',n:2,first:2,type:'write',name:'Article or story',mins:20},
+ {id:'s1',paper:'speaking',n:1,first:1,type:null,name:'Interview'},
+ {id:'s2',paper:'speaking',n:2,first:1,type:'photo',name:'Describe a photograph',mins:1},
+ {id:'s3',paper:'speaking',n:3,first:1,type:null,name:'Discussion'},
+ {id:'s4',paper:'speaking',n:4,first:1,type:null,name:'General conversation'}
+];
+var SCORED={mcq:1,bank:1,cloze:1,open:1,notes:1};
+function setsOf(p){var a=CONTENT[p.paper+'_part'+p.n];return Array.isArray(a)?a.filter(function(s){return s&&typeof s==='object'&&typeof s.id==='string'}):[]}
+function avail(p){return !!p.type&&setsOf(p).length>0}
+function partsOf(paper){return PARTS.filter(function(p){return p.paper===paper&&avail(p)})}
+function letter(p,set){return String.fromCharCode(65+setsOf(p).indexOf(set))}
+function b1line(max){return Math.ceil(max*0.72)}
+
+/* questions of a set, in one shape for every scored type */
+function questions(p,set){
+ if(p.type==='mcq')return (set.items||set.questions||[]).map(function(x){return x});
+ if(p.type==='bank')return (set.key||[]).map(function(k,i){return {key:k,why_ar:(set.why_ar||[])[i]}});
+ if(p.type==='cloze')return (set.key||[]).map(function(k,i){return {key:k,options:(set.options||[])[i]||[],why_ar:(set.why_ar||[])[i]}});
+ if(p.type==='open')return (set.accept||[]).map(function(a,i){return {accept:a,why_ar:(set.why_ar||[])[i]}});
+ if(p.type==='notes')return (set.accept||[]).map(function(a,i){var x=gapSides(set.lines,p.first+i);return {accept:a,why_ar:(set.why_ar||[])[i],before:x[0],after:x[1]}});
+ return [{}];
+}
+function qno(p,i){return p.first+i}
+
+/* ================= 3. Record (localStorage, key kept: omar_b1_trainer_v1) ================= */
+var KEY='omar_b1_trainer_v1',saveFailed=false;
+function okScore(x){return x&&typeof x==='object'&&isFinite(x.score)&&isFinite(x.max)&&x.max>0&&x.score>=0&&x.score<=x.max&&isFinite(x.at)}
+function loadRec(){
+ var out={v:2,sets:{}},raw=null;
+ try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==2||!raw.sets||typeof raw.sets!=='object'||Array.isArray(raw.sets))return out;
+ Object.keys(raw.sets).forEach(function(id){
+  var e=raw.sets[id];if(!e||typeof e!=='object')return;
+  var c={};
+  if(okScore(e.first))c.first={score:+e.first.score,max:+e.first.max,at:+e.first.at};
+  if(Array.isArray(e.reps))c.reps=e.reps.filter(okScore).slice(-20).map(function(r){return {score:+r.score,max:+r.max,at:+r.at}});
+  if(isFinite(e.done)&&e.done>0)c.done=+e.done;
+  if(c.first||c.done||(c.reps&&c.reps.length))out.sets[id]=c;
+ });
+ return out;
+}
+var REC=loadRec();
+function saveRec(){try{localStorage.setItem(KEY,JSON.stringify(REC));saveFailed=false}catch(e){saveFailed=true}}
+function recOf(id){return REC.sets[id]||null}
+function lastAt(id){var r=recOf(id);if(!r)return 0;var t=r.first?r.first.at:0;if(r.done)t=Math.max(t,r.done);(r.reps||[]).forEach(function(x){t=Math.max(t,x.at)});return t}
+function status(p){
+ var ss=setsOf(p),scored=!!SCORED[p.type];
+ var firsts=ss.filter(function(s){var r=recOf(s.id);return r&&r.first}).sort(function(a,b){return recOf(a.id).first.at-recOf(b.id).first.at});
+ var done=scored?firsts:ss.filter(function(s){var r=recOf(s.id);return r&&r.done});
+ var reach=function(s){var f=recOf(s.id).first;return f.score>=b1line(f.max)};
+ var n=firsts.length;
+ return {sets:ss,scored:scored,firsts:firsts,done:done,reach:reach,
+  mastered:scored&&n>=2&&reach(firsts[n-1])&&reach(firsts[n-2]),
+  unseen:ss.filter(function(s){return done.indexOf(s)<0})};
+}
+function pickSet(p){
+ var st=status(p);if(st.unseen.length)return st.unseen[0];
+ return st.sets.slice().sort(function(a,b){return lastAt(a.id)-lastAt(b.id)})[0];
+}
+
+/* ================= 4. Session state (memory only) ================= */
+var SES={},CURSET={},cur={p:null,i:0},fromHome=false,timerHidden=false;
+function curSet(p){var ss=setsOf(p),id=CURSET[p.id],s=null;ss.forEach(function(x){if(x.id===id)s=x});if(!s){s=pickSet(p);CURSET[p.id]=s.id}return s}
+function recordings(p,set){
+ if(!p.audio)return [];
+ if(p.audio==='each')return (set.items||[]).map(function(it){return {script:it.script,intro:splitQ(it.q)[0]}});
+ return [{script:set.script,voice:set.voice,intro:set.intro||firstSentence(set.instruction||'')}];
+}
+function draftKey(set){return set.draft_key||('omar_b1_w_'+set.id)}
+function newSes(p,set){
+ var n=questions(p,set).length,ans=[];for(var i=0;i<n;i++)ans.push('');
+ if(p.type==='write'){try{ans[0]=localStorage.getItem(draftKey(set))||''}catch(e){}}
+ var r=recOf(set.id);
+ return {ans:ans,checked:false,marks:null,score:0,t0:0,tEnd:0,armed:false,repeat:!!(r&&r.first),showModel:false,checks:null,
+  audio:{plays:recordings(p,set).map(function(){return 0}),state:'idle',at:null,script:false,replay:-1}};
+}
+function ses(p,set){if(!SES[set.id])SES[set.id]=newSes(p,set);return SES[set.id]}
+function answered(v){return String(v==null?'':v).trim()!==''}
+function countAnswered(s){return s.ans.filter(answered).length}
+
+/* ================= 5. Marking ================= */
+/*B1-MARK-START: tests/b1-check.mjs runs the code between these two markers. Keep it free of page objects. */
+function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[-–—]/g,' ').replace(/[.,!?;:"“”]/g,'').replace(/\bo'? ?clock\b/g,'oclock').replace(/\s+/g,' ').trim()}
+function noArticle(s){return s.replace(/^(the|a|an) /,'')}
+/* the words printed before and after gap {n} on its line (up to the next gap) */
+function gapSides(lines,n){
+ var tag='{'+n+'}',out=['',''];
+ (lines||[]).forEach(function(l){l=String(l);var k=l.indexOf(tag);if(k<0)return;
+  var b=l.slice(0,k),a=l.slice(k+tag.length),x=a.indexOf('{');
+  out=[b.slice(b.lastIndexOf('}')+1),x<0?a:a.slice(0,x)]});
+ return out;
+}
+/* Listening Part 3: 0 = wrong, 1 = right, 2 = right, but the answer repeats words printed beside the gap */
+function noteMark(accept,v,before,after){
+ var list=(accept||[]).map(norm),bare=list.map(noArticle),a=norm(v);
+ if(a==='')return 0;
+ if(list.indexOf(a)>=0)return 1;
+ var t=a.split(' '),b=norm(before).split(' ').filter(Boolean),f=norm(after).split(' ').filter(Boolean),i,j,mid;
+ for(i=0;i<=b.length&&i<t.length;i++){
+  if(t.slice(0,i).join(' ')!==b.slice(b.length-i).join(' '))continue;
+  for(j=0;j<=f.length&&i+j<t.length;j++){
+   if(!(i+j)||t.slice(t.length-j).join(' ')!==f.slice(0,j).join(' '))continue;
+   mid=t.slice(i,t.length-j).join(' ');
+   if(list.indexOf(mid)>=0||bare.indexOf(noArticle(mid))>=0)return 2;
+  }
+ }
+ return bare.indexOf(noArticle(a))>=0?1:0;
+}
+/*B1-MARK-END*/
+function isRight(p,q,v){
+ if(!answered(v))return false;
+ if(p.type==='mcq'||p.type==='cloze')return +v===q.key;
+ if(p.type==='bank')return v===q.key;
+ if(p.type==='notes')return noteMark(q.accept,v,q.before,q.after)>0;
+ return (q.accept||[]).map(norm).indexOf(norm(v))>=0;
+}
+function rightText(p,set,q){
+ if(p.type==='mcq'||p.type==='cloze')return q.options[q.key];
+ if(p.type==='bank')return set.options[q.key];
+ return q.accept[0];
+}
+function words(t){return String(t).split(/\s+/).filter(function(w){return /[A-Za-z0-9]/.test(w)}).length}
+
+/* ================= 6. Text helpers ================= */
+function firstSentence(t){return splitQ(t)[0]}
+function splitQ(t){t=String(t||'');var m=/^(.*?[.!?])\s+(\S.*)$/.exec(t);return m?[m[1],m[2]]:['',t]}
+function sentences(t){
+ var w=String(t).split(/\s+/).filter(Boolean),out=[],cur=[];
+ w.forEach(function(x,i){cur.push(x);var nx=w[i+1];
+  if(/[.!?]["”’']?$/.test(x)&&(!nx||/^["“‘']?[A-Z]/.test(nx))){out.push(cur.join(' '));cur=[]}});
+ if(cur.length)out.push(cur.join(' '));return out;
+}
+/* Arabic explanation: right to left, with every English fragment isolated and marked lang="en" */
+var LAT=/-?[A-Za-z][A-Za-z0-9'’\-\/+…,.:!?=→ ]*[A-Za-z0-9…!?]|-?[A-Za-z]/g;
+function arHtml(t){
+ t=String(t||'');var out='',last=0;
+ var ar=function(x){return esc(x).replace(/→/g,'←')};
+ t.replace(LAT,function(m,off){out+=ar(t.slice(last,off))+'<span lang="en" dir="ltr">'+esc(m)+'</span>';last=off+m.length;return m});
+ return out+ar(t.slice(last));
+}
+function why(q){return q&&q.why_ar?'<div class="why ar" lang="ar" dir="rtl">'+arHtml(q.why_ar)+'</div>':''}
+function paras(text,gapFn){
+ return String(text||'').split(/\n\s*\n/).map(function(par){
+  return '<p>'+esc(par).replace(/\{(\d+)\}/g,function(m,n){return gapFn(+n)})+'</p>'}).join('');
+}
+function mark(s,i){
+ if(!s.checked)return '';
+ return s.marks[i]?'<span class="mk ok" role="img" aria-label="correct">✓</span>':'<span class="mk bad" role="img" aria-label="incorrect">✗</span>';
+}
+function gcls(s,i){return (s.checked?(s.marks[i]?' ok':' bad'):'')+(cur.i===i&&!s.checked?' cur':'')}
+
+/* ================= 7. Bodies, one per task type ================= */
+var BODY={};
+function inputGap(p,s,i){
+ var n=qno(p,i);
+ return '<span class="gw">'+(s.checked?'<span class="gnum">'+n+'</span>':'')+'<input class="gap in'+gcls(s,i)+'" id="g'+i+'" data-i="'+i+'" type="text" value="'+esc(s.ans[i])+'" placeholder="'+n+'" aria-label="Question '+n+'" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"'+(s.checked?' disabled':'')+'>'+mark(s,i)+'</span>';
+}
+function pickGap(p,set,s,i){
+ var n=qno(p,i),v=s.ans[i],bank=p.type==='bank',txt='';
+ if(answered(v))txt=bank?((s.checked?'<b>'+esc(v)+'</b> ':'')+esc(set.options[v])):esc(questions(p,set)[i].options[+v]);
+ var lab='Question '+n+': '+(answered(v)?(bank?set.options[v]:questions(p,set)[i].options[+v]):'no answer');
+ return '<span class="'+(bank&&answered(v)?'':'gw')+'">'+(s.checked||(answered(v)&&bank)?'<span class="gnum">'+n+'</span>':'')+'<button type="button" class="gap pick'+(bank?' bank-gap':'')+(answered(v)?' filled':'')+gcls(s,i)+'" id="g'+i+'" data-i="'+i+'" aria-haspopup="listbox" aria-expanded="false" aria-label="'+esc(lab)+'"'+(s.checked?' disabled':'')+'>'+(txt||n)+'</button>'+mark(s,i)+'</span>';
+}
+function head(set){return (set.title?'<h2>'+esc(set.title)+'</h2>':'')+(set.byline?'<p class="by">'+esc(set.byline)+'</p>':'')}
+BODY.open=function(p,set,s){
+ return '<article class="text">'+head(set)+paras(set.text,function(n){return inputGap(p,s,n-p.first)})+'</article>';
+};
+BODY.cloze=function(p,set,s){
+ return '<article class="text">'+head(set)+paras(set.text,function(n){return pickGap(p,set,s,n-p.first)})+'</article>';
+};
+BODY.bank=function(p,set,s){
+ var keys=Object.keys(set.options||{}),li;
+ if(s.checked){
+  li=keys.map(function(k){var at=set.key.indexOf(k);return '<li class="static"><b>'+esc(k)+'</b> '+esc(set.options[k])+' <span class="tag">'+(at>=0?'→ '+qno(p,at):'not used')+'</span></li>'}).join('');
+ }else{
+  var free=keys.filter(function(k){return s.ans.indexOf(k)<0});
+  li=free.map(function(k){return '<li><button type="button" class="chip" draggable="true" data-opt="'+esc(k)+'">'+esc(set.options[k])+'</button></li>'}).join('')||'<li class="empty">All sentences are placed.</li>';
+ }
+ return '<div class="split"><article class="text">'+head(set)+paras(set.text,function(n){return pickGap(p,set,s,n-p.first)})+'</article>'+
+  '<aside class="bank" aria-label="Sentences"><ul>'+li+'</ul>'+(s.checked?'':'<button type="button" class="link" data-act="reset">Reset</button>')+'</aside></div>';
+};
+function optHtml(o){return (o&&typeof o==='object')?(o.svg||esc(o.alt||'')):esc(o)}
+function scriptHtml(lines,voice){
+ if(typeof lines==='string')return '<p>'+esc(lines)+'</p>';
+ return (lines||[]).map(function(l){return '<p><b>'+(l[0]==='M'?'Man':l[0]==='F'?'Woman':esc(l[0]))+':</b> '+esc(l[1])+'</p>'}).join('');
+}
+function replayBtn(s,ri){return '<button type="button" class="btn" data-replay="'+ri+'">'+(s.audio.replay===ri?'■ Stop':'▶ Play the recording')+'</button>'}
+BODY.mcq=function(p,set,s){
+ var qs=questions(p,set),paged=p.paged&&!s.checked;
+ var list=qs.map(function(q,i){
+  var n=qno(p,i),parts=p.audio==='each'?splitQ(q.q):['',q.q];
+  var opts=(q.options||[]).map(function(o,j){
+   var sel=answered(s.ans[i])&&+s.ans[i]===j,cls='',note='';
+   if(s.checked){if(j===q.key){cls=' ok';note='<span class="note">✓ Correct answer</span>'}else if(sel){cls=' bad';note='<span class="note">✗ Your answer</span>'}}
+   return '<label class="opt'+cls+'"><input type="radio" name="q'+i+'" value="'+j+'"'+(sel?' checked':'')+(s.checked?' disabled':'')+'><span class="ot">'+optHtml(o)+'</span>'+note+'</label>';
+  }).join('');
+  var extra='';
+  if(s.checked){extra=why(q);if(p.audio==='each')extra+='<div class="script"><h3>Script</h3>'+scriptHtml(q.script)+'<div class="row">'+replayBtn(s,i)+'</div></div>'}
+  else if(p.audio==='each'&&s.audio.script)extra='<div class="script"><h3>Script</h3>'+scriptHtml(q.script)+'</div>';
+  return '<fieldset class="q'+(cur.i===i&&!s.checked?' cur':'')+'" id="g'+i+'" data-i="'+i+'"'+(paged&&cur.i!==i?' hidden':'')+'><legend class="sr">Question '+n+'. '+esc(q.q)+'</legend>'+
+   '<div class="qh" aria-hidden="true"><span class="qn">'+n+'</span><span class="qt">'+(parts[0]?'<span>'+esc(parts[0])+'</span><span class="ask">'+esc(parts[1])+'</span>':'<span>'+esc(parts[1])+'</span>')+'</span></div>'+
+   (q.text?'<div class="itext">'+esc(q.text)+'</div>':'')+'<div class="opts">'+opts+'</div>'+extra+'</fieldset>';
+ }).join('');
+ var shared='';
+ if(p.audio==='one'&&(s.checked||s.audio.script))shared='<div class="script"><h3>Script</h3>'+scriptHtml(set.script)+(s.checked?'<div class="row">'+replayBtn(s,0)+'</div>':'')+'</div>';
+ if(set.text&&!p.audio)return '<div class="split"><article class="text">'+head(set)+paras(set.text,function(n){return '{'+n+'}'})+'</article><div>'+list+'</div></div>';
+ return list+shared;
+};
+BODY.notes=function(p,set,s){
+ var lines=(set.lines||[]).map(function(l){return '<p>'+esc(l).replace(/\{(\d+)\}/g,function(m,n){return inputGap(p,s,+n-p.first)})+'</p>'}).join('');
+ var sc=(s.checked||s.audio.script)?'<div class="script"><h3>Script</h3>'+scriptHtml(set.script)+(s.checked?'<div class="row">'+replayBtn(s,0)+'</div>':'')+'</div>':'';
+ return '<article class="notes">'+head(set)+lines+'</article>'+sc;
+};
+BODY.write=function(p,set,s){
+ var task='';
+ if(set.lead)task+='<p class="lead">'+esc(set.lead)+'</p>';
+ if(set.email)task+='<div class="email"><h3>EMAIL</h3><div class="eh">From: <span>'+esc(set.from)+'</span></div><div class="eh">Subject: <span>'+esc(set.subject)+'</span></div><div class="ebody">'+
+  set.email.map(function(l){return '<div class="el"><span>'+esc(l.t)+'</span>'+(l.note?'<span class="note">'+esc(l.note)+'</span>':'<span></span>')+'</div>'}).join('')+'</div></div>';
+ if(set.notice)task+='<div class="notice"><h3>'+esc(set.notice.head)+'</h3><b>'+esc(set.notice.title)+'</b><p>'+esc(set.notice.body)+'</p></div>';
+ if(set.task)task+='<p class="do">'+esc(set.task)+'</p>';
+ return '<div class="split w"><section class="task" aria-label="Task">'+task+'</section><section class="ans"><label class="sr" for="g0">Your answer</label>'+
+  '<textarea class="wtxt" id="g0" data-i="0" spellcheck="false" autocorrect="off" autocapitalize="sentences">'+esc(s.ans[0])+'</textarea><div class="wc" id="wc">Words: '+words(s.ans[0])+'</div></section></div>';
+};
+BODY.photo=function(p,set,s){
+ return '<div class="split w"><section aria-label="Photograph"><div class="photo">'+(set.svg||'')+'</div></section><section class="ans">'+
+  '<div class="row talk"><button type="button" class="btn primary" data-act="talk">'+(s.t0?'Start the minute again':'Start the minute')+'</button><span>Talk about the photograph for about one minute.</span></div>'+
+  '<label class="plabel" for="g0">Practice tool: type or dictate what you said, then check it.</label>'+
+  '<textarea class="wtxt short" id="g0" data-i="0" spellcheck="false" autocorrect="off" placeholder="In this picture I can see…">'+esc(s.ans[0])+'</textarea><div class="wc" id="wc">Words: '+words(s.ans[0])+'</div></section></div>';
+};
+
+/* ================= 8. Speech (listening) ================= */
+var TTS={
+ ok:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),
+ token:0,keep:[],t1:0,t2:0,
+ voices:function(){
+  var all=[];try{all=speechSynthesis.getVoices()||[]}catch(e){}
+  var en=all.filter(function(v){return /^en([-_]|$)/i.test(v.lang||'')});
+  var odd=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+  var plain=en.filter(function(v){return !odd.test(v.name||'')});if(plain.length)en=plain;
+  var rank=function(v){return /^en[-_]GB/i.test(v.lang)?0:/^en[-_](US|AU|IE)/i.test(v.lang)?1:2};
+  en=en.map(function(v,i){return [v,i]}).sort(function(a,b){return rank(a[0])-rank(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
+  var FEM=/female|woman|samantha|victoria|karen|serena|zira|susan|libby|sonia|hazel|kate|martha|moira|tessa|fiona|catherine|allison|ava|jenny|aria|emma|amy|olivia|stephanie/i;
+  var MAL=/\bmale|\bman\b|daniel|alex|george|ryan|guy|arthur|oliver|thomas|aaron|gordon|david|mark|james|brian|william|liam|rishi|tom\b/i;
+  var F=en.filter(function(v){return FEM.test(v.name)})[0]||en[0]||null;
+  var M=en.filter(function(v){return MAL.test(v.name)&&v!==F})[0]||en.filter(function(v){return v!==F})[0]||F;
+  var N=en.filter(function(v){return v!==F&&v!==M})[0]||F;
+  return {F:F,M:M,N:N,same:F===M};
+ },
+ stop:function(){this.token++;clearTimeout(this.t1);clearTimeout(this.t2);this.keep=[];if(this.ok){try{speechSynthesis.cancel()}catch(e){}}},
+ /* segs: {v:'M'|'F'|'N', t:text, onstart} | {pause:ms} | {mark:fn}; spoken one sentence at a time, chained on "end" */
+ run:function(segs,cb){
+  var self=this;self.stop();
+  if(!self.ok){cb.onfail&&cb.onfail();return}
+  var tk=self.token,i=0,spoke=false,vs=self.voices();
+  var fail=function(){if(tk!==self.token)return;self.stop();cb.onfail&&cb.onfail()};
+  var next=function(){
+   if(tk!==self.token)return;
+   if(i>=segs.length){cb.ondone&&cb.ondone();return}
+   var s=segs[i++];
+   if(s.pause){self.t1=setTimeout(next,s.pause);return}
+   if(s.mark){s.mark();next();return}
+   var u,fin=false,began=false;
+   try{u=new SpeechSynthesisUtterance(s.t)}catch(e){fail();return}
+   var v=vs[s.v]||null;
+   if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+   u.rate=s.v==='N'?0.9:0.95;
+   u.pitch=s.v==='N'?1:(s.v==='M'?(vs.same?0.7:0.95):(vs.same?1.2:1.05));
+   var begin=function(){if(began)return;began=true;clearTimeout(self.t2);if(!spoke){spoke=true;cb.onspeech&&cb.onspeech()}s.onstart&&s.onstart()};
+   u.onstart=function(){if(tk===self.token)begin()};
+   u.onend=function(){if(tk!==self.token||fin)return;fin=true;begin();self.t1=setTimeout(next,160)};
+   u.onerror=function(ev){if(tk!==self.token||fin)return;fin=true;if(ev&&(ev.error==='interrupted'||ev.error==='canceled'))return;fail()};
+   self.keep.push(u);
+   try{speechSynthesis.speak(u)}catch(e){fail();return}
+   /* nothing started: no voice, or speech blocked */
+   var waited=0;
+   var watch=function(){
+    if(tk!==self.token||began||fin)return;waited+=1500;var busy=false;
+    try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}
+    if((!busy&&waited>=3000)||waited>=12000){fail();return}
+    self.t2=setTimeout(watch,1500);
+   };
+   self.t2=setTimeout(watch,1500);
+  };
+  next();
+ }
+};
+if(TTS.ok){try{speechSynthesis.getVoices()}catch(e){}} /* asks the browser to load its voice list early */
+function lineSegs(rec,first){
+ var lines=typeof rec.script==='string'?[[rec.voice||'F',rec.script]]:(rec.script||[]),segs=[];
+ lines.forEach(function(l,li){sentences(l[1]).forEach(function(t,si){segs.push({v:l[0]==='M'?'M':'F',t:t,onstart:(li===0&&si===0)?first:null})})});
+ return segs;
+}
+function startAudio(){
+ var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio,recs=recordings(p,set),segs=[];
+ if(s.checked)return;
+ recs.forEach(function(r,ri){
+  for(var k=A.plays[ri];k<2;k++){(function(k){
+   segs.push({mark:function(){A.at={ri:ri,k:k};if(p.paged&&cur.p===p)setCur(ri,{scroll:true});drawAudio()}});
+   if(k===0&&r.intro)segs.push({v:'N',t:(recs.length>1?qno(p,ri)+'. ':'')+r.intro},{pause:600});
+   if(k===1)segs.push({v:'N',t:'Now listen again.'},{pause:400});
+   segs=segs.concat(lineSegs(r,function(){A.plays[ri]=k+1;drawAudio()}));
+   segs.push({pause:k===0?1400:2200});
+  })(k)}
+ });
+ if(!segs.length){A.state='done';drawAudio();return}
+ A.state='starting';drawAudio();
+ TTS.run(segs,{
+  onspeech:function(){A.state='playing';drawAudio()},
+  ondone:function(){A.state='done';A.at=null;drawAudio()},
+  onfail:function(){A.state=A.plays.some(function(n){return n>0})?'stopped':'fail';A.at=null;drawAudio()}
+ });
+}
+function leaveAudio(){
+ TTS.stop();
+ var p=cur.p;if(!p||!p.audio)return;
+ var s=SES[CURSET[p.id]];if(!s)return;
+ if(s.audio.state==='starting'||s.audio.state==='playing'){s.audio.state=s.audio.plays.every(function(n){return n>=2})?'done':'stopped';s.audio.at=null}
+ s.audio.replay=-1;
+}
+function replay(ri){
+ var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio;
+ if(A.replay===ri){TTS.stop();A.replay=-1;drawBody();return}
+ var done=function(){A.replay=-1;if(cur.p===p)drawBody()};
+ A.replay=ri;drawBody();
+ TTS.run(lineSegs(recordings(p,set)[ri],null),{ondone:done,onfail:function(){done();flash('Audio is not available in this browser.')}});
+}
+function drawAudio(){
+ var box=$('#audio');if(!box)return;
+ var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio,recs=recordings(p,set),h='';
+ var many=recs.length>1;
+ if(s.checked){h='<p><b>Checked.</b> The script is shown below and you can play the audio as often as you like.</p>'}
+ else if(!TTS.ok||A.state==='fail'){
+  h='<p><b>Audio is not available in this browser.</b> Nothing was counted as a listen.</p>'+(TTS.ok?'<button type="button" class="btn" data-act="audio">Try again</button>':'')+
+   (A.script?'':'<button type="button" class="btn" data-act="script">Read the script instead</button>');
+ }
+ else if(A.state==='idle')h='<button type="button" class="btn primary" data-act="audio">▶ Start the recording</button><p>You will hear '+(many?'each recording':'the recording')+' twice. You cannot pause it or go back.</p>';
+ else if(A.state==='starting')h='<div class="playing" role="status">Starting the audio…</div>';
+ else if(A.state==='playing'){
+  var at=A.at||{ri:0,k:0};
+  h='<div class="playing" role="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Audio is playing<small>'+(many?'Question '+qno(p,at.ri)+' · ':'')+(at.k?'second time':'first time')+'</small></span></div>';
+ }
+ else if(A.state==='stopped')h='<button type="button" class="btn primary" data-act="audio">▶ Continue the recording</button><p>The audio stopped. It continues from where it stopped; a recording that already started is not played again from the beginning.</p>';
+ else h='<p><b>The recording has finished.</b> Answer the questions, then check your answers.</p>';
+ box.innerHTML=h;
+}
+
+/* ================= 9. Screens ================= */
+function showHome(){
+ leaveAudio();closeSheet();cur.p=null;fromHome=false;
+ $('#exam').hidden=true;$('#home').hidden=false;document.title='B1 practice';
+ var h='<header><a class="hlink" href="index.html">‹ All study apps</a><h1>B1 practice</h1>'+
+  '<p class="disc">Personal practice in the B1 Preliminary format. Not an official Cambridge test.</p>'+
+  '<p class="how">Only your first attempt at a set is recorded. A part is <b>mastered</b> when your two most recent new sets both reached the B1 line at the first attempt.</p>'+
+  (saveFailed?'<p class="nosave">This browser is not saving your record (private mode or storage blocked). You can still practise.</p>':'')+'</header><main>';
+ PAPERS.forEach(function(pp){
+  var parts=partsOf(pp[0]);if(!parts.length)return;
+  h+='<section class="paper"><h2>'+pp[1]+'</h2><ul>';
+  parts.forEach(function(p){
+   var st=status(p),nx=pickSet(p),isNew=st.unseen.indexOf(nx)>=0,n=questions(p,st.sets[0]).length;
+   var meta=st.scored?('Questions '+p.first+'–'+(p.first+n-1)+' · B1 line '+b1line(n)+' / '+n):(p.mins+' minute'+(p.mins>1?'s':'')+' · no score, your teacher marks it');
+   var chips=st.firsts.map(function(s){var f=recOf(s.id).first,ok=st.reach(s);return '<li class="'+(ok?'ok':'no')+'">Set '+letter(p,s)+' · '+f.score+'/'+f.max+(ok?' ✓':'')+'</li>'}).join('')+
+    (st.scored?st.unseen:[]).map(function(s){return '<li class="new">Set '+letter(p,s)+' · new</li>'}).join('');
+   var stat=st.scored?((st.mastered?'<span class="pill ok">Mastered</span>':'<span class="pill no">Not mastered yet</span>')+'<span>Sets done: '+st.done.length+' of '+st.sets.length+'</span>'+(st.sets.length<2?'<span>(needs a second set)</span>':''))
+    :('<span>Sets done: '+st.done.length+' of '+st.sets.length+'</span>');
+   h+='<li class="prow"><div class="pmain"><h3>Part '+p.n+' <span>'+esc(p.name)+'</span></h3><p class="pmeta">'+meta+'</p><p class="pstat">'+stat+'</p>'+(chips?'<ul class="scores" aria-label="First-attempt scores">'+chips+'</ul>':'')+'</div>'+
+    '<button type="button" class="btn primary" data-go="'+p.id+'">'+(isNew?'Start':'Repeat')+' Set '+letter(p,nx)+'</button></li>';
+  });
+  h+='</ul></section>';
+ });
+ $('#home').innerHTML=h+'</main>';
+}
+function hashOf(p){return '#'+p.paper+'-'+p.n}
+function parseHash(){
+ var m=/^#(reading|listening|writing|speaking)-(\d)$/.exec(location.hash||''),hit=null;
+ if(m)PARTS.forEach(function(p){if(p.paper===m[1]&&p.n===+m[2]&&avail(p))hit=p});
+ return hit;
+}
+function route(){
+ var p=parseHash();
+ if(!p){showHome();return}
+ if(cur.p!==p){leaveAudio();closeSheet();cur.p=p;cur.i=0}
+ var s=ses(p,curSet(p));
+ if(!s.t0&&!s.checked&&p.type!=='photo')s.t0=Date.now();
+ $('#home').hidden=true;$('#exam').hidden=false;
+ draw();window.scrollTo(0,0);
+}
+function go(p,i,replace){
+ if(replace){try{history.replaceState(null,'',hashOf(p))}catch(e){location.hash=hashOf(p);return}}
+ else{location.hash=hashOf(p);return}
+ leaveAudio();closeSheet();cur.p=p;cur.i=i||0;route();
+}
+function goHome(){
+ if(fromHome){history.back();return}
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='';return}
+ route();
+}
+function draw(){
+ var p=cur.p,set=curSet(p),s=ses(p,set),ppn='';
+ PAPERS.forEach(function(x){if(x[0]===p.paper)ppn=x[1]});
+ document.title=ppn+' Part '+p.n+' · B1 practice';
+ $('#xttl').innerHTML=esc(ppn)+' <span>· Part '+p.n+'</span>';
+ drawStrip();
+ var n=questions(p,set).length,first=p.first,rq,rt;
+ if(p.type==='photo'){rq='Part 2';rt='Now I’d like you to talk on your own about something. I’m going to give you a photograph and I’d like you to talk about it. Here is your photograph. It shows '+esc(set.shows||'some people')+'. Please tell us what you can see in the photograph.'}
+ else if(p.type==='write'){rq='Question '+first;rt=p.n===1?'You <b>must</b> answer this question. Write your answer in about <b>100 words</b>.':'Write your answer in about <b>100 words</b>.'}
+ else{
+  rq=n>1?'Questions '+first+'–'+(first+n-1):'Question '+first;
+  if(p.id==='l3')rt=(set.intro?esc(set.intro)+' ':'')+p.ins;
+  else rt=set.instruction?esc(set.instruction):p.ins;
+ }
+ var tips=(CONTENT.tips_ar||{})[p.paper+'_part'+p.n];
+ $('#stage').innerHTML='<section class="rubric" aria-label="Instructions"><b class="rq">'+rq+'</b><span>'+rt+'</span></section>'+
+  (Array.isArray(tips)&&tips.length?'<details class="tips"><summary>Teacher’s tips (practice only)</summary><ol class="ar" lang="ar" dir="rtl">'+tips.map(function(t){return '<li>'+arHtml(t)+'</li>'}).join('')+'</ol></details>':'')+
+  (p.audio?'<div class="audio" id="audio"></div>':'')+'<div id="body"></div><section class="practice" id="practice" aria-label="Practice tools"></section>';
+ drawAudio();drawBody();drawPractice();drawNav();tick();
+}
+function drawStrip(){
+ var p=cur.p,set=curSet(p),s=ses(p,set),st=status(p);
+ var h='<span>Practice set</span>'+st.sets.map(function(x){
+  var r=recOf(x.id),on=x===set,info='';
+  if(st.scored)info=r&&r.first?' <small>'+r.first.score+'/'+r.first.max+'</small>':' <small>new</small>';
+  else if(x.name)info=' <small>'+esc(x.name)+'</small>';
+  return '<button type="button" class="setb" data-set="'+esc(x.id)+'" aria-pressed="'+on+'">'+letter(p,x)+info+'</button>';
+ }).join('');
+ if(st.scored)h+='<span>'+(s.repeat?'Repeat: not counted in your record':(s.checked?'First attempt: recorded':'First attempt: counts for your record'))+'</span>';
+ $('#pstrip').innerHTML=h;
+}
+function drawBody(){
+ var p=cur.p,set=curSet(p);
+ $('#body').innerHTML=BODY[p.type](p,set,ses(p,set));
+}
+function drawPractice(){
+ var p=cur.p,set=curSet(p),s=ses(p,set),st=status(p),h='<p class="ptag">Practice tools · not part of the real exam</p>';
+ if(SCORED[p.type]){
+  var qs=questions(p,set),n=qs.length;
+  if(!s.checked){
+   var left=n-countAnswered(s);
+   h+='<div class="row"><button type="button" class="btn primary" data-act="check">'+(s.armed&&left?'Check anyway':'Check answers')+'</button><span class="pwarn" role="status">'+(s.armed&&left?left+' question'+(left>1?'s':'')+' not answered. Unanswered questions are marked wrong.':'')+'</span></div>';
+  }else{
+   var line=b1line(n),ok=s.score>=line,others=st.sets.filter(function(x){return x!==set}),nx=others.filter(function(x){return st.unseen.indexOf(x)>=0})[0]||others[0];
+   h+='<div class="score" role="status"><b>'+s.score+' / '+n+'</b><span class="pill '+(ok?'ok':'no')+'">'+(ok?'B1 line reached':'Below the B1 line')+' ('+line+' / '+n+')</span></div>'+
+    '<p class="counted">'+(s.repeat?'Repeat attempt: not counted in your record.':'First attempt: saved to your record.')+(saveFailed?' (This browser did not save it.)':'')+'</p>'+
+    '<div class="row"><button type="button" class="btn" data-act="again">Try this set again</button>'+(nx?'<button type="button" class="btn primary" data-set="'+esc(nx.id)+'">Go to Set '+letter(p,nx)+(st.unseen.indexOf(nx)>=0?' (new)':'')+'</button>':'')+'</div>';
+   if(p.type!=='mcq'){
+    h+='<ol class="fb">'+qs.map(function(q,i){
+     var v=s.ans[i],mine=answered(v)?(p.type==='bank'?v+'. '+set.options[v]:p.type==='cloze'?q.options[+v]:v):'(no answer)';
+     var right=(p.type==='bank'?q.key+'. ':'')+rightText(p,set,q),alt=(p.type==='open'||p.type==='notes')&&q.accept.length>1?q.accept.join(', '):'';
+     return '<li class="'+(s.marks[i]?'ok':'bad')+'"><span class="fbn">'+qno(p,i)+'</span><div class="fbb"><div class="ans">'+mark(s,i)+' Your answer: <b>'+esc(mine)+'</b></div>'+
+      (p.type==='notes'&&s.marks[i]&&CONTENT.repeat_note_ar&&noteMark(q.accept,v,q.before,q.after)===2?'<div class="rep ar" lang="ar" dir="rtl">'+arHtml(CONTENT.repeat_note_ar)+'</div>':'')+
+      (s.marks[i]?'':'<div class="ans">Correct answer: <b>'+esc(right)+'</b></div>')+(alt?'<div class="ans">Accepted answers: '+esc(alt)+'</div>':'')+why(q)+'</div></li>';
+    }).join('')+'</ol>';
+   }
+  }
+ }else{
+  var photo=p.type==='photo';
+  h+='<div class="row"><button type="button" class="btn primary" data-act="wcheck">'+(photo?'Check my description':'Check my writing')+'</button>'+
+   (photo?'<button type="button" class="btn" data-act="model">'+(s.showModel?'Hide':'Show')+' a model answer</button>':'')+
+   '<button type="button" class="btn" data-act="copy">Copy for my teacher</button><span class="pwarn" id="pmsg" role="status"></span></div>';
+  if(s.checks)h+='<ul class="checks">'+s.checks.map(function(c){return '<li class="'+(c[0]?'y':'')+'">'+esc(c[1])+'</li>'}).join('')+'</ul>';
+  if(photo&&s.showModel)h+='<div class="script model"><h3>Model answer</h3><p>'+esc(set.model||'')+'</p></div>';
+ }
+ $('#practice').innerHTML=h;
+}
+function drawNav(){
+ var p=cur.p,parts=partsOf(p.paper),h='<div class="tabs">';
+ parts.forEach(function(x){
+  var set=curSet(x),s=SES[set.id],n=questions(x,set).length,a=s?countAnswered(s):0,done=a===n&&n>0;
+  var tick=done?' <span class="tick" role="img" aria-label="all answered">✓</span>':'';
+  if(x===p){
+   h+='<div class="np on" aria-current="true"><b>Part '+x.n+'</b>'+tick+'</div><div class="nums"'+(x.type==='photo'?' hidden':'')+'>';
+   for(var i=0;i<n;i++){var d=answered(s.ans[i]);h+='<button type="button" class="nb'+(d?' done':'')+(i===cur.i?' cur':'')+'" data-i="'+i+'" aria-label="Question '+qno(x,i)+(d?', answered':', not answered')+'"'+(i===cur.i?' aria-current="step"':'')+'>'+qno(x,i)+'</button>'}
+   h+='</div>';
+  }else h+='<button type="button" class="np" data-part="'+x.id+'"><b>Part '+x.n+'</b><span>'+a+' of '+n+tick+'</span></button>';
+ });
+ var pos=navPos();
+ h+='</div><div class="arrows"><button type="button" data-act="prev" aria-label="Previous question"'+(pos.prev?'':' disabled')+'>←</button><button type="button" data-act="nextq" aria-label="Next question"'+(pos.next?'':' disabled')+'>→</button></div>';
+ $('#qnav').innerHTML=h;
+}
+function navPos(){
+ var p=cur.p,parts=partsOf(p.paper),k=parts.indexOf(p),n=questions(p,curSet(p)).length;
+ return {prev:cur.i>0?[p,cur.i-1]:(k>0?[parts[k-1],questions(parts[k-1],curSet(parts[k-1])).length-1]:null),
+  next:cur.i<n-1?[p,cur.i+1]:(k<parts.length-1?[parts[k+1],0]:null)};
+}
+function setCur(i,o){
+ o=o||{};var p=cur.p,s=ses(p,curSet(p));
+ if(i<0||i>=s.ans.length)return;
+ var changed=cur.i!==i;cur.i=i;
+ $$('#body .cur').forEach(function(e){e.classList.remove('cur')});
+ var el=$('#g'+i);
+ if(p.paged&&!s.checked)$$('#body fieldset.q').forEach(function(f){f.hidden=+f.dataset.i!==i});
+ if(el&&!s.checked)el.classList.add('cur');
+ if(changed||o.force)drawNav();
+ if(el&&o.scroll){try{el.scrollIntoView({block:'center'})}catch(e){el.scrollIntoView()}}
+ if(el&&o.focus){var f=el.matches('fieldset')?($('input:checked',el)||$('input',el)):el;if(f&&!f.disabled){try{f.focus({preventScroll:true})}catch(e){f.focus()}}}
+}
+function flash(msg){var m=$('#pmsg')||$('.pwarn');if(m)m.textContent=msg}
+
+/* ================= 10. Actions ================= */
+function setAnswer(i,v){
+ var p=cur.p,set=curSet(p),s=ses(p,set);if(s.checked)return;
+ if(p.type==='bank'&&answered(v))s.ans=s.ans.map(function(x){return x===v?'':x});
+ s.ans[i]=v;
+ if(s.armed){s.armed=false;drawPractice()}
+}
+function check(){
+ var p=cur.p,set=curSet(p),s=ses(p,set),qs=questions(p,set);
+ if(s.checked)return;
+ if(countAnswered(s)<qs.length&&!s.armed){s.armed=true;drawPractice();return}
+ leaveAudio();closeSheet();
+ s.marks=qs.map(function(q,i){return isRight(p,q,s.ans[i])});
+ s.score=s.marks.filter(Boolean).length;s.checked=true;s.tEnd=Date.now();
+ var r=REC.sets[set.id]||(REC.sets[set.id]={}),entry={score:s.score,max:qs.length,at:Date.now()};
+ if(!r.first){r.first=entry;s.repeat=false}else{s.repeat=true;(r.reps=r.reps||[]).push(entry);r.reps=r.reps.slice(-20)}
+ saveRec();draw();
+ var pr=$('#practice');if(pr){try{pr.scrollIntoView({block:'start'})}catch(e){}}
+}
+function again(setId){
+ var p=cur.p;leaveAudio();closeSheet();
+ if(setId)CURSET[p.id]=setId;
+ var set=curSet(p);
+ if(!setId||SES[set.id]&&SES[set.id].checked)SES[set.id]=newSes(p,set);
+ var s=ses(p,set);if(!s.t0&&p.type!=='photo')s.t0=Date.now();
+ cur.i=0;draw();window.scrollTo(0,0);
+}
+function writeChecks(p,set,s){
+ var t=s.ans[0],n=words(t);
+ if(p.type==='photo'){
+  var ing=(t.match(/\b(is|are|['’]s|['’]re)\s+(not\s+)?\w+ing\b/gi)||[]).length;
+  var pos=(t.match(/\b(on the left|on the right|in the middle|at the back|at the front|in the background|in the foreground|next to|behind|in front of|between|near)\b/gi)||[]).length;
+  return [[n>=70,n+' words (one minute of speaking is about 80 to 100 words)'],[ing>=3,ing+' verbs with is/are + -ing (aim for 3 or more)'],[pos>=2,pos+' position phrases such as "on the left" or "next to" (aim for 2 or more)'],[/\bI think\b/i.test(t),'An opinion at the end ("I think…")']];
+ }
+ var glue=(t.match(/[a-z]{3,}[.!?,][A-Za-z]/g)||[]).length,lowI=(t.match(/(^|[\s(])i(?=[\s'’.,!?]|$)/gm)||[]).length,lowS=(t.match(/[.!?]\s+[a-z]/g)||[]).length;
+ return [[n>=90&&n<=120,n+' words (the task asks for about 100)'],[glue===0,glue?glue+' place'+(glue>1?'s':'')+' with no space after a full stop or comma':'A space after every full stop and comma'],
+  [lowS===0,lowS?lowS+' sentence'+(lowS>1?'s':'')+' starting with a small letter':'Every sentence starts with a capital letter'],[lowI===0,lowI?'"i" on its own must be a capital "I"':'"I" is always a capital letter'],
+  [false,set.email?'Check yourself: did you answer all four notes?':'Check yourself: did you answer every question in the notice?']];
+}
+function copyText(txt){
+ var done=function(ok){flash(ok?'Copied.':'Could not copy. Select your text and copy it yourself.')};
+ var old=function(){
+  try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');ta.remove();done(!!ok)}catch(e){done(false)}
+ };
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},old);else old()}catch(e){old()}
+}
+function markDone(set){var r=REC.sets[set.id]||(REC.sets[set.id]={});r.done=Date.now();saveRec()}
+
+/* choice list for a gap (Reading Parts 4 and 5) */
+var sheetFor=-1;
+function openSheet(i){
+ var p=cur.p,set=curSet(p),s=ses(p,set);if(s.checked)return;
+ setCur(i);sheetFor=i;
+ var opts=p.type==='bank'?Object.keys(set.options).map(function(k){var at=s.ans.indexOf(k);return {v:k,t:set.options[k],used:at>=0&&at!==i?qno(p,at):0}}):questions(p,set)[i].options.map(function(w,j){return {v:String(j),t:w,used:0}});
+ var h='<div class="shbg" data-act="closesheet"></div><div class="sh" role="dialog" aria-label="Choices for question '+qno(p,i)+'"><div class="shh"><span>Question '+qno(p,i)+'</span><button type="button" data-act="closesheet" aria-label="Close">×</button></div><div class="shl" role="listbox" aria-label="Choices">'+
+  opts.map(function(o){return '<button type="button" role="option" aria-selected="'+(s.ans[i]===o.v)+'" data-v="'+esc(o.v)+'"><span>'+esc(o.t)+'</span>'+(o.used?'<small>in gap '+o.used+'</small>':'')+'</button>'}).join('')+'</div>'+
+  (answered(s.ans[i])?'<button type="button" class="link" data-v="">Clear this answer</button>':'')+'</div>';
+ var sh=$('#sheet');sh.innerHTML=h;sh.hidden=false;
+ var g=$('#g'+i),box=$('.sh',sh);if(g)g.setAttribute('aria-expanded','true');
+ if(window.innerWidth>=720&&g){
+  var r=g.getBoundingClientRect(),w=p.type==='bank'?Math.min(520,window.innerWidth-16):260;
+  box.style.width=w+'px';box.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+window.scrollX+'px';
+  var hgt=box.offsetHeight,below=r.bottom+6+hgt<=window.innerHeight||r.top<hgt+12;
+  box.style.top=(below?r.bottom+6:r.top-hgt-6)+window.scrollY+'px';
+ }
+ var f=$('[aria-selected=true]',sh)||$('[role=option]',sh);if(f)f.focus();
+}
+function closeSheet(focus){
+ var sh=$('#sheet');if(!sh||sh.hidden)return;sh.hidden=true;sh.innerHTML='';
+ var g=$('#g'+sheetFor);if(g){g.setAttribute('aria-expanded','false');if(focus)g.focus()}
+ sheetFor=-1;
+}
+function refreshGaps(i){drawBody();drawNav();if(cur.p.type==='bank'||cur.p.type==='cloze'){var g=$('#g'+i);if(g)g.focus()}}
+
+/* ================= 11. Events ================= */
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button,[data-act]');if(!t)return;
+ var d=t.dataset,p=cur.p,act=d.act;
+ if(d.go){var gp=null;PARTS.forEach(function(x){if(x.id===d.go)gp=x});if(gp){fromHome=true;location.hash=hashOf(gp)}return}
+ if(!p)return;
+ var set=curSet(p),s=ses(p,set);
+ if(t.id==='xhome'){goHome();return}
+ if(t.id==='xtimer'){timerHidden=!timerHidden;tick();return}
+ if(act==='closesheet'){closeSheet(true);return}
+ if(t.closest('#sheet')&&d.v!=null){var i=sheetFor;setAnswer(i,d.v);closeSheet();refreshGaps(i);return}
+ if(d.part){var np=null;PARTS.forEach(function(x){if(x.id===d.part)np=x});if(np)go(np,0,true);return}
+ if(t.classList.contains('nb')){setCur(+d.i,{scroll:true,focus:true});return}
+ if(d.set){if(d.set!==set.id)again(d.set);return}
+ if(d.replay!=null){replay(+d.replay);return}
+ if(d.opt){
+  var gi=answered(s.ans[cur.i])?s.ans.findIndex(function(x){return !answered(x)}):cur.i;if(gi<0)gi=cur.i;
+  setAnswer(gi,d.opt);var nx=s.ans.findIndex(function(x){return !answered(x)});cur.i=nx>=0?nx:gi;refreshGaps(cur.i);return;
+ }
+ if(t.classList.contains('pick')){openSheet(+d.i);return}
+ if(act==='reset'){s.ans=s.ans.map(function(){return ''});cur.i=0;refreshGaps(0);return}
+ if(act==='prev'||act==='nextq'){var to=navPos()[act==='prev'?'prev':'next'];if(!to)return;if(to[0]===p)setCur(to[1],{scroll:true,focus:true});else go(to[0],to[1],true);return}
+ if(act==='check'){check();return}
+ if(act==='again'){SES[set.id]=null;again();return}
+ if(act==='audio'){startAudio();return}
+ if(act==='script'){s.audio.script=true;drawAudio();drawBody();return}
+ if(act==='talk'){s.t0=Date.now();s.tEnd=0;t.textContent='Start the minute again';tick();return}
+ if(act==='wcheck'){s.checks=writeChecks(p,set,s);markDone(set);drawPractice();return}
+ if(act==='model'){s.showModel=!s.showModel;drawPractice();return}
+ if(act==='copy'){markDone(set);copyText('B1 '+(p.paper==='writing'?'Writing':'Speaking')+' Part '+p.n+' ('+words(s.ans[0])+' words)\n\n'+s.ans[0]);return}
+});
+document.addEventListener('input',function(e){
+ var t=e.target,p=cur.p;if(!p||t.dataset.i==null)return;
+ var set=curSet(p),s=ses(p,set),i=+t.dataset.i;
+ if(t.matches('input.gap')){var was=answered(s.ans[i]);setAnswer(i,t.value);if(was!==answered(t.value))drawNav()}
+ else if(t.matches('textarea')){var w=answered(s.ans[0]);s.ans[0]=t.value;$('#wc').textContent='Words: '+words(t.value);
+  if(p.type==='write'){try{localStorage.setItem(draftKey(set),t.value)}catch(err){}}
+  if(w!==answered(t.value))drawNav()}
+});
+document.addEventListener('change',function(e){
+ var t=e.target,p=cur.p;if(!p||!t.matches('input[type=radio]'))return;
+ var f=t.closest('fieldset');if(!f)return;
+ setAnswer(+f.dataset.i,t.value);setCur(+f.dataset.i);drawNav();
+});
+document.addEventListener('focusin',function(e){
+ var t=e.target,p=cur.p;if(!p||!t.closest)return;
+ var g=t.closest('#body [data-i]');if(g&&+g.dataset.i!==cur.i)setCur(+g.dataset.i);
+});
+document.addEventListener('keydown',function(e){
+ var sh=$('#sheet');if(!sh||sh.hidden)return;
+ if(e.key==='Escape'){e.preventDefault();closeSheet(true);return}
+ if(e.key==='Tab'){closeSheet(true);return}
+ var os=$$('[role=option]',sh),k=os.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'){e.preventDefault();(os[k+1]||os[0]).focus()}
+ else if(e.key==='ArrowUp'){e.preventDefault();(os[k-1]||os[os.length-1]).focus()}
+ else if(e.key==='Home'){e.preventDefault();os[0].focus()}
+ else if(e.key==='End'){e.preventDefault();os[os.length-1].focus()}
+});
+/* drag a sentence into a gap (Reading Part 4, desktop) */
+document.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.chip[data-opt]');if(c&&e.dataTransfer){e.dataTransfer.setData('text/plain',c.dataset.opt);e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',function(e){var g=e.target.closest&&e.target.closest('.bank-gap');if(g&&!g.disabled){e.preventDefault();g.classList.add('over')}});
+document.addEventListener('dragleave',function(e){var g=e.target.closest&&e.target.closest('.bank-gap');if(g)g.classList.remove('over')});
+document.addEventListener('drop',function(e){
+ var g=e.target.closest&&e.target.closest('.bank-gap');if(!g||!cur.p||cur.p.type!=='bank')return;
+ e.preventDefault();var k=e.dataTransfer?e.dataTransfer.getData('text/plain'):'',set=curSet(cur.p);
+ if(set.options&&Object.prototype.hasOwnProperty.call(set.options,k)){setAnswer(+g.dataset.i,k);cur.i=+g.dataset.i;refreshGaps(cur.i)}
+});
+
+/* ================= 12. Timer (informs, never locks) ================= */
+function tick(){
+ var el=$('#xtimer'),p=cur.p;if(!el||!p)return;
+ if(!p.mins){el.hidden=true;return}
+ el.hidden=false;
+ var s=ses(p,curSet(p)),total=p.mins*60,left=s.t0?total-Math.floor(((s.tEnd||Date.now())-s.t0)/1000):total,txt;
+ if(left<=0)txt='Time is up';
+ else if(left>300)txt=Math.ceil(left/60)+' min left';
+ else txt=Math.floor(left/60)+':'+('0'+left%60).slice(-2)+' left';
+ if(timerHidden)txt='Show time';
+ if(el.textContent!==txt)el.textContent=txt;
+ el.classList.toggle('low',!timerHidden&&left<=60&&!!s.t0);
+ el.setAttribute('aria-label',timerHidden?'Time hidden. Show time':'Time: '+txt);
+}
+setInterval(tick,500);
+
+window.addEventListener('hashchange',route);
+window.addEventListener('pagehide',function(){TTS.stop()});
+route();
+})();
+</script>
+</body>
+</html>
