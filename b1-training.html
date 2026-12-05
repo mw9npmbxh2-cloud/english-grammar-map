@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريب B1 لعمر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-room serious, encouraging
+   IDEA: an exam answer sheet — pink ruled lines, pencil-shaded answer boxes
+   PICTURE: the live task itself, filled in place like an answer sheet
+   COLOUR and TYPE: paper white + graphite ink, answer-sheet rose lines, pencil yellow for the one live accent; IBM Plex Sans Arabic + IBM Plex Sans
+   LAYOUT: one calm column, home = section cards with scores, each section = instructions, task, check */
+:root{color-scheme:light;--bg:#fbfaf7;--paper:#ffffff;--ink:#1d1f22;--soft:#5d6168;--rose:#c8385a;--roseb:#f6dbe1;--line:#ead3d8;--pen:#f2c230;--ok:#1f7a4d;--okb:#dff2e7;--bad:#b3261e;--badb:#fbe3e1;--gapb:#fff8dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#17181a;--paper:#202225;--ink:#ecebe7;--soft:#a9adb3;--rose:#f0798f;--roseb:#3a2229;--line:#3a3338;--pen:#e8b92a;--ok:#5ccf93;--okb:#1d3327;--bad:#ff8a80;--badb:#3b2120;--gapb:#2a2718}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17181a;--paper:#202225;--ink:#ecebe7;--soft:#a9adb3;--rose:#f0798f;--roseb:#3a2229;--line:#3a3338;--pen:#e8b92a;--ok:#5ccf93;--okb:#1d3327;--bad:#ff8a80;--badb:#3b2120;--gapb:#2a2718}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.en{direction:ltr;text-align:left;font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif;unicode-bidi:isolate}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 60px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 16px}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:2px solid var(--rose);padding-bottom:16px;margin-bottom:22px}
+.top p{margin:0;color:var(--soft);max-width:560px}
+.back{display:none;margin-bottom:16px}
+.note{font-size:13px;color:var(--soft)}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.meter{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.meter b{font-size:30px;display:block;line-height:1.1}
+.bar{height:10px;border-radius:6px;background:var(--roseb);position:relative;margin-top:8px;overflow:hidden}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--rose);border-radius:6px}
+.bar s{position:absolute;inset-block:-2px;inset-inline-start:72%;width:2px;background:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:start;display:flex;flex-direction:column;gap:6px;min-height:150px;border-inline-start:6px solid var(--rose)}
+.card .k{font-size:13px;color:var(--rose);font-weight:600}
+.card .s{margin-top:auto;font-size:14px;color:var(--soft)}
+</style>
+<div class="wrap">
+<header class="top">
+ <div>
+  <h1>تدريب B1 لعمر</h1>
+  <p>أسئلة بشكل اختبار كامبردج B1، على الأجزاء اللي نزلتك يوم 5 ديسمبر. حل، واضغط «صحّح»، وتشوف الجواب الصح وسببه بالعربي.</p>
+ </div>
+ <div class="note">الهدف: 72% أو أكثر = B1</div>
+</header>
+<button class="back" id="back">→ رجوع للأقسام</button>
+
+<section id="home">
+ <div class="meters">
+  <div class="meter"><h3>القراءة</h3><b id="mR">—</b><div class="bar"><i id="bR" style="width:0"></i><s></s></div><div class="note">الخط الأسود = حد B1</div></div>
+  <div class="meter"><h3>الاستماع</h3><b id="mL">—</b><div class="bar"><i id="bL" style="width:0"></i><s></s></div><div class="note">أفضل نتيجة لك في كل قسم</div></div>
+ </div>
+ <div class="cards" id="cards"></div>
+ <p class="note" style="margin-top:18px">كل الأسئلة كتبها مدربك بشكل اختبار كامبردج B1. مو أسئلة كامبردج الأصلية.</p>
+</section>
+
+<style>
+.task{display:none}
+.how{background:var(--roseb);border-radius:12px;padding:12px 16px;margin:12px 0 18px}
+.how ol{margin:6px 0 0;padding-inline-start:20px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin-bottom:16px;background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}
+.sheet h3{color:var(--rose)}
+.sheet p{margin:0 0 10px;line-height:2.1}
+input.gap{font:inherit;font-size:16px;width:7.5em;border:0;border-bottom:2px solid var(--ink);background:var(--gapb);color:var(--ink);padding:2px 6px;text-align:center;border-radius:4px 4px 0 0}
+select{font:inherit;font-size:16px;min-height:40px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);padding:2px 6px;max-width:100%}
+.num{display:inline-block;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;margin-inline-end:4px}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important}
+.bad{background:var(--badb)!important;border-color:var(--bad)!important}
+.fb{margin-top:16px;display:grid;gap:8px}
+.fb div{border-radius:10px;padding:10px 14px;border:1px solid var(--line);background:var(--paper)}
+.fb .y{border-inline-start:6px solid var(--ok)}.fb .n{border-inline-start:6px solid var(--bad)}
+.score{font-size:22px;font-weight:600;margin:14px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);cursor:pointer;min-height:44px}
+.opts input{width:20px;height:20px;accent-color:var(--rose)}
+.dlg{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--paper)}
+.script{display:none;margin-top:10px;font-size:15px;background:var(--bg);border-radius:10px;padding:10px 12px}
+textarea{width:100%;min-height:190px;font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:var(--paper);color:var(--ink)}
+.scene{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;margin:10px 0}
+.scene svg{width:100%;height:auto;display:block}
+.timer{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--rose)}
+.checks{display:grid;gap:6px;margin:10px 0}
+.checks span{display:block}
+</style>
+
+<section class="task" id="r6">
+ <h2>القراءة، الجزء 6: الكلمة الناقصة</h2>
+ <div class="how"><b>الطريقة:</b><ol><li>اقرأ النص كامل أول.</li><li>شوف الكلمة اللي قبل الفراغ واللي بعده: وش نوع الكلمة الناقصة؟ (a/the، to/at/for، which/who، is/are/have، than، so، if)</li><li>كلمة وحدة بس في كل فراغ.</li></ol></div>
+ <div id="r6box"></div>
+ <div class="row"><button class="main" data-check="r6">صحّح</button><button data-reset="r6">من جديد</button></div>
+ <div class="score" id="r6score"></div><div class="fb" id="r6fb"></div>
+</section>
+
+<section class="task" id="r4">
+ <h2>القراءة، الجزء 4: الجملة الناقصة</h2>
+ <div class="how"><b>الطريقة:</b><ol><li>اقرأ الجملة اللي <b>قبل</b> الفراغ واللي <b>بعده</b>.</li><li>دوّر كلمات الإشارة والربط: he, it, this, that, so, however, also.</li><li>فيه 3 جمل زيادة ما تستخدمها.</li></ol></div>
+ <div id="r4box"></div>
+ <div class="row"><button class="main" data-check="r4">صحّح</button><button data-reset="r4">من جديد</button></div>
+ <div class="score" id="r4score"></div><div class="fb" id="r4fb"></div>
+</section>
+
+<section class="task" id="r5">
+ <h2>القراءة، الجزء 5: اختر الكلمة</h2>
+ <div class="how"><b>الطريقة:</b><ol><li>الخيارات الأربعة معناها قريب، بس وحدة بس تمشي مع الكلمات اللي حولها.</li><li>انتبه للكلمات اللي تجي مع بعض: pay attention، save time، take a break.</li></ol></div>
+ <div id="r5box"></div>
+ <div class="row"><button class="main" data-check="r5">صحّح</button><button data-reset="r5">من جديد</button></div>
+ <div class="score" id="r5score"></div><div class="fb" id="r5fb"></div>
+</section>
+
+<section class="task" id="l2">
+ <h2>الاستماع، الجزء 2: وش اتفقوا عليه؟</h2>
+ <div class="how"><b>الطريقة:</b><ol><li>اقرأ السؤال والخيارات قبل ما تسمع.</li><li>المتكلمين يذكرون الخيارات الثلاثة كلها، فلا تختار أول شي تسمعه.</li><li>الجواب غالباً بعد <span class="en">but</span> و <span class="en">actually</span>، أو لما واحد يقول <span class="en">I agree / Exactly</span>.</li><li>تسمع كل حوار مرتين بس، زي الاختبار. بعد التصحيح تقدر تسمع وتقرأ النص.</li></ol></div>
+ <p class="note" id="ttsnote"></p>
+ <div id="l2box"></div>
+ <div class="row"><button class="main" data-check="l2">صحّح</button><button data-reset="l2">من جديد</button></div>
+ <div class="score" id="l2score"></div><div class="fb" id="l2fb"></div>
+</section>
+
+<section class="task" id="l3">
+ <h2>الاستماع، الجزء 3: الكلمة الناقصة</h2>
+ <div class="how"><b>الطريقة:</b><ol><li>اقرأ الجمل أول، وخمن نوع الجواب: رقم؟ وقت؟ شي؟</li><li>اكتب <b>الكلمة الناقصة بس</b>، كلمة أو كلمتين أو رقم. لا تكرر كلمات موجودة في الجملة.</li></ol></div>
+ <div class="dlg"><div class="row"><button class="main" id="l3play">▶ اسمع (باقي 2)</button></div><div class="script en" id="l3script"></div></div>
+ <div id="l3box"></div>
+ <div class="row"><button class="main" data-check="l3">صحّح</button><button data-reset="l3">من جديد</button></div>
+ <div class="score" id="l3score"></div><div class="fb" id="l3fb"></div>
+</section>
+
+<section class="task" id="s2">
+ <h2>الكلام، الجزء 2: صف الصورة دقيقة كاملة</h2>
+ <div class="how"><b>الطريقة:</b><ol><li>ابدأ بالمكان: <span class="en">In this picture I can see…</span></li><li>كل شخص وش يسوي بـ is + ing: <span class="en">a man is reading…</span></li><li>وين مكانه: <span class="en">on the left, on the right, in the middle, at the back, next to…</span></li><li>اختم برأيك: <span class="en">I think they are…</span></li></ol></div>
+ <div class="row" id="s2pick"></div>
+ <div class="scene" id="s2scene"></div>
+ <div class="row" style="align-items:center"><span class="timer" id="s2t">1:00</span><button class="main" id="s2go">ابدأ الدقيقة</button></div>
+ <p class="note">تكلم بصوت عالي، أو استخدم مايك الكيبورد واكتب كلامك هنا:</p>
+ <textarea class="en" id="s2txt" placeholder="In this picture I can see..."></textarea>
+ <div class="checks" id="s2chk"></div>
+ <div class="row"><button class="main" id="s2check">شيّك كلامي</button><button id="s2model">مثال للمقارنة</button><button id="s2copy">انسخ وأرسله لمدربك</button></div>
+ <div class="script en" id="s2modeltxt"></div>
+</section>
+
+<section class="task" id="w">
+ <h2>الكتابة: إيميل ومقال، حوالي 100 كلمة</h2>
+ <div class="how"><b>الطريقة:</b><ol><li>غطّ <b>كل</b> الملاحظات، وزد شرح على نفس الملاحظة بدل أفكار جديدة.</li><li>نقطة بعد كل فكرة، والجملة اللي بعدها بحرف كبير.</li><li>شيّك قبل ما ترسل: الـ <span class="en">-s</span> (he works)، و <span class="en">a/an</span>، و <span class="en">it</span> قبل الفعل.</li></ol></div>
+ <div class="row" id="wpick"></div>
+ <div class="sheet en" id="wtask"></div>
+ <textarea class="en" id="wtxt"></textarea>
+ <p class="note" id="wcount">0 كلمة</p>
+ <div class="checks" id="wchk"></div>
+ <div class="row"><button class="main" id="wcopy">انسخ وأرسله لمدربك</button></div>
+</section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
+let store={};try{store=JSON.parse(localStorage.getItem('omar_b1_trainer_v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('omar_b1_trainer_v1',JSON.stringify(store))}catch(e){}};
+
+const R6=[
+{t:'My first week in a new job',p:'Last month I started a new job at a big hospital in the city. On my first day, I was more nervous {1} I expected. My manager, {2} name is Sara, showed me around the building. She told me exactly {3} I had to do every morning. I have {4} working there for three weeks now. The work is hard, but my colleagues are very kind. If I have a problem, I can ask anyone {5} help. I think this is {6} best job I have ever had.',
+a:[['than'],['whose'],['what'],['been'],['for'],['the']],
+y:['بعد more ومقارنة → than','اسم مين؟ ملكية لشخص → whose','«الشي اللي» لازم أسويه → what','have been + ing مع for three weeks','ask for help (نطلب مساعدة)','أعلى درجة مع ever → the best']},
+{t:'A trip to Abha',p:'Last summer my family and I travelled {1} Abha in the south of Saudi Arabia. We went by car, {2} took us about ten hours. We stayed in a small hotel near {3} top of a mountain. Every morning we walked in the park, and in the evening we ate at local restaurants. The food was {4} good that we went back to the same place three times. My children loved the trip, and now they {5} already asking me to go again next year. {6} you have never been to Abha, you should visit it!',
+a:[['to'],['which'],['the'],['so'],['are'],['if']],
+y:['travel to + مكان','بعد فاصلة ويرجع على الرحلة → which (that ما تجي بعد فاصلة)','the top of = قمة','so + صفة + that = لدرجة إن','now + ing → are asking','شرط: إذا ما رحت… لازم تزور → If']},
+{t:'Email from the hospital',p:'Dear Mr Khalid, Thank you {1} your email. Your appointment with Dr Hassan is on Monday 14 December {2} 9.30 am. Please arrive fifteen minutes early {3} that you have time to fill in a form. Please bring your ID card and a list of the medicines {4} you are taking now. If you cannot come, please call us {5} least 24 hours before. The car park is behind the main building, {6} is free for patients.',
+a:[['for'],['at'],['so'],['that','which'],['at'],['which']],
+y:['Thank you for','at + وقت (at 9.30)','so that = عشان','الأدوية اللي تاخذها → that أو which','at least = على الأقل','بعد فاصلة ويرجع على car park → which']}];
+
+const R4={t:'Learning to swim at 40, by Ahmed',p:'I never learned to swim when I was a child. My parents were always busy, and there was no pool near our house. {1} For years, I felt embarrassed about it. When my son started swimming lessons last year, I watched him from the side of the pool every week. {2} So I decided it was time to learn too. The first lesson was really difficult. I was afraid to put my face in the water, and I held on to the side of the pool the whole time. {3} He told me that most adults feel the same way at first. After a month, I could swim from one side of the pool to the other. {4} Now my son and I swim together every Friday. {5} I wish I had started years ago!',
+o:{A:'However, my teacher was very patient with me.',B:'One day he asked me why I never joined him in the water.',C:'So I just never had the chance.',D:'It was only ten metres, but I was very proud of myself.',E:'He is still a much faster swimmer than me, though.',F:'The water in the pool was too cold for me.',G:'My son found his lessons boring after a while.',H:'That’s why I decided to stop the lessons.'},
+a:['C','B','A','D','E'],
+y:['قبلها السبب (أهله مشغولين وما فيه مسبح) → So I just never had the chance','بعدها «So I decided»: سؤال ولده هو اللي خلاه يقرر → B','بعدها «He told me»: لازم قبلها نعرف مين He → المدرب في A','«from one side to the other» = عشرة أمتار بس → D','قبلها «my son and I swim together»، و He = ولده → E']};
+
+const R5={t:'Working from home',p:'More and more companies now {1} their staff to work from home. Many workers say it {2} them a lot of time because they don’t have to travel. However, some people find it hard to {3} attention when their children are at home. Experts {4} that workers should have a quiet place and clear working hours. It is also important to take short {5} during the day. Working from home is not {6} everyone, but for many people it is the best choice.',
+o:[['allow','let','make','agree'],['saves','keeps','spends','takes'],['pay','give','make','take'],['suggest','tell','speak','talk'],['breaks','holidays','trips','leaves'],['for','to','with','of']],
+a:[0,0,0,0,0,0],
+y:['allow + شخص + to (let و make بدون to)','save time = يوفر وقت (takes time عكس المعنى)','pay attention = ينتبه','suggest that… (tell لازم بعدها شخص)','take a break = استراحة قصيرة','not for everyone = مو مناسب للكل']};
+
+const L2=[
+{q:'Two friends are talking about a new restaurant. What do they both like about it?',o:['the food','the prices','the service'],a:0,
+s:[['M','Have you tried the new Lebanese restaurant on King Fahd Road?'],['F','Yes, I went on Thursday. The prices are a bit high, aren’t they?'],['M','I thought so too at first, but actually the portions are really big, so it’s not bad.'],['F','Maybe. What I really loved was the grilled chicken. It was amazing.'],['M','Oh, I agree. Everything I ate was delicious. The waiter was quite slow, though.'],['F','Yes, we waited forty minutes for our drinks!']],
+y:'الاثنين قالوا الأكل لذيذ (loved… / I agree, delicious). الأسعار: هي قالت غالية. الخدمة: الاثنين قالوا بطيئة.'},
+{q:'A woman is telling a colleague about a training course. What does she think about it?',o:['It was too long.','It was useful for her job.','The teacher wasn’t clear.'],a:1,
+s:[['M','How was the English course they sent you on?'],['F','Well, it was five days, which felt like a lot at first.'],['M','Five days! That sounds tiring.'],['F','It was, but actually the days went quickly. The teacher explained everything really clearly, and I’m already using the new phrases in my meetings.'],['M','Great, so it was worth it.'],['F','Definitely.']],
+y:'«felt like a lot at first» فخ، وبعدها «but actually» الأيام راحت بسرعة. وتستخدم العبارات في اجتماعاتها → مفيد لشغلها. والمعلمة شرحت بوضوح.'},
+{q:'Two colleagues are talking about a new office. Why is the man unhappy about it?',o:['It’s further from his home.','It’s smaller.','It’s noisier.'],a:0,
+s:[['F','So, are you looking forward to moving to the new office next month?'],['M','Not really.'],['F','Why not? It’s much bigger than this one.'],['M','I know, and it’s in a quiet street too. The problem is the drive. It’ll take me forty-five minutes instead of ten.'],['F','Oh, that’s a pity.']],
+y:'المكتب أكبر وهادي (فخين). المشكلة «the drive»: 45 دقيقة بدل 10 → أبعد عن بيته.'},
+{q:'Two friends are talking about a football match. They agree that…',o:['the match was exciting.','the referee made mistakes.','their team played badly.'],a:0,
+s:[['M','Did you watch the match last night?'],['F','Of course! What a game! Four goals in the second half.'],['M','I know, I couldn’t sit down! Some people are saying the referee was terrible.'],['F','Really? I thought he was fine.'],['M','Hmm, maybe. Anyway, our team played brilliantly.'],['F','Absolutely.']],
+y:'«What a game» و «I couldn’t sit down» = مباراة حماسية. الحكم: هي قالت كان كويس، فما اتفقوا. وفريقهم لعب ممتاز، مو سيء.'},
+{q:'A man and a woman are talking about a hotel. What didn’t the woman like?',o:['the room','the breakfast','the location'],a:1,
+s:[['M','How was your hotel in Dubai?'],['F','The location was perfect. We could walk to the beach.'],['M','And the rooms?'],['F','Big and very clean. The only thing was the breakfast. Every day it was the same cold eggs and bread.'],['M','Oh no, breakfast is the most important part for me!']],
+y:'«The only thing was…» يعني الشي الوحيد السيء: الفطور. المكان والغرف مدحتهم.'},
+{q:'Two nurses are talking about night shifts. How does the man feel about them?',o:['He’s worried about sleeping.','He’s pleased about the extra money.','He thinks they’ll be boring.'],a:1,
+s:[['F','I heard you’re starting night shifts next week.'],['M','Yes, for two months.'],['F','Are you worried? Some people find it hard to sleep during the day.'],['M','Not really. I have thick curtains, and I’ve done it before. And to be honest, the extra pay is great. I’m saving for a new car.'],['F','Good for you.'],['M','And the nights are quite busy, so the time goes fast.']],
+y:'النوم: قال «Not really». الملل: قال الليل مشغول والوقت يمشي. «the extra pay is great» = مبسوط بالفلوس الزيادة.'}];
+
+const L3={s:'Good morning, everyone, and welcome to the City Science Museum. My name is Laila, and I’ll be your guide today. Our tour will last about ninety minutes. We’ll start on the ground floor, where you can see our collection of old cars. Then we’ll go up to the first floor to visit the space room, which is the most popular part of the museum. Please don’t take photos in the space room, because the light can damage some of the objects. At eleven thirty, we’ll stop for a short break in the café. The café sells sandwiches and fresh juice, and today there’s a special price on coffee. After the break, you’re free to visit the gift shop on the second floor. The museum closes at five o’clock today. If you have any questions, please ask me at any time. Thank you.',
+q:['The tour lasts about {} minutes.','On the ground floor, visitors can see old {}.','The most popular part of the museum is the {}.','Visitors must not take {} in the space room.','The break starts at {}.','Today the museum closes at {}.'],
+a:[['90','ninety'],['cars','car'],['space room'],['photos','photographs','pictures','photo'],['11.30','11:30','eleven thirty','1130'],['5','five','5 oclock','five oclock','5 pm','5pm','17:00','5:00']],
+y:['«about ninety minutes» → 90','«our collection of old cars» → cars','«the space room, which is the most popular» → space room (كلمتين)','«Please don’t take photos» → photos','«At eleven thirty» → 11.30','«closes at five o’clock» → 5']};
+
+const PARK=`<svg viewBox="0 0 380 290" role="img" aria-label="A family in a park"><rect width="380" height="175" fill="#bfe3f5"/><circle cx="330" cy="42" r="18" fill="#f6c343"/><ellipse cx="95" cy="48" rx="22" ry="11" fill="#fff"/><ellipse cx="118" cy="42" rx="20" ry="13" fill="#fff"/><ellipse cx="140" cy="50" rx="18" ry="10" fill="#fff"/><rect y="170" width="380" height="120" fill="#8cc46b"/><rect x="40" y="110" width="14" height="82" fill="#8a5a2b"/><circle cx="47" cy="98" r="34" fill="#4f9a3b"/><circle cx="24" cy="116" r="22" fill="#4f9a3b"/><circle cx="72" cy="114" r="22" fill="#4f9a3b"/><polygon points="252,38 268,60 252,82 236,60" fill="#e4572e"/><path d="M252 82 Q300 140 292 196" fill="none" stroke="#555" stroke-width="0.8"/><circle cx="296" cy="182" r="8" fill="#e0b08a"/><rect x="290" y="190" width="12" height="22" rx="3" fill="#3a7bd5"/><line x1="293" y1="212" x2="290" y2="230" stroke="#333" stroke-width="3"/><line x1="299" y1="212" x2="303" y2="230" stroke="#333" stroke-width="3"/><ellipse cx="170" cy="242" rx="80" ry="22" fill="#d94f6b"/><circle cx="140" cy="204" r="9" fill="#c98e65"/><rect x="131" y="213" width="18" height="22" rx="3" fill="#2f9c8f"/><rect x="146" y="215" width="14" height="10" fill="#f4f4f4" stroke="#555" stroke-width="0.5"/><circle cx="198" cy="204" r="9" fill="#e0b08a"/><path d="M188 206 Q189 192 198 193 Q208 192 208 206 L206 214 L190 214 Z" fill="#3d2a1f"/><circle cx="198" cy="205" r="6" fill="#e0b08a"/><rect x="189" y="213" width="18" height="22" rx="3" fill="#9b59b6"/><rect x="209" y="210" width="7" height="16" rx="2" fill="#c0392b"/><rect x="160" y="230" width="22" height="12" rx="2" fill="#b07a3a"/><ellipse cx="88" cy="246" rx="17" ry="8" fill="#a0522d"/><circle cx="106" cy="239" r="7" fill="#a0522d"/><line x1="78" y1="252" x2="77" y2="262" stroke="#7a3b1c" stroke-width="3"/><line x1="96" y1="252" x2="97" y2="262" stroke="#7a3b1c" stroke-width="3"/><circle cx="326" cy="252" r="12" fill="none" stroke="#333" stroke-width="2"/><circle cx="358" cy="252" r="12" fill="none" stroke="#333" stroke-width="2"/><path d="M326 252 L338 236 L352 236 L358 252 M338 236 L342 252 L326 252" fill="none" stroke="#2e86c1" stroke-width="2.5"/></svg>`;
+const CAFE=`<svg viewBox="0 0 380 290" role="img" aria-label="A busy cafe"><rect width="380" height="200" fill="#f3e3c3"/><rect y="200" width="380" height="90" fill="#b9875a"/><rect x="18" y="22" width="110" height="80" rx="3" fill="#9fc3d9" stroke="#7a5a3a" stroke-width="4"/><path d="M30 32 L26 44 M50 30 L46 42 M40 52 L36 64 M88 34 L84 46 M108 30 L104 42 M98 56 L94 68 M60 70 L56 82" stroke="#4a7fa8" stroke-width="1.5"/><circle cx="190" cy="40" r="15" fill="#fff" stroke="#5a4030" stroke-width="2"/><rect x="262" y="120" width="118" height="80" fill="#7a5a3a"/><rect x="330" y="88" width="34" height="28" rx="3" fill="#8f9aa3"/><circle cx="300" cy="78" r="9" fill="#c98e65"/><rect x="291" y="87" width="18" height="28" rx="3" fill="#2e7d4f"/><rect x="20" y="168" width="70" height="7" fill="#6b4a2f"/><line x1="55" y1="175" x2="55" y2="222" stroke="#6b4a2f" stroke-width="4"/><circle cx="40" cy="128" r="9" fill="#e0b08a"/><rect x="31" y="137" width="18" height="30" rx="3" fill="#34495e"/><rect x="45" y="152" width="26" height="16" fill="#bfc6cc"/><rect x="47" y="154" width="22" height="11" fill="#5dade2"/><rect x="132" y="178" width="96" height="7" fill="#6b4a2f"/><line x1="180" y1="185" x2="180" y2="232" stroke="#6b4a2f" stroke-width="4"/><circle cx="150" cy="138" r="9" fill="#e8bf9a"/><rect x="141" y="147" width="18" height="30" rx="3" fill="#c0392b"/><rect x="157" y="150" width="14" height="18" fill="#fdf2e9" stroke="#b9875a" stroke-width="0.8"/><circle cx="212" cy="152" r="7" fill="#e0b08a"/><rect x="205" y="159" width="14" height="19" rx="3" fill="#f1c40f"/><polygon points="196,150 202,150 199,162" fill="#d4a056"/><circle cx="199" cy="147" r="4" fill="#f5b7c5"/><circle cx="246" cy="150" r="9" fill="#c98e65"/><rect x="237" y="159" width="18" height="34" rx="3" fill="#2c3e50"/><line x1="240" y1="193" x2="238" y2="226" stroke="#1f1f1f" stroke-width="3.5"/><line x1="252" y1="193" x2="257" y2="226" stroke="#1f1f1f" stroke-width="3.5"/><ellipse cx="270" cy="156" rx="14" ry="3" fill="#bdc3c7"/><rect x="104" y="196" width="16" height="16" fill="#a0522d"/><circle cx="112" cy="190" r="9" fill="#58a55c"/></svg>`;
+const SCENES=[
+{n:'الحديقة',svg:PARK,m:'In this picture I can see a family in a park on a sunny day. On the left, there is a big tree, and a brown dog is standing on the grass. In the middle, a man is sitting on a red blanket and he is reading a book. Next to him, a woman is pouring some tea. There is a small basket with fruit in front of them. On the right, a boy is flying a red kite, and there is a blue bicycle near him. I think they are having a relaxing day together.'},
+{n:'المقهى',svg:CAFE,m:'In this picture I can see a busy café. It is raining outside, so people are staying inside. On the left, a man is working on his laptop and he is drinking coffee. In the middle, a woman is reading the menu, and a little girl is eating an ice cream. On the right, a waiter is carrying two cups on a tray. At the back, a man in a green apron is making coffee behind the counter. There is a clock on the wall and a plant on the floor. I think it is a nice place to relax.'}];
+
+const WT=[
+{n:'إيميل',h:'<p><b>From:</b> Ms Noura (your manager)<br><b>Subject:</b> Team training day</p><p>Hi,<br>We’re planning a training day for our team next month. <i>(Great idea!)</i><br>Would you prefer a workshop in the office or a visit to a training centre? <i>(Explain)</i><br>What topics should we include? <i>(Suggest…)</i><br>Is there anything you need for the day? <i>(Tell Noura)</i><br>Thanks,<br>Noura</p><p><b>Write your email to Ms Noura using all the notes. About 100 words.</b></p>',k:'w1'},
+{n:'مقال',h:'<p><b>Articles wanted!</b></p><p><b>MY FAVOURITE DAY OF THE WEEK</b><br>Which day of the week do you like most? What do you usually do on that day? Why is it special for you?</p><p><b>Write your article. About 100 words.</b></p>',k:'w2'}];
+
+const SECS=[
+['r6','القراءة','الجزء 6: الكلمة الناقصة',18,'R'],['r4','القراءة','الجزء 4: الجملة الناقصة',5,'R'],['r5','القراءة','الجزء 5: اختر الكلمة',6,'R'],
+['l2','الاستماع','الجزء 2: وش اتفقوا عليه',6,'L'],['l3','الاستماع','الجزء 3: الكلمة الناقصة',6,'L'],
+['s2','الكلام','الجزء 2: وصف الصورة',0,''],['w','الكتابة','إيميل ومقال',0,'']];
+
+function home(){
+ $('#cards').innerHTML=SECS.map(([id,k,t,max])=>{const b=store[id];const s=max?(b!=null?`أفضل نتيجة: ${b} من ${max}`:'ما بديت'):'تدريب بدون درجة';return `<button class="card" data-go="${id}"><span class="k">${k}</span><b>${t}</b><span class="s">${s}</span></button>`}).join('');
+ for(const g of ['R','L']){const xs=SECS.filter(x=>x[4]===g);const max=xs.reduce((a,x)=>a+x[3],0);const done=xs.filter(x=>store[x[0]]!=null);const got=xs.reduce((a,x)=>a+(store[x[0]]||0),0);const pct=done.length?Math.round(100*got/max):null;$('#m'+g).textContent=pct==null?'—':`${pct}%`;$('#b'+g).style.width=(pct||0)+'%'}
+}
+function gapify(p,id){return p.replace(/\{(\d)\}/g,(m,n)=>`<span class="num">${n}</span><input class="gap" data-k="${id}-${n-1}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${n}">`)}
+function build(){
+ $('#r6box').innerHTML=R6.map((x,i)=>`<div class="sheet en"><h3>${esc(x.t)}</h3><p>${gapify(esc(x.p),'r6-'+i)}</p></div>`).join('');
+ const opt=Object.entries(R4.o).map(([k,v])=>`<option value="${k}">${k}. ${esc(v)}</option>`).join('');
+ $('#r4box').innerHTML=`<div class="sheet en"><h3>${esc(R4.t)}</h3><p>${esc(R4.p).replace(/\{(\d)\}/g,(m,n)=>`<span class="num">${n}</span><select data-k="r4-${n-1}" aria-label="gap ${n}"><option value="">—</option>${opt}</select>`)}</p></div><div class="sheet en">${Object.entries(R4.o).map(([k,v])=>`<div><b>${k}</b> ${esc(v)}</div>`).join('')}</div>`;
+ $('#r5box').innerHTML=`<div class="sheet en"><h3>${esc(R5.t)}</h3><p>${esc(R5.p).replace(/\{(\d)\}/g,(m,n)=>`<span class="num">${n}</span><select data-k="r5-${n-1}" aria-label="gap ${n}"><option value="">—</option>${R5.o[n-1].map((w,j)=>`<option value="${j}">${'ABCD'[j]} ${esc(w)}</option>`).join('')}</select>`)}</p></div>`;
+ $('#l2box').innerHTML=L2.map((d,i)=>`<div class="dlg"><h3 class="en"><span class="num">${i+8}</span>${esc(d.q)}</h3><div class="row"><button class="main" data-play="${i}">▶ اسمع (باقي 2)</button></div><div class="opts en">${d.o.map((o,j)=>`<label><input type="radio" name="l2-${i}" value="${j}">${'ABC'[j]}. ${esc(o)}</label>`).join('')}</div><div class="script en" id="l2s-${i}">${d.s.map(([w,t])=>`<div><b>${w==='M'?'Man':'Woman'}:</b> ${esc(t)}</div>`).join('')}</div></div>`).join('');
+ $('#l3box').innerHTML=`<div class="sheet en"><h3>City Science Museum tour</h3>${L3.q.map((q,i)=>`<p><span class="num">${i+14}</span>${esc(q).replace('{}',`<input class="gap" data-k="l3-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer ${i+14}">`)}</p>`).join('')}</div>`;
+ $('#l3script').textContent=L3.s;
+ $('#s2pick').innerHTML=SCENES.map((s,i)=>`<button data-scene="${i}">${s.n}</button>`).join('');
+ $('#wpick').innerHTML=WT.map((t,i)=>`<button data-wt="${i}">${t.n}</button>`).join('');
+}
+function mark(el,ok){el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad')}
+function report(id,got,max,items){store[id]=Math.max(store[id]||0,got);save();$('#'+id+'score').textContent=`${got} من ${max}`+(got/max>=0.72?' ✅ مستوى B1':' — هدف B1: '+Math.ceil(max*0.72));$('#'+id+'fb').innerHTML=items.map(([ok,txt])=>`<div class="${ok?'y':'n'}">${txt}</div>`).join('')}
+const CHECK={
+ r6(){let g=0,it=[];R6.forEach((x,i)=>x.a.forEach((ans,j)=>{const el=$(`[data-k="r6-${i}-${j}"]`);const v=norm(el.value);const ok=ans.includes(v);if(ok)g++;mark(el,ok);it.push([ok,`<b>${esc(x.t)} ${j+1}:</b> <span class="en">${esc(ans.join(' / '))}</span>${ok?' ✔':` (كتبت: <span class="en">${esc(el.value||'—')}</span>)`} — ${x.y[j]}`])}));report('r6',g,18,it)},
+ r4(){let g=0,it=[];R4.a.forEach((a,i)=>{const el=$(`[data-k="r4-${i}"]`);const ok=el.value===a;if(ok)g++;mark(el,ok);it.push([ok,`<b>${i+1}:</b> ${a}${ok?' ✔':` (اخترت: ${el.value||'—'})`} — ${R4.y[i]}`])});report('r4',g,5,it)},
+ r5(){let g=0,it=[];R5.a.forEach((a,i)=>{const el=$(`[data-k="r5-${i}"]`);const ok=el.value!==''&&+el.value===a;if(ok)g++;mark(el,ok);it.push([ok,`<b>${i+1}:</b> <span class="en">${R5.o[i][a]}</span>${ok?' ✔':''} — ${R5.y[i]}`])});report('r5',g,6,it)},
+ l2(){let g=0,it=[];L2.forEach((d,i)=>{const c=$(`input[name="l2-${i}"]:checked`);const ok=!!c&&+c.value===d.a;if(ok)g++;$$(`input[name="l2-${i}"]`).forEach(r=>r.parentElement.classList.remove('ok','bad'));if(c)mark(c.parentElement,ok);$(`#l2s-${i}`).style.display='block';it.push([ok,`<b>${i+8}:</b> <span class="en">${'ABC'[d.a]}. ${esc(d.o[d.a])}</span>${ok?' ✔':''} — ${d.y}`])});played.l2={};report('l2',g,6,it)},
+ l3(){let g=0,it=[];L3.a.forEach((ans,i)=>{const el=$(`[data-k="l3-${i}"]`);const v=norm(el.value).replace(/o'?clock/,'oclock');const ok=ans.includes(v);if(ok)g++;mark(el,ok);it.push([ok,`<b>${i+14}:</b> <span class="en">${esc(ans[0])}</span>${ok?' ✔':` (كتبت: <span class="en">${esc(el.value||'—')}</span>)`} — ${L3.y[i]}`])});$('#l3script').style.display='block';played.l3=-99;report('l3',g,6,it)}};
+function reset(id){$$(`#${id} input,#${id} select`).forEach(e=>{if(e.type==='radio')e.checked=false;else e.value='';e.classList.remove('ok','bad')});$$(`#${id} label`).forEach(l=>l.classList.remove('ok','bad'));$$(`#${id} .script`).forEach(s=>s.style.display='none');$('#'+id+'score').textContent='';$('#'+id+'fb').innerHTML='';if(id==='l2'){played.l2={};$$('[data-play]').forEach(b=>b.textContent='▶ اسمع (باقي 2)')}if(id==='l3'){played.l3=0;$('#l3play').textContent='▶ اسمع (باقي 2)'}}
+
+const played={l2:{},l3:0};
+const tts='speechSynthesis' in window;
+if(!tts)$('#ttsnote').textContent='متصفحك ما يدعم القراءة بالصوت. جرّب Chrome، أو اقرأ النص بعد التصحيح.';
+function voices(){const v=tts?speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)):[];const f=v.find(x=>/female|samantha|victoria|karen|serena|zira|susan|libby|sonia|hazel|kate/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v[0];const m=v.find(x=>/\bmale|daniel|alex|fred|george|ryan|guy|arthur|oliver/i.test(x.name)&&x!==f)||v.find(x=>x!==f)||f;return{f,m}}
+function say(lines,btn){if(!tts)return;try{speechSynthesis.cancel();const {f,m}=voices();lines.forEach(([w,t])=>{const u=new SpeechSynthesisUtterance(t);const v=w==='M'?m:f;if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=0.92;u.pitch=w==='M'?(v===f?0.75:0.95):1.1;speechSynthesis.speak(u)})}catch(e){if(btn)btn.textContent='الصوت ما اشتغل'}}
+
+let tick=null;
+function scene(i){$('#s2scene').innerHTML=SCENES[i].svg;$('#s2scene').dataset.i=i;$('#s2modeltxt').style.display='none';$('#s2modeltxt').textContent=SCENES[i].m;$('#s2txt').value='';$('#s2chk').innerHTML='';$$('[data-scene]').forEach(b=>b.classList.toggle('main',+b.dataset.scene===i))}
+function wtask(i){$('#wtask').innerHTML=WT[i].h;$('#wtask').dataset.i=i;let d='';try{d=localStorage.getItem('omar_b1_'+WT[i].k)||''}catch(e){}$('#wtxt').value=d;count();$$('[data-wt]').forEach(b=>b.classList.toggle('main',+b.dataset.wt===i))}
+function words(t){return (t.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length}
+function count(){const t=$('#wtxt').value;const n=words(t);$('#wcount').textContent=`${n} كلمة`+(n>=90?' ✅':' — الهدف حوالي 100');const runs=(t.match(/[a-z]\.[A-Za-z]/g)||[]).length;const lowI=(t.match(/(^|\s)i(\s|')/g)||[]).length;$('#wchk').innerHTML=[[n>=90,'حوالي 100 كلمة'],[runs===0,runs?`فيه ${runs} مكان ناقصه مسافة بعد النقطة`:'مسافة بعد كل نقطة'],[lowI===0,lowI?'حرف i لحاله لازم يكون كبير (I)':'حرف I كبير']].map(([ok,s])=>`<span>${ok?'✅':'⬜'} ${s}</span>`).join('')+`<span>⬜ غطيت كل الملاحظات؟</span><span>⬜ he/she/it + s؟ a/an قبل الاسم؟ it قبل الفعل؟</span>`;try{localStorage.setItem('omar_b1_'+WT[+$('#wtask').dataset.i].k,t)}catch(e){}}
+
+function go(id){$$('.task').forEach(s=>s.style.display='none');$('#home').style.display=id?'none':'block';$('#back').style.display=id?'block':'none';if(id){$('#'+id).style.display='block';window.scrollTo(0,0)}else home()}
+function route(){const h=location.hash.slice(1);go(SECS.some(s=>s[0]===h)?h:'')}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go){location.hash=t.dataset.go;return}
+ if(t.id==='back'){location.hash='';return}
+ if(t.dataset.check){CHECK[t.dataset.check]();return}
+ if(t.dataset.reset){reset(t.dataset.reset);return}
+ if(t.dataset.play!=null){const i=+t.dataset.play;const left=2-(played.l2[i]||0);const free=$(`#l2s-${i}`).style.display==='block';if(left<=0&&!free){t.textContent='سمعته مرتين، جاوب';return}if(!free){played.l2[i]=(played.l2[i]||0)+1;t.textContent=`▶ اسمع (باقي ${2-played.l2[i]})`}say(L2[i].s,t);return}
+ if(t.id==='l3play'){if(played.l3>=2){t.textContent='سمعته مرتين، جاوب';return}if(played.l3>=0){played.l3++;t.textContent=`▶ اسمع (باقي ${2-played.l3})`}say([['F',L3.s]],t);return}
+ if(t.dataset.scene!=null){scene(+t.dataset.scene);return}
+ if(t.dataset.wt!=null){wtask(+t.dataset.wt);return}
+ if(t.id==='s2go'){clearInterval(tick);let s=60;$('#s2t').textContent='1:00';t.textContent='جاري…';tick=setInterval(()=>{s--;$('#s2t').textContent=`0:${String(s).padStart(2,'0')}`;if(s<=0){clearInterval(tick);$('#s2t').textContent='خلص الوقت';t.textContent='ابدأ الدقيقة'}},1000);return}
+ if(t.id==='s2check'){const x=$('#s2txt').value;const n=words(x);const ing=(x.match(/\b(is|are)\s+\w+ing\b/gi)||[]).length;const pos=(x.match(/\b(on the left|on the right|in the middle|at the back|in the background|next to|behind|in front of|near)\b/gi)||[]).length;$('#s2chk').innerHTML=[[n>=70,`${n} كلمة (دقيقة كلام ≈ 80 إلى 100 كلمة)`],[ing>=3,`${ing} فعل is/are + ing (الهدف 3 أو أكثر)`],[pos>=2,`${pos} كلمة مكان (الهدف 2 أو أكثر)`],[/\bI think\b/i.test(x),'ختمت برأيك (I think…)']].map(([ok,s])=>`<span>${ok?'✅':'⬜'} ${s}</span>`).join('');return}
+ if(t.id==='s2model'){const m=$('#s2modeltxt');m.style.display=m.style.display==='block'?'none':'block';return}
+ if(t.id==='s2copy'||t.id==='wcopy'){const txt=t.id==='s2copy'?'Speaking Part 2: '+$('#s2txt').value:'Writing: '+$('#wtxt').value;navigator.clipboard.writeText(txt).then(()=>{t.textContent='انتسخ ✔'},()=>{t.textContent='انسخه يدوي'});return}
+});
+$('#wtxt').addEventListener('input',count);
+window.addEventListener('hashchange',route);
+if(tts)speechSynthesis.onvoiceschanged=()=>{};
+build();scene(0);wtask(0);route();
+}
+</script>
+</body>
+</html>

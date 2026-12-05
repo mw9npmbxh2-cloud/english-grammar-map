@@ -1,10 +1,10 @@
-// Content and answer-checker checks for index.html.
+// Content and answer-checker checks for grammar-map.html (the Grammar Map app).
 // Run: node tests/check.mjs   (no dependencies; exits 1 on any failure)
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const file = fileURLToPath(new URL('../index.html', import.meta.url));
+const file = fileURLToPath(new URL('../grammar-map.html', import.meta.url));
 const html = readFileSync(file, 'utf8');
 
 const fails = [];
