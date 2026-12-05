@@ -177,6 +177,7 @@ input.gap:focus::placeholder{opacity:.35}
 .fb .fbn{flex:none;min-width:28px;font-weight:700}
 .fb .fbb{flex:1;min-width:0}
 .fb .ans{overflow-wrap:anywhere}
+.fb .rep{margin-top:4px;padding:4px 10px;background:var(--okbg);border-radius:4px}
 .checks{margin-top:12px;display:grid;gap:6px}
 .checks li{padding-inline-start:26px;position:relative}
 .checks li::before{content:"○";position:absolute;inset-inline-start:4px}
@@ -248,6 +249,7 @@ input.gap:focus::placeholder{opacity:.35}
 <script type="application/json" id="b1-content">
 {
  "about": "Teacher's content for b1-training.html. Original texts in the B1 Preliminary format (not Cambridge material). One array of sets per part, named <paper>_part<number>; the page shows a part only when it has sets here. Gaps are written {question number}. key = index of the correct option (0 = A) or the option letter. accept = every answer accepted for a gap (matching ignores capitals and punctuation). why_ar = the teacher's Arabic explanation shown after checking. Speakers: M = man's voice, F = woman's voice.",
+ "repeat_note_ar": "صح. في الاختبار اكتب الكلمة الناقصة بس.",
  "tips_ar": {
   "reading_part4": ["اقرأ الجملة اللي قبل الفراغ واللي بعده.", "دوّر كلمات الإشارة والربط: he, it, this, that, so, however, also.", "فيه 3 جمل زيادة ما تستخدمها."],
   "reading_part5": ["الخيارات الأربعة معناها قريب، بس وحدة بس تمشي مع الكلمات اللي حولها.", "انتبه للكلمات اللي تجي مع بعض: pay attention، save time، take a break."],
@@ -344,7 +346,7 @@ input.gap:focus::placeholder{opacity:.35}
     ["for", "to"],
     ["the"]
    ],
-   "why_ar": ["بعد more ومقارنة → than", "اسم مين؟ ملكية لشخص → whose", "«الشي اللي» لازم أسويه → what", "have been + ing مع for three weeks", "ask for help (نطلب مساعدة)", "أعلى درجة مع ever → the best"]
+   "why_ar": ["بعد more ومقارنة → than", "اسم مين؟ ملكية لشخص → whose", "«الشي اللي» لازم أسويه → what", "have been + ing مع for three weeks → have been working. وصح كذلك: have enjoyed working (enjoy + ing)", "ask for help (نطلب مساعدة). وصح كذلك: ask anyone to help (ask + شخص + to + فعل)", "أعلى درجة مع ever → the best"]
   },
   {
    "id": "r6-b",
@@ -358,7 +360,7 @@ input.gap:focus::placeholder{opacity:.35}
     ["are"],
     ["if", "since", "as"]
    ],
-   "why_ar": ["travel to + مكان", "بعد فاصلة ويرجع على الرحلة → which (that ما تجي بعد فاصلة)", "the top of = قمة", "so + صفة + that = لدرجة إن", "now + ing → are asking", "شرط: إذا ما رحت… لازم تزور → If"]
+   "why_ar": ["travel to + مكان", "بعد فاصلة ويرجع على الرحلة → which (that ما تجي بعد فاصلة)", "the top of = قمة", "so + صفة + that = لدرجة إن", "now + ing → are asking", "شرط: إذا ما رحت… لازم تزور → If. وصح كذلك: Since أو As (بما إنك ما رحت)"]
   },
   {
    "id": "r6-c",
@@ -372,7 +374,7 @@ input.gap:focus::placeholder{opacity:.35}
     ["at"],
     ["which", "and"]
    ],
-   "why_ar": ["Thank you for", "at + وقت (at 9.30)", "so that = عشان", "الأدوية اللي تاخذها → that أو which", "at least = على الأقل", "بعد فاصلة ويرجع على car park → which"]
+   "why_ar": ["Thank you for", "at + وقت (at 9.30)", "so that = عشان", "الأدوية اللي تاخذها → that أو which", "at least = على الأقل", "بعد فاصلة ويرجع على car park → which. وصح كذلك: and (تربط الجملتين: خلف المبنى ومجاني)"]
   }
  ],
  "listening_part2": [
@@ -651,7 +653,7 @@ input.gap:focus::placeholder{opacity:.35}
     ["11.30", "eleven thirty", "half past eleven", "half past 11", "11.30 am", "11.30am"],
     ["5", "five", "5 o'clock", "five o'clock", "5 pm", "5pm", "five pm", "5.00", "17.00", "5.00 pm", "5.00pm"]
    ],
-   "why_ar": ["«about ninety minutes» → 90", "«our collection of old cars» → cars", "«the space room, which is the most popular» → space room (كلمتين)", "«Please don’t take photos» → photos", "«At eleven thirty» → 11.30", "«closes at five o’clock» → 5"]
+   "why_ar": ["«about ninety minutes» → 90", "«our collection of old cars» → cars", "«the space room, which is the most popular» → space room (كلمتين)", "«Please don’t take photos» → photos. وصح كذلك: photographs أو pictures (نفس المعنى)", "«At eleven thirty» → 11.30", "«closes at five o’clock» → 5"]
   }
  ],
  "listening_part4": [
@@ -921,7 +923,8 @@ function questions(p,set){
  if(p.type==='mcq')return (set.items||set.questions||[]).map(function(x){return x});
  if(p.type==='bank')return (set.key||[]).map(function(k,i){return {key:k,why_ar:(set.why_ar||[])[i]}});
  if(p.type==='cloze')return (set.key||[]).map(function(k,i){return {key:k,options:(set.options||[])[i]||[],why_ar:(set.why_ar||[])[i]}});
- if(p.type==='open'||p.type==='notes')return (set.accept||[]).map(function(a,i){return {accept:a,why_ar:(set.why_ar||[])[i]}});
+ if(p.type==='open')return (set.accept||[]).map(function(a,i){return {accept:a,why_ar:(set.why_ar||[])[i]}});
+ if(p.type==='notes')return (set.accept||[]).map(function(a,i){var x=gapSides(set.lines,p.first+i);return {accept:a,why_ar:(set.why_ar||[])[i],before:x[0],after:x[1]}});
  return [{}];
 }
 function qno(p,i){return p.first+i}
@@ -983,15 +986,40 @@ function answered(v){return String(v==null?'':v).trim()!==''}
 function countAnswered(s){return s.ans.filter(answered).length}
 
 /* ================= 5. Marking ================= */
+/*B1-MARK-START: tests/b1-check.mjs runs the code between these two markers. Keep it free of page objects. */
 function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[-–—]/g,' ').replace(/[.,!?;:"“”]/g,'').replace(/\bo'? ?clock\b/g,'oclock').replace(/\s+/g,' ').trim()}
 function noArticle(s){return s.replace(/^(the|a|an) /,'')}
+/* the words printed before and after gap {n} on its line (up to the next gap) */
+function gapSides(lines,n){
+ var tag='{'+n+'}',out=['',''];
+ (lines||[]).forEach(function(l){l=String(l);var k=l.indexOf(tag);if(k<0)return;
+  var b=l.slice(0,k),a=l.slice(k+tag.length),x=a.indexOf('{');
+  out=[b.slice(b.lastIndexOf('}')+1),x<0?a:a.slice(0,x)]});
+ return out;
+}
+/* Listening Part 3: 0 = wrong, 1 = right, 2 = right, but the answer repeats words printed beside the gap */
+function noteMark(accept,v,before,after){
+ var list=(accept||[]).map(norm),bare=list.map(noArticle),a=norm(v);
+ if(a==='')return 0;
+ if(list.indexOf(a)>=0)return 1;
+ var t=a.split(' '),b=norm(before).split(' ').filter(Boolean),f=norm(after).split(' ').filter(Boolean),i,j,mid;
+ for(i=0;i<=b.length&&i<t.length;i++){
+  if(t.slice(0,i).join(' ')!==b.slice(b.length-i).join(' '))continue;
+  for(j=0;j<=f.length&&i+j<t.length;j++){
+   if(!(i+j)||t.slice(t.length-j).join(' ')!==f.slice(0,j).join(' '))continue;
+   mid=t.slice(i,t.length-j).join(' ');
+   if(list.indexOf(mid)>=0||bare.indexOf(noArticle(mid))>=0)return 2;
+  }
+ }
+ return bare.indexOf(noArticle(a))>=0?1:0;
+}
+/*B1-MARK-END*/
 function isRight(p,q,v){
  if(!answered(v))return false;
  if(p.type==='mcq'||p.type==='cloze')return +v===q.key;
  if(p.type==='bank')return v===q.key;
- var a=norm(v),list=(q.accept||[]).map(norm);
- if(p.type==='notes'){a=noArticle(a);list=list.map(noArticle)}
- return list.indexOf(a)>=0;
+ if(p.type==='notes')return noteMark(q.accept,v,q.before,q.after)>0;
+ return (q.accept||[]).map(norm).indexOf(norm(v))>=0;
 }
 function rightText(p,set,q){
  if(p.type==='mcq'||p.type==='cloze')return q.options[q.key];
@@ -1325,6 +1353,7 @@ function drawPractice(){
      var v=s.ans[i],mine=answered(v)?(p.type==='bank'?v+'. '+set.options[v]:p.type==='cloze'?q.options[+v]:v):'(no answer)';
      var right=(p.type==='bank'?q.key+'. ':'')+rightText(p,set,q),alt=(p.type==='open'||p.type==='notes')&&q.accept.length>1?q.accept.join(', '):'';
      return '<li class="'+(s.marks[i]?'ok':'bad')+'"><span class="fbn">'+qno(p,i)+'</span><div class="fbb"><div class="ans">'+mark(s,i)+' Your answer: <b>'+esc(mine)+'</b></div>'+
+      (p.type==='notes'&&s.marks[i]&&CONTENT.repeat_note_ar&&noteMark(q.accept,v,q.before,q.after)===2?'<div class="rep ar" lang="ar" dir="rtl">'+arHtml(CONTENT.repeat_note_ar)+'</div>':'')+
       (s.marks[i]?'':'<div class="ans">Correct answer: <b>'+esc(right)+'</b></div>')+(alt?'<div class="ans">Accepted answers: '+esc(alt)+'</div>':'')+why(q)+'</div></li>';
     }).join('')+'</ol>';
    }

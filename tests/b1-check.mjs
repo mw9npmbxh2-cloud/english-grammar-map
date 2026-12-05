@@ -24,6 +24,8 @@ const each = (key, fn) => (C[key] || []).forEach((set, i) => {
   ids.add(set.id); sets++;
   fn(set, w);
 });
+const each2 = (key, fn) => (C[key] || []).forEach((set, i) => { if (set && Array.isArray(set.accept) && Array.isArray(set.why_ar)) fn(set, `${key}[${i}] ${set.id}`); });
+const checked = { marking: 0 };
 const whyOk = (list, n, w) => { if (!Array.isArray(list) || list.length !== n || list.some(x => typeof x !== 'string' || !x.trim())) bad(w, `needs ${n} why_ar explanations`); };
 const mcq = (q, n, w) => {
   if (typeof q.q !== 'string' || !q.q.trim()) bad(w, 'no question text');
@@ -83,6 +85,57 @@ each('speaking_part2', (s, w) => {
   if (n < 70 || n > 90) bad(w, `model answer is ${n} words (70 to 90 wanted)`);
 });
 
+// Explanations: where a gap accepts two different words, the Arabic explanation names each of them.
+const named = (why, word) => new RegExp('(^|[^A-Za-z])' + word + '([^A-Za-z]|$)', 'i').test(why);
+each2('reading_part6', (s, w) => s.accept.forEach((a, i) => { if (a.length > 1) a.forEach(x => { if (!named(s.why_ar[i], x)) bad(`${w} gap ${27 + i}`, `explanation does not mention "${x}"`); }); }));
+
+// Listening Part 3 marking, run with the page's own code (the block between the two B1-MARK markers).
+// 1 = right, 2 = right but repeats a word printed beside the gap (shown with the Arabic note), 0 = wrong.
+const mk = html.match(/\/\*B1-MARK-START[\s\S]*?\*\/([\s\S]*?)\/\*B1-MARK-END\*\//);
+if (!mk) bad('page', 'marking block not found');
+else {
+  const { noteMark, gapSides } = new Function(mk[1] + '\nreturn {noteMark:noteMark,gapSides:gapSides};')();
+  let cases = 0;
+  const expect = (set, n, answer, want) => {
+    const [before, after] = gapSides(set.lines, n);
+    const got = noteMark(set.accept[n - 14], answer, before, after);
+    cases++;
+    if (got !== want) bad(`${set.id} gap ${n}`, `"${answer}" marked ${got}, expected ${want}`);
+  };
+  if (typeof C.repeat_note_ar !== 'string' || !C.repeat_note_ar.trim()) bad('content', 'repeat_note_ar (the note for a repeated printed word) is missing');
+  if (!/noteMark\([^)]*\)===2\?[^:]*repeat_note_ar/.test(html)) bad('page', 'the repeated-word note is not shown in the feedback');
+  // Every set: each accepted answer is right alone, and right with the note when the printed neighbour is repeated.
+  (C.listening_part3 || []).forEach(set => (set.accept || []).forEach((list, i) => {
+    const n = 14 + i, [before, after] = gapSides(set.lines, n);
+    const prev = (before.match(/[A-Za-z0-9']+/g) || []).pop(), next = (after.match(/[A-Za-z0-9']+/g) || [])[0];
+    list.forEach(a => {
+      expect(set, n, a, 1);
+      expect(set, n, '  ' + a.toUpperCase() + '. ', 1);
+      if (prev && !/^(the|a|an)$/i.test(prev)) expect(set, n, prev + ' ' + a, 2);
+      if (next) expect(set, n, a + ' ' + next, 2);
+      if (prev && next) expect(set, n, prev + ' ' + a + ' ' + next, 2);
+      expect(set, n, 'xx ' + a, 0);
+      expect(set, n, a + ' xx', 0);
+    });
+    expect(set, n, '', 0);
+    if (prev) expect(set, n, prev, 0);
+    if (next) expect(set, n, next, 0);
+  }));
+  // Set A, case by case.
+  const A = (C.listening_part3 || []).find(s => s.id === 'l3-a');
+  if (!A) bad('listening_part3', 'set l3-a not found');
+  else [
+    [14, '90', 1], [14, 'ninety', 1], [14, '90 minutes', 2], [14, 'about 90 minutes', 2], [14, 'Ninety minutes.', 2], [14, 'about ninety', 2],
+    [14, '9 minutes', 0], [14, '90 hours', 0], [14, 'minutes', 0], [14, 'about minutes', 0],
+    [15, 'cars', 1], [15, 'old cars', 2], [15, 'see old cars', 2], [15, 'car', 0], [15, 'old car', 0], [15, 'new cars', 0], [15, 'old', 0],
+    [16, 'space room', 1], [16, 'the space room', 2], [16, 'is the space room', 2], [16, 'a space room', 1], [16, 'space', 0], [16, 'the room', 0],
+    [17, 'photos', 1], [17, 'take photos', 2], [17, 'photographs in the space room', 2], [17, 'photo', 0], [17, 'take photo', 0],
+    [18, '11.30', 1], [18, '11:30', 1], [18, 'at 11.30', 2], [18, 'at half past eleven', 2], [18, 'at 12.30', 0],
+    [19, '5', 1], [19, "five o'clock", 1], [19, "at five o'clock", 2], [19, 'closes at 5 pm', 2], [19, 'at 6', 0],
+  ].forEach(([n, a, want]) => expect(A, n, a, want));
+  checked.marking = cases;
+}
+
 // The page itself: storage keys, indexing, self-containment.
 if (/grammar_map/.test(html)) bad('page', 'must not mention the Grammar Map storage key');
 const keys = new Set([...html.matchAll(/['"](omar_b1_[a-z0-9_]*)['"]/g)].map(x => x[1]));
@@ -92,4 +145,4 @@ if (!/<meta name="robots" content="noindex">/.test(html)) bad('page', 'robots no
 if (/<(script|link|img)[^>]+(src|href)=["']https?:/i.test(html)) bad('page', 'external dependency found');
 
 if (fails.length) { console.error(fails.map(f => 'FAIL  ' + f).join('\n')); console.error(`\n${fails.length} problem(s).`); process.exit(1); }
-console.log(`${sets} sets, ${questions} scored questions.\nAll B1 content checks passed.`);
+console.log(`${sets} sets, ${questions} scored questions, ${checked.marking} Listening Part 3 marking cases.\nAll B1 content checks passed.`);
