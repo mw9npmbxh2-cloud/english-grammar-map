@@ -1,0 +1,229 @@
+{
+  "about": "Teacher's content, batch 1, for b1-training.html. Original texts in the B1 Preliminary format (not Cambridge material). Speakers: M = man's voice, F = woman's voice. key = index of the correct option (0 = A). why_ar = the teacher's Arabic explanation shown after checking.",
+  "reading_part4": [
+    {
+      "id": "r4-b",
+      "title": "My summer as a hospital volunteer",
+      "byline": "by Sara, aged 17",
+      "text": "Last summer I decided to work as a volunteer at our local hospital. I had always wanted to help people, but I had no idea what volunteers actually did. {16} She explained that my job was to welcome visitors and show them where to go.\n\nOn my first morning, I felt very nervous. The hospital was huge, and every corridor looked the same. {17} After that, I always carried a small map in my pocket.\n\nMost visitors were friendly, but some were worried or upset. One elderly man was looking for his wife's room and could not remember the number. {18} When we finally found her, he thanked me again and again.\n\nThe work was sometimes tiring because I was on my feet all day. {19} They made me feel like part of the team from the very beginning.\n\nI only planned to volunteer for one month. {20} Now I am thinking about studying nursing when I finish school.",
+      "options": {
+        "A": "So I walked with him to the front desk and we checked the list together.",
+        "B": "That is why I decided to leave after the first week.",
+        "C": "In fact, I got lost twice before lunch.",
+        "D": "The visitors usually arrived late in the evening.",
+        "E": "But I enjoyed it so much that I stayed for the whole summer.",
+        "F": "On the first day, a nurse called Huda met me at the entrance.",
+        "G": "He told me that the food in the hospital was terrible.",
+        "H": "However, the nurses and the other volunteers were always kind to me."
+      },
+      "key": ["F", "C", "A", "H", "E"],
+      "why_ar": [
+        "بعدها She explained: لازم قبلها نعرف مين She، وهي الممرضة هدى في F.",
+        "قبلها الممرات كلها تشبه بعض، وبعدها صارت تشيل خريطة: يعني ضاعت (got lost) في C.",
+        "بعدها When we finally found her: يعني دوروا عليها سوا، وهذا في A (walked with him… checked the list).",
+        "بعدها They made me feel: لازم قبلها ناس (جمع)، وهم الممرضات والمتطوعين في H. و However تقابل التعب اللي قبلها.",
+        "قبلها خططت لشهر واحد بس، و But تعطي العكس: بقيت الصيف كله. وبعدها صارت تفكر تدرس تمريض."
+      ]
+    },
+    {
+      "id": "r4-c",
+      "title": "A weekend without my phone",
+      "byline": "by Yousef, aged 19",
+      "text": "My friends always say that I spend too much time on my phone. Last month, my brother gave me a challenge: two days without it. {16} I was sure it would be easy, so I agreed immediately.\n\nOn Saturday morning, I put my phone in a drawer and locked it. The first few hours were the hardest. {17} Each time, I remembered that it was not there and felt a little silly.\n\nIn the afternoon, I had to meet a friend at a new café. Normally I would use a map on my phone to find the way. {18} A man selling newspapers told me exactly where to go, and I arrived only five minutes late.\n\nThat evening, something surprising happened. Instead of watching videos alone in my room, I sat with my family in the living room. {19} I had forgotten how funny my grandfather's stories were.\n\nOn Sunday night, my brother gave me my phone back. There were more than a hundred messages waiting for me. {20} I realised that most of them were not important at all.",
+      "options": {
+        "A": "We talked and laughed for hours.",
+        "B": "So I decided to buy a newer phone the next day.",
+        "C": "If I lost, I would have to wash his car for a month.",
+        "D": "This time, I had to stop and ask someone in the street.",
+        "E": "My friend was already inside the café when it started to rain.",
+        "F": "However, I did not feel that I had to answer them straight away.",
+        "G": "I kept putting my hand in my pocket to check it.",
+        "H": "That was the reason why I never accepted his challenges."
+      },
+      "key": ["C", "G", "D", "A", "F"],
+      "why_ar": [
+        "قبلها challenge (تحدي)، و C تقول وش يصير لو خسر. وبعدها وافق لأنه متأكد إنها سهلة.",
+        "بعدها Each time (كل مرة): لازم قبلها شي يتكرر، وهو kept putting my hand in my pocket في G.",
+        "قبلها Normally (بالعادة) يستخدم الخريطة، و This time (هالمرة) سأل أحد. وبعدها رجل دله على الطريق.",
+        "قبلها جلس مع أهله، وبعدها قصص جده المضحكة: يعني سولفوا وضحكوا في A.",
+        "قبلها مئة رسالة، و them في F ترجع عليها. وبعدها عرف إن أغلبها مو مهمة."
+      ]
+    }
+  ],
+  "listening_part2": [
+    {
+      "id": "l2-b",
+      "items": [
+        {
+          "q": "You will hear two friends talking about a film they saw. What did they both think about it?",
+          "options": ["The story was hard to follow.", "The actors were excellent.", "It was too long."],
+          "key": 1,
+          "script": [["F", "So, what did you think of the film?"], ["M", "Well, it was nearly three hours, but honestly I didn't notice the time."], ["F", "Me neither. I thought the story was a bit confusing in the middle, though."], ["M", "Really? I followed it easily. What I loved was the acting, especially the young woman who played the doctor."], ["F", "Oh yes, she was amazing. All of them were, actually."]],
+          "why_ar": "الطول: الاثنين ما حسوا بالوقت. القصة: هي بس قالت صعبة، وهو قال فهمتها. التمثيل: هو قال loved the acting وهي قالت amazing، فاتفقوا عليه."
+        },
+        {
+          "q": "You will hear a man telling a friend about his new flat. What does he like most about it?",
+          "options": ["the price", "the size", "the location"],
+          "key": 2,
+          "script": [["M", "I finally moved into the new flat last weekend."], ["F", "Great! Was it cheap?"], ["M", "Not at all. I'm paying more than before. And it's actually a bit smaller than my old place."], ["F", "So why did you take it?"], ["M", "It's five minutes on foot from my office. No more traffic, no more looking for parking. That's worth every riyal."]],
+          "why_ar": "السعر أغلى، والحجم أصغر (فخين). السبب: خمس دقايق مشي من مكتبه، يعني الموقع."
+        },
+        {
+          "q": "You will hear a woman talking to a colleague about a presentation she gave. How does she feel now?",
+          "options": ["relieved that it is over", "worried about her manager's opinion", "disappointed with the questions"],
+          "key": 0,
+          "script": [["M", "How did your presentation go?"], ["F", "I was so nervous this morning. I couldn't eat anything."], ["M", "Did the manager say anything?"], ["F", "He smiled and said well done, so I'm not worried about that. And people asked good questions at the end."], ["M", "So you're happy?"], ["F", "Mostly I'm just glad it's finished. Now I can sleep tonight!"]],
+          "why_ar": "المدير قال well done فمو قلقانة. الأسئلة كانت زينة. آخر جملة: glad it's finished = مرتاحة إنه خلص (relieved)."
+        },
+        {
+          "q": "You will hear two friends planning a weekend trip. What do they decide to do?",
+          "options": ["go camping in the desert", "stay in a hotel by the sea", "visit a relative in another city"],
+          "key": 2,
+          "script": [["F", "Shall we go camping in the desert this weekend?"], ["M", "I'd love to, but the weather report says it will be very windy."], ["F", "Oh. What about that hotel by the sea, then?"], ["M", "I checked. It's full until next month."], ["F", "That's a pity. Well, my aunt in Taif keeps inviting us."], ["M", "Good idea. Let's go and see her. It's cooler there anyway."]],
+          "why_ar": "التخييم: فيه هوا قوي. الفندق: مليان. آخر اقتراح: خالتها في الطائف، وهو قال Good idea. القرار دايماً آخر شي يتفقون عليه."
+        },
+        {
+          "q": "You will hear a customer talking to a shop assistant. Why is the man returning the jacket?",
+          "options": ["It doesn't fit him.", "He doesn't like the colour.", "It is damaged."],
+          "key": 0,
+          "script": [["M", "Good morning. I'd like to return this jacket, please."], ["F", "Of course. Is something wrong with it? Is it damaged?"], ["M", "No, no, it's in perfect condition, and the colour is exactly what I wanted. It's just too tight across the shoulders."], ["F", "I see. Would you like to try a larger one?"], ["M", "Yes, please."]],
+          "why_ar": "قال الجاكيت سليم واللون نفس اللي يبيه (فخين). المشكلة too tight = ضيق عليه، يعني المقاس ما يناسبه (doesn't fit)."
+        },
+        {
+          "q": "You will hear two colleagues talking about working from home. They agree that",
+          "options": ["it saves time.", "it is lonely.", "it is hard to concentrate."],
+          "key": 0,
+          "script": [["F", "Do you like working from home?"], ["M", "Yes and no. I miss talking to people. It feels a bit lonely sometimes."], ["F", "Really? I don't mind that. I talk to everyone online anyway."], ["M", "And don't you find it hard to concentrate with the children around?"], ["F", "Not really. They're at school most of the day. But the best thing is not driving for an hour every morning."], ["M", "That's true. I get so much more done without the journey."]],
+          "why_ar": "الوحدة: هو بس. التركيز: هي قالت Not really. المشوار: هي قالت أحسن شي ما أسوق ساعة، وهو قال That's true. اتفقوا إنه يوفر وقت."
+        }
+      ]
+    },
+    {
+      "id": "l2-c",
+      "items": [
+        {
+          "q": "You will hear a woman talking to a friend about her new job. What is the best thing about it?",
+          "options": ["the salary", "her colleagues", "the working hours"],
+          "key": 1,
+          "script": [["M", "How's the new job going?"], ["F", "I'm really enjoying it."], ["M", "Is the money better?"], ["F", "It's about the same, and the hours are longer, to be honest. But the team is wonderful. Everyone helps each other, and we even have lunch together every day."], ["M", "That makes a big difference."]],
+          "why_ar": "الراتب نفسه والدوام أطول (فخين). بعد But: the team is wonderful، يعني زملاءها."
+        },
+        {
+          "q": "You will hear two friends talking about a meal in a restaurant. What was the problem?",
+          "options": ["The food was cold.", "The bill was wrong.", "They waited a long time."],
+          "key": 1,
+          "script": [["F", "I'm not going back to that restaurant."], ["M", "Why? I thought the food was fine. My soup was hot and tasty."], ["F", "The food was OK, and it came quickly. But did you look at the bill? They charged us for three desserts and we only had one!"], ["M", "Oh! I didn't notice. Did they change it?"], ["F", "Yes, but only after I complained twice."]],
+          "why_ar": "الأكل حار وزين، وجاء بسرعة (فخين). بعد But: حاسبوهم على ثلاث حلا وهم أكلوا واحد، يعني الفاتورة غلط."
+        },
+        {
+          "q": "You will hear a man phoning a hotel. What does he want to do?",
+          "options": ["change the date of his booking", "book an extra room", "cancel his booking"],
+          "key": 0,
+          "script": [["F", "Good afternoon, Seaview Hotel."], ["M", "Hello. I have a booking for two rooms next Friday, under the name Hassan."], ["F", "Yes, I can see it. Would you like to cancel?"], ["M", "No, not at all. My flight has changed, so we will arrive on Saturday, not Friday. Is that possible?"], ["F", "Let me check. Yes, that's fine. Still two rooms?"], ["M", "Yes, two is enough, thank you."]],
+          "why_ar": "الإلغاء: قال No, not at all. الغرف: غرفتين تكفي. المطلوب: يوصل السبت بدل الجمعة، يعني يغير التاريخ."
+        },
+        {
+          "q": "You will hear two students talking about their English course. They agree that",
+          "options": ["the teacher speaks too fast.", "there is too much homework.", "the lessons are interesting."],
+          "key": 2,
+          "script": [["M", "What do you think of the course so far?"], ["F", "The teacher speaks so fast! I miss half of what she says."], ["M", "Do you think so? I can understand her quite well. But she gives us a lot of homework."], ["F", "I don't mind the homework. It helps me remember things."], ["M", "Well, at least the lessons are never boring."], ["F", "That's true. I love the discussions we have."]],
+          "why_ar": "السرعة: هي بس. الواجبات: هو بس. الدروس: هو قال never boring وهي قالت That's true. اتفقوا إنها ممتعة."
+        },
+        {
+          "q": "You will hear a woman talking about her journey to work. How does she usually travel?",
+          "options": ["by car", "by bus", "by metro"],
+          "key": 2,
+          "script": [["M", "You look tired. Did you drive in today?"], ["F", "No, my car is at the garage this week. Actually, I hardly ever drive to work. Parking is too expensive."], ["M", "So you take the bus?"], ["F", "I tried the bus once, but it took an hour and a half. I normally take the metro. It's fast, and I can read on the way."]],
+          "why_ar": "السيارة: hardly ever = نادر. الباص: جربته مرة وحدة. normally = بالعادة، المترو. السؤال فيه usually فدور كلمة مثلها."
+        },
+        {
+          "q": "You will hear a father and his daughter talking about a present for her mother. What will they buy?",
+          "options": ["a handbag", "a watch", "some perfume"],
+          "key": 0,
+          "script": [["F", "Dad, what shall we get Mum for her birthday? What about a watch?"], ["M", "She already has three watches, and she never wears them."], ["F", "Perfume, then? She loves perfume."], ["M", "Yes, but I gave her perfume last year. I'd like something different."], ["F", "Hmm. She said her handbag is getting old."], ["M", "Perfect. Let's choose a nice one together on Saturday."]],
+          "why_ar": "الساعة: عندها ثلاث. العطر: جابه لها السنة اللي راحت. الشنطة: قال Perfect. القرار آخر شي يتفقون عليه."
+        }
+      ]
+    }
+  ],
+  "listening_part4": [
+    {
+      "id": "l4-a",
+      "instruction": "You will hear a radio interview with a nurse called Reem, who works in a children's hospital. For each question, choose the correct answer.",
+      "script": [
+        ["M", "Today I'm talking to Reem Al-Harbi, a nurse at a children's hospital. Reem, did you always want to be a nurse?"],
+        ["F", "Not at all. As a child, I wanted to be a pilot. Then, when I was sixteen, my little brother spent two weeks in hospital. I watched the nurses looking after him, and I thought: that's what I want to do. My parents were surprised, but they supported me."],
+        ["M", "What was the most difficult thing when you started?"],
+        ["F", "People think it's the long hours, or seeing children in pain. Those are hard, of course. But for me, the biggest problem was talking to worried parents. I didn't know what to say to them. I learned that slowly, by watching the older nurses."],
+        ["M", "What does a normal day look like?"],
+        ["F", "I start at seven. First, I read the notes from the night team. Then I visit every child, check their temperature and give them their medicine. After lunch, it's usually quieter, so that's when I have time to play games or read stories with them. That's my favourite part of the day."],
+        ["M", "How do you help children who are afraid?"],
+        ["F", "Some nurses give them sweets or toys, but I don't think that's the best way. I explain everything before I do it, in simple words. I show them the equipment and let them touch it. When children understand what is happening, they are much less afraid."],
+        ["M", "Is there a moment you will never forget?"],
+        ["F", "Yes. Last year, a girl called Noor stayed with us for three months. On the day she went home, I expected a card, or maybe a photo. But she gave me a drawing of the two of us. It's still on my fridge at home."],
+        ["M", "And what are your plans for the future?"],
+        ["F", "My manager wants me to become head nurse, but that means more paperwork and less time with the children, so I said no. What I'd really like to do is teach. Next year, I'm starting a course so that I can train new nurses. I'll still work at the hospital two days a week."]
+      ],
+      "questions": [
+        {"q": "Why did Reem decide to become a nurse?", "options": ["Her parents wanted her to.", "She saw nurses caring for her brother.", "She had always dreamed about it."], "key": 1, "why_ar": "كانت تبي تصير طيارة، وأهلها تفاجؤوا (فخين). السبب: شافت الممرضات يهتمون بأخوها."},
+        {"q": "What did Reem find hardest at first?", "options": ["speaking to the children's parents", "working long hours", "seeing children in pain"], "key": 0, "why_ar": "ذكرت الساعات الطويلة وألم الأطفال، وبعدها But for me, the biggest problem: الكلام مع الأهل القلقانين."},
+        {"q": "What does Reem enjoy most in her working day?", "options": ["reading the night team's notes", "giving the children their medicine", "playing with the children"], "key": 2, "why_ar": "ذكرت الثلاثة بالترتيب، وقالت عن اللعب والقصص: That's my favourite part of the day."},
+        {"q": "How does Reem help children who are afraid?", "options": ["She gives them small presents.", "She explains what she is going to do.", "She asks their parents to stay."], "key": 1, "why_ar": "الحلويات والألعاب: قالت مو أحسن طريقة. هي تشرح كل شي قبل ما تسويه (I explain everything before I do it)."},
+        {"q": "What did Noor give Reem when she left?", "options": ["a card", "a photo", "a drawing"], "key": 2, "why_ar": "توقعت كرت أو صورة (I expected)، وبعد But: أعطتها رسمة (a drawing)."},
+        {"q": "What is Reem going to do next year?", "options": ["become head nurse", "start learning to train nurses", "leave the hospital"], "key": 1, "why_ar": "رئيسة تمريض: قالت لا. تترك المستشفى: لا، بتشتغل يومين بالأسبوع. السنة الجاية تبدأ دورة عشان تدرب الممرضات الجدد."}
+      ]
+    },
+    {
+      "id": "l4-b",
+      "instruction": "You will hear a radio interview with a man called Tariq, who owns three coffee shops. For each question, choose the correct answer.",
+      "script": [
+        ["F", "My guest today is Tariq Mansour, who owns three coffee shops. Tariq, how did it all begin?"],
+        ["M", "Well, I studied engineering, and I worked in an office for five years. I was good at my job, but I was bored. One day, a friend asked me to help in his café for a weekend, and I loved it. Six months later, I left my job and opened my own place."],
+        ["F", "Was it easy at the beginning?"],
+        ["M", "No! I thought money would be the main problem, but my family helped me with that. Finding a good location was actually quite easy too. The real difficulty was finding staff who cared about coffee as much as I did. It took me almost a year to build a good team."],
+        ["F", "What makes your shops different?"],
+        ["M", "Our prices are about the same as other cafés, and many places have nice furniture now. What's different is that we roast our own coffee in the shop, in front of the customers. People love the smell, and they ask questions about it."],
+        ["F", "You opened your second shop very quickly."],
+        ["M", "Too quickly! It was only eight months after the first one, and I wasn't ready. I was running between the two shops all day, and the quality went down. If I could go back, I would wait at least two years."],
+        ["F", "What do you do when a customer complains?"],
+        ["M", "Some owners give a free drink, or give the money back immediately. I prefer to listen first. I ask the customer to tell me exactly what happened, and I write it down. Then I call them a week later to tell them what we changed. People are always surprised by that call."],
+        ["F", "Any advice for young people who want to start a business?"],
+        ["M", "People always say: find a lot of money first, or: have a perfect plan. I don't agree. Start small, and work in that kind of business for someone else first. You will learn more in three months there than in three years of planning."]
+      ],
+      "questions": [
+        {"q": "Why did Tariq leave his office job?", "options": ["He had lost interest in it.", "He wasn't good at it.", "His friend offered him a job."], "key": 0, "why_ar": "قال I was good at my job, but I was bored: يعني طفش منه. صديقه طلب مساعدة ويكند واحد بس، ما عرض عليه وظيفة."},
+        {"q": "What was Tariq's biggest problem at the beginning?", "options": ["getting enough money", "finding a good place", "finding the right staff"], "key": 2, "why_ar": "الفلوس: أهله ساعدوه. الموقع: كان سهل. The real difficulty: يلقى موظفين يهتمون بالقهوة."},
+        {"q": "What is special about Tariq's coffee shops?", "options": ["The coffee is cheaper.", "The coffee is roasted there.", "The furniture is unusual."], "key": 1, "why_ar": "الأسعار مثل غيرهم، والأثاث موجود عند كثير. What's different: يحمصون القهوة داخل المحل."},
+        {"q": "What does Tariq say about opening his second shop?", "options": ["He should have waited longer.", "It improved the quality.", "It was his best decision."], "key": 0, "why_ar": "قال Too quickly، والجودة نزلت، ولو رجع كان انتظر سنتين. يعني كان المفروض ينتظر أكثر."},
+        {"q": "What does Tariq do when a customer complains?", "options": ["He offers a free drink.", "He gives the money back.", "He phones the customer later."], "key": 2, "why_ar": "المشروب المجاني ورد الفلوس: هذا اللي يسويه غيره (Some owners). هو يسمع ويكتب، وبعد أسبوع يتصل على العميل."},
+        {"q": "What advice does Tariq give to young people?", "options": ["Save a lot of money first.", "Get experience working for someone else.", "Write a detailed plan."], "key": 1, "why_ar": "الفلوس والخطة: قال I don't agree. نصيحته: ابدأ صغير، واشتغل عند غيرك في نفس المجال أول."}
+      ]
+    },
+    {
+      "id": "l4-c",
+      "instruction": "You will hear a radio interview with a woman called Maha, who writes about travel. For each question, choose the correct answer.",
+      "script": [
+        ["M", "Today's guest is Maha Saleh, who writes about travel. Maha, when did you start travelling?"],
+        ["F", "Quite late, actually. My family never travelled when I was young, and at university I had no money. My first trip abroad was at twenty-six, when my company sent me to Malaysia for a conference. I stayed three extra days, and I've never stopped travelling since."],
+        ["M", "How do you choose where to go?"],
+        ["F", "Most people look at photos online, or read guidebooks. I do something different. I ask taxi drivers and shop owners in each place where they go on their days off. Their answers take me to places that tourists never see."],
+        ["M", "What do you always take with you?"],
+        ["F", "Not a big camera. My phone takes good pictures now. And I stopped carrying books because they're heavy. The one thing I never forget is a small notebook. I write in it every evening. If I don't, I forget the little details."],
+        ["M", "Have you ever had a bad experience?"],
+        ["F", "Of course. Once, in Italy, the airline lost my suitcase for five days. Strangely, that became my best trip. I bought two T-shirts, and I realised how little I really need. Since then, I travel with only one small bag."],
+        ["M", "Do you prefer travelling alone or with other people?"],
+        ["F", "I used to travel with friends, and it was fun. With my family, it's relaxing, but I can't write. So for work, I go alone. I meet more people that way, because I have to talk to strangers."],
+        ["M", "What's next for you?"],
+        ["F", "A publisher asked me to write a book about my travels, and I may do that one day. A TV channel also offered me a programme, but I'm too shy for television. This year, I want to finish visiting every region of Saudi Arabia. I have four left."]
+      ],
+      "questions": [
+        {"q": "Maha first travelled abroad", "options": ["with her family as a child.", "when she was a student.", "because of her job."], "key": 2, "why_ar": "أهلها ما سافروا، وفي الجامعة ما عندها فلوس (فخين). أول سفرة: شركتها أرسلتها لماليزيا."},
+        {"q": "How does Maha decide where to go?", "options": ["She asks local people.", "She looks at photos online.", "She reads guidebooks."], "key": 0, "why_ar": "الصور والكتب: هذا اللي يسويه أغلب الناس (Most people). هي تسأل سواقين التاكسي وأصحاب المحلات، يعني أهل المكان."},
+        {"q": "What does Maha always take with her?", "options": ["a camera", "a notebook", "a book to read"], "key": 1, "why_ar": "الكاميرا: Not a big camera. الكتب: وقفت تشيلها. The one thing I never forget: دفتر صغير."},
+        {"q": "What does Maha say about losing her suitcase?", "options": ["It changed the way she packs.", "It spoiled the trip.", "It cost her a lot of money."], "key": 0, "why_ar": "قالت صارت أحسن رحلة (مو خربتها)، واشترت قطعتين بس. ومن وقتها تسافر بشنطة صغيرة وحدة: تغيرت طريقتها."},
+        {"q": "Why does Maha travel alone when she is working?", "options": ["It is more relaxing.", "She meets more people.", "It costs less."], "key": 1, "why_ar": "relaxing قالتها عن السفر مع أهلها (فخ). السبب اللي قالته: I meet more people that way."},
+        {"q": "What does Maha plan to do this year?", "options": ["write a book", "make a TV programme", "travel around her own country"], "key": 2, "why_ar": "الكتاب: one day (يوم من الأيام). التلفزيون: خجولة. This year: تكمل مناطق السعودية كلها."}
+      ]
+    }
+  ]
+}
