@@ -502,6 +502,196 @@ if (want('backup')) {
   log('backup: export, import, cancel and invalid files checked');
 }
 
+// ============================================================================
+// 7. Full test: reserved sets, saved state, deadline, listening sequence, result
+// ============================================================================
+if (want('fulltest')) {
+  const FK = 'omar_b1_fulltest_v1', LABEL = 'Approximate practice estimate - not an official Cambridge score.';
+  const RP = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'], LP = ['l1', 'l2', 'l3', 'l4'];
+  const { ctx, p, errs } = await newPage(browser, { viewport: { width: 360, height: 740 } });
+  const ft = pg => pg.evaluate(k => JSON.parse(localStorage.getItem(k)), FK);
+  const part = async (pg, id) => { await pg.click(`.np[data-part="${id}"]`); await pg.waitForFunction(n => { const e = document.querySelector('.np.on b'); return !!e && e.textContent === 'Part ' + n; }, id.slice(1)); };
+  const feedback = pg => pg.evaluate(() => ['[data-act=check]', '.tips', '.score', '.why', '.ev', '.mk', '.fb', '.setb', '[data-act=script]', '[data-act=replay]', '.cap'].filter(q => document.querySelector('#exam ' + q)));
+  const practiceText = pg => pg.evaluate(() => [...document.querySelectorAll('#home section.paper:not(.ft):not(.backup)')].map(e => e.innerText).join('\n'));
+  await p.goto(U); await seed(p); await p.goto(U);
+  const fixtureB1 = Object.fromEntries(Object.keys(FIXTURE).sort().map(k => [k, FIXTURE[k]]));
+  const homeBefore = await practiceText(p);
+
+  // reserved sets exist, one per part, and practice never offers them
+  for (const id of [...RP, ...LP]) {
+    ok(reserved(id).length === 1 && practice(id).length >= 3, `${id}: at least 3 practice sets and exactly 1 reserved set`);
+    await open(p, id);
+    const offered = await p.$$eval('.setb[data-set]', b => b.map(x => x.dataset.set));
+    ok(same(offered, practice(id).map(s => s.id)) && !offered.some(x => /-t$/.test(x)), `${id}: practice offers only the practice sets (${offered})`);
+  }
+  await p.goto(U + '#reading-1'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  ok(!(await p.locator('#exam').innerText()).includes(reserved('r1')[0].items[0].options[0]), 'practice addresses carry no set id, so a reserved set cannot be opened as practice');
+  ok(!homeBefore.includes('full test') && !/Set T/.test(homeBefore), 'home: practice rows do not mention the reserved sets');
+
+  // ---------- Reading ----------
+  await p.goto(U);
+  ok(await p.locator('section.ft [data-ft=open]').count() === 2 && /Not started/.test(await p.locator('section.ft').innerText()), 'home: full test section with a Reading and a Listening paper');
+  await noOverflow(p, 'home with full test 360');
+  await p.click('[data-ft=open][data-paper=reading]');
+  ok(/45 minutes/.test(await p.locator('.ftrules').innerText()) && (await store(p))[FK] === undefined, 'reading: the rules are shown first and nothing is started or stored yet');
+  const t0 = Date.now(); await p.click('[data-ft=start]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  let S = await ft(p); const R0 = S.active.reading;
+  ok(same(R0.ids, RP.map(id => reserved(id)[0].id)), 'reading: the started test holds a snapshot of the reserved set ids ' + R0.ids);
+  ok(R0.deadline - R0.startedAt === 45 * 60000 && Math.abs(R0.startedAt - t0) < 5000, 'reading: the deadline is stored, 45 minutes after the start');
+  ok(/45 min left/.test(await p.textContent('#xtimer')), 'reading: the countdown is shown');
+  ok(!(await feedback(p)).length, 'reading: no check button, tips, set picker or feedback while the test runs ' + await feedback(p));
+  await noOverflow(p, 'reading test 360');
+  // answer Part 1 (first question wrong) and see every answer saved at once
+  await answer(p, 'r1', reserved('r1')[0], 'wrong1');
+  S = await ft(p); const k1 = reserved('r1')[0].items.map(q => String(q.key)); k1[0] = String((reserved('r1')[0].items[0].key + 1) % 3);
+  ok(same(S.active.reading.ans['r1-t'], k1), 'reading: each answer is saved as it is given ' + JSON.stringify(S.active.reading.ans['r1-t']));
+  for (const id of ['r2', 'r3']) { await part(p, id); await answer(p, id, reserved(id)[0]); }
+  S = await ft(p); ok(S.active.reading.pos.part === 'r3', 'reading: the position is saved after navigation ' + JSON.stringify(S.active.reading.pos));
+  ok(!(await feedback(p)).length, 'reading: still no feedback after answering');
+  const mid = (await store(p))[FK];
+  // reload: same test, same answers, same deadline
+  await p.reload(); await p.waitForSelector('#exam:not([hidden]) .rq');
+  ok((await store(p))[FK] === mid, 'reading: a reload changes nothing in the saved test');
+  ok(await p.locator('.np.on').innerText().then(t => /Part 3/.test(t)), 'reading: after a reload the test continues in the same part');
+  ok(await p.locator('#g0 input:checked').count() === 1, 'reading: answers are shown again after a reload');
+  // a new browser session with the same storage (tab closed, browser restarted)
+  const state = await ctx.storageState();
+  const B = await newPage(browser, { viewport: { width: 360, height: 740 }, storageState: state });
+  await B.p.goto(U);
+  ok(await B.p.locator('#home').isVisible() && /In progress/.test(await B.p.locator('section.ft').innerText()) && /Continue/.test(await B.p.locator('[data-ft=open][data-paper=reading]').innerText()), 'reading: in a new session the home screen offers "Continue"; the test is not restarted and not opened by itself');
+  ok((await store(B.p))[FK] === mid, 'reading: a new session leaves the saved test exactly as it was');
+  await B.p.click('[data-ft=open][data-paper=reading]'); await B.p.waitForSelector('#exam:not([hidden]) .rq');
+  S = await ft(B.p); ok(S.active.reading.startedAt === R0.startedAt && S.active.reading.deadline === R0.deadline && same(S.active.reading.ans['r2-t'], reserved('r2')[0].key), 'reading: start time, deadline and answers are the same in the new session');
+  ok(!B.errs.length, 'reading (new session): console errors ' + JSON.stringify(B.errs)); await B.ctx.close();
+  // finish the paper
+  for (const id of ['r4', 'r5', 'r6']) { await part(p, id); await answer(p, id, reserved(id)[0]); }
+  await p.click('[data-ft=finish]');
+  ok(/cannot change your answers/.test(await p.locator('#practice').innerText()) && (await ft(p)).active.reading, 'reading: "Finish" asks first');
+  await p.click('[data-ft=nofinish]'); ok(!(await p.locator('[data-ft=nofinish]').count()) && (await ft(p)).active.reading, 'reading: "Go back" keeps the test running');
+  await p.click('[data-ft=finish]'); await p.click('[data-ft=finish]'); await p.waitForSelector('.ftres');
+  S = await ft(p); let A1 = S.attempts[0];
+  ok(S.active.reading === null && S.attempts.length === 1 && A1.paper === 'reading' && A1.score === 31 && A1.max === 32 && A1.reason === 'finished', 'reading: the attempt is filed with its score ' + A1.score + '/' + A1.max);
+  ok(same(A1.parts.map(x => x.score + '/' + x.max), ['4/5', '5/5', '5/5', '5/5', '6/6', '6/6']), 'reading: part scores follow the blueprint 5+5+5+5+6+6');
+  const res = await p.locator('.ftres').innerText();
+  ok(/31 \/ 32/.test(await p.textContent('.ftraw')) && /above 160/.test(await p.textContent('.ftest')) && (await p.textContent('.ftlabel')) === LABEL, 'reading: raw score, estimate and the exact label');
+  ok(res.indexOf('31 / 32') < res.indexOf('Estimate') && res.indexOf('Estimate') < res.indexOf(LABEL), 'reading: the raw score comes first, then the estimate with its label');
+  ok(/13 = 120, 23 = 140, 29 = 160/.test(await p.locator('.ftdoc').textContent()), 'reading: the formula and its anchors are documented on the result');
+  ok(await p.evaluate(() => location.hash) === '#result-reading-1', 'reading: the result has its own address');
+  await noOverflow(p, 'reading result 360');
+  let st = await store(p);
+  ok(Object.keys(fixtureB1).every(k => st[k] === fixtureB1[k]), 'reading: the practice record, the drafts and the other app\'s data are byte-identical after a full test');
+  await p.goto(U); ok(await practiceText(p) === homeBefore, 'reading: practice rows on the home screen are unchanged by the full test');
+  ok(/Last result: 31 \/ 32/.test(await p.locator('section.ft').innerText()), 'home: the full-test result is shown in its own section');
+  // review
+  await p.click('section.ft a[href="#result-reading-1"]'); await p.waitForSelector('.ftres'); await p.click('[data-ft=review]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  ok(await p.locator('#body input:not([disabled])').count() === 0 && await p.locator('.why').count() >= 5 && /Review/.test(await p.textContent('#pstrip')), 'review: answers are locked and the explanations are shown');
+  await part(p, 'r6'); ok(await p.locator('.fb li').count() === 6 && await p.locator('#body input:not([disabled])').count() === 0, 'review: every part can be reviewed');
+  ok((await store(p))[FK] === JSON.stringify(S), 'review: looking at a finished test changes nothing');
+  await p.click('[data-ft=result]'); await p.waitForSelector('.ftres');
+  // time runs out while the page is closed
+  await p.goto(U + '#test-reading'); await p.waitForSelector('.ftrules');
+  ok(/already done this paper once/.test(await p.locator('#home').innerText()), 'reading: a repeat is announced as a repeat');
+  await p.click('[data-ft=start]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  await answer(p, 'r1', reserved('r1')[0]);
+  await p.evaluate(k => { const o = JSON.parse(localStorage.getItem(k)); o.active.reading.deadline = Date.now() - 60000; o.active.reading.startedAt -= 46 * 60000; localStorage.setItem(k, JSON.stringify(o)); }, FK);
+  await p.reload(); await p.waitForSelector('.ftres');
+  S = await ft(p);
+  ok(S.active.reading === null && S.attempts.length === 2 && S.attempts[1].reason === 'time' && S.attempts[1].score === 5, 'timeout while away: the test is submitted with the answers given, not restarted');
+  ok(S.attempts[1].endedAt <= Date.now() - 59000, 'timeout while away: the end time is the deadline, not the time of the visit');
+  ok(/time ran out/.test(await p.locator('.ftres').innerText()) && /5 \/ 32/.test(await p.textContent('.ftraw')) && /below 120/.test(await p.textContent('.ftest')), 'timeout while away: the result says so');
+  // time runs out during the test
+  await p.goto(U + '#test-reading'); await p.click('[data-ft=start]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  await part(p, 'r6'); await p.fill('#g0', reserved('r6')[0].accept[0][0]);
+  await p.evaluate(k => { const o = JSON.parse(localStorage.getItem(k)); o.active.reading.deadline = Date.now() + 2500; localStorage.setItem(k, JSON.stringify(o)); }, FK);
+  await p.reload(); await p.waitForSelector('#exam:not([hidden]) .rq');
+  ok(/0:0\d left/.test(await p.textContent('#xtimer')) && await p.locator('#xtimer.low').count() === 1, 'timeout: the last minutes are counted in seconds');
+  await p.waitForSelector('.ftres', { timeout: 8000 });
+  S = await ft(p);
+  ok(S.active.reading === null && S.attempts.length === 3 && S.attempts[2].reason === 'time' && S.attempts[2].score === 1, 'timeout: at the deadline the test is submitted automatically');
+  await p.click('[data-ft=review]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  ok(await p.locator('#body input:not([disabled])').count() === 0, 'timeout: the answers are locked');
+  log('full test: Reading paper, resume, finish, review and both time-outs checked');
+
+  // ---------- Listening ----------
+  const recs = [];
+  for (const id of LP) { const set = reserved(id)[0]; for (const r of (set.items || [set])) { const l = typeof r.script === 'string' ? r.script : r.script[0][1]; recs.push(l.slice(0, 40)); } }
+  ok(recs.length === 15 && new Set(recs).size === 15, 'listening: 15 recordings in the paper (7 + 6 + 1 + 1)');
+  const heard = pg => pg.evaluate(R => { const all = window.__spoken.map(x => x.slice(x.indexOf('|') + 1)).join(' '); return R.map(r => all.split(r).length - 1); }, recs);
+  const until = (pg, f, ms = 60000) => pg.waitForFunction(f, FK, { timeout: ms, polling: 50 });
+  await p.goto(U); await p.click('[data-ft=open][data-paper=listening]');
+  ok(/twice/.test(await p.locator('.ftrules').innerText()), 'listening: the rules are shown first');
+  await p.click('[data-ft=start]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  S = await ft(p);
+  ok(same(S.active.listening.ids, LP.map(id => reserved(id)[0].id)) && S.active.listening.play === 0 && !S.active.listening.heard, 'listening: the started test holds the reserved set ids');
+  ok(await p.locator('#xtimer').isHidden(), 'listening: no clock while the recordings play');
+  await p.waitForTimeout(400); ok((await p.evaluate(() => window.__spoken.length)) === 0, 'listening: nothing plays before "Start the recording"');
+  await p.evaluate(() => { window.__fast = 600; });
+  await p.click('[data-act=audio]');
+  await until(p, k => JSON.parse(localStorage.getItem(k)).active.listening.checkUntil > 0);
+  ok(same(await heard(p), recs.map(() => 2)), 'listening: every recording is played exactly twice ' + await heard(p));
+  ok((await p.evaluate(() => window.__spoken.filter(x => /Now listen again/.test(x)).length)) === 15, 'listening: "Now listen again" before every second play');
+  ok(await p.locator('.np.on').innerText().then(t => /Part 4/.test(t)), 'listening: the screen follows the recording to the last part');
+  ok(/recordings have finished/.test(await p.textContent('#audio')) && await p.locator('#audio button').count() === 0, 'listening: after the end there is no way to play anything again');
+  ok(/Check: [12]:\d\d left/.test(await p.textContent('#xtimer')), 'listening: two minutes of check time are counted down');
+  const cu = (await ft(p)).active.listening.checkUntil; ok(Math.abs(cu - Date.now() - 120000) < 8000, 'listening: the end of the check time is stored');
+  for (const id of LP) { await part(p, id); await answer(p, id, reserved(id)[0], id === 'l2' ? 'wrong1' : 'right'); }
+  ok(!(await feedback(p)).length, 'listening: no feedback, script or replay during the test ' + await feedback(p));
+  await noOverflow(p, 'listening test 360');
+  await p.click('[data-ft=finish]'); await p.click('[data-ft=finish]'); await p.waitForSelector('.ftres');
+  S = await ft(p); let L1 = S.attempts[3];
+  ok(S.active.listening === null && L1.paper === 'listening' && L1.score === 24 && L1.max === 25 && same(L1.parts.map(x => x.score + '/' + x.max), ['7/7', '5/6', '6/6', '6/6']), 'listening: scored 24/25 by the blueprint 7+6+6+6');
+  ok(/24 \/ 25/.test(await p.textContent('.ftraw')) && /above 160/.test(await p.textContent('.ftest')) && (await p.textContent('.ftlabel')) === LABEL && /11 = 120, 18 = 140, 23 = 160/.test(await p.locator('.ftdoc').textContent()), 'listening: raw score, estimate, label and formula');
+  await p.click('[data-ft=review]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  ok(await p.locator('#body input:not([disabled])').count() === 0 && /Checked/.test(await p.textContent('#audio')), 'listening review: answers locked, script and audio available');
+
+  // an interrupted Listening test: nothing plays by itself, finished recordings are not repeated
+  await p.goto(U + '#test-listening'); await p.click('[data-ft=start]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  await p.evaluate(() => { window.__fast = 25; window.__spoken = []; });
+  await p.click('[data-act=audio]');
+  await p.waitForFunction(() => /Part 1 · Question 1 · first time/.test(document.querySelector('#audio').textContent), null, { polling: 20 });
+  ok(await p.locator('#audio button').count() === 0, 'listening: while a recording plays there is no pause, stop or replay control');
+  await part(p, 'l3'); const n1 = await p.evaluate(() => window.__spoken.length);
+  ok(/Audio is playing/.test(await p.textContent('#audio')), 'listening: looking at another part does not stop the recording');
+  await p.waitForFunction(() => /Question 2/.test(document.querySelector('#audio').textContent), null, { polling: 20 });
+  ok((await p.evaluate(() => window.__spoken.length)) > n1 && await p.locator('.np.on').innerText().then(t => /Part 1/.test(t)), 'listening: the screen moves on with the next recording');
+  await until(p, k => JSON.parse(localStorage.getItem(k)).active.listening.play >= 5);
+  await p.reload(); await p.waitForSelector('#exam:not([hidden]) .rq');
+  const P = (await ft(p)).active.listening.play;
+  await p.waitForTimeout(500);
+  ok((await p.evaluate(() => window.__spoken.length)) === 0 && /Continue the recording/.test(await p.textContent('#audio')), 'listening: after a reload nothing plays until "Continue" is pressed');
+  ok((await ft(p)).active.listening.play === P && P >= 5, 'listening: the place in the test is kept (play ' + P + ' of 30)');
+  await p.evaluate(() => { window.__fast = 600; });
+  await p.click('[data-act=audio]');
+  await until(p, k => JSON.parse(localStorage.getItem(k)).active.listening.checkUntil > 0);
+  const exp = recs.map((_, r) => r < Math.floor(P / 2) ? 0 : r === Math.floor(P / 2) && P % 2 ? 1 : 2);
+  ok(same(await heard(p), exp), 'listening: after "Continue", finished recordings are not played again and the rest play to the end ' + await heard(p));
+  // the check time ends by itself
+  await part(p, 'l3'); await p.fill('#g0', reserved('l3')[0].accept[0][0]);
+  await p.evaluate(k => { const o = JSON.parse(localStorage.getItem(k)); o.active.listening.checkUntil = Date.now() + 2000; localStorage.setItem(k, JSON.stringify(o)); }, FK);
+  await p.reload(); await p.waitForSelector('#exam:not([hidden]) .rq');
+  ok(/recordings have finished/.test(await p.textContent('#audio')) && (await p.inputValue('#g0')) === reserved('l3')[0].accept[0][0], 'listening: in the check time a reload keeps the answers and plays nothing');
+  await p.waitForSelector('.ftres', { timeout: 8000 });
+  S = await ft(p);
+  ok(S.active.listening === null && S.attempts.length === 5 && S.attempts[4].score === 1 && S.attempts[4].reason === 'finished', 'listening: when the check time is up the test is submitted automatically');
+
+  // both papers can be in progress at once; a damaged entry never starts or restarts a test
+  await p.goto(U); st = await store(p);
+  ok(Object.keys(fixtureB1).every(k => st[k] === fixtureB1[k]), 'full test: after five attempts the practice record, drafts and the other app\'s data are still byte-identical');
+  ok(await practiceText(p) === homeBefore, 'full test: practice rows still unchanged');
+  ok(await p.locator('section.ft .scores li').count() === 5, 'home: every full-test attempt is listed');
+  await p.click('.bkalt summary'); await p.click('[data-bk=showtext]');
+  const T = JSON.parse(await p.inputValue('#bktext'));
+  ok(T.keys[FK] === st[FK] && JSON.parse(T.keys[FK]).attempts.length === 5, 'backup: the export includes the full-test attempts');
+  await p.evaluate(k => localStorage.setItem(k, '{"v":1,"active":{"reading":{"ids":"x"}},"attempts":"no"}'), FK);
+  await p.goto(U + '#test-reading'); await p.waitForSelector('.ftrules');
+  ok(await p.locator('[data-ft=start]').count() === 1 && (await store(p))[FK].includes('"ids":"x"'), 'a damaged full-test record does not break the page and is not overwritten by opening it');
+  await p.goto(U + '#result-reading-9'); ok(await p.locator('#home section.ft').count() === 1, 'a result that does not exist leads home');
+  ok(!errs.length, 'full test: console errors ' + JSON.stringify(errs));
+  if (SHOTS) { await p.evaluate((k, v) => localStorage.setItem(k, v), FK, st[FK]).catch(() => {}); }
+  await ctx.close();
+  log('full test: Listening paper, interruption, check time and storage separation checked');
+}
+
 await browser.close(); server.close();
 console.log(`\n${passed} browser checks passed, ${fails} failed.`);
 process.exit(fails ? 1 : 0);

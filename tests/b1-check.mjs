@@ -106,6 +106,16 @@ each('reading_part4', (s, w) => {
   if (letters.join('') !== 'ABCDEFGH') bad(w, 'needs options A to H');
   if (!Array.isArray(s.key) || s.key.length !== 5 || s.key.some(k => !letters.includes(k)) || new Set(s.key).size !== 5) bad(w, 'key must be five different letters');
   whyOk(s.why_ar, 5, w); questions += 5;
+  if (LEGACY.has(s.id) || !Array.isArray(s.key)) return;
+  if (!Array.isArray(s.evidence) || s.evidence.length !== 5 || !Array.isArray(s.wrong_ar) || s.wrong_ar.length !== 5) return bad(w, 'needs evidence and wrong_ar for five gaps');
+  s.key.forEach((k, i) => {
+    const wi = `${w} gap ${16 + i}`, wr = s.wrong_ar[i];
+    evidenceOk(s.evidence[i], s.text, wi);
+    if (!wr || typeof wr !== 'object' || Array.isArray(wr) || !Object.keys(wr).length) return bad(wi, 'wrong_ar must explain at least the nearest wrong sentence');
+    Object.keys(wr).forEach(l => { if (!letters.includes(l) || l === k || typeof wr[l] !== 'string' || !wr[l].trim()) bad(wi, `wrong_ar entry "${l}" is not a wrong sentence with a reason`); });
+    audited.questions++;
+  });
+  letters.filter(l => !s.key.includes(l)).forEach(l => { if (!s.wrong_ar.some(wr => wr && wr[l])) bad(w, `the extra sentence ${l} is never explained`); });
 });
 each('reading_part5', (s, w) => {
   if (!same(gaps(s.text), range(21, 6))) bad(w, 'text must hold gaps {21} to {26} once each, in order');
@@ -173,6 +183,7 @@ each('listening_part1', (s, w) => {
 each('listening_part2', (s, w) => {
   if (!Array.isArray(s.items) || s.items.length !== 6) return bad(w, 'needs six dialogues');
   s.items.forEach((q, i) => { mcq(q, 3, `${w} item ${i + 8}`); if (!isScript(q.script)) bad(`${w} item ${i + 8}`, 'script must be [["M"|"F", line], ...]'); });
+  if (!LEGACY.has(s.id)) s.items.forEach((q, i) => { if (isScript(q.script)) audit(q, scriptText(q.script), `${w} item ${i + 8}`); if (!splitQ1(q.q)) bad(`${w} item ${i + 8}`, 'the question needs a context sentence and a question'); });
   if (new Set(s.items.map(q => q.key)).size < 3) bad(w, 'the key does not use all three positions');
 });
 each('listening_part3', (s, w) => {
@@ -191,6 +202,7 @@ each('listening_part4', (s, w) => {
   if (!Array.isArray(s.questions) || s.questions.length !== 6) return bad(w, 'needs six questions');
   s.questions.forEach((q, i) => mcq(q, 3, `${w} question ${i + 20}`));
   if (!isScript(s.script)) bad(w, 'script must be [["M"|"F", line], ...]');
+  if (!LEGACY.has(s.id) && isScript(s.script)) s.questions.forEach((q, i) => audit(q, scriptText(s.script), `${w} question ${i + 20}`));
   if (typeof s.instruction !== 'string' || !/^You will hear /.test(s.instruction)) bad(w, 'instruction must start "You will hear "');
   if (new Set(s.questions.map(q => q.key)).size < 3) bad(w, 'the key does not use all three positions');
 });
@@ -249,6 +261,18 @@ each('speaking_part4', (s, w) => asked(s, w, 4, 6));
 if ((C.speaking_part3 || []).length !== (C.speaking_part4 || []).length) bad('speaking_part4', 'needs one set for each Part 3 set (same topic)');
 Object.keys(PICS).forEach(name => { if (!usedPics.has(name)) bad(`pictures.${name}`, 'this drawing is not used by any set'); });
 
+// Sets rule: every scored part has at least three practice sets and exactly one reserved full-test set.
+// The reserved set has an id ending in -t, carries evidence and reasons, and is never a practice set.
+const SCORED_PARTS = ['reading_part1', 'reading_part2', 'reading_part3', 'reading_part4', 'reading_part5', 'reading_part6', 'listening_part1', 'listening_part2', 'listening_part3', 'listening_part4'];
+for (const k of SCORED_PARTS) {
+  const all = C[k] || [], res = all.filter(s => s.full_test !== undefined), prac = all.filter(s => s.full_test === undefined);
+  if (prac.length < 3) bad(k, `only ${prac.length} practice sets (three needed)`);
+  if (res.length !== 1 || res[0].full_test !== true) bad(k, `needs exactly one set with "full_test": true (found ${res.length})`);
+  else { if (!/-t$/.test(res[0].id)) bad(k, 'the reserved set id must end in -t'); if (LEGACY.has(res[0].id)) bad(k, 'a reserved set cannot be one of the original practice sets'); }
+  prac.forEach(s => { if (/-t$/.test(s.id)) bad(k, `practice set ${s.id} has a reserved id`); });
+}
+Object.keys(C).filter(k => Array.isArray(C[k]) && !SCORED_PARTS.includes(k)).forEach(k => C[k].forEach(s => { if (s && s.full_test !== undefined) bad(k, 'only scored parts can hold a reserved set'); }));
+
 // Explanations: where a gap accepts two different words, the Arabic explanation names each of them.
 const named = (why, word) => new RegExp('(^|[^A-Za-z])' + word + '([^A-Za-z]|$)', 'i').test(why);
 each2('reading_part6', (s, w) => s.accept.forEach((a, i) => { if (a.length > 1) a.forEach(x => { if (!named(s.why_ar[i], x)) bad(`${w} gap ${27 + i}`, `explanation does not mention "${x}"`); }); }));
@@ -305,7 +329,7 @@ else {
 // (The others are in tests/b1-browser.mjs.)
 // ---------------------------------------------------------------------------
 if (mk) {
-  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec,backupKeys:backupKeys,backupMake:backupMake,backupRead:backupRead,backupSummary:backupSummary};')();
+  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec,backupKeys:backupKeys,backupMake:backupMake,backupRead:backupRead,backupSummary:backupSummary,FT_PLAN:FT_PLAN,FT_LABEL:FT_LABEL,ftMax:ftMax,ftEstimate:ftEstimate,ftFormula:ftFormula,ftClean:ftClean,ftWhole:ftWhole};')();
   // 5. Long recordings are spoken sentence by sentence: no utterance may be long enough to be cut off.
   const lines = [];
   const addScript = (s, w) => { if (typeof s === 'string') lines.push([w, s]); else (s || []).forEach(l => lines.push([w, l[1]])); };
@@ -362,6 +386,63 @@ if (mk) {
     for (const [t, what] of refuse) { const r = pure.backupRead(t, allow); if (r.ok || typeof r.error !== 'string' || !r.error) bad('backup', 'an invalid file is accepted: ' + what); }
     if (pure.backupSummary({ omar_b1_trainer_v1: rec, omar_b1_w1: 'a', omar_b1_w2: ' ', 'omar_b1_s_s2-a': 'b' }) !== 'practice record (2 sets), 1 writing draft, 1 speaking note') bad('backup', 'summary is wrong: ' + pure.backupSummary({ omar_b1_trainer_v1: rec, omar_b1_w1: 'a', omar_b1_w2: ' ', 'omar_b1_s_s2-a': 'b' }));
   }
+  // 6c. Full test: the blueprint, the estimate and the stored state.
+  {
+    const P = pure.FT_PLAN, KEYOF = { r: 'reading_part', l: 'listening_part' };
+    const plan = paper => P[paper].parts.map(x => x[0] + ':' + x[1]).join(' ');
+    if (plan('reading') !== 'r1:5 r2:5 r3:5 r4:5 r5:6 r6:6' || pure.ftMax('reading') !== 32) bad('full test', 'Reading blueprint must be 5+5+5+5+6+6 = 32, found ' + plan('reading'));
+    if (plan('listening') !== 'l1:7 l2:6 l3:6 l4:6' || pure.ftMax('listening') !== 25) bad('full test', 'Listening blueprint must be 7+6+6+6 = 25, found ' + plan('listening'));
+    if (P.reading.mins !== 45) bad('full test', 'the Reading test lasts 45 minutes');
+    if (JSON.stringify(P.reading.anchors) !== '[[13,120],[23,140],[29,160]]' || JSON.stringify(P.listening.anchors) !== '[[11,120],[18,140],[23,160]]') bad('full test', 'the estimate must use the agreed anchors only');
+    // the content really holds that paper: one reserved set per part, the planned number of questions, no question twice
+    for (const paper of ['reading', 'listening']) {
+      const seen = new Set(); let total = 0;
+      for (const [id, n] of P[paper].parts) {
+        const list = (C[KEYOF[id[0]] + id[1]] || []).filter(s => s.full_test === true), set = list[0];
+        if (list.length !== 1) { bad('full test', id + ': exactly one reserved set expected'); continue; }
+        const qs = set.items || set.questions, count = set.accept ? set.accept.length : qs ? qs.length : set.key.length;
+        if (count !== n) bad(set.id, `the full test needs ${n} questions here, the reserved set has ${count}`);
+        total += count;
+        const texts = qs ? qs.map(q => q.q + '|' + JSON.stringify(q.options)) : set.accept ? set.accept.map((a, i) => i + JSON.stringify(a) + JSON.stringify(set.lines && set.lines[i])) : set.key.map((k, i) => set.id + i + k);
+        for (const t of texts) { if (seen.has(t)) bad(set.id, 'a question appears twice in the full test'); seen.add(t); }
+      }
+      if (total !== pure.ftMax(paper)) bad('full test', `${paper}: ${total} questions in the content, ${pure.ftMax(paper)} planned`);
+    }
+    // reserved questions are not copies of practice questions
+    for (const k of SCORED_PARTS) {
+      const sig = s => (s.items || s.questions || []).map(q => q.q + '|' + JSON.stringify(q.options)).concat(typeof s.text === 'string' ? [s.text] : [], typeof s.script === 'string' ? [s.script] : []);
+      const prac = new Set(C[k].filter(s => !s.full_test).flatMap(sig));
+      for (const s of C[k].filter(s => s.full_test)) for (const t of sig(s)) if (prac.has(t)) bad(s.id, 'a reserved question or text is also in a practice set');
+    }
+    const est = { reading: { 0: 'below 120', 12: 'below 120', 13: '120', 14: '122', 18: '130', 22: '138', 23: '140', 24: '143', 25: '147', 26: '150', 27: '153', 28: '157', 29: '160', 30: 'above 160', 32: 'above 160' },
+      listening: { 0: 'below 120', 10: 'below 120', 11: '120', 12: '123', 13: '126', 14: '129', 15: '131', 16: '134', 17: '137', 18: '140', 19: '144', 20: '148', 21: '152', 22: '156', 23: '160', 24: 'above 160', 25: 'above 160' } };
+    for (const paper of Object.keys(est)) for (const raw of Object.keys(est[paper])) if (pure.ftEstimate(paper, +raw) !== est[paper][raw]) bad('full test', `estimate for ${paper} ${raw} is ${pure.ftEstimate(paper, +raw)}, expected ${est[paper][raw]}`);
+    for (const paper of ['reading', 'listening']) {
+      let last = 0;
+      for (let raw = 0; raw <= pure.ftMax(paper); raw++) { const e = pure.ftEstimate(paper, raw); if (/^\d+$/.test(e)) { if (+e < 120 || +e > 160 || +e < last) bad('full test', `estimate ${paper} ${raw} = ${e} is outside 120-160 or goes down`); last = +e; } }
+      if (pure.ftEstimate(paper, NaN) !== 'below 120') bad('full test', 'a missing score must not get a number');
+    }
+    if (pure.FT_LABEL !== 'Approximate practice estimate - not an official Cambridge score.') bad('full test', 'the estimate label was changed');
+    if (!/13 = 120, 23 = 140, 29 = 160/.test(pure.ftFormula('reading')) || !/120 \+ \(score − 13\) × 2;/.test(pure.ftFormula('reading')) || !/140 \+ \(score − 23\) × 20 ÷ 6/.test(pure.ftFormula('reading'))) bad('full test', 'Reading formula text: ' + pure.ftFormula('reading'));
+    if (!/11 = 120, 18 = 140, 23 = 160/.test(pure.ftFormula('listening')) || !/120 \+ \(score − 11\) × 20 ÷ 7/.test(pure.ftFormula('listening')) || !/140 \+ \(score − 18\) × 4\./.test(pure.ftFormula('listening'))) bad('full test', 'Listening formula text: ' + pure.ftFormula('listening'));
+    // stored state
+    const none = JSON.stringify({ v: 1, active: { reading: null, listening: null }, attempts: [] });
+    for (const raw of [null, 'x', 7, [], {}, { v: 2 }, { v: 1, active: 5, attempts: 'x' }, { v: 1, active: { reading: { ids: 'x' } } }]) if (JSON.stringify(pure.ftClean(raw)) !== none) bad('full test', 'ftClean() accepts a bad state: ' + JSON.stringify(raw));
+    const ans = { 'r1-t': ['0', '', '2', '1', '0'] }, ids = ['r1-t', 'r2-t', 'r3-t', 'r4-t', 'r5-t', 'r6-t'], lids = ['l1-t', 'l2-t', 'l3-t', 'l4-t'];
+    const att = { paper: 'reading', startedAt: 5, endedAt: 9, reason: 'time', ids, ans, score: 20, max: 32, parts: [['r1', 3, 5], ['r2', 3, 5], ['r3', 3, 5], ['r4', 3, 5], ['r5', 4, 6], ['r6', 4, 6]].map(x => ({ id: x[0], score: x[1], max: x[2] })) };
+    const state = { v: 1, active: { reading: { ids, startedAt: 100, ans, pos: { part: 'r3', i: 2 }, deadline: 2700100 }, listening: { ids: lids, startedAt: 7, ans: {}, pos: { part: 'l2', i: 1 }, play: 9, heard: true, checkUntil: 0 } }, attempts: [att] };
+    if (JSON.stringify(pure.ftClean(state)) !== JSON.stringify(state)) bad('full test', 'ftClean() changes a valid state: ' + JSON.stringify(pure.ftClean(state)));
+    if (!pure.ftWhole(state) || !pure.ftWhole(JSON.parse(none))) bad('full test', 'ftWhole() refuses a valid state');
+    const broken = [
+      { ...state, active: { ...state.active, reading: { ...state.active.reading, deadline: 'soon' } } }, { ...state, active: { ...state.active, reading: { ...state.active.reading, ids: ids.slice(1) } } },
+      { ...state, active: { ...state.active, listening: { ...state.active.listening, ans: { x: [5] } } } }, { ...state, attempts: [{ ...att, score: 40 }] }, { ...state, attempts: [{ ...att, paper: 'writing' }] },
+      { ...state, attempts: [{ ...att, parts: att.parts.slice(1) }] }, { ...state, attempts: [att, null] }, { ...state, v: 2 }, [] ];
+    broken.forEach((b, i) => { if (pure.ftWhole(b)) bad('full test', 'ftWhole() accepts a damaged state (case ' + i + ')'); });
+    const kept = pure.ftClean(broken[0]); if (kept.active.reading !== null || !kept.active.listening || kept.attempts.length !== 1) bad('full test', 'a test without a valid deadline must not be treated as running; the rest is kept');
+    const stored = pure.backupRead(JSON.stringify({ app: 'b1-practice', format: 1, exportedAt: 1, keys: { omar_b1_fulltest_v1: JSON.stringify(state) } }), ['omar_b1_fulltest_v1']);
+    if (!stored.ok || stored.keys.omar_b1_fulltest_v1 !== JSON.stringify(state)) bad('backup', 'a valid full-test record is refused');
+    if (pure.backupRead(JSON.stringify({ app: 'b1-practice', format: 1, exportedAt: 1, keys: { omar_b1_fulltest_v1: JSON.stringify(broken[3]) } }), ['omar_b1_fulltest_v1']).ok) bad('backup', 'a full-test record with an impossible score is accepted');
+  }
   // 7. A damaged stored record never breaks the page and is never "repaired" into invented scores.
   const empty = JSON.stringify({ v: 2, sets: {} });
   for (const raw of [null, 'x', 7, [], {}, { v: 1, sets: {} }, { v: 2 }, { v: 2, sets: [] }, { r6: 18 }]) if (JSON.stringify(pure.cleanRec(raw)) !== empty) bad('page', 'cleanRec() accepts a bad record: ' + JSON.stringify(raw));
@@ -396,7 +477,9 @@ if (!/<title>B1 practice<\/title>/.test(html)) bad('page', 'title must be "B1 pr
 // The page itself: storage keys, indexing, self-containment.
 if (/grammar_map/.test(html)) bad('page', 'must not mention the Grammar Map storage key');
 const keys = new Set([...html.matchAll(/['"](omar_b1_[a-z0-9_]*)['"]/g)].map(x => x[1]));
-for (const k of ['omar_b1_trainer_v1', 'omar_b1_w1', 'omar_b1_w2', 'omar_b1_backup_v1']) if (!keys.has(k)) bad('page', 'storage key missing: ' + k);
+for (const k of ['omar_b1_trainer_v1', 'omar_b1_w1', 'omar_b1_w2', 'omar_b1_backup_v1', 'omar_b1_fulltest_v1']) if (!keys.has(k)) bad('page', 'storage key missing: ' + k);
+if (!html.includes('Approximate practice estimate - not an official Cambridge score.')) bad('page', 'the estimate label is missing');
+if ((html.match(/Cambridge/g) || []).length > 6) bad('page', 'the word "Cambridge" is used more often than the disclaimer and the estimate label need');
 if (/localStorage\.(clear|removeItem|key)\b/.test(html)) bad('page', 'must not clear or walk localStorage');
 if (!/<meta name="robots" content="noindex">/.test(html)) bad('page', 'robots noindex missing');
 if (/<(script|link|img)[^>]+(src|href)=["']https?:/i.test(html)) bad('page', 'external dependency found');

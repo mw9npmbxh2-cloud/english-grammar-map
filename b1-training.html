@@ -50,6 +50,24 @@ button:disabled{cursor:default}
 .scores li.ok{border-color:var(--ok);color:var(--ok)}
 .scores li.no{border-color:var(--warn);color:var(--warn)}
 .scores li.new{color:var(--soft);border-style:dashed}
+.hlink{background:none;border:0;font:inherit;cursor:pointer}
+.scores a,.ftlist a{color:inherit}
+.ftrules{margin:12px 0;padding-inline-start:22px;display:block;list-style:disc}
+.ftrules li{margin-bottom:8px;border:0;padding:0}
+.ftgo{margin-top:16px}
+.fth{margin-top:22px;font-size:16px}
+.ftlist li{padding:6px 0;border-bottom:1px solid var(--line)}
+.ftres h2 span{font-weight:400;font-size:15px;color:var(--soft)}
+.ftraw{margin-top:14px;font-size:18px}
+.ftraw b{font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.ftest{margin-top:8px;font-size:18px}
+.ftest b{font-size:24px}
+.ftlabel{font-size:14px;color:var(--soft);margin-bottom:10px}
+.fttab{margin:16px 0 8px;border-collapse:collapse;width:100%;max-width:420px;font-variant-numeric:tabular-nums}
+.fttab th,.fttab td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line)}
+.fttab th span{font-weight:400;color:var(--soft)}
+.fttab td{text-align:end;font-weight:600}
+.ftdoc p{margin:4px 0 8px}
 .backup .row{margin-top:10px}
 .bkask{margin-top:12px;padding:12px;border:2px solid var(--warn);border-radius:6px;background:var(--warnbg)}
 .bkask p{margin-bottom:8px}
@@ -552,6 +570,65 @@ input.gap:focus::placeholder{opacity:.35}
      "wrong_ar": ["الانقطاع من 8 الصبح إلى الظهر بس", "ما فيه بيع. المطلوب تعبّي قواريرك", null]
     }
    ]
+  },
+  {
+   "id": "r1-t",
+   "full_test": true,
+   "items": [
+    {
+     "kind": "notice",
+     "head": "PATIENT VISITING HOURS",
+     "text": "Visitors are welcome from 4 pm to 8 pm every day.\nOnly two visitors for each patient at one time.\nChildren under 12 must stay in the waiting area on the ground floor.",
+     "options": ["Children under 12 cannot go into patients’ rooms.", "Each patient can have only two visitors a day.", "Visitors may come at any time in the afternoon."],
+     "key": 0,
+     "evidence": "Children under 12 must stay in the waiting area",
+     "why_ar": "الأطفال أقل من 12 لازم يجلسون في منطقة الانتظار، يعني ما يدخلون الغرف",
+     "wrong_ar": [null, "اثنين في نفس الوقت (at one time)، مو اثنين في اليوم", "الزيارة تبدأ 4 العصر، مو أي وقت بعد الظهر"]
+    },
+    {
+     "kind": "message",
+     "from": "Lina",
+     "to": "Dana",
+     "text": "Hi Dana, I can’t drive you to the airport tomorrow. My car is at the garage until Friday. I’ve asked my sister and she’s happy to take you. Is 6 am OK?",
+     "options": ["Lina wants Dana to ask her sister for help.", "Lina has found another way for Dana to get to the airport.", "Lina will drive Dana to the airport on Friday instead."],
+     "key": 1,
+     "evidence": "I’ve asked my sister and she’s happy to take you",
+     "why_ar": "لينا كلمت أختها وهي بتوصل دانة، يعني لقت لها حل ثاني",
+     "wrong_ar": ["لينا هي اللي سألت أختها خلاص: I’ve asked", null, "الجمعة موعد رجوع السيارة من الورشة، والرحلة بكرة"]
+    },
+    {
+     "kind": "label",
+     "head": "FRESH ORANGE JUICE",
+     "text": "Keep in the fridge.\nShake well before you open the bottle.\nDrink within three days of opening.",
+     "options": ["You should drink this juice three days after you buy it.", "You must finish this juice in three days once it is open.", "You should shake the bottle after you open it."],
+     "key": 1,
+     "evidence": "Drink within three days of opening",
+     "why_ar": "within three days of opening = خلال ثلاث أيام من فتحه",
+     "wrong_ar": ["الثلاث أيام من الفتح، مو من الشراء. و within يعني خلال، مو بعد", null, "الرج قبل الفتح: before you open"]
+    },
+    {
+     "kind": "email",
+     "from": "Training Office",
+     "to": "All staff",
+     "subject": "Fire safety course",
+     "text": "The fire safety course on Monday is full. There are still places on Wednesday at 10 am. If you want one, reply to this email before Tuesday. You do not need to bring anything.",
+     "options": ["There is still room on one course for staff who answer by Monday.", "Staff who booked the Monday course must change to Wednesday.", "Staff should bring their own notes to the course."],
+     "key": 0,
+     "evidence": "If you want one, reply to this email before Tuesday",
+     "why_ar": "فيه أماكن يوم الأربعاء، واللي يبي يرد قبل الثلاثاء، يعني الاثنين بالكثير",
+     "wrong_ar": [null, "دورة الاثنين امتلت بس. ما قال إن اللي حجزوا يغيّرون", "ما تحتاج تجيب شي: You do not need to bring anything"]
+    },
+    {
+     "kind": "sign",
+     "head": "LIFT OUT OF ORDER",
+     "text": "We are repairing this lift today.\nPlease use the lift next to the pharmacy or take the stairs.\nWheelchair users: ask at reception for help.",
+     "options": ["Nobody can go upstairs today.", "People in wheelchairs should use the stairs.", "There is another lift that people can use."],
+     "key": 2,
+     "evidence": "Please use the lift next to the pharmacy",
+     "why_ar": "فيه مصعد ثاني جنب الصيدلية",
+     "wrong_ar": ["تقدر تطلع بالمصعد الثاني أو بالدرج", "أصحاب الكراسي المتحركة يطلبون المساعدة من الاستقبال", null]
+    }
+   ]
   }
  ],
  "reading_part2": [
@@ -782,6 +859,83 @@ input.gap:focus::placeholder{opacity:.35}
     {"D": "برجر، بس يقفل 11 وما فيه تلفزيون"},
     {"D": "فيه ركن ألعاب ووجبة أطفال، بس يفتح الظهر"}
    ]
+  },
+  {
+   "id": "r2-t",
+   "full_test": true,
+   "intro": "The people below all want to go on a day trip. Below are descriptions of eight day trips. Decide which trip would be the most suitable for each person.",
+   "people": [
+    {
+     "name": "Rakan",
+     "text": "Rakan sits at a desk all week, so he wants a trip with some exercise. He is also interested in the history of the area. He works every Saturday."
+    },
+    {
+     "name": "Mona",
+     "text": "Mona wants a day out with her two young children. They get bored quickly, so they need things to do, not just things to look at. She doesn’t want a journey of more than an hour, and she would like lunch to be included."
+    },
+    {
+     "name": "Tariq",
+     "text": "Tariq’s hobby is photography, and he hopes to take pictures of wild animals or birds. He hates crowds, so he wants to go with only a few other people. He has his own car."
+    },
+    {
+     "name": "Jana",
+     "text": "Jana wants to learn how to cook some local food. She also wants to buy handmade presents for her family. She doesn’t drive, so she needs transport from the city centre."
+    },
+    {
+     "name": "Yousef",
+     "text": "Yousef wants a calm, relaxing day by the sea. He loves fresh fish and wants to have it for lunch. He must be home by five o’clock, because he works in the evening."
+    }
+   ],
+   "options": {
+    "A": {
+     "title": "Coral Island Day",
+     "text": "Take the ferry to a beautiful island, two hours from the port. Children can join a treasure hunt on the beach, and a fish lunch is included in the price. The ferry brings you back to the port at 7 pm."
+    },
+    "B": {
+     "title": "Market and Kitchen",
+     "text": "Every Friday, a minibus collects you in the city centre and takes you to a village market, where local families sell baskets and pots that they make by hand. Afterwards, a village cook teaches you to prepare two traditional dishes. The journey takes ninety minutes each way."
+    },
+    "C": {
+     "title": "Desert Safari",
+     "text": "See camels and desert foxes on our most popular trip. Fifty guests travel together in ten cars, and the evening ends with music and dinner at a camp. You will take wonderful photos of the sunset. Adults only."
+    },
+    "D": {
+     "title": "Old Town Walk",
+     "text": "Walk for three hours through the old town with a history teacher and hear the stories behind its oldest buildings. The walk starts at 7 am on Fridays only. Wear comfortable shoes and bring water. Not suitable for children under ten."
+    },
+    "E": {
+     "title": "Sea Breeze Boat Trip",
+     "text": "Spend a quiet day on a comfortable boat. You can swim, read or just enjoy the view, and the captain cooks fresh fish for lunch. We leave the port at 9 am and return by 3.30 pm. The boat takes adults only."
+    },
+    "F": {
+     "title": "Heritage Village Tour",
+     "text": "Travel by bus from the city centre to a 300-year-old village and learn about its past in the small museum. There is very little walking. The village shop sells handmade carpets. Tours leave on Saturdays at 9 am."
+    },
+    "G": {
+     "title": "Farm Day",
+     "text": "Only forty minutes from the city. Children can feed the goats, collect eggs and bake their own bread, and a farm lunch is included in the price. The farm is open every day, and you can park for free."
+    },
+    "H": {
+     "title": "Wetland Morning",
+     "text": "Join a wildlife expert before sunrise and watch hundreds of birds at the lake. Bring your camera, because the morning light is perfect. We take no more than six people, so the birds are not frightened. You need your own car."
+    }
+   },
+   "key": ["D", "G", "H", "B", "E"],
+   "evidence": [
+    ["Walk for three hours", "with a history teacher", "on Fridays only"],
+    ["Only forty minutes from the city", "Children can feed the goats", "a farm lunch is included in the price"],
+    ["watch hundreds of birds", "Bring your camera", "no more than six people"],
+    ["a minibus collects you in the city centre", "baskets and pots that they make by hand", "teaches you to prepare two traditional dishes"],
+    ["a quiet day on a comfortable boat", "the captain cooks fresh fish for lunch", "return by 3.30 pm"]
+   ],
+   "why_ar": ["راكان يبي حركة + تاريخ + مو يوم السبت. D: مشي ثلاث ساعات مع مدرس تاريخ، يوم الجمعة الصبح", "منى تبي أشياء يسوونها الأطفال + طريق أقل من ساعة + غداء. G: أربعين دقيقة، يطعمون الماعز ويخبزون، والغداء مع السعر", "طارق يبي يصور طيور أو حيوانات برية + عدد قليل + عنده سيارة. H: طيور، كاميرا، ستة أشخاص بالكثير", "جنى تبي تتعلم طبخ + هدايا شغل يد + مواصلات من وسط المدينة. B: باص من وسط المدينة، سلال وفخار شغل يد، ودرس طبخ", "يوسف يبي يوم هادي على البحر + سمك طازج + يرجع قبل الخامسة. E: قارب هادي، سمك للغداء، والرجوع 3.30"],
+   "wrong_ar": [
+    {"F": "فيها تاريخ، بس المشي قليل جداً والرحلة يوم السبت وهو يداوم", "B": "يوم الجمعة، بس ما فيها رياضة ولا تاريخ"},
+    {"A": "فيها لعبة للأطفال وغداء، بس العبّارة ساعتين", "D": "ما تناسب الأطفال أقل من عشر سنين"},
+    {"C": "فيها حيوانات وصور، بس خمسين شخص مع بعض", "G": "الماعز مو حيوانات برية"},
+    {"F": "باص من وسط المدينة وسجاد شغل يد، بس ما فيها طبخ", "G": "فيها خبز، بس تحتاج سيارة وما فيها هدايا"},
+    {"A": "بحر وسمك، بس الرجوع الساعة سبع المغرب"}
+   ]
   }
  ],
  "reading_part3": [
@@ -927,6 +1081,55 @@ input.gap:focus::placeholder{opacity:.35}
      "wrong_ar": ["العكس: العشا ما عاد يعتمد عليها", "ما قالت إنها تعبت منه", "سافرت الشهر اللي فات وما تغيّر شي", null]
     }
    ]
+  },
+  {
+   "id": "r3-t",
+   "full_test": true,
+   "title": "My mornings at the information desk",
+   "byline": "by Faisal Al-Otaibi",
+   "text": "When I retired from my job as an engineer two years ago, I thought I would enjoy doing nothing. For the first month, I did. I slept late, watched television and drank coffee with old colleagues. But by the third month I was bored, and my wife was tired of seeing me at home all day. It was her idea that I should volunteer at the local hospital. I wasn’t keen, because I had always disliked hospitals, but I agreed to try it for a month.\n\nThey put me at the information desk near the main entrance. I had expected to answer questions about departments and visiting hours, and of course I did that. What I had not expected was how much people simply wanted to talk. A man waiting for news about his daughter does not need a map of the building. He needs someone to sit with him. Nobody had trained me for that, and at first I said too much. Slowly I learned that listening was more useful than giving advice.\n\nNot everything was easy. The hospital’s computer system was changed three times in my first year, and I, a man who had built bridges, needed a twenty-two-year-old student to show me how to find a patient’s room number. I was embarrassed for about a week. Then I asked her to teach me properly, and now the new volunteers come to me with their questions.\n\nMy family say I have changed. I used to complain about small things: slow traffic, cold coffee, noisy neighbours. After a morning at that desk, such problems seem very small. I also walk more than I have for twenty years, because I take visitors to the departments myself instead of pointing.\n\nThe month I promised my wife ended a long time ago. I am still there three mornings a week, and I have no plans to stop. People thank me for helping them, but honestly, I think the hospital has done more for me than I have done for it.",
+   "questions": [
+    {
+     "q": "Why did Faisal start volunteering at the hospital?",
+     "options": ["He had always wanted to work in a hospital.", "His old colleagues told him about it.", "His wife suggested it.", "He wanted to learn something new."],
+     "key": 2,
+     "evidence": "It was her idea that I should volunteer at the local hospital",
+     "why_ar": "her idea = فكرة زوجته",
+     "wrong_ar": ["بالعكس: كان ما يحب المستشفيات", "كان يشرب قهوة مع زملاه بس، ما اقترحوا شي", null, "ما قال كذا. كان ملّان في البيت"]
+    },
+    {
+     "q": "What surprised Faisal about his work at the information desk?",
+     "options": ["how many questions people asked about the building", "how much visitors needed someone to listen to them", "how useful his advice was to visitors", "how difficult it was to find the departments"],
+     "key": 1,
+     "evidence": "What I had not expected was how much people simply wanted to talk",
+     "why_ar": "اللي ما توقعه: الناس يبون أحد يسمعهم",
+     "wrong_ar": ["أسئلة المبنى كان متوقعها: I had expected", null, "بالعكس: تعلّم إن السماع أنفع من النصيحة", "ما ذكر صعوبة في الأقسام"]
+    },
+    {
+     "q": "How did Faisal feel when a student had to help him with the computer system?",
+     "options": ["angry with the hospital for changing it", "ashamed at first, but ready to learn", "proud that he had once built bridges", "worried that he would lose his place"],
+     "key": 1,
+     "evidence": "I was embarrassed for about a week. Then I asked her to teach me properly",
+     "why_ar": "انحرج أسبوع، وبعدها طلب منها تعلّمه",
+     "wrong_ar": ["ما قال إنه زعل من المستشفى", null, "ذكر الجسور عشان يبيّن الإحراج، مو الفخر", "ما ذكر خوف على مكانه"]
+    },
+    {
+     "q": "What change has Faisal’s family noticed in him?",
+     "options": ["He complains less than before.", "He is more tired after his mornings there.", "He talks about the hospital too much.", "He has become interested in sport."],
+     "key": 0,
+     "evidence": "I used to complain about small things",
+     "why_ar": "used to complain = كان يتشكى وما عاد يسويها. المشاكل الصغيرة صارت صغيرة عنده",
+     "wrong_ar": [null, "ما ذكر تعب", "ما ذكر إنه يتكلم كثير عن المستشفى", "يمشي أكثر مع الزوار، بس ما صار يهتم بالرياضة"]
+    },
+    {
+     "q": "What would Faisal say about his experience?",
+     "options": ["‘Volunteering is hard work, and I’m glad my month is over.’", "‘I’ve learned that retired people should rest more.’", "‘The hospital really needs more people like me.’", "‘I went there to help others, but I’ve got a lot out of it myself.’"],
+     "key": 3,
+     "evidence": "I think the hospital has done more for me than I have done for it",
+     "why_ar": "المستشفى أفاده أكثر مما هو أفادهم",
+     "wrong_ar": ["الشهر خلص من زمان وهو مستمر: no plans to stop", "بالعكس: ملّ من الراحة", "ما قال إن المستشفى يحتاج ناس مثله", null]
+    }
+   ]
   }
  ],
  "reading_part4": [
@@ -983,6 +1186,33 @@ input.gap:focus::placeholder{opacity:.35}
    },
    "key": ["C", "G", "D", "A", "F"],
    "why_ar": ["قبلها challenge (تحدي)، و C تقول وش يصير لو خسر. وبعدها وافق لأنه متأكد إنها سهلة.", "بعدها Each time (كل مرة): لازم قبلها شي يتكرر، وهو kept putting my hand in my pocket في G.", "قبلها Normally (بالعادة) يستخدم الخريطة، و This time (هالمرة) سأل أحد. وبعدها رجل دله على الطريق.", "قبلها جلس مع أهله، وبعدها قصص جده المضحكة: يعني سولفوا وضحكوا في A.", "قبلها مئة رسالة، و them في F ترجع عليها. وبعدها عرف إن أغلبها مو مهمة."]
+  },
+  {
+   "id": "r4-t",
+   "full_test": true,
+   "title": "Moving to a new city",
+   "byline": "by Nasser",
+   "text": "Last year, my company offered me a better job in Jeddah, a thousand kilometres from my home town. {16} My wife and I talked about it for a week before we finally said yes.\n\nThe first problem was finding somewhere to live. We looked at six flats in two days. {17} In the end, we chose a small one near the sea, because my wife fell in love with the view from the kitchen.\n\nThe first month was harder than I had expected. I knew nobody, and at weekends the flat felt very quiet. {18} He invited us to dinner with his family, and that evening changed everything.\n\nLittle by little, we started to feel at home. I joined a football team at work, and my wife began teaching at a school near our flat. {19} Now we can hardly walk down our street without stopping to say hello to someone.\n\nPeople often ask me if I miss my home town. {20} But when I sit on the balcony in the evening and watch the sun go down over the sea, I know we made the right decision.",
+   "options": {
+    "A": "Of course I do, especially my parents and my old friends.",
+    "B": "Then one day a neighbour knocked on our door to welcome us.",
+    "C": "I did not accept immediately, because all our family lived there.",
+    "D": "Some were too expensive, and others were too far from my office.",
+    "E": "Through these activities, we both met a lot of new people.",
+    "F": "That is why we decided to move back after only a year.",
+    "G": "The flat was on the tenth floor and had no lift.",
+    "H": "He had lived in the same building for thirty years."
+   },
+   "key": ["C", "D", "B", "E", "A"],
+   "evidence": ["talked about it for a week before we finally said yes", "We looked at six flats in two days", "He invited us to dinner with his family", "I joined a football team at work, and my wife began teaching", "People often ask me if I miss my home town"],
+   "why_ar": ["there في C ترجع على home town قبلها. وبعدها فكّروا أسبوع قبل ما يوافقون: يعني ما وافق على طول", "قبلها ست شقق، و Some… others في D ترجع عليها. وبعدها In the end اختاروا وحدة", "بعدها He invited us: لازم قبلها نعرف مين He، وهو الجار في B", "these activities في E ترجع على فريق الكورة وتدريس زوجته. وبعدها صاروا يعرفون ناس كثير في الشارع", "قبلها سؤال: هل تشتاق؟ و Of course I do جوابه. وبعدها But"],
+   "wrong_ar": [
+    {"F": "ما رجعوا. النهاية تقول: we made the right decision", "G": "The flat: ما فيه شقة ذكرها قبل"},
+    {"G": "The flat مفرد ومحددة، وهم لسا يشوفون ست شقق"},
+    {"H": "He في H ما لها أحد ترجع عليه قبلها"},
+    {"B": "B مكانها 18 عشان He invited us بعدها"},
+    {"F": "عكس اللي بعدها: we made the right decision", "C": "C تتكلم عن قبول الوظيفة، مو عن الاشتياق"}
+   ]
   }
  ],
  "reading_part5": [
@@ -1047,6 +1277,31 @@ input.gap:focus::placeholder{opacity:.35}
     ["worried تجي مع about", "upset تجي مع about", null, "sorry تجي مع about أو for"],
     ["place تنعد، وما نقول plenty of place", "area ما تجي مع plenty of بهالمعنى", "part معناها جزء", null],
     ["advise + شخص + to، مو advise this trip", null, "tell + شخص أول", "agree تجي مع with أو to"]
+   ]
+  },
+  {
+   "id": "r5-t",
+   "full_test": true,
+   "title": "A garden for patients",
+   "text": "Many hospitals now have gardens, and there is a good reason for this. Studies show that patients who can see trees and flowers often get better more quickly. At one hospital in the north of the country, staff decided to {21} an empty car park into a small garden. A local company {22} the plants, and volunteers did the work at weekends. Today, patients who are well {23} to walk can sit there with their visitors. The garden is also popular with doctors and nurses, who go there to {24} a short break. ‘After ten minutes outside, I feel ready to go back to work,’ says one nurse. The hospital now plans to {25} vegetables there, and the kitchen has {26} to use them in the patients’ meals.",
+   "options": [
+    ["replace", "turn", "move", "become"],
+    ["paid", "spent", "gave", "earned"],
+    ["enough", "too", "so", "very"],
+    ["make", "do", "take", "keep"],
+    ["rise", "increase", "build", "grow"],
+    ["accepted", "agreed", "allowed", "admitted"]
+   ],
+   "key": [1, 2, 0, 2, 3, 1],
+   "evidence": ["turn an empty car park into a small garden", "A local company gave the plants", "well enough to walk", "take a short break", "grow vegetables there", "agreed to use them"],
+   "why_ar": ["turn … into = يحوّل شي إلى شي ثاني", "gave the plants = تبرعت بالنباتات. هو الفعل الوحيد اللي معناه يركب هنا", "well enough to walk = صحته تكفي إنه يمشي. enough تجي بعد الصفة", "take a break = ياخذ استراحة، دايم مع take", "grow vegetables = يزرع خضار", "agreed to use = وافق إنه يستخدم. agree يجي بعده to + فعل"],
+   "wrong_ar": [
+    ["replace يجي معه with، مو into", null, "move … into = ينقل شي لداخل مكان، والموقف ما ينتقل", "become ما يجي بعده مفعول و into"],
+    ["paid يحتاج for: paid for the plants", "spent للفلوس والوقت: spent money on", null, "earned = كسب، عكس المعنى"],
+    [null, "too تجي قبل الصفة: too ill to walk", "so ما يجي بعدها to + فعل هنا", "very تجي قبل الصفة وما يجي بعدها to walk"],
+    ["ما نقول make a break", "ما نقول do a break", null, "ما نقول keep a break"],
+    ["rise = يرتفع، وما يجي بعده مفعول", "increase = يزيد عدد شي موجود", "build للمباني", null],
+    ["accepted ما يجي بعده to + فعل", null, "allowed يحتاج شخص بعده: allowed them to", "admitted = اعترف"]
    ]
   }
  ],
@@ -1122,6 +1377,22 @@ input.gap:focus::placeholder{opacity:.35}
    ],
    "evidence": ["next to the main entrance", "from 6 am to 10 pm", "at least one of them", "you can pay by card or cash", "If you do not have much time", "tell us what you think about the food"],
    "why_ar": ["next to = جنب", "from … to … = من … إلى …", "one of them = واحد منهم", "pay by card = يدفع بالبطاقة. وصح كذلك: pay with card", "النفي في المضارع مع you: do not", "what you think = وش رأيك"]
+  },
+  {
+   "id": "r6-t",
+   "full_test": true,
+   "title": "An email to a friend",
+   "text": "Hi Sara,\n\nThanks for your message. I’m sorry I haven’t written {27} such a long time, but I’ve been really busy at the hospital. We have a new manager, and she wants everything {28} be perfect!\n\nI have some good news. My sister is getting married {29} 5 June, and the whole family is coming to Riyadh for the wedding. I’m looking forward to seeing my cousins, {30} live in Canada. I haven’t seen them since I {31} a child.\n\nWhy don’t you come too? You could stay with us. Let me know {32} you can come or not.\n\nLove,\nHuda",
+   "accept": [
+    ["for", "in"],
+    ["to"],
+    ["on"],
+    ["who"],
+    ["was"],
+    ["if", "whether"]
+   ],
+   "evidence": ["I haven’t written for such a long time", "she wants everything to be perfect", "getting married on 5 June", "my cousins, who live in Canada", "since I was a child", "Let me know if you can come or not"],
+   "why_ar": ["for + مدة: for a long time. و in صح بعد: haven’t written in a long time", "want + شي + to + فعل: wants everything to be perfect", "on + تاريخ محدد: on 5 June", "who ترجع على my cousins. بعد الفاصلة ما تجي that", "since I was a child: الفعل ماضي بعد since", "if أو whether مع or not: يعني تقدر أو ما تقدر"]
   }
  ],
  "listening_part1": [
@@ -1506,6 +1777,137 @@ input.gap:focus::placeholder{opacity:.35}
      "wrong_ar": [null, "دوّرت في الشنطة ثلاث مرات وما لقتها", "راحت للسيارة وما لقت شي: Nothing"]
     }
    ]
+  },
+  {
+   "id": "l1-t",
+   "full_test": true,
+   "items": [
+    {
+     "q": "What time does the woman’s flight leave?",
+     "options": [
+      {"pic": "clock", "time": "5:30", "alt": "half past five"},
+      {"pic": "clock", "time": "6:15", "alt": "quarter past six"},
+      {"pic": "clock", "time": "6:50", "alt": "ten to seven"}
+     ],
+     "key": 2,
+     "script": [
+      ["F", "Hi Dad, it’s me. About tomorrow morning: my flight now leaves at ten to seven. The airline changed it last night. It was quarter past six before. I still want to be at the airport by half past five, so please don’t be late!"]
+     ],
+     "evidence": "my flight now leaves at ten to seven",
+     "why_ar": "الرحلة الحين تطلع ten to seven = 6:50",
+     "wrong_ar": ["half past five وقت وصولها للمطار، مو وقت الرحلة", "quarter past six الوقت القديم قبل التغيير", null]
+    },
+    {
+     "q": "What has the man left at home?",
+     "options": [
+      {"pic": "icon", "name": "idcard", "alt": "his ID card"},
+      {"pic": "icon", "name": "laptop", "alt": "his laptop"},
+      {"pic": "icon", "name": "keys", "alt": "his keys"}
+     ],
+     "key": 0,
+     "script": [
+      ["M", "Oh no. I’ve left something at home."],
+      ["F", "Not your laptop again?"],
+      ["M", "No, that’s here in my bag. It’s my ID card. I can’t open the office door without it."],
+      ["F", "Don’t worry. I’ve got my keys, so I’ll let you in."]
+     ],
+     "evidence": "It’s my ID card",
+     "why_ar": "اللي نساه بطاقته: It’s my ID card",
+     "wrong_ar": [null, "اللابتوب معه في الشنطة", "المفاتيح مع زميلته، وهي بتفتح له"]
+    },
+    {
+     "q": "Which sport will they do on Friday?",
+     "options": [
+      {"pic": "icon", "name": "swim", "alt": "swimming"},
+      {"pic": "icon", "name": "bicycle", "alt": "cycling"},
+      {"pic": "icon", "name": "ball", "alt": "football"}
+     ],
+     "key": 1,
+     "script": [
+      ["F", "Are we still going swimming on Friday?"],
+      ["M", "The pool’s closed for repairs until next month. We could play football with my cousins."],
+      ["F", "I hurt my foot last week, remember? What about cycling by the sea?"],
+      ["M", "I’d love to, but my bike’s broken."],
+      ["F", "You can use my brother’s."],
+      ["M", "Great. Let’s do that, then."]
+     ],
+     "evidence": ["What about cycling by the sea?", "Let’s do that, then"],
+     "why_ar": "اتفقوا على الدراجات، وهو بياخذ دراجة أخوها",
+     "wrong_ar": ["المسبح مقفل للصيانة", null, "رجلها تعورها، ما تقدر تلعب كورة"]
+    },
+    {
+     "q": "How much will the man pay for his taxi?",
+     "options": [
+      {"pic": "tag", "big": "30", "sub": "riyals", "alt": "30 riyals"},
+      {"pic": "tag", "big": "40", "sub": "riyals", "alt": "40 riyals"},
+      {"pic": "tag", "big": "50", "sub": "riyals", "alt": "50 riyals"}
+     ],
+     "key": 1,
+     "script": [
+      ["M", "Excuse me, how much is a taxi from here to the Palm Hotel?"],
+      ["F", "It’s forty riyals. After ten at night it goes up to fifty."],
+      ["M", "It’s only eight o’clock, so that’s fine. A man outside offered to take me for thirty."],
+      ["F", "Be careful. He isn’t a real taxi driver. Take one of ours."],
+      ["M", "OK, I will. Thank you."]
+     ],
+     "evidence": ["It’s forty riyals", "It’s only eight o’clock, so that’s fine"],
+     "why_ar": "الساعة ثمان، فالسعر العادي: forty. وبياخذ تاكسي رسمي",
+     "wrong_ar": ["ثلاثين عرض الرجل اللي برا، وهو مو سواق تاكسي رسمي", null, "خمسين بعد الساعة عشر بالليل بس"]
+    },
+    {
+     "q": "Which room is the English class in today?",
+     "options": [
+      {"pic": "sign", "sub": "ROOM", "big": "12", "alt": "room 12"},
+      {"pic": "sign", "sub": "ROOM", "big": "20", "alt": "room 20"},
+      {"pic": "sign", "sub": "ROOM", "big": "22", "alt": "room 22"}
+     ],
+     "key": 2,
+     "script": [
+      ["M", "Hello, everyone. This is a message for the Monday English class. Today we can’t use room twelve, because they are painting it. Please come to room twenty-two on the second floor. It’s next to the library. Don’t go to room twenty by mistake. That’s the teachers’ office."]
+     ],
+     "evidence": "Please come to room twenty-two on the second floor",
+     "why_ar": "الكلاس اليوم في غرفة twenty-two",
+     "wrong_ar": ["غرفة twelve يصبغونها اليوم", "غرفة twenty مكتب المدرسين", null]
+    },
+    {
+     "q": "What will they give their mother?",
+     "options": [
+      {"pic": "icon", "name": "watch", "alt": "a watch"},
+      {"pic": "icon", "name": "flowers", "alt": "flowers"},
+      {"pic": "icon", "name": "handbag", "alt": "a handbag"}
+     ],
+     "key": 2,
+     "script": [
+      ["M", "It’s Mum’s birthday on Sunday. Shall we buy her a handbag?"],
+      ["F", "She’s got so many bags. What about a watch?"],
+      ["M", "Dad gave her one last year."],
+      ["F", "Oh yes. Well, she always loves flowers."],
+      ["M", "True, but they don’t last. Let’s get the handbag after all. The one she uses every day is very old."],
+      ["F", "OK, you’re right."]
+     ],
+     "evidence": "Let’s get the handbag after all",
+     "why_ar": "رجعوا للشنطة في الآخر: after all، وهي وافقت",
+     "wrong_ar": ["أبوهم عطاها ساعة السنة اللي فاتت", "الورد ما يطوّل: they don’t last", null]
+    },
+    {
+     "q": "What did the woman do on her day off?",
+     "options": [
+      {"pic": "icon", "name": "park", "alt": "went to the park"},
+      {"pic": "icon", "name": "museum", "alt": "visited the museum"},
+      {"pic": "icon", "name": "shopping", "alt": "went shopping"}
+     ],
+     "key": 0,
+     "script": [
+      ["M", "How was your day off? Did you go to the new museum?"],
+      ["F", "I wanted to, but it’s closed on Mondays."],
+      ["M", "Oh. So did you go shopping instead?"],
+      ["F", "No, I’ve spent too much this month! I took a book to the park and read under a tree all afternoon. It was lovely."]
+     ],
+     "evidence": "I took a book to the park",
+     "why_ar": "أخذت كتاب وراحت الحديقة",
+     "wrong_ar": [null, "المتحف مقفل يوم الاثنين", "ما راحت السوق: صرفت كثير هالشهر"]
+    }
+   ]
   }
  ],
  "listening_part2": [
@@ -1766,6 +2168,103 @@ input.gap:focus::placeholder{opacity:.35}
      "why_ar": "الساعة: عندها ثلاث. العطر: جابه لها السنة اللي راحت. الشنطة: قال Perfect. القرار آخر شي يتفقون عليه."
     }
    ]
+  },
+  {
+   "id": "l2-t",
+   "full_test": true,
+   "items": [
+    {
+     "q": "You will hear two colleagues talking about a meeting. Why was the meeting cancelled?",
+     "options": ["The manager was ill.", "The room was not free.", "The report was not ready."],
+     "key": 2,
+     "script": [
+      ["F", "Did you hear? This morning’s meeting was cancelled."],
+      ["M", "Not again! Was the room busy, like last time?"],
+      ["F", "No, the room was fine. And the manager was there, although she had a terrible cold."],
+      ["M", "So what happened?"],
+      ["F", "Our report wasn’t finished. She said there was nothing to discuss without it."]
+     ],
+     "evidence": "Our report wasn’t finished",
+     "why_ar": "السبب: التقرير ما خلص، وما فيه شي يناقشونه بدونه",
+     "wrong_ar": ["المديرة مزكّمة، بس كانت موجودة", "الغرفة ما فيها مشكلة: the room was fine", null]
+    },
+    {
+     "q": "You will hear a man telling a friend about his new flat. What does he like most about it?",
+     "options": ["the size", "the location", "the price"],
+     "key": 1,
+     "script": [
+      ["F", "How’s the new flat?"],
+      ["M", "Great. It’s smaller than my old one, actually, but I don’t mind."],
+      ["F", "And expensive, I guess, in that area?"],
+      ["M", "It’s not cheap. But I can walk to work in five minutes. That’s the best thing, by far. No more traffic!"]
+     ],
+     "evidence": ["I can walk to work in five minutes", "That’s the best thing, by far"],
+     "why_ar": "أحسن شي عنده: يمشي للدوام خمس دقايق، يعني الموقع",
+     "wrong_ar": ["الشقة أصغر من القديمة", null, "مو رخيصة: It’s not cheap"]
+    },
+    {
+     "q": "You will hear a woman talking to a receptionist at a clinic. What does the woman decide to do?",
+     "options": ["wait for her doctor", "come back the next day", "see a different doctor"],
+     "key": 1,
+     "script": [
+      ["M", "I’m sorry, Doctor Hind is running an hour late today."],
+      ["F", "An hour? I have to collect my son at four."],
+      ["M", "You could see Doctor Salma instead. She’s free now."],
+      ["F", "Hmm. Doctor Hind knows my history, so I’d rather see her. Is she here tomorrow morning?"],
+      ["M", "Yes, there’s a place at nine."],
+      ["F", "Then I’ll take that, please."]
+     ],
+     "evidence": ["there’s a place at nine", "Then I’ll take that, please"],
+     "why_ar": "أخذت موعد بكرة الصبح الساعة تسع",
+     "wrong_ar": ["ما تقدر تنتظر ساعة: لازم تاخذ ولدها الساعة أربع", null, "تفضّل دكتورتها لأنها تعرف حالتها: I’d rather see her"]
+    },
+    {
+     "q": "You will hear two friends talking about a film. They agree that",
+     "options": ["it was too long.", "the actors were good.", "the ending was sad."],
+     "key": 0,
+     "script": [
+      ["M", "So, what did you think of the film?"],
+      ["F", "The actors were fantastic, weren’t they?"],
+      ["M", "Hmm, I thought the main actor was a bit weak. But the story was clever."],
+      ["F", "It was. Three hours, though! I looked at my watch twice."],
+      ["M", "Me too. They should cut the middle part."],
+      ["F", "And the ending! I cried."],
+      ["M", "Really? I thought it was a happy ending."]
+     ],
+     "evidence": ["Three hours, though!", "Me too. They should cut the middle part"],
+     "why_ar": "الاثنين شافوه طويل: هي قالت ثلاث ساعات، وهو قال Me too",
+     "wrong_ar": [null, "هو يشوف الممثل الرئيسي ضعيف", "هي بكت، بس هو يشوف النهاية سعيدة"]
+    },
+    {
+     "q": "You will hear a man talking to his wife about their holiday. What is the man worried about?",
+     "options": ["the long drive", "the weather", "the cost of the hotel"],
+     "key": 0,
+     "script": [
+      ["F", "I’ve booked the hotel in Abha. It was a good price in the end."],
+      ["M", "Great. I looked at the weather. It’ll be cool and dry."],
+      ["F", "Perfect. So why do you look so unhappy?"],
+      ["M", "It’s nine hours by car. With two children in the back, that’s a long time."],
+      ["F", "We’ll stop every two hours. It’ll be fine."]
+     ],
+     "evidence": "It’s nine hours by car",
+     "why_ar": "شايل هم الطريق: تسع ساعات بالسيارة مع الأطفال",
+     "wrong_ar": [null, "الجو بيكون حلو: cool and dry", "سعر الفندق زين: a good price"]
+    },
+    {
+     "q": "You will hear a woman telling a colleague about a training course. What did she think of it?",
+     "options": ["It was useful.", "It was too long.", "It was too easy."],
+     "key": 2,
+     "script": [
+      ["M", "How was the computer course? Three days is a long time."],
+      ["F", "The time went quickly, actually. The teacher was very organised."],
+      ["M", "So it was useful?"],
+      ["F", "I hoped it would be. But I knew most of it already. I didn’t learn anything new, so for me it was too simple."]
+     ],
+     "evidence": ["I knew most of it already", "for me it was too simple"],
+     "why_ar": "كانت تعرف أغلبه: too simple = سهلة بزيادة",
+     "wrong_ar": ["كانت تتمنى تفيدها، بس ما تعلمت شي جديد", "الوقت مر بسرعة: The time went quickly", null]
+    }
+   ]
   }
  ],
  "listening_part3": [
@@ -1821,6 +2320,25 @@ input.gap:focus::placeholder{opacity:.35}
    ],
    "evidence": ["It leaves from the fish market", "we’ll be on the island in forty-five minutes", "we’re going to visit a small museum", "today they are making fish and rice for us", "you must take a hat with you", "the boat will leave the island at quarter past four"],
    "why_ar": ["مو من main harbour → fish market (كلمتين)", "القارب القديم كان ياخذ ساعة ونص، والجديد → 45", "البحر بعد الظهر، وأول شي → museum", "العادة chicken، بس اليوم → fish", "المنشفة يعطونك إياها، واللي لازم تجيبه → hat", "كانت الخطة five o’clock، بس البحر يصير قوي → quarter past four = 4.15"]
+  },
+  {
+   "id": "l3-t",
+   "full_test": true,
+   "title": "Staff sports club",
+   "intro": "You will hear a man telling hospital staff about a new sports club.",
+   "voice": "M",
+   "script": "Good afternoon, everyone. I’m Majed from the staff office, and I’d like to tell you about our new sports club. The club will open on the first of March. We wanted to open in February, but the building work took longer than we expected. You will find the club on the ground floor of Building C. It’s next to the car park, not next to the canteen, as some people think. It will be open every day from six in the morning until ten at night, so you can come before or after your shift. Membership is not free, but it is cheap. It costs sixty riyals a month. A normal gym in the city costs about a hundred and fifty. In the club there is a gym and a small swimming pool. We also planned a tennis court, but there wasn’t enough space, so we have built a basketball court instead. To join, you need to bring a photo for your membership card. You don’t need a letter from your manager. If you have any questions, please come to the staff office. Thank you, and I hope to see you all there.",
+   "lines": ["The club opens on {14}.", "It is in Building C, next to the {15}.", "The club closes at {16} every night.", "Membership costs {17} riyals a month.", "As well as a gym and a pool, there is a {18} court.", "To join, staff must bring a {19}."],
+   "accept": [
+    ["1 March", "1st March", "first of March", "1st of March", "March 1", "March 1st", "March first", "March the first", "March the 1st"],
+    ["car park", "carpark"],
+    ["10", "ten", "10 pm", "10pm", "ten pm", "ten o'clock", "10 o'clock", "10.00", "22.00", "ten at night", "10 at night"],
+    ["60", "sixty"],
+    ["basketball"],
+    ["photo", "photograph"]
+   ],
+   "evidence": ["The club will open on the first of March", "It’s next to the car park", "until ten at night", "It costs sixty riyals a month", "we have built a basketball court instead", "you need to bring a photo for your membership card"],
+   "why_ar": ["كانوا يبون February، بس البناء تأخر → the first of March", "جنب car park، مو جنب canteen", "يفتح six الصبح ويقفل ten بالليل → 10", "النادي sixty. و a hundred and fifty سعر النادي العادي في المدينة", "ملعب tennis ما له مكان، فبنوا basketball", "تجيب photo. خطاب المدير (letter) مو مطلوب"]
   }
  ],
  "listening_part4": [
@@ -1989,6 +2507,75 @@ input.gap:focus::placeholder{opacity:.35}
      "options": ["write a book", "make a TV programme", "travel around her own country"],
      "key": 2,
      "why_ar": "الكتاب: one day (يوم من الأيام). التلفزيون: خجولة. This year: تكمل مناطق السعودية كلها."
+    }
+   ]
+  },
+  {
+   "id": "l4-t",
+   "full_test": true,
+   "instruction": "You will hear a radio interview with a man called Sultan, who works as a paramedic. For each question, choose the correct answer.",
+   "script": [
+    ["F", "My guest today is Sultan Al-Mutairi, who has worked as a paramedic for twelve years. Sultan, why did you choose this job?"],
+    ["M", "Well, my father was a doctor, and everyone thought I would study medicine too. But I didn’t want to spend years at university. Then one day I saw a paramedic help a man after a car accident in our street. He was so calm. That was the moment I decided."],
+    ["F", "What was your training like?"],
+    ["M", "It took two years. People think the medical part is the hardest, but I enjoyed that. And I already drove well. For me, the real difficulty was staying awake on night shifts. It took me months to get used to them."],
+    ["F", "Is the job like what we see on television?"],
+    ["M", "Not really. On television, every call is a big accident. In real life, most of our calls are to elderly people who have fallen at home, or who feel ill and are alone. Road accidents are only a small part of our work."],
+    ["F", "What do you do after a difficult day?"],
+    ["M", "Some of my colleagues go to the gym, and others talk to their families about it. I prefer not to take work home. So I cook. I put some music on and spend an hour in the kitchen. When dinner is ready, I’ve forgotten the bad moments."],
+    ["F", "Has the job changed in twelve years?"],
+    ["M", "A lot. The ambulances are more comfortable now, but that’s not the main thing. The biggest change is the technology. Today we can send a patient’s information to the hospital before we arrive, so the doctors are ready. The traffic, sadly, is as bad as ever."],
+    ["F", "And what would you say to a young person who wants to do this job?"],
+    ["M", "Many people say you must be strong, or very good at science. Those things help. But my advice is: learn to listen. A frightened patient will tell you what is wrong, if you give them time. That’s more important than anything."]
+   ],
+   "questions": [
+    {
+     "q": "Why did Sultan decide to become a paramedic?",
+     "options": ["His father told him to.", "He saw a paramedic at work.", "He could not get into medical school."],
+     "key": 1,
+     "evidence": ["I saw a paramedic help a man after a car accident", "That was the moment I decided"],
+     "why_ar": "شاف مسعف يساعد رجل بعد حادث، وقرر وقتها",
+     "wrong_ar": ["أبوه دكتور والكل توقع يدرس طب، بس ما أحد قال له يصير مسعف", null, "هو اللي ما بغى سنين في الجامعة. ما قال إنه ما انقبل"]
+    },
+    {
+     "q": "What did Sultan find most difficult during his training?",
+     "options": ["learning to drive an ambulance", "the medical lessons", "working at night"],
+     "key": 2,
+     "evidence": "the real difficulty was staying awake on night shifts",
+     "why_ar": "الصعوبة الحقيقية: السهر في مناوبات الليل",
+     "wrong_ar": ["كان يسوق زين من قبل: I already drove well", "الجزء الطبي استمتع فيه: I enjoyed that", null]
+    },
+    {
+     "q": "What does Sultan say about most of his calls?",
+     "options": ["They are to old people at home.", "They are to road accidents.", "They are not real emergencies."],
+     "key": 0,
+     "evidence": "most of our calls are to elderly people who have fallen at home",
+     "why_ar": "elderly people = كبار السن. أغلب البلاغات لهم في بيوتهم",
+     "wrong_ar": [null, "الحوادث جزء صغير بس: only a small part", "ما قال إنها مو طوارئ"]
+    },
+    {
+     "q": "How does Sultan relax after a hard day?",
+     "options": ["He makes a meal.", "He does some exercise.", "He talks to his family."],
+     "key": 0,
+     "evidence": "So I cook",
+     "why_ar": "يطبخ: So I cook، ويقضي ساعة في المطبخ",
+     "wrong_ar": [null, "زملاه هم اللي يروحون النادي", "ما يحب ياخذ الشغل للبيت: I prefer not to take work home"]
+    },
+    {
+     "q": "What does Sultan think is the biggest change in his job?",
+     "options": ["better ambulances", "new technology", "less traffic"],
+     "key": 1,
+     "evidence": "The biggest change is the technology",
+     "why_ar": "أكبر تغيير: التقنية. يرسلون معلومات المريض قبل ما يوصلون",
+     "wrong_ar": ["السيارات أريح، بس that’s not the main thing", null, "الزحمة مثل ما هي: as bad as ever"]
+    },
+    {
+     "q": "What advice does Sultan give to young people?",
+     "options": ["to get fit", "to study science", "to be a good listener"],
+     "key": 2,
+     "evidence": "my advice is: learn to listen",
+     "why_ar": "نصيحته: learn to listen = تعلّم تسمع",
+     "wrong_ar": ["القوة تساعد، بس مو نصيحته", "العلوم تساعد، بس مو نصيحته", null]
     }
    ]
   }
@@ -2284,7 +2871,10 @@ var PARTS=[
  {id:'s4',paper:'speaking',n:4,first:1,type:'talk',name:'General conversation',mins:3,say:'Answer the questions aloud. Give your opinion and a reason.'}
 ];
 var SCORED={mcq:1,match:1,bank:1,cloze:1,open:1,notes:1};
-function setsOf(p){var a=CONTENT[p.paper+'_part'+p.n];return Array.isArray(a)?a.filter(function(s){return s&&typeof s==='object'&&typeof s.id==='string'}):[]}
+function allSets(p){var a=CONTENT[p.paper+'_part'+p.n];return Array.isArray(a)?a.filter(function(s){return s&&typeof s==='object'&&typeof s.id==='string'}):[]}
+/* practice sets only: a set marked "full_test" is kept for the full test and never appears in practice */
+function setsOf(p){return allSets(p).filter(function(s){return !s.full_test})}
+function testSet(p){return allSets(p).filter(function(s){return s.full_test===true})[0]||null}
 function avail(p){return !!p.type&&setsOf(p).length>0}
 function partsOf(paper){return PARTS.filter(function(p){return p.paper===paper&&avail(p)})}
 function letter(p,set){return String.fromCharCode(65+setsOf(p).indexOf(set))}
@@ -2294,7 +2884,7 @@ function b1line(max){return Math.ceil(max*0.72)}
 function questions(p,set){
  if(p.type==='mcq')return (set.items||set.questions||[]).map(function(x){return x});
  var ev=function(i){return (set.evidence||[])[i]},wr=function(i){return (set.wrong_ar||[])[i]};
- if(p.type==='bank')return (set.key||[]).map(function(k,i){return {key:k,why_ar:(set.why_ar||[])[i],evidence:ev(i)}});
+ if(p.type==='bank')return (set.key||[]).map(function(k,i){return {key:k,why_ar:(set.why_ar||[])[i],evidence:ev(i),wrong_ar:wr(i)}});
  if(p.type==='match')return (set.key||[]).map(function(k,i){return {key:k,options:set.options||{},why_ar:(set.why_ar||[])[i],evidence:ev(i),wrong_ar:wr(i)}});
  if(p.type==='cloze')return (set.key||[]).map(function(k,i){return {key:k,options:(set.options||[])[i]||[],why_ar:(set.why_ar||[])[i],evidence:ev(i),wrong_ar:wr(i)}});
  if(p.type==='open')return (set.accept||[]).map(function(a,i){return {accept:a,why_ar:(set.why_ar||[])[i],evidence:ev(i)}});
@@ -2331,7 +2921,7 @@ function pickSet(p){
 
 /* ================= 4. Session state (memory only) ================= */
 var SES={},CURSET={},cur={p:null,i:0},fromHome=false,timerHidden=false;
-function curSet(p){var ss=setsOf(p),id=CURSET[p.id],s=null;ss.forEach(function(x){if(x.id===id)s=x});if(!s){s=pickSet(p);CURSET[p.id]=s.id}return s}
+function curSet(p){if(MODE&&MODE.sets[p.id])return MODE.sets[p.id];var ss=setsOf(p),id=CURSET[p.id],s=null;ss.forEach(function(x){if(x.id===id)s=x});if(!s){s=pickSet(p);CURSET[p.id]=s.id}return s}
 function recordings(p,set){
  if(!p.audio)return [];
  if(p.audio==='each')return (set.items||[]).map(function(it){return {script:it.script,intro:splitQ(it.q)[0]||it.q}});
@@ -2347,7 +2937,7 @@ function newSes(p,set){
  return {ans:ans,checked:false,marks:null,score:0,t0:0,tEnd:0,armed:false,repeat:!!(r&&r.first),showModel:false,checks:null,
   audio:{plays:recordings(p,set).map(function(){return 0}),state:'idle',at:null,script:false,replay:-1}};
 }
-function ses(p,set){if(!SES[set.id])SES[set.id]=newSes(p,set);return SES[set.id]}
+function ses(p,set){if(MODE&&MODE.ses[set.id])return MODE.ses[set.id];if(!SES[set.id])SES[set.id]=newSes(p,set);return SES[set.id]}
 function answered(v){return String(v==null?'':v).trim()!==''}
 function countAnswered(s){return s.ans.filter(answered).length}
 
@@ -2478,7 +3068,7 @@ function backupRead(text,keys){
   }
   if(k==='omar_b1_fulltest_v1'){
    try{o=JSON.parse(v)}catch(e){o=null}
-   if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==1){bad='The full test record in this backup is damaged.';return}
+   if(!ftWhole(o)){bad='The full test record in this backup is damaged.';return}
   }
   if(v.length>200000&&k!=='omar_b1_trainer_v1'&&k!=='omar_b1_fulltest_v1'){bad='A text in this backup is too long.';return}
   out[k]=v;
@@ -2486,6 +3076,55 @@ function backupRead(text,keys){
  if(bad)return {ok:false,error:bad+' Nothing was imported.'};
  if(!Object.keys(out).length)return {ok:false,error:'The backup holds no B1 practice data.'};
  return {ok:true,keys:out,skipped:skipped,exportedAt:typeof d.exportedAt==='string'?d.exportedAt:''};
+}
+/* ---- Full test. The paper: one reserved set for each part. The estimate uses only the three anchor points below. ---- */
+var FT_PLAN={
+ reading:{name:'Reading',mins:45,parts:[['r1',5],['r2',5],['r3',5],['r4',5],['r5',6],['r6',6]],anchors:[[13,120],[23,140],[29,160]]},
+ listening:{name:'Listening',check:2,parts:[['l1',7],['l2',6],['l3',6],['l4',6]],anchors:[[11,120],[18,140],[23,160]]}
+};
+var FT_LABEL='Approximate practice estimate - not an official Cambridge score.';
+function ftMax(paper){return FT_PLAN[paper].parts.reduce(function(n,x){return n+x[1]},0)}
+/* Estimate from the raw score. Between two anchors it moves in a straight line:
+   estimate = lower anchor score + (raw - lower anchor raw) x (20 / raw marks between the two anchors), rounded to a whole number.
+   Below the first anchor it is only "below 120"; above the last anchor it is only "above 160". */
+function ftEstimate(paper,raw){
+ var a=FT_PLAN[paper].anchors,i;
+ if(!(raw>=a[0][0]))return 'below '+a[0][1];
+ if(raw>a[2][0])return 'above '+a[2][1];
+ i=raw<=a[1][0]?0:1;
+ return String(Math.round(a[i][1]+(raw-a[i][0])*(a[i+1][1]-a[i][1])/(a[i+1][0]-a[i][0])));
+}
+function ftFormula(paper){
+ var a=FT_PLAN[paper].anchors,line=function(i){var d=a[i+1][0]-a[i][0],s=a[i+1][1]-a[i][1];return 'from '+a[i][0]+' to '+a[i+1][0]+' correct: '+a[i][1]+' + (score − '+a[i][0]+') × '+(s%d===0?s/d:s+' ÷ '+d)};
+ return 'Only three anchor points are used ('+FT_PLAN[paper].name+', out of '+ftMax(paper)+'): '+a.map(function(x){return x[0]+' = '+x[1]}).join(', ')+'. Between two anchors the estimate moves in a straight line and is rounded to a whole number: '+line(0)+'; '+line(1)+'. Below '+a[0][0]+' it only says “below '+a[0][1]+'”. Above '+a[2][0]+' it only says “above '+a[2][1]+'”.';
+}
+/* the stored full-test state: anything that is not a valid entry is left out, nothing is invented */
+function ftAnsOk(a){return !!a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).length<=10&&Object.keys(a).every(function(k){return Array.isArray(a[k])&&a[k].length<=10&&a[k].every(function(x){return typeof x==='string'&&x.length<=60})})}
+function ftIdsOk(ids,paper){return Array.isArray(ids)&&ids.length===FT_PLAN[paper].parts.length&&ids.every(function(x){return typeof x==='string'&&/^[a-z0-9-]{2,20}$/.test(x)})}
+function ftClean(raw){
+ var out={v:1,active:{reading:null,listening:null},attempts:[]};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==1)return out;
+ ['reading','listening'].forEach(function(paper){
+  var t=raw.active&&typeof raw.active==='object'?raw.active[paper]:null;
+  if(!t||typeof t!=='object'||!ftIdsOk(t.ids,paper)||!isFinite(t.startedAt)||!(t.startedAt>0)||!ftAnsOk(t.ans))return;
+  if(paper==='reading'&&(!isFinite(t.deadline)||!(t.deadline>0)))return;
+  var c={ids:t.ids.slice(),startedAt:+t.startedAt,ans:t.ans,pos:{part:t.pos&&typeof t.pos.part==='string'?t.pos.part:'',i:t.pos&&isFinite(t.pos.i)&&t.pos.i>=0?Math.floor(t.pos.i):0}};
+  if(paper==='reading')c.deadline=+t.deadline;
+  else{c.play=isFinite(t.play)&&t.play>=0?Math.floor(t.play):0;c.heard=!!t.heard;c.checkUntil=isFinite(t.checkUntil)&&t.checkUntil>0?+t.checkUntil:0}
+  out.active[paper]=c;
+ });
+ if(Array.isArray(raw.attempts))raw.attempts.forEach(function(a){
+  if(!a||typeof a!=='object'||!FT_PLAN.hasOwnProperty(a.paper)||!ftIdsOk(a.ids,a.paper)||!ftAnsOk(a.ans)||!isFinite(a.startedAt)||!okScore({score:a.score,max:a.max,at:a.endedAt}))return;
+  if(!Array.isArray(a.parts)||a.parts.length!==FT_PLAN[a.paper].parts.length||a.parts.some(function(x){return !x||typeof x.id!=='string'||!okScore({score:x.score,max:x.max,at:1})}))return;
+  out.attempts.push({paper:a.paper,startedAt:+a.startedAt,endedAt:+a.endedAt,reason:a.reason==='time'?'time':'finished',ids:a.ids.slice(),ans:a.ans,score:+a.score,max:+a.max,parts:a.parts.map(function(x){return {id:x.id,score:+x.score,max:+x.max}})});
+ });
+ return out;
+}
+/* true when every entry of a stored state is valid (used before a backup is imported) */
+function ftWhole(o){
+ if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==1)return false;
+ var c=ftClean(o);
+ return c.attempts.length===(Array.isArray(o.attempts)?o.attempts.length:0)&&['reading','listening'].every(function(p){return !!(o.active&&o.active[p])===!!c.active[p]});
 }
 /*B1-MARK-END*/
 function optLabel(o){return (o&&typeof o==='object')?(o.title||o.alt||''):String(o==null?'':o)}
@@ -2710,6 +3349,7 @@ function lineSegs(rec,first){
  return segs;
 }
 function startAudio(){
+ if(MODE){ftAudioStart();return}
  var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio,recs=recordings(p,set),segs=[];
  if(s.checked)return;
  recs.forEach(function(r,ri){
@@ -2745,6 +3385,7 @@ function replay(ri){
 }
 function drawAudio(){
  var box=$('#audio');if(!box)return;
+ if(MODE&&!MODE.review){box.innerHTML=ftAudioHtml();return}
  var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio,recs=recordings(p,set),h='';
  var many=recs.length>1;
  if(s.checked){h='<p><b>Checked.</b> The script is shown below and you can play the audio as often as you like.</p>'}
@@ -2765,12 +3406,13 @@ function drawAudio(){
 
 /* ================= 9. Screens ================= */
 function showHome(){
+ if(MODE)ftLeave();
  leaveAudio();closeSheet();cur.p=null;fromHome=false;
  $('#exam').hidden=true;$('#home').hidden=false;document.title='B1 practice';
  var h='<header><a class="hlink" href="index.html">‹ All study apps</a><h1>B1 practice</h1>'+
   '<p class="disc">Personal practice in the B1 Preliminary format. Not an official Cambridge test.</p>'+
   '<p class="how">Only your first attempt at a set is recorded. A part is <b>mastered</b> when your two most recent new sets both reached the B1 line at the first attempt.</p>'+
-  (saveFailed?'<p class="nosave">This browser is not saving your record (private mode or storage blocked). You can still practise.</p>':'')+'</header><main>';
+  (saveFailed?'<p class="nosave">This browser is not saving your record (private mode or storage blocked). You can still practise.</p>':'')+'</header><main>'+ftHomeHtml();
  PAPERS.forEach(function(pp){
   var parts=partsOf(pp[0]);if(!parts.length)return;
   h+='<section class="paper"><h2>'+pp[1]+'</h2><ul>';
@@ -2850,7 +3492,7 @@ function bkApply(){
   bkNote('lastImport',{at:Date.now(),exportedAt:pend.exportedAt,items:ks.length});
   bkSay('Imported: '+backupSummary(pend.keys)+'.');BK.text='';
  }
- REC=loadRec();SES={};CURSET={};
+ REC=loadRec();FT=ftLoad();SES={};CURSET={};
  showHome();var b=$('#backup');if(b){try{b.scrollIntoView({block:'center'})}catch(e){}}
 }
 function bkClick(act){
@@ -2868,6 +3510,10 @@ function parseHash(){
  return hit;
 }
 function route(){
+ var t=parseTest();
+ if(t){routeTest(t);return}
+ if(MODE)ftLeave();
+ ftExpire(true);
  var p=parseHash();
  if(!p){showHome();return}
  if(cur.p!==p){leaveAudio();closeSheet();cur.p=p;cur.i=0}
@@ -2877,11 +3523,17 @@ function route(){
  draw();window.scrollTo(0,0);
 }
 function go(p,i,replace){
+ if(MODE){
+  closeSheet();
+  if(MODE.review&&cur.p){TTS.stop();ses(cur.p,curSet(cur.p)).audio.replay=-1}
+  cur.p=p;cur.i=i||0;ftPersist();draw();window.scrollTo(0,0);return;
+ }
  if(replace){try{history.replaceState(null,'',hashOf(p))}catch(e){location.hash=hashOf(p);return}}
  else{location.hash=hashOf(p);return}
  leaveAudio();closeSheet();cur.p=p;cur.i=i||0;route();
 }
 function goHome(){
+ if(MODE){if(MODE.review)location.hash='#result-'+MODE.paper+'-'+MODE.n;else plainHome();return}
  if(fromHome){history.back();return}
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='';return}
  route();
@@ -2889,8 +3541,9 @@ function goHome(){
 function draw(){
  var p=cur.p,set=curSet(p),s=ses(p,set),ppn='';
  PAPERS.forEach(function(x){if(x[0]===p.paper)ppn=x[1]});
- document.title=ppn+' Part '+p.n+' · B1 practice';
- $('#xttl').innerHTML=esc(ppn)+' <span>· Part '+p.n+'</span>';
+ document.title=ppn+(MODE?(MODE.review?' review':' full test'):' Part '+p.n)+' · B1 practice';
+ $('#xttl').innerHTML=esc(ppn)+' <span>· '+(MODE?(MODE.review?'Review · ':'Test · '):'')+'Part '+p.n+'</span>';
+ $('#xhome').textContent=MODE&&MODE.review?'‹ Result':'‹ Home';
  drawStrip();
  var n=questions(p,set).length,first=p.first,rq,rt;
  if(p.type==='photo'){rq='Part 2';rt='Now I’d like you to talk on your own about something. I’m going to give you a photograph and I’d like you to talk about it. Here is your photograph. It shows '+esc(set.shows||'some people')+'. Please tell us what you can see in the photograph.'}
@@ -2907,11 +3560,12 @@ function draw(){
  }
  var tips=(CONTENT.tips_ar||{})[p.paper+'_part'+p.n];
  $('#stage').innerHTML='<section class="rubric" aria-label="Instructions"><b class="rq">'+rq+'</b><span>'+rt+'</span></section>'+
-  (Array.isArray(tips)&&tips.length?'<details class="tips"><summary>Tips (practice only)</summary><ol class="ar" lang="ar" dir="rtl">'+tips.map(function(t){return '<li>'+arHtml(t)+'</li>'}).join('')+'</ol></details>':'')+
+  (!MODE&&Array.isArray(tips)&&tips.length?'<details class="tips"><summary>Tips (practice only)</summary><ol class="ar" lang="ar" dir="rtl">'+tips.map(function(t){return '<li>'+arHtml(t)+'</li>'}).join('')+'</ol></details>':'')+
   (p.audio?'<div class="audio" id="audio"></div>':'')+'<div id="body"></div><section class="practice" id="practice" aria-label="Practice tools"></section>';
  drawAudio();drawBody();drawPractice();drawNav();tick();
 }
 function drawStrip(){
+ if(MODE){$('#pstrip').innerHTML=ftStrip();return}
  var p=cur.p,set=curSet(p),s=ses(p,set),st=status(p);
  var h='<span>Practice set</span>'+st.sets.map(function(x){
   var r=recOf(x.id),on=x===set,info='';
@@ -2926,7 +3580,18 @@ function drawBody(){
  var p=cur.p,set=curSet(p);
  $('#body').innerHTML=BODY[p.type](p,set,ses(p,set));
 }
+/* after marking, for every type except multiple choice: your answer, the correct answer and the reasons, question by question */
+function fbList(p,set,s){
+ return '<ol class="fb">'+questions(p,set).map(function(q,i){
+  var v=s.ans[i],mine=answered(v)?(p.type==='bank'?v+'. '+set.options[v]:p.type==='match'?optLabel(set.options[v]):p.type==='cloze'?q.options[+v]:v):'(no answer)';
+  var right=(p.type==='bank'?q.key+'. ':'')+rightText(p,set,q),alt=(p.type==='open'||p.type==='notes')&&q.accept.length>1?q.accept.join(', '):'';
+  return '<li class="'+(s.marks[i]?'ok':'bad')+'"><span class="fbn">'+qno(p,i)+'</span><div class="fbb"><div class="ans">'+mark(s,i)+' Your answer: <b>'+esc(mine)+'</b></div>'+
+   (p.type==='notes'&&s.marks[i]&&CONTENT.repeat_note_ar&&noteMark(q.accept,v,q.before,q.after)===2?'<div class="rep ar" lang="ar" dir="rtl">'+arHtml(CONTENT.repeat_note_ar)+'</div>':'')+
+   (s.marks[i]?'':'<div class="ans">Correct answer: <b>'+esc(right)+'</b></div>')+(alt?'<div class="ans">Accepted answers: '+esc(alt)+'</div>':'')+why(q)+'</div></li>';
+ }).join('')+'</ol>';
+}
 function drawPractice(){
+ if(MODE){$('#practice').innerHTML=ftTools();return}
  var p=cur.p,set=curSet(p),s=ses(p,set),st=status(p),h='<p class="ptag">Practice tools · not part of the real exam</p>';
  if(SCORED[p.type]){
   var qs=questions(p,set),n=qs.length;
@@ -2938,15 +3603,7 @@ function drawPractice(){
    h+='<div class="score" role="status"><b>'+s.score+' / '+n+'</b><span class="pill '+(ok?'ok':'no')+'">'+(ok?'B1 line reached':'Below the B1 line')+' ('+line+' / '+n+')</span></div>'+
     '<p class="counted">'+(s.repeat?'Repeat attempt: not counted in your record.':'First attempt: saved to your record.')+(saveFailed?' (This browser did not save it.)':'')+'</p>'+
     '<div class="row"><button type="button" class="btn" data-act="again">Try this set again</button>'+(nx?'<button type="button" class="btn primary" data-set="'+esc(nx.id)+'">Go to Set '+letter(p,nx)+(st.unseen.indexOf(nx)>=0?' (new)':'')+'</button>':'')+'</div>';
-   if(p.type!=='mcq'){
-    h+='<ol class="fb">'+qs.map(function(q,i){
-     var v=s.ans[i],mine=answered(v)?(p.type==='bank'?v+'. '+set.options[v]:p.type==='match'?optLabel(set.options[v]):p.type==='cloze'?q.options[+v]:v):'(no answer)';
-     var right=(p.type==='bank'?q.key+'. ':'')+rightText(p,set,q),alt=(p.type==='open'||p.type==='notes')&&q.accept.length>1?q.accept.join(', '):'';
-     return '<li class="'+(s.marks[i]?'ok':'bad')+'"><span class="fbn">'+qno(p,i)+'</span><div class="fbb"><div class="ans">'+mark(s,i)+' Your answer: <b>'+esc(mine)+'</b></div>'+
-      (p.type==='notes'&&s.marks[i]&&CONTENT.repeat_note_ar&&noteMark(q.accept,v,q.before,q.after)===2?'<div class="rep ar" lang="ar" dir="rtl">'+arHtml(CONTENT.repeat_note_ar)+'</div>':'')+
-      (s.marks[i]?'':'<div class="ans">Correct answer: <b>'+esc(right)+'</b></div>')+(alt?'<div class="ans">Accepted answers: '+esc(alt)+'</div>':'')+why(q)+'</div></li>';
-    }).join('')+'</ol>';
-   }
+   if(p.type!=='mcq')h+=fbList(p,set,s);
   }
  }else{
   var photo=p.type==='photo',r=recOf(set.id);
@@ -2962,7 +3619,7 @@ function drawPractice(){
 function drawNav(){
  var p=cur.p,parts=partsOf(p.paper),h='<div class="tabs">';
  parts.forEach(function(x){
-  var set=curSet(x),s=SES[set.id],n=questions(x,set).length,a=s?countAnswered(s):0,done=a===n&&n>0;
+  var set=curSet(x),s=MODE?ses(x,set):SES[set.id],n=questions(x,set).length,a=s?countAnswered(s):0,done=a===n&&n>0;
   var tick=done?' <span class="tick" role="img" aria-label="all answered">✓</span>':'';
   if(x===p){
    h+='<div class="np on" aria-current="true"><b>Part '+x.n+'</b>'+tick+'</div><div class="nums"'+(spoken(x)?' hidden':'')+'>';
@@ -2990,17 +3647,21 @@ function setCur(i,o){
  if(changed||o.force)drawNav();
  if(el&&o.scroll){try{el.scrollIntoView({block:'center'})}catch(e){el.scrollIntoView()}}
  if(el&&o.focus){var f=el.matches('fieldset')?($('input:checked',el)||$('input',el)):el;if(f&&!f.disabled){try{f.focus({preventScroll:true})}catch(e){f.focus()}}}
+ if(MODE&&changed)ftPersist();
 }
 function flash(msg){var m=$('#pmsg')||$('.pwarn');if(m)m.textContent=msg}
 
 /* ================= 10. Actions ================= */
 function setAnswer(i,v){
  var p=cur.p,set=curSet(p),s=ses(p,set);if(s.checked)return;
+ if(MODE&&MODE.paper==='reading'&&Date.now()>=MODE.src.deadline){ftExpire();return} /* no answer is accepted after the deadline */
  if((p.type==='bank'||p.type==='match')&&answered(v))s.ans=s.ans.map(function(x){return x===v?'':x});
  s.ans[i]=v;
+ if(MODE){ftPersist();if(MODE.armed){MODE.armed=false;drawPractice()}else{var c=$('#practice .counted');if(c){var k=ftCount();c.firstChild.nodeValue='Answered: '+k.answered+' of '+k.total+'. Nothing is marked until you finish.'}}return}
  if(s.armed){s.armed=false;drawPractice()}
 }
 function check(){
+ if(MODE)return; /* a full test is marked only when it is finished, and never touches the practice record */
  var p=cur.p,set=curSet(p),s=ses(p,set),qs=questions(p,set);
  if(s.checked)return;
  if(countAnswered(s)<qs.length&&!s.armed){s.armed=true;drawPractice();return}
@@ -3060,6 +3721,7 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('button,[data-act]');if(!t)return;
  var d=t.dataset,p=cur.p,act=d.act;
  if(d.bk){bkClick(d.bk);return}
+ if(d.ft){ftClick(d.ft,t);return}
  if(d.go){var gp=null;PARTS.forEach(function(x){if(x.id===d.go)gp=x});if(gp){fromHome=true;location.hash=hashOf(gp)}return}
  if(!p)return;
  var set=curSet(p),s=ses(p,set);
@@ -3076,7 +3738,7 @@ document.addEventListener('click',function(e){
   setAnswer(gi,d.opt);var nx=s.ans.findIndex(function(x){return !answered(x)});cur.i=nx>=0?nx:gi;refreshGaps(cur.i);return;
  }
  if(t.classList.contains('pick')){openSheet(+d.i);return}
- if(act==='reset'){s.ans=s.ans.map(function(){return ''});cur.i=0;refreshGaps(0);return}
+ if(act==='reset'){s.ans=s.ans.map(function(){return ''});cur.i=0;ftPersist();refreshGaps(0);return}
  if(act==='prev'||act==='nextq'){var to=navPos()[act==='prev'?'prev':'next'];if(!to)return;if(to[0]===p)setCur(to[1],{scroll:true,focus:true});else go(to[0],to[1],true);return}
  if(act==='check'){check();return}
  if(act==='again'){SES[set.id]=null;again();return}
@@ -3134,9 +3796,279 @@ document.addEventListener('drop',function(e){
  if(set.options&&Object.prototype.hasOwnProperty.call(set.options,k)){setAnswer(+g.dataset.i,k);cur.i=+g.dataset.i;refreshGaps(cur.i)}
 });
 
-/* ================= 12. Timer (informs, never locks) ================= */
+/* ================= 14. Full test ================= */
+/* One Reading paper and one Listening paper made of the reserved sets. Stored under its own key; it never writes the practice record. */
+var FTKEY='omar_b1_fulltest_v1',MODE=null;
+function ftLoad(){var raw=null;try{raw=JSON.parse(localStorage.getItem(FTKEY))}catch(e){}return ftClean(raw)}
+var FT=ftLoad();
+function ftSave(){try{localStorage.setItem(FTKEY,JSON.stringify(FT));saveFailed=false}catch(e){saveFailed=true}}
+function partById(id){var r=null;PARTS.forEach(function(p){if(p.id===id)r=p});return r}
+function setById(p,id){var r=null;allSets(p).forEach(function(s){if(s.id===id)r=s});return r}
+function ftParts(paper){return FT_PLAN[paper].parts.map(function(x){return partById(x[0])})}
+/* the paper in this version: the reserved set of every part, each with exactly the planned number of questions; null if anything is missing */
+function ftPaper(paper){
+ var ok=true,sets=ftParts(paper).map(function(p,k){var s=p?testSet(p):null;if(!s||questions(p,s).length!==FT_PLAN[paper].parts[k][1])ok=false;return s});
+ return ok?sets:null;
+}
+function ftAttempts(paper){return FT.attempts.filter(function(a){return a.paper===paper})}
+function ftWhen(t){return bkWhen(t)}
+function ftLeft(ms){var s=Math.max(0,Math.ceil(ms/1000));return s>300?Math.ceil(s/60)+' min':Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function parseTest(){var m=/^#(test|result|review)-(reading|listening)(?:-(\d{1,3}))?$/.exec(location.hash||'');return m?{kind:m[1],paper:m[2],n:m[3]?+m[3]:0}:null}
+function plainHome(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='';return}route()}
+
+function ftStart(paper){
+ if(FT.active[paper])return;
+ var sets=ftPaper(paper);if(!sets)return;
+ var now=Date.now(),ans={},parts=ftParts(paper);
+ parts.forEach(function(p,k){ans[sets[k].id]=questions(p,sets[k]).map(function(){return ''})});
+ var t={ids:sets.map(function(s){return s.id}),startedAt:now,ans:ans,pos:{part:parts[0].id,i:0}};
+ if(paper==='reading')t.deadline=now+FT_PLAN.reading.mins*60000;else{t.play=0;t.heard=false;t.checkUntil=0}
+ FT.active[paper]=t;ftSave();route();
+}
+/* builds the screen state for a running test (attempt = null) or for the review of a finished attempt */
+function ftEnter(paper,attempt,n){
+ var src=attempt||FT.active[paper],parts=ftParts(paper),sets={},S={},ok=true;
+ parts.forEach(function(p,k){
+  var set=setById(p,src.ids[k]);if(!set){ok=false;return}
+  var qs=questions(p,set),a=src.ans[set.id];
+  if(!Array.isArray(a)||a.length!==qs.length)a=qs.map(function(q,i){return a&&typeof a[i]==='string'?a[i]:''});
+  var marks=attempt?qs.map(function(q,i){return isRight(p,q,a[i])}):null;
+  sets[p.id]=set;
+  S[set.id]={ans:a,checked:!!attempt,marks:marks,score:marks?marks.filter(Boolean).length:0,t0:0,tEnd:0,armed:false,repeat:false,showModel:false,checks:null,
+   audio:{plays:recordings(p,set).map(function(){return attempt?2:0}),state:'idle',at:null,script:false,replay:-1}};
+ });
+ if(!ok)return false;
+ MODE={paper:paper,review:!!attempt,n:n||0,src:src,sets:sets,ses:S,armed:false,aud:{state:'idle',at:null}};
+ return true;
+}
+/* after every answer and every move: answers and position go to storage */
+function ftPersist(){
+ if(!MODE||MODE.review)return;
+ Object.keys(MODE.ses).forEach(function(id){MODE.src.ans[id]=MODE.ses[id].ans});
+ if(cur.p)MODE.src.pos={part:cur.p.id,i:cur.i};
+ ftSave();
+}
+function ftLeave(){
+ if(!MODE)return;
+ TTS.stop();closeSheet();
+ if(!MODE.review)ftPersist();
+ MODE=null;cur.p=null;
+}
+function ftCount(){var a=0,n=0;Object.keys(MODE.ses).forEach(function(id){var s=MODE.ses[id];n+=s.ans.length;a+=countAnswered(s)});return {answered:a,total:n}}
+/* marks a paper and files it as an attempt; the answers cannot be changed afterwards */
+function ftSubmit(paper,reason){
+ var t=FT.active[paper];if(!t)return;
+ var here=!!MODE&&!MODE.review&&MODE.paper===paper;
+ if(here){TTS.stop();closeSheet();Object.keys(MODE.ses).forEach(function(id){t.ans[id]=MODE.ses[id].ans})}
+ var score=0,max=0,pl=[];
+ ftParts(paper).forEach(function(p,k){
+  var set=setById(p,t.ids[k]),qs=set?questions(p,set):[],a=t.ans[t.ids[k]]||[],sc=0,mx=set?qs.length:FT_PLAN[paper].parts[k][1];
+  qs.forEach(function(q,i){if(isRight(p,q,a[i]))sc++});
+  pl.push({id:p.id,score:sc,max:mx});score+=sc;max+=mx;
+ });
+ FT.attempts.push({paper:paper,startedAt:t.startedAt,endedAt:reason==='time'&&t.deadline?Math.min(Date.now(),t.deadline):Date.now(),reason:reason==='time'?'time':'finished',ids:t.ids,ans:t.ans,score:score,max:max,parts:pl});
+ FT.active[paper]=null;ftSave();
+ if(here){MODE=null;cur.p=null}
+ return ftAttempts(paper).length;
+}
+function ftShowResult(paper,n){
+ try{history.replaceState(null,'','#result-'+paper+'-'+n)}catch(e){location.hash='#result-'+paper+'-'+n;return}
+ route();
+}
+/* time: a Reading test past its deadline, or a Listening test past its check time, is submitted wherever the learner is.
+   Returns the attempt number of every paper it submitted. Called from the clock (twice a second) and, with quiet = true, while a route is being drawn. */
+function ftExpire(quiet){
+ var now=Date.now(),out={};
+ [['reading','time'],['listening','finished']].forEach(function(x){
+  var paper=x[0],t=FT.active[paper];
+  if(!t||!(paper==='reading'?now>=t.deadline:t.checkUntil&&now>=t.checkUntil))return;
+  var here=!!MODE&&!MODE.review&&MODE.paper===paper,n=ftSubmit(paper,x[1]),pt;
+  out[paper]=n;
+  if(quiet)return;
+  if(here)ftShowResult(paper,n);
+  else if(!cur.p&&!MODE){pt=parseTest();if(!pt)showHome();else if(pt.paper===paper)route()}
+ });
+ return out;
+}
+
+/* ---- screens ---- */
+function ftPage(html,title){
+ if(MODE)ftLeave();
+ leaveAudio();closeSheet();cur.p=null;
+ $('#exam').hidden=true;$('#home').hidden=false;document.title=title+' · B1 practice';
+ $('#home').innerHTML=html;window.scrollTo(0,0);
+}
+function ftHead(title){return '<header><button type="button" class="hlink" data-ft="home">‹ Home</button><h1>'+esc(title)+'</h1><p class="disc">Personal practice in the B1 Preliminary format. Not an official Cambridge test.</p></header>'}
+function ftPast(paper){
+ var list=ftAttempts(paper);if(!list.length)return '';
+ return '<h3 class="fth">Your results</h3><ul class="ftlist">'+list.map(function(a,i){
+  return '<li><a href="#result-'+paper+'-'+(i+1)+'">Attempt '+(i+1)+' · '+esc(ftWhen(a.endedAt))+' · <b>'+a.score+' / '+a.max+'</b> · estimate '+esc(ftEstimate(paper,a.score))+(i?' (repeat)':'')+'</a></li>'}).join('')+'</ul>';
+}
+function ftIntro(paper){
+ var P=FT_PLAN[paper],ready=!!ftPaper(paper),n=ftAttempts(paper).length,counts=P.parts.map(function(x){return x[1]}).join(', '),rules;
+ if(paper==='reading')rules=['<b>'+ftMax(paper)+' questions</b> in six parts ('+counts+').','<b>'+P.mins+' minutes.</b> The clock starts when you press Start. It does not stop, even if you close the page.','No answers and no explanations are shown until the end.','Your answers are saved after every change. If the page closes, open it again and press Continue.','When the time is up, the test is submitted automatically and your answers are locked.'];
+ else rules=['<b>'+ftMax(paper)+' questions</b> in four parts ('+counts+'). About 25 minutes.','Each recording plays <b>twice</b>. You cannot pause it or go back.','Use a quiet place and keep this page open. If the page closes, the test waits for you; the recording that was playing starts again from its beginning.','After the last recording you have '+P.check+' minutes to check your answers. Then the test is submitted automatically.','No answers and no explanations are shown until the end.'];
+ rules.push('This paper is kept for the full test. Its questions never appear in practice, and the result does not change your practice record.');
+ var h=ftHead(P.name+' full test')+'<main><section class="paper"><h2>Before you start</h2><ul class="ftrules">'+rules.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul>';
+ if(n)h+='<p class="nosave">You have already done this paper '+(n===1?'once':n+' times')+'. There is only one full-test paper, so a repeat also shows what you remember. Only your first attempt is a fair measure.</p>';
+ if(!ready)h+='<p class="nosave">This paper is not complete in this version, so the test cannot start.</p>';
+ else if(paper==='listening'&&!TTS.ok)h+='<p class="nosave">Audio is not available in this browser, so the Listening test cannot start here.</p>';
+ else h+='<div class="row ftgo"><button type="button" class="btn primary" data-ft="start" data-paper="'+paper+'">Start the '+P.name+' test now</button><button type="button" class="btn" data-ft="home">Not now</button></div>';
+ if(saveFailed)h+='<p class="nosave">This browser is not saving (private mode or storage blocked). If the page closes, the test will be lost.</p>';
+ ftPage(h+ftPast(paper)+'</section></main>',P.name+' full test');
+}
+function ftResult(paper,a,n){
+ var P=FT_PLAN[paper],est=ftEstimate(paper,a.score),canReview=ftParts(paper).every(function(p,k){return !!setById(p,a.ids[k])});
+ var h=ftHead(P.name+' full test: result')+'<main><section class="paper ftres"><h2>Attempt '+n+' <span>'+esc(ftWhen(a.endedAt))+'</span></h2>'+
+  '<p class="ftraw"><b>'+a.score+' / '+a.max+'</b> correct</p>'+
+  '<p class="ftest">Estimate: <b>'+esc(est)+'</b></p><p class="ftlabel">'+esc(FT_LABEL)+'</p>'+
+  (a.reason==='time'?'<p class="nosave">The time ran out, so the test was submitted automatically with the answers you had given.</p>':'')+
+  (n>1?'<p class="nosave">This was attempt '+n+' at the same paper, so it also shows what you remember. Only your first attempt is a fair measure.</p>':'')+
+  '<table class="fttab"><thead><tr><th scope="col">Part</th><th scope="col">Correct</th></tr></thead><tbody>'+a.parts.map(function(x){var p=partById(x.id);return '<tr><th scope="row">Part '+(p?p.n+' <span>'+esc(p.name)+'</span>':esc(x.id))+'</th><td>'+x.score+' / '+x.max+'</td></tr>'}).join('')+'</tbody></table>'+
+  '<details class="tips ftdoc"><summary>How the estimate is worked out</summary><p>'+esc(ftFormula(paper))+'</p><p>It is a rough guide for practice only. The real exam uses its own conversion, which changes from test to test.</p></details>'+
+  '<div class="row ftgo">'+(canReview?'<button type="button" class="btn primary" data-ft="review" data-paper="'+paper+'" data-n="'+n+'">Review your answers</button>':'')+'<button type="button" class="btn" data-ft="home">Home</button></div>'+
+  '</section></main>';
+ ftPage(h,P.name+' result');
+}
+function ftBroken(paper){
+ ftPage(ftHead(FT_PLAN[paper].name+' full test')+'<main><section class="paper"><p class="nosave">This test was started with a paper that is not in this version of the page, so it cannot be shown. Nothing was deleted: the saved test is still in this browser.</p><div class="row ftgo"><button type="button" class="btn" data-ft="home">Home</button></div></section></main>',FT_PLAN[paper].name+' full test');
+}
+function routeTest(t){
+ var ex=ftExpire(true);
+ if(t.kind==='test'&&ex[t.paper]){ /* the time ran out while the page was closed: show the result, not a new start */
+  t={kind:'result',paper:t.paper,n:ex[t.paper]};
+  try{history.replaceState(null,'','#result-'+t.paper+'-'+t.n)}catch(e){}
+ }
+ var act=FT.active[t.paper],a=ftAttempts(t.paper)[t.n-1];
+ if(t.kind==='test'){
+  if(!act){ftIntro(t.paper);return}
+  if(!MODE||MODE.review||MODE.paper!==t.paper){
+   if(MODE)ftLeave();leaveAudio();closeSheet();
+   if(!ftEnter(t.paper,null,0)){ftBroken(t.paper);return}
+   var pp=partById(act.pos.part);if(!pp||!MODE.sets[pp.id])pp=ftParts(t.paper)[0];
+   cur.p=pp;cur.i=Math.max(0,Math.min(act.pos.i,MODE.ses[MODE.sets[pp.id].id].ans.length-1));
+  }
+ }else{
+  if(!a){plainHome();return}
+  if(t.kind==='result'){ftResult(t.paper,a,t.n);return}
+  if(!MODE||!MODE.review||MODE.paper!==t.paper||MODE.n!==t.n){
+   if(MODE)ftLeave();leaveAudio();closeSheet();
+   if(!ftEnter(t.paper,a,t.n)){ftResult(t.paper,a,t.n);return}
+   cur.p=ftParts(t.paper)[0];cur.i=0;
+  }
+ }
+ $('#home').hidden=true;$('#exam').hidden=false;draw();window.scrollTo(0,0);
+}
+function ftHomeHtml(){
+ var h='<section class="paper ft" aria-label="Full test"><h2>Full test</h2><p class="pmeta">One complete Reading paper and one complete Listening paper, kept apart from practice. No feedback until the end.</p><ul>';
+ ['reading','listening'].forEach(function(paper){
+  var P=FT_PLAN[paper],act=FT.active[paper],list=ftAttempts(paper),last=list[list.length-1],stat;
+  if(act)stat='<span class="pill no">In progress</span><span>'+(paper==='reading'?ftLeft(act.deadline-Date.now())+' left':(act.checkUntil?'check time':'waiting for you'))+'</span>';
+  else if(last)stat='<span>Last result: <b>'+last.score+' / '+last.max+'</b> · estimate '+esc(ftEstimate(paper,last.score))+'</span>';
+  else stat='<span>Not started</span>';
+  h+='<li class="prow"><div class="pmain"><h3>'+P.name+' <span>full test</span></h3><p class="pmeta">'+ftMax(paper)+' questions · '+(paper==='reading'?P.mins+' minutes':'about 25 minutes, each recording twice')+'</p><p class="pstat">'+stat+'</p>'+
+   (list.length?'<ul class="scores" aria-label="Full test results">'+list.map(function(a,i){return '<li class="new"><a href="#result-'+paper+'-'+(i+1)+'">Attempt '+(i+1)+' · '+a.score+'/'+a.max+'</a></li>'}).join('')+'</ul>':'')+'</div>'+
+   '<button type="button" class="btn primary" data-ft="open" data-paper="'+paper+'">'+(act?'Continue':(list.length?'Open':'Start'))+'</button></li>';
+ });
+ return h+'</ul></section>';
+}
+function ftStrip(){
+ if(MODE.review){var a=MODE.src;return '<span><b>Review</b> · attempt '+MODE.n+' · '+a.score+' / '+a.max+'</span><button type="button" class="setb" data-ft="result" data-paper="'+MODE.paper+'" data-n="'+MODE.n+'">Back to the result</button>'}
+ return '<span><b>Full test</b> · no feedback until the end · your answers are saved automatically</span>';
+}
+function ftTools(){
+ var p=cur.p,set=curSet(p),s=ses(p,set);
+ if(MODE.review){
+  var h='<p class="ptag">Review · Part '+p.n+'</p><div class="score" role="status"><b>'+s.score+' / '+s.ans.length+'</b><span>in this part</span></div>';
+  if(p.type!=='mcq')h+=fbList(p,set,s);
+  return h;
+ }
+ var c=ftCount(),left=c.total-c.answered,t=MODE.src,playing=MODE.paper==='listening'&&!t.checkUntil,warn='';
+ if(MODE.armed)warn=(left?left+' question'+(left>1?'s':'')+' not answered. ':'')+(playing?'The recordings have not finished. ':'')+'After this you cannot change your answers.';
+ return '<p class="ptag">Full test</p><div class="row"><button type="button" class="btn primary" data-ft="finish">'+(MODE.armed?'Yes, finish the test':'Finish the test')+'</button>'+
+  (MODE.armed?'<button type="button" class="btn" data-ft="nofinish">Go back to the test</button>':'')+'<span class="pwarn" role="status">'+warn+'</span></div>'+
+  '<p class="counted">Answered: '+c.answered+' of '+c.total+'. Nothing is marked until you finish.'+(saveFailed?' This browser is not saving your answers.':'')+'</p>';
+}
+function ftTick(el){
+ var t=MODE.src,left=0,txt='';
+ if(MODE.review){el.hidden=true;return}
+ if(MODE.paper==='reading')left=t.deadline-Date.now();
+ else if(t.checkUntil)left=t.checkUntil-Date.now();
+ else{el.hidden=true;return}
+ el.hidden=false;
+ txt=(MODE.paper==='listening'?'Check: ':'')+ftLeft(left)+' left';
+ if(timerHidden)txt='Show time';
+ if(el.textContent!==txt)el.textContent=txt;
+ el.classList.toggle('low',!timerHidden&&left<=300000);
+ el.setAttribute('aria-label',timerHidden?'Time hidden. Show time':'Time: '+txt);
+}
+/* ---- Listening test: the whole paper plays in order, every recording twice, with no controls ---- */
+function ftPlays(){
+ var out=[];
+ ftParts('listening').forEach(function(p){var recs=recordings(p,MODE.sets[p.id]);recs.forEach(function(r,ri){out.push({p:p,ri:ri,k:0,r:r,many:recs.length>1},{p:p,ri:ri,k:1,r:r,many:recs.length>1})})});
+ return out;
+}
+function ftAudioStart(){
+ var M=MODE,t=M.src,A=M.aud,plays=ftPlays(),segs=[];
+ if(M.review||M.paper!=='listening'||t.checkUntil||A.state==='starting'||A.state==='playing')return;
+ for(var n=Math.min(t.play,plays.length);n<plays.length;n++){(function(n){
+  var x=plays[n];
+  segs.push({mark:function(){
+   if(MODE!==M)return;
+   t.play=n;t.heard=true;ftSave();A.at=x;
+   if(x.k===0&&(cur.p!==x.p||(x.p.paged&&cur.i!==x.ri))){closeSheet();cur.p=x.p;cur.i=x.p.paged?x.ri:0;ftPersist();draw();window.scrollTo(0,0)}
+   else drawAudio();
+  }});
+  if(x.k===0){
+   if(x.ri===0)segs.push({v:'N',t:'Part '+x.p.n+'.'},{pause:600});
+   if(!x.many){
+    if(x.r.intro)segs.push({v:'N',t:x.r.intro},{pause:400});
+    segs.push({v:'N',t:'You now have '+(x.p.n===3?'twenty':'forty-five')+' seconds to look at the questions.'},{pause:x.p.n===3?20000:45000});
+   }else if(x.r.intro)segs.push({v:'N',t:qno(x.p,x.ri)+'. '+x.r.intro},{pause:3000});
+  }else segs.push({v:'N',t:'Now listen again.'},{pause:400});
+  segs=segs.concat(lineSegs(x.r,null));
+  segs.push({pause:x.k===0?1500:(x.many?4000:8000)});
+ })(n)}
+ segs.push({mark:function(){
+  if(MODE!==M)return;
+  t.play=plays.length;t.checkUntil=Date.now()+FT_PLAN.listening.check*60000;ftSave();A.at=null;A.state='done';drawAudio();drawPractice();tick();
+ }},{v:'N',t:'That is the end of the test. You now have two minutes to check your answers.'});
+ A.state='starting';drawAudio();
+ TTS.run(segs,{
+  onspeech:function(){if(MODE!==M)return;A.state='playing';drawAudio()},
+  ondone:function(){if(MODE!==M)return;A.state='done';A.at=null;drawAudio()},
+  onfail:function(){if(MODE!==M)return;A.state=t.heard?'stopped':'fail';A.at=null;drawAudio()}
+ });
+}
+function ftAudioHtml(){
+ var t=MODE.src,A=MODE.aud,at=A.at;
+ if(t.checkUntil)return '<p><b>The recordings have finished.</b> Check your answers. The test ends when the check time is up, or when you press “Finish the test”.</p>';
+ if(!TTS.ok||A.state==='fail')return '<p><b>Audio is not available in this browser.</b> The Listening test needs the browser’s English voice. Nothing was played.</p>'+(TTS.ok?'<button type="button" class="btn" data-act="audio">Try again</button>':'');
+ if(A.state==='starting'||(A.state==='playing'&&!at))return '<div class="playing" role="status">Starting the audio…</div>';
+ if(A.state==='playing')return '<div class="playing" role="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Audio is playing<small>Part '+at.p.n+(at.many?' · Question '+qno(at.p,at.ri):'')+' · '+(at.k?'second time':'first time')+'</small></span></div>';
+ if(t.heard)return '<button type="button" class="btn primary" data-act="audio">▶ Continue the recording</button><p>The test was interrupted. It continues from the beginning of the recording that was playing. Recordings that have finished are not played again.</p>';
+ return '<button type="button" class="btn primary" data-act="audio">▶ Start the recording</button><p>The whole test plays from here: every recording twice, with no pause and no way back. Keep this page open.</p>';
+}
+function ftClick(act,t){
+ var d=t.dataset,paper=d.paper;
+ if(act==='home'){plainHome();return}
+ if(act==='open'){location.hash='#test-'+paper;return}
+ if(act==='start'){ftStart(paper);return}
+ if(act==='review'){location.hash='#review-'+paper+'-'+d.n;return}
+ if(act==='result'){location.hash='#result-'+paper+'-'+d.n;return}
+ if(!MODE||MODE.review)return;
+ if(act==='nofinish'){MODE.armed=false;drawPractice();return}
+ if(act==='finish'){
+  if(!MODE.armed){MODE.armed=true;drawPractice();var b=$('[data-ft=nofinish]');if(b)b.focus();return}
+  var pp=MODE.paper;ftShowResult(pp,ftSubmit(pp,'finished'));
+ }
+}
+
+/* ================= 12. Timer (practice: informs, never locks; full test: the deadline is kept in storage) ================= */
 function tick(){
+ ftExpire();
  var el=$('#xtimer'),p=cur.p;if(!el||!p)return;
+ if(MODE){ftTick(el);return}
  if(!p.mins){el.hidden=true;return}
  el.hidden=false;
  var s=ses(p,curSet(p)),total=p.mins*60,left=s.t0?total-Math.floor(((s.tEnd||Date.now())-s.t0)/1000):total,txt;
