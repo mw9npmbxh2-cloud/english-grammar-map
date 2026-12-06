@@ -106,7 +106,9 @@ input.gap:focus::placeholder{opacity:.35}
 @media (min-width:900px){
  .split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:28px}
  .split>:last-child{position:sticky;top:64px}
- .split.w{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .split.w,.split.m{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .split.m>:last-child,.split.t>:last-child{position:static}
+ .split.m>:first-child,.split.t>:first-child{position:sticky;top:64px;max-height:calc(100vh - 140px);overflow:auto}
 }
 
 /* ---------- multiple choice ---------- */
@@ -116,7 +118,28 @@ input.gap:focus::placeholder{opacity:.35}
 .q.cur .qn{border-color:var(--acc);background:var(--accbg)}
 .qt span{display:block}
 .qt .ask{margin-top:6px}
-.itext{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 8px 38px;white-space:pre-line}
+.itext{background:var(--card);border:1.5px solid var(--ink);border-radius:2px;padding:12px 14px;margin:0 0 8px 38px;max-width:520px;line-height:1.45}
+.itext .ct{white-space:pre-line}
+.itext .chd{font-weight:700;margin-bottom:6px}
+.itext .ch{font-size:14px;color:var(--soft);margin-bottom:2px}
+.itext .ch b{color:var(--ink)}
+.itext .ch+.ct,.itext .ch+.chd{margin-top:8px}
+.k-notice,.k-sign{text-align:center}
+.k-sign{border-width:3px;font-weight:600}
+.k-label{border-style:dashed}
+.k-message{border-radius:14px;border-color:var(--soft);background:var(--accbg)}
+.k-note{border-color:var(--soft);font-style:italic;background:var(--warnbg)}
+.k-email{background:var(--nav);border-color:var(--soft)}
+.k-email .ct{background:var(--card);border:1px solid var(--line);padding:8px 10px}
+.people,.mtexts{display:grid;gap:12px}
+.person,.mtext{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.person.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.person p,.mtext p{line-height:1.5}
+.person .qh{margin-bottom:4px}
+.pp{margin-top:8px;display:flex;align-items:center;gap:6px}
+.mgap{min-width:200px;max-width:100%;min-height:40px;white-space:normal;font-weight:600}
+.mtext h3{font-size:16px;margin-bottom:4px}
+.mtext .tag{color:var(--soft);font-size:14px;font-weight:400;white-space:nowrap}
 .opts{display:grid;gap:2px}
 .opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;background:var(--card);cursor:pointer;border:2px solid transparent;border-radius:3px}
 .opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}
@@ -208,11 +231,13 @@ input.gap:focus::placeholder{opacity:.35}
 .arrows button:first-child{background:var(--soft)}
 .arrows button:disabled{opacity:.4}
 @media (max-width:719px){
- .np{flex:1 1 0;flex-direction:column;gap:0;font-size:14px;line-height:1.2;padding:4px 6px}
- .np.on{flex:1 1 0}
- .nums{order:9;flex:1 0 100%;justify-content:center;border-top:1px solid var(--line);border-inline-end:0}
- .nb{flex:1 1 30px;min-width:28px;max-width:46px;min-height:40px}
- .arrows{align-items:flex-start}
+ /* phone: one row with every part, then one row with the question numbers and the arrows */
+ .qnav{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+ .tabs{display:contents}
+ .np{grid-row:1;min-width:0;flex-direction:column;gap:0;font-size:13px;line-height:1.2;padding:4px 2px;white-space:normal;text-align:center}
+ .nums{grid-row:2;grid-column:1/-1;justify-content:flex-start;padding:4px 100px 4px 4px;border-top:1px solid var(--line);border-inline-end:0}
+ .nb{flex:1 1 28px;min-width:26px;max-width:44px;min-height:40px}
+ .arrows{grid-row:2;grid-column:1/-1;justify-self:end;border-top:1px solid var(--line)}
 }
 
 /* ---------- choice list ---------- */
@@ -265,8 +290,568 @@ input.gap:focus::placeholder{opacity:.35}
   "listening_part3": ["اقرأ الجمل أول، وخمن نوع الجواب: رقم؟ وقت؟ شي؟", "اكتب الكلمة الناقصة بس، كلمة أو كلمتين أو رقم. لا تكرر كلمات موجودة في الجملة."],
   "writing_part1": ["غطّ كل الملاحظات، وزد شرح على نفس الملاحظة بدل أفكار جديدة.", "نقطة بعد كل فكرة، والجملة اللي بعدها بحرف كبير.", "شيّك قبل ما ترسل: الـ -s (he works)، و a/an، و it قبل الفعل."],
   "writing_part2": ["نقطة بعد كل فكرة، والجملة اللي بعدها بحرف كبير.", "شيّك قبل ما ترسل: الـ -s (he works)، و a/an، و it قبل الفعل."],
-  "speaking_part2": ["ابدأ بالمكان: In this picture I can see…", "كل شخص وش يسوي بـ is + ing: a man is reading…", "وين مكانه: on the left, on the right, in the middle, at the back, next to…", "اختم برأيك: I think they are…"]
+  "speaking_part2": ["ابدأ بالمكان: In this picture I can see…", "كل شخص وش يسوي بـ is + ing: a man is reading…", "وين مكانه: on the left, on the right, in the middle, at the back, next to…", "اختم برأيك: I think they are…"],
+  "reading_part1": ["اقرأ النص القصير كله أول، وبعدين الخيارات.", "الجواب الصح يقول نفس المعنى بكلمات ثانية، مو نفس الكلمات.", "انتبه للكلمات الصغيرة: not, only, until, instead, if."],
+  "reading_part2": ["حط خط تحت الثلاثة أشياء اللي يبيها كل شخص.", "النص الصح لازم يغطي الثلاثة كلها. إذا ناقص واحد، مو هو.", "ثلاثة نصوص زيادة ما تستخدمها."],
+  "reading_part3": ["اقرأ السؤال أول، وبعدين دوّر الفقرة اللي فيها الجواب. الأسئلة بنفس ترتيب النص.", "انتبه للرأي والشعور: I thought, I expected, but, in fact.", "السؤال الأخير عن النص كله، مو عن جملة وحدة."]
  },
+ "reading_part1": [
+  {
+   "id": "r1-a",
+   "items": [
+    {
+     "kind": "notice",
+     "head": "STAFF CAR PARK",
+     "text": "The car park behind Building B is closed this week for repairs.\nPlease use the visitors’ car park until Sunday.\nYou do not need to pay – just show your staff card at the gate.",
+     "options": ["Staff must pay to park in the visitors’ car park this week.", "Staff can use another car park this week without paying.", "The visitors’ car park will be closed until Sunday."],
+     "key": 1,
+     "evidence": "You do not need to pay",
+     "why_ar": "موقف الموظفين مقفل، فيستخدمون موقف الزوار، وبدون فلوس: You do not need to pay",
+     "wrong_ar": ["العكس: مكتوب إنهم ما يدفعون", null, "اللي مقفل هو الموقف اللي ورا Building B، مو موقف الزوار"]
+    },
+    {
+     "kind": "message",
+     "from": "Majed",
+     "to": "Sami",
+     "text": "Hi Sami, the meeting room is booked at 2, so I’ve moved our meeting to 3.30 in my office. Can you tell Huda? I don’t have her number. Thanks!",
+     "q": "What should Sami do?",
+     "options": ["go to the meeting room at 2 o’clock", "send Huda’s phone number to Majed", "tell Huda that the meeting has changed"],
+     "key": 2,
+     "evidence": "Can you tell Huda?",
+     "why_ar": "ماجد يطلب من سامي يبلّغ هدى بالتغيير: Can you tell Huda?",
+     "wrong_ar": ["الاجتماع انتقل إلى 3.30 في مكتب ماجد", "ما طلب الرقم، طلب إن سامي هو اللي يكلمها", null]
+    },
+    {
+     "kind": "label",
+     "head": "PAIN RELIEF TABLETS",
+     "text": "Take one tablet twice a day after meals.\nDo not take more than two tablets in 24 hours.\nKeep in a cool, dry place.",
+     "options": ["You must not take more than two tablets a day.", "You should take this medicine before you eat.", "You must keep this medicine in the fridge."],
+     "key": 0,
+     "evidence": "Do not take more than two tablets in 24 hours",
+     "why_ar": "in 24 hours = في اليوم. الحد الأعلى حبتين",
+     "wrong_ar": [null, "مكتوب after meals يعني بعد الأكل", "cool, dry place مكان بارد وجاف، ما قال ثلاجة"]
+    },
+    {
+     "kind": "email",
+     "from": "Head Nurse",
+     "to": "All nurses, Ward 5",
+     "subject": "New uniforms",
+     "text": "The new uniforms have arrived. You can collect yours from my office on Wednesday between 7 and 9 am. If you are not working that morning, ask a colleague to collect it for you. Please don’t come on another day.",
+     "q": "What does the head nurse want the nurses to do?",
+     "options": ["collect their uniforms on any morning this week", "bring their old uniforms to her office", "get their uniform on Wednesday or send another person"],
+     "key": 2,
+     "evidence": ["on Wednesday between 7 and 9 am", "ask a colleague to collect it for you"],
+     "why_ar": "الاستلام يوم الأربعاء بس، واللي ما يداوم يخلي زميله يستلم عنه",
+     "wrong_ar": ["مكتوب Please don’t come on another day", "ما ذكرت الزي القديم أبداً", null]
+    },
+    {
+     "kind": "notice",
+     "head": "CITY LIBRARY",
+     "text": "From 1 March the library will close at 9 pm instead of 6 pm, Sunday to Thursday.\nFriday and Saturday opening hours will not change.",
+     "options": ["The library will close earlier on Fridays and Saturdays.", "The library will stay open later on some days of the week.", "The library will open later in the morning from March."],
+     "key": 1,
+     "evidence": "the library will close at 9 pm instead of 6 pm, Sunday to Thursday",
+     "why_ar": "تقفل 9 بدل 6 من الأحد إلى الخميس، يعني تفتح أطول في هالأيام",
+     "wrong_ar": ["الجمعة والسبت ما تتغير: will not change", null, "التغيير في وقت الإقفال، مو وقت الفتح"]
+    }
+   ]
+  },
+  {
+   "id": "r1-b",
+   "items": [
+    {
+     "kind": "note",
+     "to": "Ahmed",
+     "text": "Ahmed – your brother called. He can’t pick you up from the airport on Friday because he has to work. He says take a taxi and he’ll pay you back.\nMum",
+     "q": "Why did Ahmed’s brother call?",
+     "options": ["to offer Ahmed a lift from the airport", "to tell Ahmed to get home another way", "to ask Ahmed to lend him money for a taxi"],
+     "key": 1,
+     "evidence": ["He can’t pick you up from the airport", "He says take a taxi"],
+     "why_ar": "أخوه ما يقدر يجيه، ويقول له خذ تاكسي، يعني يرجع بطريقة ثانية",
+     "wrong_ar": ["العكس: ما يقدر يوصله", null, "أخوه هو اللي بيرجّع له فلوس التاكسي: he’ll pay you back"]
+    },
+    {
+     "kind": "notice",
+     "head": "LIFT OUT OF ORDER",
+     "text": "Engineers are coming tomorrow morning.\nUntil then, please use the stairs or the lift in the east corridor.\nPatients in wheelchairs: ask at reception for help.",
+     "options": ["The lift will not work again until next week.", "Everybody has to use the stairs today.", "There is another lift that people can use."],
+     "key": 2,
+     "evidence": "or the lift in the east corridor",
+     "why_ar": "فيه مصعد ثاني في الممر الشرقي: the lift in the east corridor",
+     "wrong_ar": ["المهندسين جايين بكرة الصبح، مو الأسبوع الجاي", "مو الكل: فيه مصعد ثاني", null]
+    },
+    {
+     "kind": "email",
+     "from": "Riyadh Language Centre",
+     "to": "Mr Al-Otaibi",
+     "subject": "Your English course",
+     "text": "Dear Mr Al-Otaibi,\nYour evening course starts on Sunday 10 January. Before the first class, you need to take a short level test on our website. It takes 20 minutes and it is free.\nSee you soon!",
+     "options": ["Mr Al-Otaibi has to do a test online before his course begins.", "Mr Al-Otaibi must pay for a level test at the centre.", "Mr Al-Otaibi’s first class will be a 20-minute test."],
+     "key": 0,
+     "evidence": "Before the first class, you need to take a short level test on our website",
+     "why_ar": "الاختبار على الموقع (online) وقبل أول حصة",
+     "wrong_ar": [null, "الاختبار مجاني: it is free، وعلى الموقع مو في المركز", "الاختبار قبل الحصة الأولى، مو هو الحصة"]
+    },
+    {
+     "kind": "sign",
+     "head": "CUSTOMER NOTICE",
+     "text": "Sorry! We cannot give your money back without a receipt.\nYou can change items within 14 days if they are unused.",
+     "options": ["Customers can get their money back for 14 days without a receipt.", "Customers need a receipt if they want their money back.", "Customers cannot change things they have bought here."],
+     "key": 1,
+     "evidence": "We cannot give your money back without a receipt",
+     "why_ar": "بدون فاتورة ما يرجعون الفلوس، يعني لازم receipt",
+     "wrong_ar": ["الـ 14 يوم للتبديل، واسترجاع الفلوس لازم له فاتورة", null, "يقدر يبدّل خلال 14 يوم إذا ما استخدمها"]
+    },
+    {
+     "kind": "message",
+     "from": "Reem",
+     "to": "Nora",
+     "text": "Hi Nora, I’m still at the dentist – they’re running late. Don’t wait for me, order your food. I’ll join you for coffee if I finish by 2.",
+     "q": "What does Reem want Nora to do?",
+     "options": ["start lunch without her", "wait for her at the dentist’s", "have coffee with her instead of lunch"],
+     "key": 0,
+     "evidence": "Don’t wait for me, order your food",
+     "why_ar": "ريم متأخرة عند دكتور الأسنان وتقول لنورة اطلبي أكلك ولا تنتظريني",
+     "wrong_ar": [null, "قالت لها Don’t wait for me", "نورة تتغدى الحين، والقهوة بعدين إذا خلصت ريم"]
+    }
+   ]
+  },
+  {
+   "id": "r1-c",
+   "items": [
+    {
+     "kind": "notice",
+     "head": "PHARMACY – RAMADAN OPENING HOURS",
+     "text": "We are open from 10 am to 4 pm and again from 8 pm to 1 am.\nFor urgent medicine at other times, call 920 000 111.",
+     "options": ["You can only get medicine by phone during Ramadan.", "The pharmacy stays open all night in Ramadan.", "The pharmacy shuts for several hours after 4 pm."],
+     "key": 2,
+     "evidence": "from 10 am to 4 pm and again from 8 pm to 1 am",
+     "why_ar": "تقفل 4 العصر وترجع تفتح 8 بالليل، يعني مقفلة كم ساعة بينهم",
+     "wrong_ar": ["الرقم للحالات المستعجلة في الأوقات الثانية بس", "تقفل الساعة 1 بالليل، مو طول الليل", null]
+    },
+    {
+     "kind": "email",
+     "from": "Dr Hamad’s office",
+     "to": "Khalid",
+     "subject": "Your appointment",
+     "text": "Dr Hamad has to travel on Tuesday, so he cannot see you at 11. He can see you on Monday at the same time, or on Thursday at 4. Please reply to this email to tell us which you prefer.",
+     "q": "What should Khalid do?",
+     "options": ["choose one of two new appointments", "come on Tuesday at a different time", "phone the office to cancel his appointment"],
+     "key": 0,
+     "evidence": ["on Monday at the same time, or on Thursday at 4", "tell us which you prefer"],
+     "why_ar": "فيه موعدين جدد (الاثنين أو الخميس) ولازم يختار واحد",
+     "wrong_ar": [null, "الدكتور مسافر يوم الثلاثاء كله", "المطلوب يرد على الإيميل ويختار، مو يتصل ويلغي"]
+    },
+    {
+     "kind": "sign",
+     "head": "TO ALL DRIVERS",
+     "text": "The road in front of the main entrance is for ambulances only.\nCars waiting here will be removed.\nPlease drop patients at Gate 2.",
+     "options": ["Drivers may stop at the main entrance for a short time.", "Patients who arrive by car should get out at Gate 2.", "Ambulances are not allowed to use Gate 2."],
+     "key": 1,
+     "evidence": "Please drop patients at Gate 2",
+     "why_ar": "drop patients at Gate 2 = نزّل المرضى عند البوابة 2",
+     "wrong_ar": ["ممنوع: السيارات اللي توقف هنا تنسحب", null, "ما قال كذا. قال الطريق قدام المدخل للإسعاف بس"]
+    },
+    {
+     "kind": "message",
+     "from": "Tariq",
+     "to": "Yousef",
+     "text": "Yousef, I left my laptop charger on my desk. Could you bring it when you come to the training centre this afternoon? If you’ve already left, don’t worry – I’ll borrow one here.",
+     "q": "Tariq is asking Yousef to",
+     "options": ["bring something Tariq left behind, if he can.", "lend him his own charger.", "go back to the office to get the charger."],
+     "key": 0,
+     "evidence": ["Could you bring it when you come", "If you’ve already left, don’t worry"],
+     "why_ar": "طارق نسى الشاحن ويطلب من يوسف يجيبه معه، وإذا طلع خلاص مو مشكلة",
+     "wrong_ar": [null, "يبي شاحنه هو اللي على مكتبه، مو شاحن يوسف", "إذا يوسف طلع من المكتب ما يحتاج يرجع: don’t worry"]
+    },
+    {
+     "kind": "notice",
+     "head": "WATER WILL BE OFF",
+     "text": "Workers are repairing the pipes in this building on Saturday from 8 am to midday.\nPlease fill some bottles the night before.\nWe are sorry for the problem.",
+     "options": ["There will be no water all day on Saturday.", "Residents must buy bottles of water from the workers.", "Residents should save some water on Friday night."],
+     "key": 2,
+     "evidence": "Please fill some bottles the night before",
+     "why_ar": "the night before = ليلة الجمعة. عبّوا مويه قبل ما تنقطع",
+     "wrong_ar": ["الانقطاع من 8 الصبح إلى الظهر بس", "ما فيه بيع. المطلوب تعبّي قواريرك", null]
+    }
+   ]
+  }
+ ],
+ "reading_part2": [
+  {
+   "id": "r2-a",
+   "intro": "The people below all want to do an English course. Below are descriptions of eight English courses. Decide which course would be the most suitable for each person.",
+   "people": [
+    {
+     "name": "Huda",
+     "text": "Huda is a nurse who works at night, so she can only study before lunch. She needs English for talking to patients at the hospital. She learns best in a class with only a few students."
+    },
+    {
+     "name": "Fahad",
+     "text": "Fahad has an important English exam in two months. He works from Sunday to Thursday, so he is only free on Fridays and Saturdays. He wants to do practice tests regularly to check his level."
+    },
+    {
+     "name": "Salma",
+     "text": "Salma looks after her young children at home, so she can never study at a fixed time. She mainly wants to get better at writing emails. She cannot spend much money on a course."
+    },
+    {
+     "name": "Tariq",
+     "text": "Tariq is a manager who often travels for work, so his free time changes every week. He wants a teacher just for himself to help him speak in meetings. The price is not important to him."
+    },
+    {
+     "name": "Nasser",
+     "text": "Nasser has just retired. He would like to practise speaking English in the evenings and make new friends, but he doesn’t want any homework or tests. He doesn’t drive, so the place must be easy to reach in the city centre."
+    }
+   ],
+   "options": {
+    "A": {
+     "title": "Business Speakers",
+     "text": "For people who use English at work. In a group of twelve, you practise giving presentations and taking part in meetings. We meet every Saturday morning from 9 to 12. Each week you prepare a short talk at home and present it to the class."
+    },
+    "B": {
+     "title": "Coffee and Conversation",
+     "text": "Come and chat in English from 7 to 9 pm at the Book Café, next to the central bus station. We sit in small groups and talk about a different topic each week. There are no books, no homework and no tests. Just come and enjoy yourself."
+    },
+    "C": {
+     "title": "Exam Success Online",
+     "text": "Prepare for your English exam from home. Live online classes with a teacher take place from Sunday to Wednesday at 8 pm, and you must be there every time. You take a practice test each week. The course lasts three months."
+    },
+    "D": {
+     "title": "Morning Medics",
+     "text": "This course is for people who work in hospitals and clinics. You will practise explaining treatments and answering patients’ questions. Lessons are from 9 to 11 am, four days a week, and there are never more than six students in a class."
+    },
+    "E": {
+     "title": "Write Right",
+     "text": "Learn to write clear emails, messages and reports. There are no live classes: you watch short video lessons on your phone or computer whenever you like. A teacher corrects one piece of your writing every week. At 99 riyals a month, it is our cheapest course."
+    },
+    "F": {
+     "title": "Executive English",
+     "text": "Your own teacher comes to your office or meets you online. You can choose a different day and time each week if you need to. Lessons are built around your job: meetings, presentations and phone calls. This is our most expensive course, but you will make progress fast."
+    },
+    "G": {
+     "title": "Health English Evenings",
+     "text": "A course for doctors, nurses and pharmacists. You will learn medical vocabulary and practise conversations with patients. Classes are on Monday and Wednesday from 6 to 8 pm in the university’s main hall, with up to 25 students in each group."
+    },
+    "H": {
+     "title": "Exam Express",
+     "text": "Get ready for your B1 or B2 exam in eight weeks. We meet on Friday and Saturday mornings, so the course is perfect for people with a full-time job. Every second week, you take a complete practice exam and get your results the next day."
+    }
+   },
+   "key": ["D", "H", "E", "F", "B"],
+   "evidence": [
+    ["answering patients’ questions", "Lessons are from 9 to 11 am", "never more than six students in a class"],
+    ["Get ready for your B1 or B2 exam in eight weeks", "We meet on Friday and Saturday mornings", "Every second week, you take a complete practice exam"],
+    ["you watch short video lessons on your phone or computer whenever you like", "Learn to write clear emails", "it is our cheapest course"],
+    ["Your own teacher", "You can choose a different day and time each week", "meetings, presentations and phone calls"],
+    ["from 7 to 9 pm", "next to the central bus station", "no homework and no tests"]
+   ],
+   "why_ar": ["هدى تبي الصبح + إنجليزي للمرضى + مجموعة صغيرة. D: من 9 إلى 11 الصبح، أسئلة المرضى، ستة طلاب بالكثير", "فهد عنده اختبار بعد شهرين + فاضي الجمعة والسبت + يبي اختبارات تجريبية. H: ثمانية أسابيع، الجمعة والسبت، اختبار كامل كل أسبوعين", "سلمى ما عندها وقت ثابت + تبي كتابة الإيميلات + سعر رخيص. E: تشوف الدروس متى ما تبي، كتابة إيميلات، أرخص دورة", "طارق وقته يتغير + يبي مدرس خاص + كلام في الاجتماعات، والسعر ما يهم. F: مدرس لك لحالك، تختار الوقت كل أسبوع، اجتماعات", "ناصر يبي محادثة بالليل + بدون واجبات واختبارات + مكان سهل في وسط البلد. B: من 7 إلى 9 بالليل، جنب محطة الباصات، بدون واجب ولا اختبار"],
+   "wrong_ar": [
+    {"G": "إنجليزي طبي، بس الدوام بالليل والمجموعة كبيرة (25)", "F": "الوقت مرن، بس الدروس عن الاجتماعات ومدرس لحاله مو كلاس"},
+    {"C": "فيه اختبار كل أسبوع، بس الدروس من الأحد إلى الأربعاء والدورة ثلاث شهور", "A": "يوم السبت، بس ما هي دورة اختبار"},
+    {"C": "أونلاين، بس بوقت ثابت ولازم تحضر، وهي للاختبار مو للكتابة", "F": "ممكن أونلاين، بس أغلى دورة وعن الكلام"},
+    {"A": "اجتماعات وعروض، بس مجموعة 12 ووقت ثابت كل سبت", "B": "محادثة، بس وقت ثابت ومجموعات، مو مدرس خاص"},
+    {"A": "فيها كلام، بس الصبح وفيها واجب كل أسبوع", "G": "بالليل، بس إنجليزي طبي للدكاترة والممرضين", "C": "بالليل، بس أونلاين وفيها اختبار كل أسبوع"}
+   ]
+  },
+  {
+   "id": "r2-b",
+   "intro": "The people below all want to go away for a weekend. Below are descriptions of eight places to stay. Decide which place would be the most suitable for each person.",
+   "people": [
+    {
+     "name": "Majed",
+     "text": "Majed wants to take his family to the sea. His two small children need activities to keep them busy all day. He and his wife don’t want to cook, so they would like to have all their meals where they are staying."
+    },
+    {
+     "name": "Lama",
+     "text": "Lama and her sister want to escape the heat and go walking in the hills. They are looking for somewhere peaceful with few other guests. They enjoy preparing their own food, so they need a kitchen."
+    },
+    {
+     "name": "Hassan",
+     "text": "Hassan loves history and wants to spend the weekend visiting old buildings and museums on foot. He is travelling alone by bus and wants to pay as little as possible for his room."
+    },
+    {
+     "name": "Abdullah",
+     "text": "Abdullah is planning a weekend with seven friends. They want to stay together in one place, cook meat outside in the evening and try some exciting activities in the desert."
+    },
+    {
+     "name": "Dana",
+     "text": "Dana is flying in for the weekend and doesn’t want a long journey after she lands. She has to finish a report, so she needs a good internet connection. After work, she wants to relax and do some exercise."
+    }
+   ],
+   "options": {
+    "A": {
+     "title": "Mountain View Hotel",
+     "text": "A big, busy family hotel in the mountains with 200 rooms. There is a playground, a games room and a restaurant serving three meals a day. Guided walks leave every morning. Rooms have a fridge and a kettle, but no kitchen."
+    },
+    "B": {
+     "title": "Old Town Guesthouse",
+     "text": "Simple rooms in a 100-year-old house in the heart of the old town. The city museum, the old market and the famous mud-brick palace are all less than ten minutes’ walk away. It is the cheapest place to stay in the area. Sorry, there is no car park."
+    },
+    "C": {
+     "title": "Blue Bay Resort",
+     "text": "Our hotel is right on the beach. Young guests can join the kids’ club from 9 am to 6 pm or play in the children’s pool, while parents relax. There are three restaurants, so you never need to leave the resort for breakfast, lunch or dinner."
+    },
+    "D": {
+     "title": "Heritage Palace Hotel",
+     "text": "Sleep like a king in a beautiful old palace opposite the national museum. This five-star hotel is one of the most expensive in the country. It has a spa, and the staff can organise day trips to the desert by jeep. The airport is ninety minutes away."
+    },
+    "E": {
+     "title": "Skyline Hotel",
+     "text": "Only five minutes from the airport by our free bus. There is fast wifi in every part of the building and a large desk in each room. Our gym and swimming pool are open until midnight, and the spa is on the top floor."
+    },
+    "F": {
+     "title": "Cloud Mountain Cabins",
+     "text": "Six wooden cabins, 2,000 metres up in the mountains, where it stays cool even in August. Walking paths start right outside your door. Each cabin has a kitchen with everything you need, but there is no restaurant, so bring your food with you."
+    },
+    "G": {
+     "title": "Seaside Apartments",
+     "text": "Quiet apartments for two to four people, a few steps from the beach. Each one has a kitchen and a balcony with a sea view. There is no pool and no restaurant, and we do not organise activities, so it is a good choice for couples who want a rest."
+    },
+    "H": {
+     "title": "Dune Villa",
+     "text": "A large house at the edge of the desert, with five bedrooms for up to ten people. In the garden there is a barbecue area with seats around a fire. We can book quad bikes and camel rides for you with a local guide."
+    }
+   },
+   "key": ["C", "F", "B", "H", "E"],
+   "evidence": [
+    ["right on the beach", "join the kids’ club from 9 am to 6 pm", "There are three restaurants"],
+    ["where it stays cool even in August", "Walking paths start right outside your door", "Six wooden cabins", "Each cabin has a kitchen"],
+    ["a 100-year-old house in the heart of the old town", "less than ten minutes’ walk away", "It is the cheapest place to stay in the area"],
+    ["five bedrooms for up to ten people", "a barbecue area", "quad bikes and camel rides"],
+    ["Only five minutes from the airport", "fast wifi in every part of the building", "Our gym and swimming pool are open until midnight"]
+   ],
+   "why_ar": ["ماجد يبي البحر + أنشطة للأطفال طول اليوم + أكل في نفس المكان. C: على الشاطئ، نادي أطفال، ثلاثة مطاعم", "لمى تبي جو بارد ومشي + مكان هادي + مطبخ. F: بارد حتى في أغسطس، مسارات مشي، ستة أكواخ بس، وكل كوخ فيه مطبخ", "حسن يبي أماكن تاريخية يمشي لها + أرخص سعر، وهو جاي بالباص. B: بيت قديم وسط البلد القديمة، المتحف عشر دقايق مشي، أرخص مكان", "عبدالله معه سبعة أصحاب (ثمانية) + شواء برا + أنشطة في الصحراء. H: بيت لعشرة، مكان شواء، دبابات وجمال", "دانة تبي قرب المطار + إنترنت قوي + رياضة واستجمام. E: خمس دقايق من المطار، wifi سريع، نادي ومسبح وسبا"],
+   "wrong_ar": [
+    {"A": "فيه ألعاب للأطفال ومطعم، بس في الجبل مو على البحر", "G": "على البحر، بس بدون مطعم وبدون أنشطة"},
+    {"A": "في الجبل وفيه مشي، بس فندق كبير ومزحوم وبدون مطبخ", "G": "هادي وفيه مطبخ، بس على البحر مو في الجبل"},
+    {"D": "قصر قديم قدام المتحف، بس من أغلى الفنادق"},
+    {"D": "ينظم رحلات للصحراء، بس فندق غالي وما فيه شواء", "G": "الشقة لأربعة بالكثير، وهم ثمانية"},
+    {"D": "فيه سبا، بس المطار بعيد ساعة ونص", "A": "ما ذكر الإنترنت ولا المطار"}
+   ]
+  },
+  {
+   "id": "r2-c",
+   "intro": "The people below all want to eat out. Below are descriptions of eight restaurants. Decide which restaurant would be the most suitable for each person.",
+   "people": [
+    {
+     "name": "Reem",
+     "text": "Reem is meeting an important visitor from another company for lunch. They only have one hour and need to discuss a project, so the place must be calm. It should be close to her office in the business district."
+    },
+    {
+     "name": "Sultan",
+     "text": "Sultan is organising a dinner for his father’s birthday. Fifteen members of the family are coming, and they want to sit together away from other customers. His father loves traditional Saudi food."
+    },
+    {
+     "name": "Noura",
+     "text": "Noura doesn’t eat meat and likes healthy food. The weather is lovely at the moment, so she would like to sit outdoors. She is a student and can’t afford high prices."
+    },
+    {
+     "name": "Bader",
+     "text": "Bader and his friends play football until late on Thursdays and are always hungry afterwards, usually after midnight. They love burgers, and they want to watch the big match on TV while they eat."
+    },
+    {
+     "name": "Maha",
+     "text": "Maha wants to take her two young children out early on Friday morning. She needs a place where the children can play safely and choose from food made for kids."
+    }
+   ],
+   "options": {
+    "A": {
+     "title": "Najd House",
+     "text": "Enjoy kabsa, jareesh and other dishes from the centre of Saudi Arabia, cooked in the old way. We have six private rooms, and the largest can take twenty guests. Please book rooms two days in advance."
+    },
+    "B": {
+     "title": "Leaf & Bowl",
+     "text": "Healthy bowls, salads and many vegetarian dishes at student prices. You will find us inside City Mall, in the food court on the second floor, five minutes from the business district. Your food is ready in ten minutes, but it is always busy and loud."
+    },
+    "C": {
+     "title": "Sunny Side",
+     "text": "We open at 6 am every day for breakfast. While you enjoy your coffee, your children can have fun in our indoor play area, which a member of staff watches all the time. There is a special menu for under-tens with small portions."
+    },
+    "D": {
+     "title": "Burger Station",
+     "text": "Tasty burgers at low prices, ready in five minutes. There is a small play corner for children and a kids’ meal with a toy. We are open from midday until 11 pm. No TV, no music – just good food."
+    },
+    "E": {
+     "title": "The Quiet Table",
+     "text": "In the heart of the business district, this restaurant is popular with office workers. The two-course lunch is always on your table within thirty minutes. There is no music, and the tables are far apart, so you can talk easily."
+    },
+    "F": {
+     "title": "Al Diwan",
+     "text": "An elegant restaurant serving the finest traditional Saudi and Arabic dishes. Our tables are for two to four people only, and we do not have private rooms. It is one of the most expensive restaurants in the city, with a view of the business district."
+    },
+    "G": {
+     "title": "Green Garden Café",
+     "text": "Everything on our menu is vegetarian, from fresh salads to vegetable soups and fruit juices. In good weather, most customers choose a table under the trees in our garden. A main dish costs less than twenty riyals."
+    },
+    "H": {
+     "title": "Midnight Grill",
+     "text": "The best burgers and grilled sandwiches in town, served from 6 pm until 3 am. We show all the important football matches live on four giant screens. It gets noisy, so come ready to shout!"
+    }
+   },
+   "key": ["E", "A", "G", "H", "C"],
+   "evidence": [
+    ["In the heart of the business district", "always on your table within thirty minutes", "the tables are far apart, so you can talk easily"],
+    ["dishes from the centre of Saudi Arabia", "six private rooms, and the largest can take twenty guests"],
+    ["Everything on our menu is vegetarian", "a table under the trees in our garden", "A main dish costs less than twenty riyals"],
+    ["The best burgers", "served from 6 pm until 3 am", "football matches live on four giant screens"],
+    ["We open at 6 am every day", "indoor play area, which a member of staff watches all the time", "a special menu for under-tens"]
+   ],
+   "why_ar": ["ريم تبي مكان هادي + سريع (ساعة بس) + قريب من مكتبها. E: وسط حي الأعمال، الغدا في ثلاثين دقيقة، بدون موسيقى والطاولات بعيدة", "سلطان يبي أكل سعودي + مكان خاص لخمسطعش شخص. A: كبسة وجريش، وغرفة خاصة تكفي عشرين", "نورة نباتية + تبي تجلس برا + سعر رخيص. G: كل الأكل نباتي، طاولات في الحديقة، الطبق أقل من عشرين ريال", "بدر يبي برجر + بعد نص الليل + يشوف المباراة. H: برجر، يفتح إلى 3 الفجر، شاشات كبيرة", "مها تبي مكان يفتح بدري + ألعاب آمنة + أكل للأطفال. C: يفتح 6 الصبح، منطقة لعب عليها موظف، قائمة للأطفال"],
+   "wrong_ar": [
+    {"B": "قريب وسريع، بس مزحوم وصوته عالي", "F": "يطل على حي الأعمال، بس ما ذكر السرعة ولا الهدوء"},
+    {"F": "أكل سعودي، بس الطاولات لأربعة بالكثير وما فيه غرف خاصة"},
+    {"B": "نباتي ورخيص، بس داخل المول مو برا"},
+    {"D": "برجر، بس يقفل 11 وما فيه تلفزيون"},
+    {"D": "فيه ركن ألعاب ووجبة أطفال، بس يفتح الظهر"}
+   ]
+  }
+ ],
+ "reading_part3": [
+  {
+   "id": "r3-a",
+   "title": "The flying nurse",
+   "text": "Saeed Al-Amri has been a nurse for twelve years, but he does not work in a hospital ward. He is a flight nurse: he travels in a small plane to bring very sick people from villages to big city hospitals.\n\n‘When I finished my studies, I worked in an emergency department,’ Saeed says. ‘I liked it, and I learned a lot there. Then a friend told me about the air ambulance team. He said the money was better, but that is not why I applied. I wanted to use everything I knew in a place where I had to think for myself.’\n\nThe job was harder than he had imagined. ‘People think the difficult thing is the flying. In fact, I was never afraid of that. The real problem is space. In a hospital you have every machine you want and ten colleagues around you. In the plane there is one doctor, me, and what we can carry.’\n\nSaeed’s working day is never the same. Sometimes he waits for hours and nothing happens; sometimes he flies three times before lunch. ‘My wife used to complain that she never knew when I would be home,’ he laughs. ‘Now she says she has stopped expecting me for dinner, so it’s a nice surprise when I come.’\n\nLast year, a hospital manager offered Saeed an office job training new nurses. He thought about it for a week and then said no. ‘I do enjoy teaching, and one day I will do it. But I am not ready to stop flying yet. When we land and I see a family waiting for their father or daughter, I know why I do this.’\n\nWhat would he say to young nurses who want to join the team? ‘Don’t come for the excitement. Films make it look like an adventure, but most of the work is checking equipment and filling in forms. Come if you are calm, careful and you like working in a very small team. If you are, there is no better job.’",
+   "questions": [
+    {
+     "q": "Why did Saeed apply to join the air ambulance team?",
+     "options": ["His friend persuaded him to earn more money.", "He was bored in the emergency department.", "He wanted a job where he had to make decisions on his own.", "He had always dreamed of working on planes."],
+     "key": 2,
+     "evidence": "I wanted to use everything I knew in a place where I had to think for myself",
+     "why_ar": "think for myself = يقرر بنفسه. هذا السبب اللي قاله سعيد",
+     "wrong_ar": ["صديقه قال الراتب أحسن، بس سعيد قال: that is not why I applied", "قال I liked it، يعني ما كان ملّان", null, "ما قال إنه كان يحلم بالطيارات"]
+    },
+    {
+     "q": "What does Saeed say is the main difficulty of working in the plane?",
+     "options": ["He has little equipment and few people to help.", "He feels nervous during the flights.", "The doctor does not listen to him.", "The flights are very long."],
+     "key": 0,
+     "evidence": "In the plane there is one doctor, me, and what we can carry",
+     "why_ar": "في المستشفى كل الأجهزة وعشرة زملاء، وفي الطيارة دكتور واحد وهو واللي يقدرون يشيلونه بس",
+     "wrong_ar": [null, "قال I was never afraid of that", "ما قال شي عن الدكتور غير إنه معه", "ما ذكر طول الرحلات"]
+    },
+    {
+     "q": "How does Saeed’s wife feel about his working hours now?",
+     "options": ["She is angry that he misses dinner.", "She has got used to them.", "She worries about his safety.", "She wants him to change his job."],
+     "key": 1,
+     "evidence": "she has stopped expecting me for dinner, so it’s a nice surprise when I come",
+     "why_ar": "كانت تشتكي زمان (used to complain)، والحين تعوّدت وما تنتظره على العشا",
+     "wrong_ar": ["الشكوى كانت في الماضي: used to complain", null, "ما ذكر الخوف على سلامته", "ما قالت كذا"]
+    },
+    {
+     "q": "Why did Saeed refuse the office job?",
+     "options": ["He does not like teaching.", "The manager did not give him enough time to decide.", "He thought the salary was too low.", "He still wants to continue his present work."],
+     "key": 3,
+     "evidence": "I am not ready to stop flying yet",
+     "why_ar": "not ready to stop flying yet = للحين يبي يكمل شغله في الطيارة",
+     "wrong_ar": ["قال I do enjoy teaching", "فكّر أسبوع كامل", "ما ذكر الراتب هنا", null]
+    },
+    {
+     "q": "What might Saeed say about his job?",
+     "options": ["‘It’s exciting every minute, just like in the films.’", "‘It’s not for everyone, but for the right person it’s the best job there is.’", "‘I’m looking forward to leaving soon and becoming a teacher.’", "‘It would be perfect if I didn’t have to work in such a small team.’"],
+     "key": 1,
+     "evidence": ["Come if you are calm, careful and you like working in a very small team", "there is no better job"],
+     "why_ar": "ينصح اللي عنده صفات معينة بس (هادي، دقيق، يحب الفريق الصغير)، ولهذا الشخص: there is no better job",
+     "wrong_ar": ["قال أغلب الشغل فحص أجهزة وتعبئة أوراق، مو مغامرة", null, "التدريس «one day»، ومو مستعد يترك الطيران الحين", "هو يشوف الفريق الصغير شي لازم تحبه، مو مشكلة"]
+    }
+   ]
+  },
+  {
+   "id": "r3-b",
+   "title": "My first walking holiday",
+   "byline": "by Ziyad Al-Qahtani",
+   "text": "Every summer for ten years, my holidays were the same: a hotel, a pool and a pile of books. I was happy with that. So when my cousin Rakan invited me on a week-long walking trip in the mountains of Georgia, my first answer was no. I only changed my mind because my doctor had told me, a month earlier, that I needed to move more.\n\nI started preparing three weeks before the trip. Rakan sent me a long list of things to buy, and I bought all of them, including expensive boots. That was my first mistake. New boots need time, and mine were still hard on the first morning. By the afternoon, my feet hurt so much that I wanted to take a taxi back to the airport.\n\nThe second day was different. It rained from morning to evening, and the path was covered in mud, but our guide, an old farmer called Giorgi, walked beside me and told me stories about every village we passed. I forgot about my feet. That evening we stayed with a family who cooked us a huge dinner. Nobody spoke the same language, but we laughed all night.\n\nI had expected to enjoy the views most, and they were beautiful. But what I remember now are the people: Giorgi, the families, and the other walkers in our group. We were strangers on Monday and friends by Friday. I can’t say that about any hotel I have stayed in.\n\nDid the trip change me? I haven’t become a sportsman. I still love a good book by a pool, and I will do that again. But this year Rakan didn’t need to ask me twice. We are going to walk in the north of Spain in October – and this time, I have been wearing my boots for two months.",
+   "questions": [
+    {
+     "q": "Why did Ziyad agree to go on the trip?",
+     "options": ["He had been advised to take more exercise.", "He was tired of holidays by the pool.", "His cousin asked him again and again.", "He had always wanted to see Georgia."],
+     "key": 0,
+     "evidence": "my doctor had told me, a month earlier, that I needed to move more",
+     "why_ar": "الدكتور قال له لازم يتحرك أكثر، وهذا اللي غيّر رأيه",
+     "wrong_ar": [null, "قال I was happy with that", "ما قال إن ولد عمه كرر الطلب. قال غيّر رأيه بسبب الدكتور بس", "ما ذكر إنه كان يبي يشوف جورجيا"]
+    },
+    {
+     "q": "What problem did Ziyad have on the first day?",
+     "options": ["He had forgotten to buy something on the list.", "His boots were too new to be comfortable.", "He could not find a taxi to the airport.", "He got lost on the path."],
+     "key": 1,
+     "evidence": "New boots need time, and mine were still hard on the first morning",
+     "why_ar": "الجزمة جديدة وقاسية، فرجوله عورته",
+     "wrong_ar": ["اشترى كل شي: I bought all of them", null, "كان يتمنى ياخذ تاكسي، ما قال إنه دوّر وما لقى", "ما ذكر إنه ضاع"]
+    },
+    {
+     "q": "What made the second day better for Ziyad?",
+     "options": ["The weather improved.", "The path was easier to walk on.", "He was wearing different shoes.", "The guide kept him interested with his stories."],
+     "key": 3,
+     "evidence": "walked beside me and told me stories about every village we passed. I forgot about my feet",
+     "why_ar": "المرشد مشى جنبه وحكى له قصص، فنسى ألم رجوله",
+     "wrong_ar": ["مطر من الصبح إلى الليل", "الطريق كله طين: covered in mud", "ما ذكر إنه غيّر الجزمة", null]
+    },
+    {
+     "q": "Looking back, what was the best thing about the trip for Ziyad?",
+     "options": ["the beautiful scenery", "the people he spent time with", "the big meals", "the places where they slept"],
+     "key": 1,
+     "evidence": "But what I remember now are the people",
+     "why_ar": "توقّع إن المناظر أحلى شي، بس اللي يتذكره الحين الناس",
+     "wrong_ar": ["المناظر حلوة، بس هذا اللي توقّعه مو اللي بقى معه", null, "ذكر عشا واحد كبير، مو أحسن شي في الرحلة", "ما مدح أماكن النوم"]
+    },
+    {
+     "q": "What would Ziyad say now?",
+     "options": ["‘Walking holidays are fine, but once was enough for me.’", "‘I’ll never go back to lying by a pool.’", "‘Thanks to my cousin, I’ve become a real sportsman.’", "‘I’ve found a new kind of holiday, and I’ve learned from my mistakes.’"],
+     "key": 3,
+     "evidence": ["We are going to walk in the north of Spain in October", "this time, I have been wearing my boots for two months"],
+     "why_ar": "بيروح رحلة مشي ثانية في إسبانيا، ولابس الجزمة من شهرين عشان ما يكرر غلطته",
+     "wrong_ar": ["بيروح مرة ثانية في أكتوبر", "قال I will do that again عن المسبح والكتاب", "قال I haven’t become a sportsman", null]
+    }
+   ]
+  },
+  {
+   "id": "r3-c",
+   "title": "Dinner in the car park",
+   "byline": "by Hind Al-Shammari",
+   "text": "When I moved to my flat in Jeddah three years ago, I knew nobody in the building. People said hello in the lift, but that was all. I didn’t mind at first, because I was busy with my new job. Then one evening the electricity went off in the whole street. Everybody came outside with candles and chairs, and for two hours we sat and talked. When the lights came back, people looked almost disappointed.\n\nThat gave me an idea. I put a note on every door: ‘Dinner in the car park, last Friday of the month. Bring one dish and one chair.’ My brother told me I was wasting my time. ‘Nobody does that any more,’ he said. ‘People are too busy.’ I thought he was probably right, and I prepared food for five.\n\nForty people came. There wasn’t enough of anything except rice, but nobody cared. An old man from the second floor, Mr Jamal, brought a small table and played old songs on his oud. The children ran between the cars until midnight.\n\nWe have had the dinner every month since then. It isn’t always easy. Somebody has to clean the car park afterwards, and it is usually the same four or five people. One neighbour complained about the noise, so now we finish at ten. But good things have come from it too. When Mr Jamal was ill last winter, people took turns to bring him meals and drive him to the clinic. Before the dinners, I don’t think anyone would have noticed he was ill.\n\nPeople sometimes ask me whether I am proud of ‘my’ dinner. The truth is that it stopped being mine a long time ago. Last month I was travelling and couldn’t come, and nothing changed: the tables were out, the food was hot, and Mr Jamal was playing. For me, that is the best part.",
+   "questions": [
+    {
+     "q": "How did Hind feel about not knowing her neighbours when she first moved in?",
+     "options": ["She felt lonely in the building.", "She thought her neighbours were unfriendly.", "She was too busy to care about it.", "She tried hard to meet them."],
+     "key": 2,
+     "evidence": "I didn’t mind at first, because I was busy with my new job",
+     "why_ar": "I didn’t mind = ما كان يهمني، والسبب إنها مشغولة بشغلها الجديد",
+     "wrong_ar": ["ما قالت إنها حسّت بالوحدة. قالت ما كان يهمها", "الناس كانوا يسلّمون في المصعد، وما وصفتهم بكذا", null, "ما حاولت في البداية، الفكرة جت بعد انقطاع الكهرب"]
+    },
+    {
+     "q": "What did Hind’s brother think about her idea?",
+     "options": ["It would cost too much.", "People would not come.", "The car park was the wrong place.", "She should invite fewer people."],
+     "key": 1,
+     "evidence": "‘Nobody does that any more,’ he said. ‘People are too busy.’",
+     "why_ar": "قال لها تضيعين وقتك، والناس مشغولين، يعني محد بيجي",
+     "wrong_ar": ["ما ذكر الفلوس", null, "ما اعترض على المكان", "ما قال شي عن عدد المدعوين"]
+    },
+    {
+     "q": "What happened at the first dinner?",
+     "options": ["Far more people came than Hind expected.", "There was too much food.", "The neighbours complained about the music.", "The children went home early."],
+     "key": 0,
+     "evidence": "I prepared food for five. Forty people came.",
+     "why_ar": "جهّزت أكل لخمسة وجا أربعين",
+     "wrong_ar": [null, "العكس: الأكل ما كفّى، إلا الرز", "الشكوى من الصوت جت بعدين ومن جار واحد، مو في أول عشا", "الأطفال لعبوا إلى نص الليل"]
+    },
+    {
+     "q": "What does Hind say about the dinners today?",
+     "options": ["They are easier to organise than before.", "They finish earlier than they used to.", "Everybody helps to clean up afterwards.", "Fewer people come than at the beginning."],
+     "key": 1,
+     "evidence": "One neighbour complained about the noise, so now we finish at ten",
+     "why_ar": "أول عشا استمر إلى نص الليل، والحين يخلصون الساعة عشر",
+     "wrong_ar": ["قالت It isn’t always easy", null, "اللي ينظفون نفس الأربعة أو الخمسة دايم", "ما قالت إن العدد قلّ"]
+    },
+    {
+     "q": "What is Hind’s attitude to the dinner now?",
+     "options": ["She is proud that it depends on her.", "She is tired of organising it.", "She is worried it will stop when she travels.", "She is glad that it belongs to everyone."],
+     "key": 3,
+     "evidence": ["it stopped being mine a long time ago", "For me, that is the best part"],
+     "why_ar": "العشا صار للكل ويمشي حتى وهي مسافرة، وهذا أحلى شي عندها",
+     "wrong_ar": ["العكس: العشا ما عاد يعتمد عليها", "ما قالت إنها تعبت منه", "سافرت الشهر اللي فات وما تغيّر شي", null]
+    }
+   ]
+  }
+ ],
  "reading_part4": [
   {
    "id": "r4-a",
@@ -1015,7 +1600,7 @@ var CHOOSE='For each question, choose the correct answer.';
 var PAPERS=[['reading','Reading'],['listening','Listening'],['writing','Writing'],['speaking','Speaking']];
 var PARTS=[
  {id:'r1',paper:'reading',n:1,first:1,type:'mcq',name:'Short texts',ins:CHOOSE},
- {id:'r2',paper:'reading',n:2,first:6,type:null,name:'Matching'},
+ {id:'r2',paper:'reading',n:2,first:6,type:'match',name:'Matching',ins:CHOOSE},
  {id:'r3',paper:'reading',n:3,first:11,type:'mcq',name:'Long text',ins:CHOOSE},
  {id:'r4',paper:'reading',n:4,first:16,type:'bank',name:'Gapped text',mins:10,ins:'Five sentences have been removed from the text below. For each question, choose the correct answer. There are three extra sentences which you do not need to use.'},
  {id:'r5',paper:'reading',n:5,first:21,type:'cloze',name:'Multiple-choice cloze',mins:6,ins:CHOOSE},
@@ -1031,7 +1616,7 @@ var PARTS=[
  {id:'s3',paper:'speaking',n:3,first:1,type:null,name:'Discussion'},
  {id:'s4',paper:'speaking',n:4,first:1,type:null,name:'General conversation'}
 ];
-var SCORED={mcq:1,bank:1,cloze:1,open:1,notes:1};
+var SCORED={mcq:1,match:1,bank:1,cloze:1,open:1,notes:1};
 function setsOf(p){var a=CONTENT[p.paper+'_part'+p.n];return Array.isArray(a)?a.filter(function(s){return s&&typeof s==='object'&&typeof s.id==='string'}):[]}
 function avail(p){return !!p.type&&setsOf(p).length>0}
 function partsOf(paper){return PARTS.filter(function(p){return p.paper===paper&&avail(p)})}
@@ -1043,6 +1628,7 @@ function questions(p,set){
  if(p.type==='mcq')return (set.items||set.questions||[]).map(function(x){return x});
  var ev=function(i){return (set.evidence||[])[i]},wr=function(i){return (set.wrong_ar||[])[i]};
  if(p.type==='bank')return (set.key||[]).map(function(k,i){return {key:k,why_ar:(set.why_ar||[])[i],evidence:ev(i)}});
+ if(p.type==='match')return (set.key||[]).map(function(k,i){return {key:k,options:set.options||{},why_ar:(set.why_ar||[])[i],evidence:ev(i),wrong_ar:wr(i)}});
  if(p.type==='cloze')return (set.key||[]).map(function(k,i){return {key:k,options:(set.options||[])[i]||[],why_ar:(set.why_ar||[])[i],evidence:ev(i),wrong_ar:wr(i)}});
  if(p.type==='open')return (set.accept||[]).map(function(a,i){return {accept:a,why_ar:(set.why_ar||[])[i],evidence:ev(i)}});
  if(p.type==='notes')return (set.accept||[]).map(function(a,i){var x=gapSides(set.lines,p.first+i);return {accept:a,why_ar:(set.why_ar||[])[i],evidence:ev(i),before:x[0],after:x[1]}});
@@ -1144,13 +1730,14 @@ function noteMark(accept,v,before,after){
 function isRight(p,q,v){
  if(!answered(v))return false;
  if(p.type==='mcq'||p.type==='cloze')return +v===q.key;
- if(p.type==='bank')return v===q.key;
+ if(p.type==='bank'||p.type==='match')return v===q.key;
  if(p.type==='notes')return noteMark(q.accept,v,q.before,q.after)>0;
  return (q.accept||[]).map(norm).indexOf(norm(v))>=0;
 }
 function rightText(p,set,q){
  if(p.type==='mcq'||p.type==='cloze')return q.options[q.key];
  if(p.type==='bank')return set.options[q.key];
+ if(p.type==='match')return optLabel(set.options[q.key]);
  return q.accept[0];
 }
 function words(t){return String(t).split(/\s+/).filter(function(w){return /[A-Za-z0-9]/.test(w)}).length}
@@ -1194,7 +1781,7 @@ function why(q){
  if(q.evidence)h+='<div class="ev"><span>Evidence:</span> '+[].concat(q.evidence).map(function(x){return '<q>'+esc(x)+'</q>'}).join(' … ')+'</div>';
  var w=q.wrong_ar,li='';
  if(Array.isArray(w))li=w.map(function(t,j){return t?'<li><b lang="en" dir="ltr">'+esc(optLabel((q.options||[])[j]))+'</b> '+arHtml(t)+'</li>':''}).join('');
- else if(w&&typeof w==='object')li=Object.keys(w).map(function(k){return '<li><b lang="en" dir="ltr">'+esc(k)+'</b> '+arHtml(w[k])+'</li>'}).join('');
+ else if(w&&typeof w==='object')li=Object.keys(w).map(function(k){return '<li><b lang="en" dir="ltr">'+esc(optLabel((q.options||{})[k])||k)+'</b> '+arHtml(w[k])+'</li>'}).join('');
  if(li)h+='<ul class="wrong ar" lang="ar" dir="rtl" aria-label="Why the other options are wrong">'+li+'</ul>';
  return h;
 }
@@ -1238,6 +1825,28 @@ BODY.bank=function(p,set,s){
  return '<div class="split"><article class="text">'+head(set)+paras(set.text,function(n){return pickGap(p,set,s,n-p.first)})+'</article>'+
   '<aside class="bank" aria-label="Sentences"><ul>'+li+'</ul>'+(s.checked?'':'<button type="button" class="link" data-act="reset">Reset</button>')+'</aside></div>';
 };
+/* Reading Part 1: a short real-world text drawn as what it is (notice, sign, label, message, note, email) */
+function card(q){
+ if(!q.text)return '';
+ var k=/^(notice|sign|label|message|note|email)$/.test(q.kind)?q.kind:'notice',h='';
+ if(k==='email')h='<div class="ch"><b>From:</b> '+esc(q.from||'')+'</div>'+(q.to?'<div class="ch"><b>To:</b> '+esc(q.to)+'</div>':'')+(q.subject?'<div class="ch"><b>Subject:</b> '+esc(q.subject)+'</div>':'');
+ else if(k==='message')h='<div class="ch">'+(q.from?'<b>'+esc(q.from)+'</b>':'')+(q.to?' to '+esc(q.to):'')+'</div>';
+ if(q.head)h+='<div class="chd">'+esc(q.head)+'</div>';
+ return '<div class="itext k-'+k+'">'+h+'<div class="ct">'+esc(q.text)+'</div></div>';
+}
+BODY.match=function(p,set,s){
+ var keys=Object.keys(set.options||{});
+ var people=(set.people||[]).map(function(x,i){
+  var n=qno(p,i),v=s.ans[i],t=answered(v)?optLabel(set.options[v]):'';
+  return '<li class="person'+(cur.i===i&&!s.checked?' cur':'')+'"><div class="qh"><span class="qn">'+n+'</span><span class="qt"><span>'+esc(x.name)+'</span></span></div><p>'+esc(x.text)+'</p>'+
+   '<div class="pp"><button type="button" class="gap pick mgap'+(t?' filled':'')+gcls(s,i)+'" id="g'+i+'" data-i="'+i+'" aria-haspopup="listbox" aria-expanded="false" aria-label="Question '+n+', '+esc(x.name)+': '+esc(t||'no answer')+'"'+(s.checked?' disabled':'')+'>'+(t?esc(t):'Choose')+'</button>'+mark(s,i)+'</div></li>';
+ }).join('');
+ var texts=keys.map(function(k){
+  var o=set.options[k],at=s.checked?set.key.indexOf(k):-1;
+  return '<li class="mtext"><h3>'+esc(o.title)+(s.checked?' <span class="tag">'+(at>=0?'→ '+qno(p,at):'not used')+'</span>':'')+'</h3><p>'+esc(o.text)+'</p></li>';
+ }).join('');
+ return '<div class="split m"><section aria-label="People"><ul class="people">'+people+'</ul></section><section aria-label="Texts"><ul class="mtexts">'+texts+'</ul></section></div>';
+};
 function optHtml(o){return (o&&typeof o==='object')?(o.svg||esc(o.alt||'')):esc(o)}
 function scriptHtml(lines,voice){
  if(typeof lines==='string')return '<p>'+esc(lines)+'</p>';
@@ -1247,7 +1856,7 @@ function replayBtn(s,ri){return '<button type="button" class="btn" data-replay="
 BODY.mcq=function(p,set,s){
  var qs=questions(p,set),paged=p.paged&&!s.checked;
  var list=qs.map(function(q,i){
-  var n=qno(p,i),parts=p.audio==='each'?splitQ(q.q):['',q.q];
+  var n=qno(p,i),parts=p.audio==='each'?splitQ(q.q):['',q.q||''];
   var opts=(q.options||[]).map(function(o,j){
    var sel=answered(s.ans[i])&&+s.ans[i]===j,cls='',note='';
    if(s.checked){if(j===q.key){cls=' ok';note='<span class="note">✓ Correct answer</span>'}else if(sel){cls=' bad';note='<span class="note">✗ Your answer</span>'}}
@@ -1256,13 +1865,13 @@ BODY.mcq=function(p,set,s){
   var extra='';
   if(s.checked){extra=why(q);if(p.audio==='each')extra+='<div class="script"><h3>Script</h3>'+scriptHtml(q.script)+'<div class="row">'+replayBtn(s,i)+'</div></div>'}
   else if(p.audio==='each'&&s.audio.script)extra='<div class="script"><h3>Script</h3>'+scriptHtml(q.script)+'</div>';
-  return '<fieldset class="q'+(cur.i===i&&!s.checked?' cur':'')+'" id="g'+i+'" data-i="'+i+'"'+(paged&&cur.i!==i?' hidden':'')+'><legend class="sr">Question '+n+'. '+esc(q.q)+'</legend>'+
+  return '<fieldset class="q'+(cur.i===i&&!s.checked?' cur':'')+'" id="g'+i+'" data-i="'+i+'"'+(paged&&cur.i!==i?' hidden':'')+'><legend class="sr">Question '+n+'. '+esc(q.q||'')+'</legend>'+
    '<div class="qh" aria-hidden="true"><span class="qn">'+n+'</span><span class="qt">'+(parts[0]?'<span>'+esc(parts[0])+'</span><span class="ask">'+esc(parts[1])+'</span>':'<span>'+esc(parts[1])+'</span>')+'</span></div>'+
-   (q.text?'<div class="itext">'+esc(q.text)+'</div>':'')+'<div class="opts">'+opts+'</div>'+extra+'</fieldset>';
+   card(q)+'<div class="opts">'+opts+'</div>'+extra+'</fieldset>';
  }).join('');
  var shared='';
  if(p.audio==='one'&&(s.checked||s.audio.script))shared='<div class="script"><h3>Script</h3>'+scriptHtml(set.script)+(s.checked?'<div class="row">'+replayBtn(s,0)+'</div>':'')+'</div>';
- if(set.text&&!p.audio)return '<div class="split"><article class="text">'+head(set)+paras(set.text,function(n){return '{'+n+'}'})+'</article><div>'+list+'</div></div>';
+ if(set.text&&!p.audio)return '<div class="split t"><article class="text">'+head(set)+paras(set.text,function(n){return '{'+n+'}'})+'</article><div>'+list+'</div></div>';
  return list+shared;
 };
 BODY.notes=function(p,set,s){
@@ -1465,11 +2074,12 @@ function draw(){
  else{
   rq=n>1?'Questions '+first+'–'+(first+n-1):'Question '+first;
   if(p.id==='l3')rt=(set.intro?esc(set.intro)+' ':'')+p.ins;
+  else if(p.type==='match')rt=p.ins+(set.intro?' '+esc(set.intro):'');
   else rt=set.instruction?esc(set.instruction):p.ins;
  }
  var tips=(CONTENT.tips_ar||{})[p.paper+'_part'+p.n];
  $('#stage').innerHTML='<section class="rubric" aria-label="Instructions"><b class="rq">'+rq+'</b><span>'+rt+'</span></section>'+
-  (Array.isArray(tips)&&tips.length?'<details class="tips"><summary>Teacher’s tips (practice only)</summary><ol class="ar" lang="ar" dir="rtl">'+tips.map(function(t){return '<li>'+arHtml(t)+'</li>'}).join('')+'</ol></details>':'')+
+  (Array.isArray(tips)&&tips.length?'<details class="tips"><summary>Tips (practice only)</summary><ol class="ar" lang="ar" dir="rtl">'+tips.map(function(t){return '<li>'+arHtml(t)+'</li>'}).join('')+'</ol></details>':'')+
   (p.audio?'<div class="audio" id="audio"></div>':'')+'<div id="body"></div><section class="practice" id="practice" aria-label="Practice tools"></section>';
  drawAudio();drawBody();drawPractice();drawNav();tick();
 }
@@ -1502,7 +2112,7 @@ function drawPractice(){
     '<div class="row"><button type="button" class="btn" data-act="again">Try this set again</button>'+(nx?'<button type="button" class="btn primary" data-set="'+esc(nx.id)+'">Go to Set '+letter(p,nx)+(st.unseen.indexOf(nx)>=0?' (new)':'')+'</button>':'')+'</div>';
    if(p.type!=='mcq'){
     h+='<ol class="fb">'+qs.map(function(q,i){
-     var v=s.ans[i],mine=answered(v)?(p.type==='bank'?v+'. '+set.options[v]:p.type==='cloze'?q.options[+v]:v):'(no answer)';
+     var v=s.ans[i],mine=answered(v)?(p.type==='bank'?v+'. '+set.options[v]:p.type==='match'?optLabel(set.options[v]):p.type==='cloze'?q.options[+v]:v):'(no answer)';
      var right=(p.type==='bank'?q.key+'. ':'')+rightText(p,set,q),alt=(p.type==='open'||p.type==='notes')&&q.accept.length>1?q.accept.join(', '):'';
      return '<li class="'+(s.marks[i]?'ok':'bad')+'"><span class="fbn">'+qno(p,i)+'</span><div class="fbb"><div class="ans">'+mark(s,i)+' Your answer: <b>'+esc(mine)+'</b></div>'+
       (p.type==='notes'&&s.marks[i]&&CONTENT.repeat_note_ar&&noteMark(q.accept,v,q.before,q.after)===2?'<div class="rep ar" lang="ar" dir="rtl">'+arHtml(CONTENT.repeat_note_ar)+'</div>':'')+
@@ -1533,7 +2143,7 @@ function drawNav(){
  });
  var pos=navPos();
  h+='</div><div class="arrows"><button type="button" data-act="prev" aria-label="Previous question"'+(pos.prev?'':' disabled')+'>←</button><button type="button" data-act="nextq" aria-label="Next question"'+(pos.next?'':' disabled')+'>→</button></div>';
- $('#qnav').innerHTML=h;
+ var nav=$('#qnav');nav.innerHTML=h;nav.style.setProperty('--n',parts.length);
 }
 function navPos(){
  var p=cur.p,parts=partsOf(p.paper),k=parts.indexOf(p),n=questions(p,curSet(p)).length;
@@ -1557,7 +2167,7 @@ function flash(msg){var m=$('#pmsg')||$('.pwarn');if(m)m.textContent=msg}
 /* ================= 10. Actions ================= */
 function setAnswer(i,v){
  var p=cur.p,set=curSet(p),s=ses(p,set);if(s.checked)return;
- if(p.type==='bank'&&answered(v))s.ans=s.ans.map(function(x){return x===v?'':x});
+ if((p.type==='bank'||p.type==='match')&&answered(v))s.ans=s.ans.map(function(x){return x===v?'':x});
  s.ans[i]=v;
  if(s.armed){s.armed=false;drawPractice()}
 }
@@ -1595,9 +2205,9 @@ var sheetFor=-1;
 function openSheet(i){
  var p=cur.p,set=curSet(p),s=ses(p,set);if(s.checked)return;
  setCur(i);sheetFor=i;
- var opts=p.type==='bank'?Object.keys(set.options).map(function(k){var at=s.ans.indexOf(k);return {v:k,t:set.options[k],used:at>=0&&at!==i?qno(p,at):0}}):questions(p,set)[i].options.map(function(w,j){return {v:String(j),t:w,used:0}});
+ var opts=(p.type==='bank'||p.type==='match')?Object.keys(set.options).map(function(k){var at=s.ans.indexOf(k);return {v:k,t:optLabel(set.options[k]),used:at>=0&&at!==i?qno(p,at):0}}):questions(p,set)[i].options.map(function(w,j){return {v:String(j),t:w,used:0}});
  var h='<div class="shbg" data-act="closesheet"></div><div class="sh" role="dialog" aria-label="Choices for question '+qno(p,i)+'"><div class="shh"><span>Question '+qno(p,i)+'</span><button type="button" data-act="closesheet" aria-label="Close">×</button></div><div class="shl" role="listbox" aria-label="Choices">'+
-  opts.map(function(o){return '<button type="button" role="option" aria-selected="'+(s.ans[i]===o.v)+'" data-v="'+esc(o.v)+'"><span>'+esc(o.t)+'</span>'+(o.used?'<small>in gap '+o.used+'</small>':'')+'</button>'}).join('')+'</div>'+
+  opts.map(function(o){return '<button type="button" role="option" aria-selected="'+(s.ans[i]===o.v)+'" data-v="'+esc(o.v)+'"><span>'+esc(o.t)+'</span>'+(o.used?'<small>'+(p.type==='match'?'chosen for ':'in gap ')+o.used+'</small>':'')+'</button>'}).join('')+'</div>'+
   (answered(s.ans[i])?'<button type="button" class="link" data-v="">Clear this answer</button>':'')+'</div>';
  var sh=$('#sheet');sh.innerHTML=h;sh.hidden=false;
  var g=$('#g'+i),box=$('.sh',sh);if(g)g.setAttribute('aria-expanded','true');
@@ -1614,7 +2224,7 @@ function closeSheet(focus){
  var g=$('#g'+sheetFor);if(g){g.setAttribute('aria-expanded','false');if(focus)g.focus()}
  sheetFor=-1;
 }
-function refreshGaps(i){drawBody();drawNav();if(cur.p.type==='bank'||cur.p.type==='cloze'){var g=$('#g'+i);if(g)g.focus()}}
+function refreshGaps(i){drawBody();drawNav();if(cur.p.type==='bank'||cur.p.type==='cloze'||cur.p.type==='match'){var g=$('#g'+i);if(g)g.focus()}}
 
 /* ================= 11. Events ================= */
 document.addEventListener('click',function(e){

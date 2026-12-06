@@ -44,8 +44,8 @@ const wrongOk = (wr, n, key, w) => {
 };
 const audited = { questions: 0 };
 const whyOk = (list, n, w) => { if (!Array.isArray(list) || list.length !== n || list.some(x => typeof x !== 'string' || !x.trim())) bad(w, `needs ${n} why_ar explanations`); };
-const mcq = (q, n, w) => {
-  if (typeof q.q !== 'string' || !q.q.trim()) bad(w, 'no question text');
+const mcq = (q, n, w, stemOptional) => {
+  if (!(stemOptional && q.q === undefined) && (typeof q.q !== 'string' || !q.q.trim())) bad(w, 'no question text');
   if (!Array.isArray(q.options) || q.options.length !== n) bad(w, `needs ${n} options`);
   else if (new Set(q.options).size !== n) bad(w, 'repeated option');
   if (!Number.isInteger(q.key) || q.key < 0 || q.key >= n) bad(w, 'key out of range');
@@ -53,6 +53,52 @@ const mcq = (q, n, w) => {
   questions++;
 };
 
+// the correct option must move around: every position used, none more than `most` times
+const spread = (keys, n, most, w) => {
+  const c = Array.from({ length: n }, (_, j) => keys.filter(k => k === j).length);
+  if (c.some(x => x > most) || c.filter(Boolean).length < Math.min(n, 3)) bad(w, `the key does not move around enough: ${keys.map(k => 'ABCD'[k]).join('')}`);
+};
+// audited multiple choice: evidence found in the source, a reason for every wrong option
+const audit = (q, source, w) => { evidenceOk(q.evidence, source, w); wrongOk(q.wrong_ar, (q.options || []).length, q.key, w); audited.questions++; };
+each('reading_part1', (s, w) => {
+  if (!Array.isArray(s.items) || s.items.length !== 5) return bad(w, 'needs five short texts');
+  s.items.forEach((q, i) => {
+    const wi = `${w} question ${1 + i}`;
+    mcq(q, 3, wi, true);
+    if (!/^(notice|sign|label|message|note|email)$/.test(q.kind)) bad(wi, 'kind must be notice, sign, label, message, note or email');
+    if (typeof q.text !== 'string' || q.text.trim().length < 40) bad(wi, 'no text');
+    else if (q.text.split(/\s+/).length > 60) bad(wi, 'text is too long for Part 1');
+    audit(q, q.text, wi);
+  });
+  if (new Set(s.items.map(q => q.kind)).size < 3) bad(w, 'use at least three kinds of text');
+  spread(s.items.map(q => q.key), 3, 2, w);
+});
+each('reading_part2', (s, w) => {
+  const letters = Object.keys(s.options || {});
+  if (letters.join('') !== 'ABCDEFGH') return bad(w, 'needs texts A to H');
+  if (!Array.isArray(s.people) || s.people.length !== 5 || s.people.some(x => !x || !x.name || !x.text)) return bad(w, 'needs five people with a name and a text');
+  if (typeof s.intro !== 'string' || !/^The people below all want to /.test(s.intro)) bad(w, 'intro must start "The people below all want to "');
+  if (letters.some(l => !s.options[l] || !s.options[l].title || !s.options[l].text) || new Set(letters.map(l => s.options[l].title)).size !== 8) bad(w, 'every text needs its own title and a text');
+  if (!Array.isArray(s.key) || s.key.length !== 5 || s.key.some(k => !letters.includes(k)) || new Set(s.key).size !== 5) return bad(w, 'key must be five different letters');
+  if (s.key.join('') === 'ABCDE' || s.key.every((k, i) => i === 0 || k > s.key[i - 1])) bad(w, 'the key is in alphabetical order');
+  whyOk(s.why_ar, 5, w); questions += 5;
+  if (!Array.isArray(s.evidence) || s.evidence.length !== 5 || !Array.isArray(s.wrong_ar) || s.wrong_ar.length !== 5) return bad(w, 'needs evidence and wrong_ar for five people');
+  s.key.forEach((k, i) => {
+    const wi = `${w} question ${6 + i}`;
+    evidenceOk(s.evidence[i], s.options[k].text, wi);
+    if ([].concat(s.evidence[i]).length < 2) bad(wi, 'give the evidence for at least two of the person\'s needs');
+    const wr = s.wrong_ar[i];
+    if (!wr || typeof wr !== 'object' || Array.isArray(wr) || !Object.keys(wr).length) return bad(wi, 'wrong_ar must explain at least the nearest wrong text');
+    Object.keys(wr).forEach(l => { if (!letters.includes(l) || l === k || typeof wr[l] !== 'string' || !wr[l].trim()) bad(wi, `wrong_ar entry "${l}" is not a wrong text with a reason`); });
+    audited.questions++;
+  });
+});
+each('reading_part3', (s, w) => {
+  if (typeof s.text !== 'string' || s.text.split(/\s+/).length < 250 || s.text.split(/\s+/).length > 420) bad(w, 'the text should be 250 to 420 words');
+  if (!Array.isArray(s.questions) || s.questions.length !== 5) return bad(w, 'needs five questions');
+  s.questions.forEach((q, i) => { mcq(q, 4, `${w} question ${11 + i}`); audit(q, s.text, `${w} question ${11 + i}`); });
+  spread(s.questions.map(q => q.key), 4, 2, w);
+});
 each('reading_part4', (s, w) => {
   if (!same(gaps(s.text), range(16, 5))) bad(w, 'text must hold gaps {16} to {20} once each, in order');
   const letters = Object.keys(s.options || {});
