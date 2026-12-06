@@ -205,6 +205,37 @@ each('speaking_part2', (s, w) => {
   if (n < 70 || n > 90) bad(w, `model answer is ${n} words (70 to 90 wanted)`);
 });
 
+// Speaking Parts 1, 3 and 4: not scored. Each set shows a task, a model answer and a short checklist.
+const listOk = (l, min, max) => Array.isArray(l) && l.length >= min && l.length <= max && l.every(x => typeof x === 'string' && x.trim());
+const wordsIn = t => (String(t).match(/\S+/g) || []).length;
+const talk = (s, w) => {
+  if (typeof s.name !== 'string' || !s.name.trim()) bad(w, 'no name');
+  if (!listOk(s.checklist, 3, 5)) bad(w, 'needs a checklist of three to five lines');
+};
+const asked = (s, w, min, max) => {
+  talk(s, w);
+  if (!listOk(s.questions, min, max)) return bad(w, `needs ${min} to ${max} questions`);
+  if (s.questions.some(q => !/[.?]$/.test(q))) bad(w, 'every question ends with ? or .');
+  if (!listOk(s.model, s.questions.length, s.questions.length)) return bad(w, 'needs one model answer for each question');
+  s.model.forEach((a, i) => { if (i > 0 && (wordsIn(a) < 12 || wordsIn(a) > 45)) bad(`${w} model answer ${i + 1}`, `${wordsIn(a)} words (12 to 45 wanted)`); });
+};
+each('speaking_part1', (s, w) => asked(s, w, 7, 9));
+each('speaking_part3', (s, w) => {
+  talk(s, w);
+  for (const k of ['situation', 'here', 'task']) if (typeof s[k] !== 'string' || !s[k].trim()) bad(w, `no ${k}`);
+  if (!Array.isArray(s.prompts) || s.prompts.length < 5 || s.prompts.length > 6) return bad(w, 'needs five or six pictures');
+  s.prompts.forEach((o, j) => picOk(o, `${w} picture ${j + 1}`));
+  if (new Set(s.prompts.map(o => o.name)).size !== s.prompts.length) bad(w, 'a picture is used twice');
+  const m = s.model;
+  if (!Array.isArray(m) || m.length < 8 || m.some(l => !Array.isArray(l) || !/^[AB]$/.test(l[0]) || typeof l[1] !== 'string' || !l[1].trim())) return bad(w, 'model must be a conversation [["A"|"B", line], ...] of eight lines or more');
+  if (m.some((l, i) => i > 0 && l[0] === m[i - 1][0])) bad(w, 'the speakers in the model must take turns');
+  const n = wordsIn(m.map(l => l[1]).join(' '));
+  if (n < 130 || n > 240) bad(w, `model conversation is ${n} words (130 to 240 wanted)`);
+});
+each('speaking_part4', (s, w) => asked(s, w, 4, 6));
+if ((C.speaking_part3 || []).length !== (C.speaking_part4 || []).length) bad('speaking_part4', 'needs one set for each Part 3 set (same topic)');
+Object.keys(PICS).forEach(name => { if (!usedPics.has(name)) bad(`pictures.${name}`, 'this drawing is not used by any set'); });
+
 // Explanations: where a gap accepts two different words, the Arabic explanation names each of them.
 const named = (why, word) => new RegExp('(^|[^A-Za-z])' + word + '([^A-Za-z]|$)', 'i').test(why);
 each2('reading_part6', (s, w) => s.accept.forEach((a, i) => { if (a.length > 1) a.forEach(x => { if (!named(s.why_ar[i], x)) bad(`${w} gap ${27 + i}`, `explanation does not mention "${x}"`); }); }));

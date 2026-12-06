@@ -285,6 +285,29 @@ if (want('rules')) {
   await p.click('[data-act=talk]'); await p.waitForTimeout(1700); const t1 = await p.textContent('#xtimer'); await pickSet(p, 's2-b');
   const t2 = await p.textContent('#xtimer');
   ok(/^0:5\d left$/.test(t1) && t2 === '1:00 left', `review 10: the minute belongs to one photograph (A running: ${t1}, B not started: ${t2})`);
+  // Speaking Parts 1, 3 and 4: the task, a timer started by hand, a model answer, a checklist, and notes that are kept
+  for (const [id, key, mins] of [['s1', 'speaking_part1', 2], ['s3', 'speaking_part3', 3], ['s4', 'speaking_part4', 3]]) {
+    const ss = C[key], A = ss[0], B = ss[1], note = `Practice note for ${A.id}.`;
+    await open(p, id); await pickSet(p, A.id);
+    ok((await p.textContent('#xtimer')) === `${mins}:00 left`, `${id}: the timer waits at ${mins}:00 until it is started`);
+    if (A.prompts) ok(await p.locator('.prompts svg.pic[role=img]').count() === A.prompts.length && (await p.textContent('.rubric')).includes(A.situation), `${id}: situation and ${A.prompts.length} pictures shown`);
+    else ok(await p.locator('.tq li').count() === A.questions.length, `${id}: ${A.questions.length} questions shown`);
+    ok(await p.locator('.selfc li').count() === A.checklist.length, `${id}: checklist shown`);
+    ok(await p.locator('.model').count() === 0, `${id}: model answer hidden at first`);
+    await p.click('[data-act=model]');
+    ok((await p.textContent('.model')).includes(Array.isArray(A.model[0]) ? A.model[0][1] : A.model[1]), `${id}: model answer shown on request`);
+    await p.fill('#g0', note); await pickSet(p, B.id); ok((await p.inputValue('#g0')) === '', `${id}: the next set starts empty`);
+    await pickSet(p, A.id); ok((await p.inputValue('#g0')) === note && (await store(p))['omar_b1_s_' + A.id] === note, `${id}: notes kept under omar_b1_s_${A.id}`);
+    await p.click('[data-act=talk]'); await p.waitForTimeout(1300);
+    ok(new RegExp(`^${mins - 1}:5\\d left$`).test(await p.textContent('#xtimer')), `${id}: timer runs after "Start" (${await p.textContent('#xtimer')})`);
+    await p.click('[data-act=done]'); const e = JSON.parse((await store(p)).omar_b1_trainer_v1).sets[A.id];
+    ok(e && e.done > 0 && !e.first, `${id}: "I practised this set" saves done, never a score`);
+    await p.reload(); await p.waitForSelector('#exam:not([hidden]) .rq'); await pickSet(p, A.id);
+    ok((await p.inputValue('#g0')) === note, `${id}: notes kept after a reload`);
+    const bare = await p.$$eval('#body input, #body textarea', els => els.filter(x => !(x.getAttribute('aria-label') || (x.id && document.querySelector('label[for="' + x.id + '"]')))).length);
+    ok(bare === 0, `${id}: the text box has a label`);
+  }
+  await p.goto(U); ok(/Sets done: 1 of 3/.test(await p.locator('.prow', { has: p.locator('[data-go="s3"]') }).innerText()), 'speaking: the home screen counts the practised set');
   // review item 11 and word count
   await open(p, 'w1'); await p.fill('#g0', 'Hello Ms Noura. i think it is a great idea.See you at 5 p.m. tomorrow');
   ok((await p.textContent('#wc')) === 'Words: 15', 'word count: ' + await p.textContent('#wc'));

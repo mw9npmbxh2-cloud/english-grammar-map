@@ -219,6 +219,16 @@ input.gap:focus::placeholder{opacity:.35}
 .checks li::before{content:"○";position:absolute;inset-inline-start:4px}
 .checks li.y::before{content:"✓";color:var(--ok);font-weight:700}
 .model{margin-top:12px}
+.model .mq{font-weight:700;margin:8px 0 0}
+.selfc{margin-top:14px}
+.selfc h3{font-size:15px}
+.selfc .checks{margin-top:6px}
+.selfc .checks li::before{content:"☐"}
+.prompts{list-style:none;margin:10px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prompts li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;background:var(--card);border:1px solid var(--line);border-radius:3px;text-align:center;font-size:14px;line-height:1.25}
+.prompts .pic{max-width:84px}
+.tq{margin:0;padding-inline-start:26px}
+.tq li{font-weight:600;margin-bottom:10px}
 
 /* ---------- bottom navigation ---------- */
 .qnav{position:sticky;bottom:0;z-index:5;display:flex;align-items:stretch;background:var(--nav);border-top:1px solid var(--line)}
@@ -300,7 +310,10 @@ input.gap:focus::placeholder{opacity:.35}
   "reading_part1": ["اقرأ النص القصير كله أول، وبعدين الخيارات.", "الجواب الصح يقول نفس المعنى بكلمات ثانية، مو نفس الكلمات.", "انتبه للكلمات الصغيرة: not, only, until, instead, if."],
   "reading_part2": ["حط خط تحت الثلاثة أشياء اللي يبيها كل شخص.", "النص الصح لازم يغطي الثلاثة كلها. إذا ناقص واحد، مو هو.", "ثلاثة نصوص زيادة ما تستخدمها."],
   "reading_part3": ["اقرأ السؤال أول، وبعدين دوّر الفقرة اللي فيها الجواب. الأسئلة بنفس ترتيب النص.", "انتبه للرأي والشعور: I thought, I expected, but, in fact.", "السؤال الأخير عن النص كله، مو عن جملة وحدة."],
-  "listening_part1": ["شوف الصور الثلاث قبل ما تسمع، وفكّر وش الفرق بينها.", "راح تسمع الثلاثة كلها في الحوار. الصح هو اللي يتفقون عليه في الآخر.", "انتبه لـ but، actually، no، instead: بعدها يتغير الكلام."]
+  "listening_part1": ["شوف الصور الثلاث قبل ما تسمع، وفكّر وش الفرق بينها.", "راح تسمع الثلاثة كلها في الحوار. الصح هو اللي يتفقون عليه في الآخر.", "انتبه لـ but، actually، no، instead: بعدها يتغير الكلام."],
+  "speaking_part1": ["جاوب بجملتين أو ثلاث، مو بكلمة وحدة.", "زِد سبب أو مثال: because، for example.", "ما فهمت السؤال؟ قل: Could you repeat that, please?"],
+  "speaking_part3": ["هذا نقاش، مو وصف صور. اسأل زميلك: What do you think?", "تكلموا عن أغلب الصور قبل ما تختارون.", "في الآخر اتفقوا على وحدة: So, shall we choose…?"],
+  "speaking_part4": ["قل رأيك وسببه: I think… because…", "عطِ مثال من حياتك.", "بعد ما تخلص اسأل زميلك: What about you?"]
  },
  "pictures": {
   "bus": "<rect x='14' y='24' width='72' height='48' rx='8'/><path d='M14 48h72M32 24v24M50 24v24M68 24v24'/><circle cx='30' cy='76' r='7'/><circle cx='70' cy='76' r='7'/>",
@@ -337,7 +350,16 @@ input.gap:focus::placeholder{opacity:.35}
   "soup": "<path d='M12 52h76a38 32 0 0 1-76 0z'/><path d='M34 22q-6 8 0 16M48 18q-6 8 0 16M62 22q-6 8 0 16M72 52l16-24'/>",
   "watch": "<circle cx='50' cy='50' r='20'/><path d='M50 38v12l8 6M38 34l4-22h16l4 22M38 66l4 22h16l4-22'/>",
   "desk": "<path d='M8 38h84M14 38v48M86 38v48M56 38v28h30M56 52h30'/><rect x='22' y='24' width='22' height='14'/>",
-  "bottle": "<path d='M42 10h16v12l8 14v48a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V36l8-14z'/><path d='M34 50h32M34 70h32M42 22h16'/>"
+  "bottle": "<path d='M42 10h16v12l8 14v48a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V36l8-14z'/><path d='M34 50h32M34 70h32M42 22h16'/>",
+  "frame": "<rect x='12' y='18' width='76' height='64' rx='3'/><rect x='22' y='28' width='56' height='44'/><circle cx='38' cy='44' r='6'/><circle cx='62' cy='44' r='6'/><path d='M26 72q12-20 24 0M50 72q12-20 24 0'/>",
+  "museum": "<path d='M10 38L50 14l40 24zM18 38v40M36 38v40M64 38v40M82 38v40M10 78h80M6 88h88'/>",
+  "shopping": "<path d='M18 36h40l6 50H12z'/><path d='M28 36v-6a10 10 0 0 1 20 0v6'/><path d='M64 52h18l6 34H70'/><path d='M68 52v-4a6 6 0 0 1 12 0v4'/>",
+  "restaurant": "<circle cx='50' cy='52' r='22'/><circle cx='50' cy='52' r='12'/><path d='M14 20v24M8 20v12a6 6 0 0 0 12 0V20M14 44v40M88 84V20q-10 8-8 32h8'/>",
+  "tent": "<path d='M46 28L10 82h72zM38 82l8-22 8 22M4 82h92'/><circle cx='82' cy='24' r='9'/>",
+  "bed": "<path d='M8 86V30M8 72h84M92 86V58H8M40 58V48h38a14 14 0 0 1 14 10'/><rect x='14' y='44' width='20' height='14' rx='5'/>",
+  "dumbbell": "<path d='M32 50h36M10 42v16M90 42v16'/><rect x='18' y='30' width='14' height='40' rx='3'/><rect x='68' y='30' width='14' height='40' rx='3'/>",
+  "swim": "<circle cx='68' cy='36' r='8'/><path d='M20 54l24-16 14 16M8 68q10-10 21 0t21 0 21 0 21 0M8 84q10-10 21 0t21 0 21 0 21 0'/>",
+  "shoe": "<path d='M10 38v32h80v-8q0-10-16-12l-20-6-10-12-10 8z'/><path d='M10 60h80M44 44l-6 6M52 48l-6 6'/>"
  },
  "reading_part1": [
   {
@@ -1993,6 +2015,29 @@ input.gap:focus::placeholder{opacity:.35}
    "task": "Write your article."
   }
  ],
+ "speaking_part1": [
+  {
+   "id": "s1-a",
+   "name": "Work",
+   "questions": ["What’s your name?", "Where do you live?", "Do you work or are you a student?", "What do you do in your job?", "What time do you usually start work?", "What do you like most about your job?", "What do you usually do after work?", "What are you going to do next weekend?"],
+   "model": ["My name’s Khalid.", "I live in Riyadh, in the north of the city. It’s a quiet area, and it’s near my work.", "I work. I’ve got a job in a big hospital, and I’ve worked there for six years.", "I work in the quality department. I check that every department follows the rules, and I write reports for the managers.", "I usually start at half past seven, so I leave home at about seven. On some days I start earlier because we have a meeting.", "I like working with people from different countries. I learn something new every day, and I feel that my work helps patients.", "I usually go home and have dinner with my family. After that, I study English for an hour, or I watch a football match.", "I’m going to visit my parents on Friday. On Saturday I’m going to take my children to the park if the weather is nice."],
+   "checklist": ["I answered every question with two or three sentences, not one word.", "I gave a reason or an example (because…, for example…).", "I used the present for habits and ‘going to’ for my plans.", "When I did not understand, I asked: ‘Could you repeat that, please?’"]
+  },
+  {
+   "id": "s1-b",
+   "name": "Home and free time",
+   "questions": ["What’s your name?", "Where do you come from?", "Who do you live with?", "Tell us about your home town.", "What do you enjoy doing in your free time?", "How often do you see your friends?", "What did you do last weekend?", "What are you going to do this evening?"],
+   "model": ["My name’s Khalid.", "I come from Saudi Arabia. I was born in a small town in the south, but now I live in Riyadh.", "I live with my wife and our two children. My parents live in the same street, so we see them almost every day.", "My home town is small and green, and it’s in the mountains. The weather is cooler than in Riyadh, so many people visit it in summer.", "I enjoy reading and walking. I also like cooking at the weekend, because it helps me relax after a busy week.", "I see them about once a week, usually on Thursday evening. We have coffee together and talk about work and football.", "On Friday I had lunch with my family at my father’s house. On Saturday I stayed at home and studied English, because I have a test soon.", "I’m going to have dinner at home, and then I’m going to help my son with his homework. I’d like to go to bed early tonight."],
+   "checklist": ["I answered every question with two or three sentences, not one word.", "I used the past simple for last weekend (I went, I had, I stayed).", "I used ‘going to’ for this evening.", "I gave a reason or an example (because…, for example…)."]
+  },
+  {
+   "id": "s1-c",
+   "name": "Travel, food and English",
+   "questions": ["What’s your name?", "Where do you live?", "How do you get to work every day?", "Where did you go on your last holiday?", "What kind of food do you like?", "Who usually cooks at your home?", "Why are you learning English?", "What would you like to do next year?"],
+   "model": ["My name’s Khalid.", "I live in Riyadh. My flat is about twenty minutes from the hospital where I work.", "I go by car, because there isn’t a bus near my home. The traffic is heavy in the morning, so I leave early.", "Last year I went to Abha with my family for a week. The mountains were beautiful, and it rained almost every afternoon.", "I like traditional Saudi food, especially kabsa. I also enjoy Italian food, but I don’t like very spicy dishes.", "My wife usually cooks during the week, because I come home late. At the weekend I cook breakfast for everyone.", "I’m learning English because I need it for my job. I read reports in English every day, and I’d like to study for a higher certificate.", "Next year I’d like to pass my English exam and start a new course. I’d also like to travel abroad with my family in the summer."],
+   "checklist": ["I answered every question with two or three sentences, not one word.", "I used the past simple for my last holiday (I went, it was, it rained).", "I used ‘I’d like to’ for next year.", "I gave a reason with ‘because’ at least twice."]
+  }
+ ],
  "speaking_part2": [
   {
    "id": "s2-a",
@@ -2007,6 +2052,118 @@ input.gap:focus::placeholder{opacity:.35}
    "shows": "people in a café",
    "svg": "<svg viewBox='0 0 380 290' role='img' aria-label='A busy cafe'><rect width='380' height='200' fill='#f3e3c3'/><rect y='200' width='380' height='90' fill='#b9875a'/><rect x='18' y='22' width='110' height='80' rx='3' fill='#9fc3d9' stroke='#7a5a3a' stroke-width='4'/><path d='M30 32 L26 44 M50 30 L46 42 M40 52 L36 64 M88 34 L84 46 M108 30 L104 42 M98 56 L94 68 M60 70 L56 82' stroke='#4a7fa8' stroke-width='1.5'/><circle cx='190' cy='40' r='15' fill='#fff' stroke='#5a4030' stroke-width='2'/><rect x='262' y='120' width='118' height='80' fill='#7a5a3a'/><rect x='330' y='88' width='34' height='28' rx='3' fill='#8f9aa3'/><circle cx='300' cy='78' r='9' fill='#c98e65'/><rect x='291' y='87' width='18' height='28' rx='3' fill='#2e7d4f'/><rect x='20' y='168' width='70' height='7' fill='#6b4a2f'/><line x1='55' y1='175' x2='55' y2='222' stroke='#6b4a2f' stroke-width='4'/><circle cx='40' cy='128' r='9' fill='#e0b08a'/><rect x='31' y='137' width='18' height='30' rx='3' fill='#34495e'/><rect x='45' y='152' width='26' height='16' fill='#bfc6cc'/><rect x='47' y='154' width='22' height='11' fill='#5dade2'/><rect x='132' y='178' width='96' height='7' fill='#6b4a2f'/><line x1='180' y1='185' x2='180' y2='232' stroke='#6b4a2f' stroke-width='4'/><circle cx='150' cy='138' r='9' fill='#e8bf9a'/><rect x='141' y='147' width='18' height='30' rx='3' fill='#c0392b'/><rect x='157' y='150' width='14' height='18' fill='#fdf2e9' stroke='#b9875a' stroke-width='0.8'/><circle cx='212' cy='152' r='7' fill='#e0b08a'/><rect x='205' y='159' width='14' height='19' rx='3' fill='#f1c40f'/><polygon points='196,150 202,150 199,162' fill='#d4a056'/><circle cx='199' cy='147' r='4' fill='#f5b7c5'/><circle cx='246' cy='150' r='9' fill='#c98e65'/><rect x='237' y='159' width='18' height='34' rx='3' fill='#2c3e50'/><line x1='240' y1='193' x2='238' y2='226' stroke='#1f1f1f' stroke-width='3.5'/><line x1='252' y1='193' x2='257' y2='226' stroke='#1f1f1f' stroke-width='3.5'/><ellipse cx='270' cy='156' rx='14' ry='3' fill='#bdc3c7'/><rect x='104' y='196' width='16' height='16' fill='#a0522d'/><circle cx='112' cy='190' r='9' fill='#58a55c'/></svg>",
    "model": "In this picture I can see a café. It is raining outside. On the left, a man is sitting at a table and he is working on a laptop. In the middle, a woman is reading the menu, and a little girl is eating an ice cream next to her. On the right, a waiter is carrying a tray. At the back, a man in green is standing behind the counter. There is a plant on the floor. I think the café is busy today."
+  }
+ ],
+ "speaking_part3": [
+  {
+   "id": "s3-a",
+   "name": "A present",
+   "situation": "A nurse on your ward is leaving the hospital after ten years, and the team would like to give her a present.",
+   "here": "Here are some things they could give her.",
+   "task": "Talk together about the different presents they could give her, and say which would be best.",
+   "prompts": [
+    {"pic": "icon", "name": "flowers", "alt": "flowers"},
+    {"pic": "icon", "name": "watch", "alt": "a watch"},
+    {"pic": "icon", "name": "cake", "alt": "a cake"},
+    {"pic": "icon", "name": "frame", "alt": "a photo of the team"},
+    {"pic": "icon", "name": "book", "alt": "a book"},
+    {"pic": "icon", "name": "handbag", "alt": "a bag"}
+   ],
+   "model": [
+    ["A", "OK, so she’s leaving after ten years. Shall we start with the flowers? What do you think?"],
+    ["B", "Flowers are nice, and everybody likes them. But they only last a few days."],
+    ["A", "That’s true. What about a watch? She could wear it every day and remember us."],
+    ["B", "It’s a good idea, but a good watch is expensive, and we don’t know what style she likes."],
+    ["A", "You’re right. Maybe a cake, then? We could all eat it together on her last day."],
+    ["B", "I like that, but a cake isn’t a present she can keep. How about the photo of the team?"],
+    ["A", "Oh yes, in a frame. I think that’s the most personal one. It doesn’t cost much, and she can put it in her new office."],
+    ["B", "I agree. A book or a bag would be useful, but she can buy those herself."],
+    ["A", "So, shall we choose the photo?"],
+    ["B", "Yes, let’s do that. And maybe we can bring a cake as well!"]
+   ],
+   "checklist": ["I talked about at least four of the pictures.", "I asked my partner a question: ‘What do you think?’ or ‘Do you agree?’", "I agreed or disagreed politely and said why.", "We chose one at the end: ‘So, shall we choose…?’"]
+  },
+  {
+   "id": "s3-b",
+   "name": "Visitors",
+   "situation": "Two friends from another country are visiting your city for one day, and they want to do something interesting.",
+   "here": "Here are some things they could do.",
+   "task": "Talk together about the different things they could do, and say which would be best.",
+   "prompts": [
+    {"pic": "icon", "name": "museum", "alt": "visit a museum"},
+    {"pic": "icon", "name": "shopping", "alt": "go shopping"},
+    {"pic": "icon", "name": "tent", "alt": "take a desert trip"},
+    {"pic": "icon", "name": "ball", "alt": "watch a football match"},
+    {"pic": "icon", "name": "park", "alt": "walk in the park"},
+    {"pic": "icon", "name": "restaurant", "alt": "eat in a traditional restaurant"}
+   ],
+   "model": [
+    ["A", "Our friends only have one day here, so we need to choose well. Shall we talk about the museum first?"],
+    ["B", "Sure. I think the museum is a good idea, because they can learn about our history. But some people find museums boring. What do you think?"],
+    ["A", "It depends. If they like history, it’s perfect. What about shopping? There are some great malls here."],
+    ["B", "Yes, but they can go shopping in their own country. I’d prefer something they can’t do at home."],
+    ["A", "Good point. So maybe the desert trip? They could ride camels and watch the sunset."],
+    ["B", "That sounds wonderful, but it takes a long time."],
+    ["A", "True. A football match could be fun, but only if there’s a game that day. And the park is nice, but it isn’t special."],
+    ["B", "What about dinner in a traditional restaurant? They can try kabsa, and we can all sit and talk."],
+    ["A", "I like that too. But which one is best?"],
+    ["B", "I’d say the desert trip. It’s the thing they will remember most."],
+    ["A", "I agree. Let’s choose that."]
+   ],
+   "checklist": ["I talked about at least four of the pictures.", "I used ‘they could…’ and ‘What about…?’ to make suggestions.", "I said what is good and what is bad about an idea (…, but …).", "We chose one at the end and said why."]
+  },
+  {
+   "id": "s3-c",
+   "name": "Feeling healthier",
+   "situation": "A man works long hours at a desk and feels tired all the time. He wants to feel healthier.",
+   "here": "Here are some things he could do.",
+   "task": "Talk together about the different things he could do, and say which would be best.",
+   "prompts": [
+    {"pic": "icon", "name": "bed", "alt": "go to bed earlier"},
+    {"pic": "icon", "name": "dumbbell", "alt": "join a gym"},
+    {"pic": "icon", "name": "bicycle", "alt": "cycle to work"},
+    {"pic": "icon", "name": "salad", "alt": "eat healthy food"},
+    {"pic": "icon", "name": "shoe", "alt": "walk at lunchtime"},
+    {"pic": "icon", "name": "swim", "alt": "go swimming"}
+   ],
+   "model": [
+    ["A", "So this man works long hours and always feels tired. Where shall we start?"],
+    ["B", "Let’s start with sleep. I think going to bed earlier is the most important thing. If you don’t sleep enough, you feel tired all day."],
+    ["A", "I agree, but it isn’t easy when you finish work late. What about joining a gym?"],
+    ["B", "A gym is good for some people, but it’s expensive, and he probably doesn’t have time."],
+    ["A", "That’s true. He could cycle to work instead. It’s free exercise."],
+    ["B", "Maybe, but in a hot country that’s difficult."],
+    ["A", "Yes, you’re right. What do you think about food? He could eat more salad and less fast food."],
+    ["B", "Definitely. When I eat a heavy lunch, I feel sleepy in the afternoon. A short walk at lunchtime would help too."],
+    ["A", "Good idea. Swimming is great as well, but he needs a pool near his house."],
+    ["B", "So, which one is best for him?"],
+    ["A", "I’d say going to bed earlier, because it costs nothing and it changes everything."],
+    ["B", "OK, I agree. Sleep first, and then better food."]
+   ],
+   "checklist": ["I talked about at least four of the pictures.", "I used ‘he could…’ and ‘he should…’ to give advice.", "I agreed or disagreed politely: ‘That’s true, but…’", "We chose one at the end and gave a reason."]
+  }
+ ],
+ "speaking_part4": [
+  {
+   "id": "s4-a",
+   "name": "Presents",
+   "questions": ["Do you like giving presents? Why?", "What is the best present you have ever received?", "Is it better to give money or a present? Why?", "When do people in your country give presents?", "Do you think expensive presents are always the best?"],
+   "model": ["Yes, I do. I enjoy choosing something special for a person, and I like seeing their face when they open it.", "The best present I’ve ever received was a watch from my father. He gave it to me when I finished university, and I still wear it today.", "I think it depends on the person. Money is useful for young people, because they can buy what they need. But a present shows that you thought about the person.", "People usually give presents at Eid, at weddings and when a baby is born. Children often get money at Eid, and they love it.", "No, I don’t think so. A cheap present can be better if it is personal. For example, a photo or a letter can mean more than an expensive phone."],
+   "checklist": ["I gave my opinion: ‘I think…’ or ‘In my opinion…’", "I gave a reason and an example for each answer.", "I spoke for about twenty seconds on each question.", "I asked my partner: ‘What about you?’"]
+  },
+  {
+   "id": "s4-b",
+   "name": "Days out and travel",
+   "questions": ["What do you like doing when you have a day off?", "Do you prefer visiting cities or the countryside? Why?", "What should a tourist see in your country?", "Do you like travelling alone or with other people?", "Is it important to plan a trip before you go? Why?"],
+   "model": ["I like spending time with my family. We often drive out of the city and have a picnic, or we visit my parents.", "I prefer the countryside, because it’s quiet and the air is clean. Cities are exciting, but after a few days I feel tired of the noise.", "I think a tourist should see AlUla, because the old buildings and the desert there are amazing. They should also visit the old part of Jeddah and try the local food.", "I prefer travelling with other people. It’s more fun to share the experience, and it’s also safer. But sometimes a short trip alone is relaxing.", "Yes, I think it’s very important. If you book your hotel and tickets early, you save money. But I always leave one free day, because the best things are often not in the plan."],
+   "checklist": ["I gave my opinion and a reason (because…).", "I compared two things (quieter than, more fun than).", "I gave an example from my own life.", "I asked my partner: ‘What about you?’"]
+  },
+  {
+   "id": "s4-c",
+   "name": "Health",
+   "questions": ["What do you do to stay healthy?", "Do you think people today are healthier than in the past? Why?", "Is it easy to eat well when you work long hours?", "Which sport would you like to try?", "What do you do when you feel tired or stressed?"],
+   "model": ["I try to walk for thirty minutes every evening, and I don’t drink sugary drinks. I also try to sleep seven hours a night, but it isn’t always possible.", "I’m not sure. We have better hospitals and medicine now, so people live longer. But in the past people walked more and ate fresh food, so in some ways they were healthier.", "No, it’s difficult. When I’m busy, I sometimes eat fast food, because it’s quick. Now I try to bring lunch from home, which is cheaper and healthier.", "I’d like to try swimming. I learned when I was a child, but I haven’t swum for years. It’s good exercise, and it’s perfect in hot weather.", "I usually go for a walk or talk to a friend. If I’m very tired, I turn off my phone and go to bed early. The next day I always feel better."],
+   "checklist": ["I gave my opinion: ‘I think…’ or ‘I’m not sure, but…’", "I gave a reason and an example for each answer.", "I compared the past and today (walked more, better hospitals).", "I asked my partner: ‘What about you?’"]
   }
  ]
 }
@@ -2039,10 +2196,10 @@ var PARTS=[
  {id:'l4',paper:'listening',n:4,first:20,type:'mcq',audio:'one',name:'Interview',ins:CHOOSE},
  {id:'w1',paper:'writing',n:1,first:1,type:'write',name:'Email',mins:20},
  {id:'w2',paper:'writing',n:2,first:2,type:'write',name:'Article or story',mins:20},
- {id:'s1',paper:'speaking',n:1,first:1,type:null,name:'Interview'},
+ {id:'s1',paper:'speaking',n:1,first:1,type:'talk',name:'Interview',mins:2,say:'Answer the questions aloud, as you would to the examiner.'},
  {id:'s2',paper:'speaking',n:2,first:1,type:'photo',name:'Describe a photograph',mins:1},
- {id:'s3',paper:'speaking',n:3,first:1,type:null,name:'Discussion'},
- {id:'s4',paper:'speaking',n:4,first:1,type:null,name:'General conversation'}
+ {id:'s3',paper:'speaking',n:3,first:1,type:'talk',name:'Discussion',mins:3,say:'Discuss the pictures aloud. On your own, say both sides, or practise with your teacher.'},
+ {id:'s4',paper:'speaking',n:4,first:1,type:'talk',name:'General conversation',mins:3,say:'Answer the questions aloud. Give your opinion and a reason.'}
 ];
 var SCORED={mcq:1,match:1,bank:1,cloze:1,open:1,notes:1};
 function setsOf(p){var a=CONTENT[p.paper+'_part'+p.n];return Array.isArray(a)?a.filter(function(s){return s&&typeof s==='object'&&typeof s.id==='string'}):[]}
@@ -2099,7 +2256,8 @@ function recordings(p,set){
  return [{script:set.script,voice:set.voice,intro:set.intro||firstSentence(set.instruction||'')}];
 }
 function draftKey(p,set){return set.draft_key||((p.paper==='speaking'?'omar_b1_s_':'omar_b1_w_')+set.id)}
-function hasDraft(p){return p.type==='write'||p.type==='photo'}
+function spoken(p){return p.type==='photo'||p.type==='talk'}
+function hasDraft(p){return p.type==='write'||spoken(p)}
 function newSes(p,set){
  var n=questions(p,set).length,ans=[];for(var i=0;i<n;i++)ans.push('');
  if(hasDraft(p)){try{ans[0]=localStorage.getItem(draftKey(p,set))||''}catch(e){}}
@@ -2341,6 +2499,24 @@ BODY.photo=function(p,set,s){
   '<textarea class="wtxt short" id="g0" data-i="0" spellcheck="false" autocorrect="off" placeholder="In this picture I can see…">'+esc(s.ans[0])+'</textarea><div class="wc" id="wc">Words: '+words(s.ans[0])+'</div></section></div>';
 };
 
+/* Speaking Parts 1, 3 and 4: the task, a timer started by hand, and a box for what was said */
+BODY.talk=function(p,set,s){
+ var task;
+ if(set.prompts)task=(set.here?'<p class="lead">'+esc(set.here)+'</p>':'')+'<ul class="prompts">'+set.prompts.map(function(o){return '<li>'+pic(o)+'<span>'+esc(o.alt||'')+'</span></li>'}).join('')+'</ul>'+(set.task?'<p class="do">'+esc(set.task)+'</p>':'');
+ else task='<ol class="tq">'+(set.questions||[]).map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ol>';
+ return '<div class="split w"><section class="task" aria-label="Task">'+task+'</section><section class="ans">'+
+  '<div class="row talk"><button type="button" class="btn primary" data-act="talk">'+(s.t0?'Start the time again':'Start the '+p.mins+' minutes')+'</button><span>'+esc(p.say||'')+'</span></div>'+
+  '<label class="plabel" for="g0">Practice tool: type or dictate what you said.</label>'+
+  '<textarea class="wtxt short" id="g0" data-i="0" spellcheck="false" autocorrect="off">'+esc(s.ans[0])+'</textarea><div class="wc" id="wc">Words: '+words(s.ans[0])+'</div></section></div>';
+};
+/* a model answer: a text, one answer for each question, or a conversation between A and B */
+function modelHtml(set){
+ var m=set.model;
+ if(Array.isArray(m)&&Array.isArray(m[0]))return scriptHtml(m);
+ if(Array.isArray(m))return m.map(function(a,i){return '<p class="mq">'+esc((set.questions||[])[i]||'')+'</p><p>'+esc(a)+'</p>'}).join('');
+ return paras(m,function(){return ''});
+}
+
 /* ================= 8. Speech (listening) ================= */
 var TTS={
  ok:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),
@@ -2493,7 +2669,7 @@ function route(){
  if(!p){showHome();return}
  if(cur.p!==p){leaveAudio();closeSheet();cur.p=p;cur.i=0}
  var s=ses(p,curSet(p));
- if(!s.t0&&!s.checked&&p.type!=='photo')s.t0=Date.now();
+ if(!s.t0&&!s.checked&&!spoken(p))s.t0=Date.now();
  $('#home').hidden=true;$('#exam').hidden=false;
  draw();window.scrollTo(0,0);
 }
@@ -2515,6 +2691,10 @@ function draw(){
  drawStrip();
  var n=questions(p,set).length,first=p.first,rq,rt;
  if(p.type==='photo'){rq='Part 2';rt='Now I’d like you to talk on your own about something. I’m going to give you a photograph and I’d like you to talk about it. Here is your photograph. It shows '+esc(set.shows||'some people')+'. Please tell us what you can see in the photograph.'}
+ else if(p.type==='talk'){rq='Part '+p.n;
+  rt=p.n===1?'The examiner asks you some questions about yourself. Answer each question in two or three sentences.'
+   :p.n===3?'Now, in this part of the test you’re going to talk about something together for two or three minutes. I’m going to describe a situation to you. '+esc(set.situation||'')
+   :'Now the examiner asks you some more questions about the same topic. Give your opinion and say why.'}
  else if(p.type==='write'){rq='Question '+first;rt=p.n===1?'You <b>must</b> answer this question. Write your answer in about <b>100 words</b>.':'Write your answer in about <b>100 words</b>.'}
  else{
   rq=n>1?'Questions '+first+'–'+(first+n-1):'Question '+first;
@@ -2566,12 +2746,13 @@ function drawPractice(){
    }
   }
  }else{
-  var photo=p.type==='photo';
-  h+='<div class="row"><button type="button" class="btn primary" data-act="wcheck">'+(photo?'Check my description':'Check my writing')+'</button>'+
-   (photo?'<button type="button" class="btn" data-act="model">'+(s.showModel?'Hide':'Show')+' a model answer</button>':'')+
+  var photo=p.type==='photo',r=recOf(set.id);
+  h+='<div class="row">'+(p.type==='talk'?'<button type="button" class="btn primary" data-act="done">'+(r&&r.done?'Practised ✓ (mark again)':'I practised this set')+'</button>':'<button type="button" class="btn primary" data-act="wcheck">'+(photo?'Check my description':'Check my writing')+'</button>')+
+   (set.model?'<button type="button" class="btn" data-act="model">'+(s.showModel?'Hide':'Show')+' a model answer</button>':'')+
    '<button type="button" class="btn" data-act="copy">Copy for my teacher</button><span class="pwarn" id="pmsg" role="status"></span></div>';
   if(s.checks)h+='<ul class="checks">'+s.checks.map(function(c){return '<li class="'+(c[0]?'y':'')+'">'+esc(c[1])+'</li>'}).join('')+'</ul>';
-  if(photo&&s.showModel)h+='<div class="script model"><h3>Model answer</h3><p>'+esc(set.model||'')+'</p></div>';
+  if(Array.isArray(set.checklist)&&set.checklist.length)h+='<div class="selfc"><h3>Checklist</h3><ul class="checks">'+set.checklist.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ul></div>';
+  if(set.model&&s.showModel)h+='<div class="script model"><h3>Model answer'+(p.type==='talk'?' (an example, not the only good answer)':'')+'</h3>'+modelHtml(set)+'</div>';
  }
  $('#practice').innerHTML=h;
 }
@@ -2581,10 +2762,10 @@ function drawNav(){
   var set=curSet(x),s=SES[set.id],n=questions(x,set).length,a=s?countAnswered(s):0,done=a===n&&n>0;
   var tick=done?' <span class="tick" role="img" aria-label="all answered">✓</span>':'';
   if(x===p){
-   h+='<div class="np on" aria-current="true"><b>Part '+x.n+'</b>'+tick+'</div><div class="nums"'+(x.type==='photo'?' hidden':'')+'>';
+   h+='<div class="np on" aria-current="true"><b>Part '+x.n+'</b>'+tick+'</div><div class="nums"'+(spoken(x)?' hidden':'')+'>';
    for(var i=0;i<n;i++){var d=answered(s.ans[i]);h+='<button type="button" class="nb'+(d?' done':'')+(i===cur.i?' cur':'')+'" data-i="'+i+'" aria-label="Question '+qno(x,i)+(d?', answered':', not answered')+'"'+(i===cur.i?' aria-current="step"':'')+'>'+qno(x,i)+'</button>'}
    h+='</div>';
-  }else h+='<button type="button" class="np" data-part="'+x.id+'"><b>Part '+x.n+'</b><span>'+a+' of '+n+tick+'</span></button>';
+  }else h+='<button type="button" class="np" data-part="'+x.id+'"><b>Part '+x.n+'</b>'+(spoken(x)?'':'<span>'+a+' of '+n+tick+'</span>')+'</button>';
  });
  var pos=navPos();
  h+='</div><div class="arrows"><button type="button" data-act="prev" aria-label="Previous question"'+(pos.prev?'':' disabled')+'>←</button><button type="button" data-act="nextq" aria-label="Next question"'+(pos.next?'':' disabled')+'>→</button></div>';
@@ -2633,7 +2814,7 @@ function again(setId){
  if(setId)CURSET[p.id]=setId;
  var set=curSet(p);
  if(!setId||SES[set.id]&&SES[set.id].checked)SES[set.id]=newSes(p,set);
- var s=ses(p,set);if(!s.t0&&p.type!=='photo')s.t0=Date.now();
+ var s=ses(p,set);if(!s.t0&&!spoken(p))s.t0=Date.now();
  cur.i=0;draw();window.scrollTo(0,0);
 }
 function copyText(txt){
@@ -2697,7 +2878,8 @@ document.addEventListener('click',function(e){
  if(act==='again'){SES[set.id]=null;again();return}
  if(act==='audio'){startAudio();return}
  if(act==='script'){s.audio.script=true;drawAudio();drawBody();return}
- if(act==='talk'){s.t0=Date.now();s.tEnd=0;t.textContent='Start the minute again';tick();return}
+ if(act==='talk'){s.t0=Date.now();s.tEnd=0;t.textContent=p.type==='photo'?'Start the minute again':'Start the time again';tick();return}
+ if(act==='done'){markDone(set);drawPractice();flash('Saved. This set is marked as practised.');return}
  if(act==='wcheck'){s.checks=writeChecks(p.type,set,s.ans[0]);markDone(set);drawPractice();return}
  if(act==='model'){s.showModel=!s.showModel;drawPractice();return}
  if(act==='copy'){markDone(set);copyText('B1 '+(p.paper==='writing'?'Writing':'Speaking')+' Part '+p.n+' ('+words(s.ans[0])+' words)\n\n'+s.ans[0]);return}
