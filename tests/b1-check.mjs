@@ -408,11 +408,16 @@ if (mk) {
       }
       if (total !== pure.ftMax(paper)) bad('full test', `${paper}: ${total} questions in the content, ${pure.ftMax(paper)} planned`);
     }
-    // reserved questions are not copies of practice questions
+    // reserved material is not a copy of practice material: no question, option, title, heading or line of text is shared inside a part
     for (const k of SCORED_PARTS) {
-      const sig = s => (s.items || s.questions || []).map(q => q.q + '|' + JSON.stringify(q.options)).concat(typeof s.text === 'string' ? [s.text] : [], typeof s.script === 'string' ? [s.script] : []);
-      const prac = new Set(C[k].filter(s => !s.full_test).flatMap(sig));
-      for (const s of C[k].filter(s => s.full_test)) for (const t of sig(s)) if (prac.has(t)) bad(s.id, 'a reserved question or text is also in a practice set');
+      const strs = (o, acc, key) => {
+        if (typeof o === 'string') { if (!['why_ar', 'wrong_ar', 'instruction', 'intro', 'alt'].includes(key)) { const t = o.replace(/^You will hear [^.]*\. /, ''); if (t.length > 20) acc.add(t); } }
+        else if (Array.isArray(o)) o.forEach(x => strs(x, acc, key));
+        else if (o && typeof o === 'object') for (const kk of Object.keys(o)) strs(o[kk], acc, ['why_ar', 'wrong_ar', 'instruction', 'intro'].includes(key) ? key : kk);
+        return acc;
+      };
+      const prac = new Set(); C[k].filter(s => !s.full_test).forEach(s => strs(s, prac, ''));
+      for (const s of C[k].filter(s => s.full_test)) for (const t of strs(s, new Set(), '')) if (prac.has(t)) bad(s.id, 'reserved set repeats practice material: ' + JSON.stringify(t));
     }
     const est = { reading: { 0: 'below 120', 12: 'below 120', 13: '120', 14: '122', 18: '130', 22: '138', 23: '140', 24: '143', 25: '147', 26: '150', 27: '153', 28: '157', 29: '160', 30: 'above 160', 32: 'above 160' },
       listening: { 0: 'below 120', 10: 'below 120', 11: '120', 12: '123', 13: '126', 14: '129', 15: '131', 16: '134', 17: '137', 18: '140', 19: '144', 20: '148', 21: '152', 22: '156', 23: '160', 24: 'above 160', 25: 'above 160' } };

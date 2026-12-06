@@ -589,18 +589,18 @@ input.gap:focus::placeholder{opacity:.35}
      "kind": "message",
      "from": "Lina",
      "to": "Dana",
-     "text": "Hi Dana, I can’t drive you to the airport tomorrow. My car is at the garage until Friday. I’ve asked my sister and she’s happy to take you. Is 6 am OK?",
-     "options": ["Lina wants Dana to ask her sister for help.", "Lina has found another way for Dana to get to the airport.", "Lina will drive Dana to the airport on Friday instead."],
+     "text": "Hi Dana, tonight’s gym class is cancelled because the trainer is ill. Shall we go for a walk in the park instead? I can be there at 7.",
+     "options": ["Lina wants to change the time of their gym class.", "Lina is suggesting a different activity for this evening.", "Lina feels too ill to go out tonight."],
      "key": 1,
-     "evidence": "I’ve asked my sister and she’s happy to take you",
-     "why_ar": "لينا كلمت أختها وهي بتوصل دانة، يعني لقت لها حل ثاني",
-     "wrong_ar": ["لينا هي اللي سألت أختها خلاص: I’ve asked", null, "الجمعة موعد رجوع السيارة من الورشة، والرحلة بكرة"]
+     "evidence": "Shall we go for a walk in the park instead?",
+     "why_ar": "الحصة انلغت، ولينا تقترح مشي في الحديقة بدالها. instead = بدال",
+     "wrong_ar": ["الحصة ملغية، مو متغيّر وقتها. والساعة 7 موعد المشي في الحديقة", null, "المريض هو المدرب، مو لينا"]
     },
     {
      "kind": "label",
      "head": "FRESH ORANGE JUICE",
      "text": "Keep in the fridge.\nShake well before you open the bottle.\nDrink within three days of opening.",
-     "options": ["You should drink this juice three days after you buy it.", "You must finish this juice in three days once it is open.", "You should shake the bottle after you open it."],
+     "options": ["You should drink this juice three days after you buy it.", "Once this juice is open, you have three days to drink it.", "You should shake the bottle after you open it."],
      "key": 1,
      "evidence": "Drink within three days of opening",
      "why_ar": "within three days of opening = خلال ثلاث أيام من فتحه",
@@ -619,14 +619,14 @@ input.gap:focus::placeholder{opacity:.35}
      "wrong_ar": [null, "دورة الاثنين امتلت بس. ما قال إن اللي حجزوا يغيّرون", "ما تحتاج تجيب شي: You do not need to bring anything"]
     },
     {
-     "kind": "sign",
-     "head": "LIFT OUT OF ORDER",
-     "text": "We are repairing this lift today.\nPlease use the lift next to the pharmacy or take the stairs.\nWheelchair users: ask at reception for help.",
-     "options": ["Nobody can go upstairs today.", "People in wheelchairs should use the stairs.", "There is another lift that people can use."],
+     "kind": "notice",
+     "head": "STAFF KITCHEN",
+     "text": "We clean this fridge every Thursday at 5 pm.\nAny food without a name and date on it will be thrown away.",
+     "options": ["Staff should clean the fridge after they use it.", "No food may be left in the fridge after Thursday.", "Staff should write their name and the date on their food."],
      "key": 2,
-     "evidence": "Please use the lift next to the pharmacy",
-     "why_ar": "فيه مصعد ثاني جنب الصيدلية",
-     "wrong_ar": ["تقدر تطلع بالمصعد الثاني أو بالدرج", "أصحاب الكراسي المتحركة يطلبون المساعدة من الاستقبال", null]
+     "evidence": "Any food without a name and date on it will be thrown away",
+     "why_ar": "الأكل اللي ما عليه اسم وتاريخ ينرمى. يعني اللي يبي أكله يكتب عليه اسمه والتاريخ",
+     "wrong_ar": ["التنظيف عليهم هم كل خميس (We clean)، مو على الموظفين", "ينرمى بس الأكل اللي بدون اسم وتاريخ، مو كل الأكل", null]
     }
    ]
   }
@@ -900,15 +900,15 @@ input.gap:focus::placeholder{opacity:.35}
      "text": "See camels and desert foxes on our most popular trip. Fifty guests travel together in ten cars, and the evening ends with music and dinner at a camp. You will take wonderful photos of the sunset. Adults only."
     },
     "D": {
-     "title": "Old Town Walk",
+     "title": "Streets and Stories",
      "text": "Walk for three hours through the old town with a history teacher and hear the stories behind its oldest buildings. The walk starts at 7 am on Fridays only. Wear comfortable shoes and bring water. Not suitable for children under ten."
     },
     "E": {
      "title": "Sea Breeze Boat Trip",
-     "text": "Spend a quiet day on a comfortable boat. You can swim, read or just enjoy the view, and the captain cooks fresh fish for lunch. We leave the port at 9 am and return by 3.30 pm. The boat takes adults only."
+     "text": "Spend a quiet day on a comfortable boat. You can swim, read or just enjoy the view, and the captain cooks the fish he has caught that morning for your lunch. We leave the port at 9 am and return by 3.30 pm. The boat takes adults only."
     },
     "F": {
-     "title": "Heritage Village Tour",
+     "title": "Village Bus Tour",
      "text": "Travel by bus from the city centre to a 300-year-old village and learn about its past in the small museum. There is very little walking. The village shop sells handmade carpets. Tours leave on Saturdays at 9 am."
     },
     "G": {
@@ -917,7 +917,7 @@ input.gap:focus::placeholder{opacity:.35}
     },
     "H": {
      "title": "Wetland Morning",
-     "text": "Join a wildlife expert before sunrise and watch hundreds of birds at the lake. Bring your camera, because the morning light is perfect. We take no more than six people, so the birds are not frightened. You need your own car."
+     "text": "Join a wildlife expert before sunrise and watch hundreds of birds at the lake. Bring your camera, because the morning light is perfect. We take no more than six people, so the birds are not frightened. There is no bus to the lake, so you will have to drive there yourself."
     }
    },
    "key": ["D", "G", "H", "B", "E"],
@@ -926,7 +926,7 @@ input.gap:focus::placeholder{opacity:.35}
     ["Only forty minutes from the city", "Children can feed the goats", "a farm lunch is included in the price"],
     ["watch hundreds of birds", "Bring your camera", "no more than six people"],
     ["a minibus collects you in the city centre", "baskets and pots that they make by hand", "teaches you to prepare two traditional dishes"],
-    ["a quiet day on a comfortable boat", "the captain cooks fresh fish for lunch", "return by 3.30 pm"]
+    ["a quiet day on a comfortable boat", "the captain cooks the fish he has caught that morning", "return by 3.30 pm"]
    ],
    "why_ar": ["راكان يبي حركة + تاريخ + مو يوم السبت. D: مشي ثلاث ساعات مع مدرس تاريخ، يوم الجمعة الصبح", "منى تبي أشياء يسوونها الأطفال + طريق أقل من ساعة + غداء. G: أربعين دقيقة، يطعمون الماعز ويخبزون، والغداء مع السعر", "طارق يبي يصور طيور أو حيوانات برية + عدد قليل + عنده سيارة. H: طيور، كاميرا، ستة أشخاص بالكثير", "جنى تبي تتعلم طبخ + هدايا شغل يد + مواصلات من وسط المدينة. B: باص من وسط المدينة، سلال وفخار شغل يد، ودرس طبخ", "يوسف يبي يوم هادي على البحر + سمك طازج + يرجع قبل الخامسة. E: قارب هادي، سمك للغداء، والرجوع 3.30"],
    "wrong_ar": [
@@ -1107,11 +1107,11 @@ input.gap:focus::placeholder{opacity:.35}
     },
     {
      "q": "How did Faisal feel when a student had to help him with the computer system?",
-     "options": ["angry with the hospital for changing it", "ashamed at first, but ready to learn", "proud that he had once built bridges", "worried that he would lose his place"],
+     "options": ["angry with the hospital for changing it", "ashamed at first, but ready to learn", "proud that he had once built bridges", "worried that he was too old for the job"],
      "key": 1,
      "evidence": "I was embarrassed for about a week. Then I asked her to teach me properly",
      "why_ar": "انحرج أسبوع، وبعدها طلب منها تعلّمه",
-     "wrong_ar": ["ما قال إنه زعل من المستشفى", null, "ذكر الجسور عشان يبيّن الإحراج، مو الفخر", "ما ذكر خوف على مكانه"]
+     "wrong_ar": ["ما قال إنه زعل من المستشفى", null, "ذكر الجسور عشان يبيّن الإحراج، مو الفخر", "ما قال إنه خاف إنه كبير على الشغل"]
     },
     {
      "q": "What change has Faisal’s family noticed in him?",
@@ -1123,11 +1123,11 @@ input.gap:focus::placeholder{opacity:.35}
     },
     {
      "q": "What would Faisal say about his experience?",
-     "options": ["‘Volunteering is hard work, and I’m glad my month is over.’", "‘I’ve learned that retired people should rest more.’", "‘The hospital really needs more people like me.’", "‘I went there to help others, but I’ve got a lot out of it myself.’"],
-     "key": 3,
+     "options": ["‘Volunteering is hard work, and I’m glad my month is over.’", "‘I’ve learned that retired people should rest more.’", "‘I went there to help others, but I’ve got a lot out of it myself.’", "‘The hospital really needs more people like me.’"],
+     "key": 2,
      "evidence": "I think the hospital has done more for me than I have done for it",
      "why_ar": "المستشفى أفاده أكثر مما هو أفادهم",
-     "wrong_ar": ["الشهر خلص من زمان وهو مستمر: no plans to stop", "بالعكس: ملّ من الراحة", "ما قال إن المستشفى يحتاج ناس مثله", null]
+     "wrong_ar": ["الشهر خلص من زمان وهو مستمر: no plans to stop", "بالعكس: ملّ من الراحة", null, "ما قال إن المستشفى يحتاج ناس مثله"]
     }
    ]
   }
@@ -1196,7 +1196,7 @@ input.gap:focus::placeholder{opacity:.35}
    "options": {
     "A": "Of course I do, especially my parents and my old friends.",
     "B": "Then one day a neighbour knocked on our door to welcome us.",
-    "C": "I did not accept immediately, because all our family lived there.",
+    "C": "I did not accept immediately, because it meant leaving all my family behind.",
     "D": "Some were too expensive, and others were too far from my office.",
     "E": "Through these activities, we both met a lot of new people.",
     "F": "That is why we decided to move back after only a year.",
@@ -1205,7 +1205,7 @@ input.gap:focus::placeholder{opacity:.35}
    },
    "key": ["C", "D", "B", "E", "A"],
    "evidence": ["talked about it for a week before we finally said yes", "We looked at six flats in two days", "He invited us to dinner with his family", "I joined a football team at work, and my wife began teaching", "People often ask me if I miss my home town"],
-   "why_ar": ["there في C ترجع على home town قبلها. وبعدها فكّروا أسبوع قبل ما يوافقون: يعني ما وافق على طول", "قبلها ست شقق، و Some… others في D ترجع عليها. وبعدها In the end اختاروا وحدة", "بعدها He invited us: لازم قبلها نعرف مين He، وهو الجار في B", "these activities في E ترجع على فريق الكورة وتدريس زوجته. وبعدها صاروا يعرفون ناس كثير في الشارع", "قبلها سؤال: هل تشتاق؟ و Of course I do جوابه. وبعدها But"],
+   "why_ar": ["leaving all my family behind = يترك أهله: هذا سبب إنه ما وافق على طول. وبعدها فكّروا أسبوع قبل ما يوافقون", "قبلها ست شقق، و Some… others في D ترجع عليها. وبعدها In the end اختاروا وحدة", "بعدها He invited us: لازم قبلها نعرف مين He، وهو الجار في B", "these activities في E ترجع على فريق الكورة وتدريس زوجته. وبعدها صاروا يعرفون ناس كثير في الشارع", "قبلها سؤال: هل تشتاق؟ و Of course I do جوابه. وبعدها But"],
    "wrong_ar": [
     {"F": "ما رجعوا. النهاية تقول: we made the right decision", "G": "The flat: ما فيه شقة ذكرها قبل"},
     {"G": "The flat مفرد ومحددة، وهم لسا يشوفون ست شقق"},
@@ -1283,23 +1283,23 @@ input.gap:focus::placeholder{opacity:.35}
    "id": "r5-t",
    "full_test": true,
    "title": "A garden for patients",
-   "text": "Many hospitals now have gardens, and there is a good reason for this. Studies show that patients who can see trees and flowers often get better more quickly. At one hospital in the north of the country, staff decided to {21} an empty car park into a small garden. A local company {22} the plants, and volunteers did the work at weekends. Today, patients who are well {23} to walk can sit there with their visitors. The garden is also popular with doctors and nurses, who go there to {24} a short break. ‘After ten minutes outside, I feel ready to go back to work,’ says one nurse. The hospital now plans to {25} vegetables there, and the kitchen has {26} to use them in the patients’ meals.",
+   "text": "Many hospitals now have gardens, and there is a good reason for this. Studies show that patients who can see trees and flowers often get better more quickly. At one hospital in the north of the country, staff decided to {21} an empty car park into a small garden. A local company {22} the plants for free, and volunteers did the work at weekends. Today, patients who are well {23} to walk can sit there with their visitors. The garden is also popular with doctors and nurses, who go there when they need some fresh {24}. ‘After ten minutes outside, I feel ready to go back to work,’ says one nurse. The hospital now plans to {25} vegetables there, and the kitchen has {26} to use them in the patients’ meals.",
    "options": [
     ["replace", "turn", "move", "become"],
     ["paid", "spent", "gave", "earned"],
     ["enough", "too", "so", "very"],
-    ["make", "do", "take", "keep"],
+    ["wind", "weather", "air", "sky"],
     ["rise", "increase", "build", "grow"],
     ["accepted", "agreed", "allowed", "admitted"]
    ],
    "key": [1, 2, 0, 2, 3, 1],
-   "evidence": ["turn an empty car park into a small garden", "A local company gave the plants", "well enough to walk", "take a short break", "grow vegetables there", "agreed to use them"],
-   "why_ar": ["turn … into = يحوّل شي إلى شي ثاني", "gave the plants = تبرعت بالنباتات. هو الفعل الوحيد اللي معناه يركب هنا", "well enough to walk = صحته تكفي إنه يمشي. enough تجي بعد الصفة", "take a break = ياخذ استراحة، دايم مع take", "grow vegetables = يزرع خضار", "agreed to use = وافق إنه يستخدم. agree يجي بعده to + فعل"],
+   "evidence": ["turn an empty car park into a small garden", "A local company gave the plants", "well enough to walk", "some fresh air", "grow vegetables there", "agreed to use them"],
+   "why_ar": ["turn … into = يحوّل شي إلى شي ثاني", "gave the plants = تبرعت بالنباتات. هو الفعل الوحيد اللي معناه يركب هنا", "well enough to walk = صحته تكفي إنه يمشي. enough تجي بعد الصفة", "fresh air = هوا نقي. يطلعون يشمّون هوا", "grow vegetables = يزرع خضار", "agreed to use = وافق إنه يستخدم. agree يجي بعده to + فعل"],
    "wrong_ar": [
     ["replace يجي معه with، مو into", null, "move … into = ينقل شي لداخل مكان، والموقف ما ينتقل", "become ما يجي بعده مفعول و into"],
     ["paid يحتاج for: paid for the plants", "spent للفلوس والوقت: spent money on", null, "earned = كسب، عكس المعنى"],
     [null, "too تجي قبل الصفة: too ill to walk", "so ما يجي بعدها to + فعل هنا", "very تجي قبل الصفة وما يجي بعدها to walk"],
-    ["ما نقول make a break", "ما نقول do a break", null, "ما نقول keep a break"],
+    ["wind = ريح قوية. ما نقول need some fresh wind", "weather = الجو كله (حر، برد، مطر)، ما يجي مع fresh هنا", null, "sky = السما، ما أحد يحتاجها"],
     ["rise = يرتفع، وما يجي بعده مفعول", "increase = يزيد عدد شي موجود", "build للمباني", null],
     ["accepted ما يجي بعده to + فعل", null, "allowed يحتاج شخص بعده: allowed them to", "admitted = اعترف"]
    ]
@@ -1381,7 +1381,7 @@ input.gap:focus::placeholder{opacity:.35}
   {
    "id": "r6-t",
    "full_test": true,
-   "title": "An email to a friend",
+   "title": "A message to Sara",
    "text": "Hi Sara,\n\nThanks for your message. I’m sorry I haven’t written {27} such a long time, but I’ve been really busy at the hospital. We have a new manager, and she wants everything {28} be perfect!\n\nI have some good news. My sister is getting married {29} 5 June, and the whole family is coming to Riyadh for the wedding. I’m looking forward to seeing my cousins, {30} live in Canada. I haven’t seen them since I {31} a child.\n\nWhy don’t you come too? You could stay with us. Let me know {32} you can come or not.\n\nLove,\nHuda",
    "accept": [
     ["for", "in"],
@@ -1800,20 +1800,20 @@ input.gap:focus::placeholder{opacity:.35}
     {
      "q": "What has the man left at home?",
      "options": [
-      {"pic": "icon", "name": "idcard", "alt": "his ID card"},
-      {"pic": "icon", "name": "laptop", "alt": "his laptop"},
-      {"pic": "icon", "name": "keys", "alt": "his keys"}
+      {"pic": "icon", "name": "sandwich", "alt": "his lunch"},
+      {"pic": "icon", "name": "keys", "alt": "his keys"},
+      {"pic": "icon", "name": "bottle", "alt": "his water bottle"}
      ],
      "key": 0,
      "script": [
-      ["M", "Oh no. I’ve left something at home."],
-      ["F", "Not your laptop again?"],
-      ["M", "No, that’s here in my bag. It’s my ID card. I can’t open the office door without it."],
-      ["F", "Don’t worry. I’ve got my keys, so I’ll let you in."]
+      ["M", "Oh no. Look what’s not in my bag: my lunch! I made a sandwich this morning, and it’s still on the kitchen table."],
+      ["F", "At least you remembered your water bottle today."],
+      ["M", "Yes, and my keys! Last week I left those in the car."],
+      ["F", "Well, you can have some of my lunch."]
      ],
-     "evidence": "It’s my ID card",
-     "why_ar": "اللي نساه بطاقته: It’s my ID card",
-     "wrong_ar": [null, "اللابتوب معه في الشنطة", "المفاتيح مع زميلته، وهي بتفتح له"]
+     "evidence": "it’s still on the kitchen table",
+     "why_ar": "نسى غداه في البيت: الساندويتش لسا على طاولة المطبخ",
+     "wrong_ar": [null, "المفاتيح معه اليوم. الأسبوع اللي فات نساها في السيارة", "قارورة الموية ما نساها اليوم: you remembered your water bottle"]
     },
     {
      "q": "Which sport will they do on Friday?",
@@ -1870,42 +1870,40 @@ input.gap:focus::placeholder{opacity:.35}
      "wrong_ar": ["غرفة twelve يصبغونها اليوم", "غرفة twenty مكتب المدرسين", null]
     },
     {
-     "q": "What will they give their mother?",
+     "q": "What is the man going to buy for his camping trip?",
      "options": [
-      {"pic": "icon", "name": "watch", "alt": "a watch"},
-      {"pic": "icon", "name": "flowers", "alt": "flowers"},
-      {"pic": "icon", "name": "handbag", "alt": "a handbag"}
+      {"pic": "icon", "name": "tent", "alt": "a tent"},
+      {"pic": "icon", "name": "backpack", "alt": "a backpack"},
+      {"pic": "icon", "name": "shoe", "alt": "walking shoes"}
      ],
      "key": 2,
      "script": [
-      ["M", "It’s Mum’s birthday on Sunday. Shall we buy her a handbag?"],
-      ["F", "She’s got so many bags. What about a watch?"],
-      ["M", "Dad gave her one last year."],
-      ["F", "Oh yes. Well, she always loves flowers."],
-      ["M", "True, but they don’t last. Let’s get the handbag after all. The one she uses every day is very old."],
-      ["F", "OK, you’re right."]
+      ["F", "Are you ready for your camping trip next week?"],
+      ["M", "Almost. I wanted to buy a new tent, but my cousin is lending me his."],
+      ["F", "That’s kind of him. Have you got a good backpack?"],
+      ["M", "Yes, I’ll take the one I use for the gym. But my old walking shoes are too small now, so I’m going to buy a new pair tomorrow."]
      ],
-     "evidence": "Let’s get the handbag after all",
-     "why_ar": "رجعوا للشنطة في الآخر: after all، وهي وافقت",
-     "wrong_ar": ["أبوهم عطاها ساعة السنة اللي فاتت", "الورد ما يطوّل: they don’t last", null]
+     "evidence": ["my old walking shoes are too small now", "I’m going to buy a new pair tomorrow"],
+     "why_ar": "بيشتري جزمة مشي جديدة بكرة، لأن القديمة صارت صغيرة",
+     "wrong_ar": ["الخيمة بياخذها من ولد عمه: my cousin is lending me his", "عنده شنطة النادي وبياخذها", null]
     },
     {
-     "q": "What did the woman do on her day off?",
+     "q": "What does the woman still need for her new flat?",
      "options": [
-      {"pic": "icon", "name": "park", "alt": "went to the park"},
-      {"pic": "icon", "name": "museum", "alt": "visited the museum"},
-      {"pic": "icon", "name": "shopping", "alt": "went shopping"}
+      {"pic": "icon", "name": "lamp", "alt": "a lamp"},
+      {"pic": "icon", "name": "desk", "alt": "a desk"},
+      {"pic": "icon", "name": "bed", "alt": "a bed"}
      ],
      "key": 0,
      "script": [
-      ["M", "How was your day off? Did you go to the new museum?"],
-      ["F", "I wanted to, but it’s closed on Mondays."],
-      ["M", "Oh. So did you go shopping instead?"],
-      ["F", "No, I’ve spent too much this month! I took a book to the park and read under a tree all afternoon. It was lovely."]
+      ["M", "How’s the new flat? Have you got any furniture yet?"],
+      ["F", "Some. My sister gave me her old desk, so I can work at home."],
+      ["M", "That’s good. And where do you sleep?"],
+      ["F", "On a new bed! It arrived yesterday. The only problem is the light. I can’t read at night, so I’m looking for a lamp to put next to it."]
      ],
-     "evidence": "I took a book to the park",
-     "why_ar": "أخذت كتاب وراحت الحديقة",
-     "wrong_ar": [null, "المتحف مقفل يوم الاثنين", "ما راحت السوق: صرفت كثير هالشهر"]
+     "evidence": "I’m looking for a lamp to put next to it",
+     "why_ar": "ناقصها أبجورة: ما تقدر تقرا بالليل، وتدوّر على وحدة",
+     "wrong_ar": [null, "المكتب عندها من أختها", "السرير وصل أمس"]
     }
    ]
   }
@@ -2179,7 +2177,7 @@ input.gap:focus::placeholder{opacity:.35}
      "key": 2,
      "script": [
       ["F", "Did you hear? This morning’s meeting was cancelled."],
-      ["M", "Not again! Was the room busy, like last time?"],
+      ["M", "Not again! Was the room booked by another team, like last time?"],
       ["F", "No, the room was fine. And the manager was there, although she had a terrible cold."],
       ["M", "So what happened?"],
       ["F", "Our report wasn’t finished. She said there was nothing to discuss without it."]
@@ -2189,18 +2187,18 @@ input.gap:focus::placeholder{opacity:.35}
      "wrong_ar": ["المديرة مزكّمة، بس كانت موجودة", "الغرفة ما فيها مشكلة: the room was fine", null]
     },
     {
-     "q": "You will hear a man telling a friend about his new flat. What does he like most about it?",
-     "options": ["the size", "the location", "the price"],
+     "q": "You will hear a man talking to a pharmacist. What does the pharmacist advise him to do?",
+     "options": ["take some tablets", "see a doctor", "try a stronger syrup"],
      "key": 1,
      "script": [
-      ["F", "How’s the new flat?"],
-      ["M", "Great. It’s smaller than my old one, actually, but I don’t mind."],
-      ["F", "And expensive, I guess, in that area?"],
-      ["M", "It’s not cheap. But I can walk to work in five minutes. That’s the best thing, by far. No more traffic!"]
+      ["M", "Hello. I’ve had this cough for two weeks now. Can you give me a stronger syrup?"],
+      ["F", "Two weeks? That’s a long time. I think you need to see a doctor, not a pharmacist."],
+      ["M", "I’m too busy this week. What about those tablets on the shelf? My brother says they’re good."],
+      ["F", "They’re for a different kind of cough, so they won’t help you. No, I’m not going to sell you anything today. The clinic next door is open until nine."]
      ],
-     "evidence": ["I can walk to work in five minutes", "That’s the best thing, by far"],
-     "why_ar": "أحسن شي عنده: يمشي للدوام خمس دقايق، يعني الموقع",
-     "wrong_ar": ["الشقة أصغر من القديمة", null, "مو رخيصة: It’s not cheap"]
+     "evidence": "I think you need to see a doctor",
+     "why_ar": "الصيدلانية تقول له: لازم تروح للدكتور. وما تبي تبيع له شي",
+     "wrong_ar": ["الحبوب لنوع ثاني من الكحة وما تنفعه", null, "هو اللي طلب شراب أقوى، وهي رفضت تبيع له أي شي"]
     },
     {
      "q": "You will hear a woman talking to a receptionist at a clinic. What does the woman decide to do?",
@@ -2211,58 +2209,58 @@ input.gap:focus::placeholder{opacity:.35}
       ["F", "An hour? I have to collect my son at four."],
       ["M", "You could see Doctor Salma instead. She’s free now."],
       ["F", "Hmm. Doctor Hind knows my history, so I’d rather see her. Is she here tomorrow morning?"],
-      ["M", "Yes, there’s a place at nine."],
+      ["M", "Yes, she’s free at nine."],
       ["F", "Then I’ll take that, please."]
      ],
-     "evidence": ["there’s a place at nine", "Then I’ll take that, please"],
+     "evidence": ["she’s free at nine", "Then I’ll take that, please"],
      "why_ar": "أخذت موعد بكرة الصبح الساعة تسع",
      "wrong_ar": ["ما تقدر تنتظر ساعة: لازم تاخذ ولدها الساعة أربع", null, "تفضّل دكتورتها لأنها تعرف حالتها: I’d rather see her"]
     },
     {
-     "q": "You will hear two friends talking about a film. They agree that",
-     "options": ["it was too long.", "the actors were good.", "the ending was sad."],
+     "q": "You will hear two friends talking about a new shopping centre. They agree that",
+     "options": ["it is difficult to park there.", "the shops are too expensive.", "it is too far away."],
      "key": 0,
      "script": [
-      ["M", "So, what did you think of the film?"],
-      ["F", "The actors were fantastic, weren’t they?"],
-      ["M", "Hmm, I thought the main actor was a bit weak. But the story was clever."],
-      ["F", "It was. Three hours, though! I looked at my watch twice."],
-      ["M", "Me too. They should cut the middle part."],
-      ["F", "And the ending! I cried."],
-      ["M", "Really? I thought it was a happy ending."]
+      ["F", "Have you been to the new shopping centre yet?"],
+      ["M", "Yes, on Saturday. It only took me fifteen minutes to get there, so it’s not far."],
+      ["F", "Really? It’s a long way from my house. And the prices! Everything costs more than in the old market."],
+      ["M", "Do you think so? I found some good offers. The problem for me was the car park. I drove around for half an hour."],
+      ["F", "Oh, that was the same for me. In the end, I left my car in the street."]
      ],
-     "evidence": ["Three hours, though!", "Me too. They should cut the middle part"],
-     "why_ar": "الاثنين شافوه طويل: هي قالت ثلاث ساعات، وهو قال Me too",
-     "wrong_ar": [null, "هو يشوف الممثل الرئيسي ضعيف", "هي بكت، بس هو يشوف النهاية سعيدة"]
+     "evidence": ["I drove around for half an hour", "that was the same for me"],
+     "why_ar": "الاثنين تعبوا في المواقف: هو دار نص ساعة، وهي قالت نفس الشي ووقفت في الشارع",
+     "wrong_ar": [null, "هي تشوفه غالي، بس هو لقى عروض زينة", "بعيد عن بيتها هي، بس هو وصل في ربع ساعة"]
     },
     {
      "q": "You will hear a man talking to his wife about their holiday. What is the man worried about?",
-     "options": ["the long drive", "the weather", "the cost of the hotel"],
+     "options": ["the weather", "the long drive", "the cost of the hotel"],
      "key": 0,
      "script": [
       ["F", "I’ve booked the hotel in Abha. It was a good price in the end."],
-      ["M", "Great. I looked at the weather. It’ll be cool and dry."],
-      ["F", "Perfect. So why do you look so unhappy?"],
-      ["M", "It’s nine hours by car. With two children in the back, that’s a long time."],
-      ["F", "We’ll stop every two hours. It’ll be fine."]
+      ["M", "Great. And nine hours in the car is fine if we stop every two hours."],
+      ["F", "So why do you look so worried?"],
+      ["M", "I’ve just seen the forecast. They say heavy rain all week. The children won’t be able to play outside."],
+      ["F", "Then we’ll take some games with us. It’ll be fine."]
      ],
-     "evidence": "It’s nine hours by car",
-     "why_ar": "شايل هم الطريق: تسع ساعات بالسيارة مع الأطفال",
-     "wrong_ar": [null, "الجو بيكون حلو: cool and dry", "سعر الفندق زين: a good price"]
+     "evidence": "They say heavy rain all week",
+     "why_ar": "شايل هم الجو: مطر قوي طول الأسبوع، والأطفال ما يقدرون يلعبون برا",
+     "wrong_ar": [null, "تسع ساعات عادي عنده إذا وقفوا كل ساعتين", "سعر الفندق زين: a good price"]
     },
     {
-     "q": "You will hear a woman telling a colleague about a training course. What did she think of it?",
-     "options": ["It was useful.", "It was too long.", "It was too easy."],
+     "q": "You will hear a woman telling a friend about her new neighbours. What does she say about them?",
+     "options": ["They are noisy.", "They are unfriendly.", "They are helpful."],
      "key": 2,
      "script": [
-      ["M", "How was the computer course? Three days is a long time."],
-      ["F", "The time went quickly, actually. The teacher was very organised."],
-      ["M", "So it was useful?"],
-      ["F", "I hoped it would be. But I knew most of it already. I didn’t learn anything new, so for me it was too simple."]
+      ["M", "How are your new neighbours? You were worried about the noise."],
+      ["F", "I was, because they have four children. But actually, I never hear them."],
+      ["M", "That’s lucky. Have you met them?"],
+      ["F", "Yes. Last week my car wouldn’t start, and the father came out and fixed it in ten minutes. And yesterday his wife carried my shopping upstairs."],
+      ["M", "So you’re good friends already!"],
+      ["F", "Not yet. They’re quite shy, so we don’t talk much. But they always smile and say hello."]
      ],
-     "evidence": ["I knew most of it already", "for me it was too simple"],
-     "why_ar": "كانت تعرف أغلبه: too simple = سهلة بزيادة",
-     "wrong_ar": ["كانت تتمنى تفيدها، بس ما تعلمت شي جديد", "الوقت مر بسرعة: The time went quickly", null]
+     "evidence": ["the father came out and fixed it in ten minutes", "his wife carried my shopping upstairs"],
+     "why_ar": "الجيران يساعدونها: الأب صلّح سيارتها، وزوجته شالت أغراضها",
+     "wrong_ar": ["كانت خايفة من الإزعاج، بس ما تسمعهم أبد", "هم خجولين وما يتكلمون كثير، بس يبتسمون ويسلمون ويساعدون", null]
     }
    ]
   }
@@ -2327,7 +2325,7 @@ input.gap:focus::placeholder{opacity:.35}
    "title": "Staff sports club",
    "intro": "You will hear a man telling hospital staff about a new sports club.",
    "voice": "M",
-   "script": "Good afternoon, everyone. I’m Majed from the staff office, and I’d like to tell you about our new sports club. The club will open on the first of March. We wanted to open in February, but the building work took longer than we expected. You will find the club on the ground floor of Building C. It’s next to the car park, not next to the canteen, as some people think. It will be open every day from six in the morning until ten at night, so you can come before or after your shift. Membership is not free, but it is cheap. It costs sixty riyals a month. A normal gym in the city costs about a hundred and fifty. In the club there is a gym and a small swimming pool. We also planned a tennis court, but there wasn’t enough space, so we have built a basketball court instead. To join, you need to bring a photo for your membership card. You don’t need a letter from your manager. If you have any questions, please come to the staff office. Thank you, and I hope to see you all there.",
+   "script": "Good afternoon, everyone. I’m Majed from the staff office, and I’d like to tell you about our new sports club. The club will open on the first of March. We wanted to open in February, but the building work took longer than we expected. You will find the club on the ground floor of Building C. It’s next to the car park, not next to the canteen, as some people think. It will be open every day from six in the morning until ten at night, so you can come before or after your shift. Membership is not free, but it is cheap. It costs sixty riyals a month. A normal gym in the city costs about two hundred. In the club there is a gym and a small swimming pool. We also planned a tennis court, but there wasn’t enough space, so we have built a basketball court instead. To join, you need to bring a photo for your membership card. You don’t need a letter from your manager. If you have any questions, please come to the staff office. Thank you, and I hope to see you all there.",
    "lines": ["The club opens on {14}.", "It is in Building C, next to the {15}.", "The club closes at {16} every night.", "Membership costs {17} riyals a month.", "As well as a gym and a pool, there is a {18} court.", "To join, staff must bring a {19}."],
    "accept": [
     ["1 March", "1st March", "first of March", "1st of March", "March 1", "March 1st", "March first", "March the first", "March the 1st"],
@@ -2338,7 +2336,7 @@ input.gap:focus::placeholder{opacity:.35}
     ["photo", "photograph"]
    ],
    "evidence": ["The club will open on the first of March", "It’s next to the car park", "until ten at night", "It costs sixty riyals a month", "we have built a basketball court instead", "you need to bring a photo for your membership card"],
-   "why_ar": ["كانوا يبون February، بس البناء تأخر → the first of March", "جنب car park، مو جنب canteen", "يفتح six الصبح ويقفل ten بالليل → 10", "النادي sixty. و a hundred and fifty سعر النادي العادي في المدينة", "ملعب tennis ما له مكان، فبنوا basketball", "تجيب photo. خطاب المدير (letter) مو مطلوب"]
+   "why_ar": ["كانوا يبون February، بس البناء تأخر → the first of March", "جنب car park، مو جنب canteen", "يفتح six الصبح ويقفل ten بالليل → 10", "النادي sixty. و two hundred سعر النادي العادي في المدينة", "ملعب tennis ما له مكان، فبنوا basketball", "تجيب photo. خطاب المدير (letter) مو مطلوب"]
   }
  ],
  "listening_part4": [
@@ -2515,67 +2513,67 @@ input.gap:focus::placeholder{opacity:.35}
    "full_test": true,
    "instruction": "You will hear a radio interview with a man called Sultan, who works as a paramedic. For each question, choose the correct answer.",
    "script": [
-    ["F", "My guest today is Sultan Al-Mutairi, who has worked as a paramedic for twelve years. Sultan, why did you choose this job?"],
-    ["M", "Well, my father was a doctor, and everyone thought I would study medicine too. But I didn’t want to spend years at university. Then one day I saw a paramedic help a man after a car accident in our street. He was so calm. That was the moment I decided."],
+    ["F", "My guest today is Sultan Al-Mutairi, who has worked as a paramedic for twelve years. Sultan, was this your first job?"],
+    ["M", "No, it wasn’t. My father was a doctor, and everyone thought I would study medicine too. But I didn’t want to spend years at university, so I started work as a driver for a delivery company. The money was good, and I enjoyed being on the road. But I was alone in the van all day, with nobody to talk to. So after two years, I applied to train as a paramedic."],
     ["F", "What was your training like?"],
-    ["M", "It took two years. People think the medical part is the hardest, but I enjoyed that. And I already drove well. For me, the real difficulty was staying awake on night shifts. It took me months to get used to them."],
+    ["M", "It took two years, and the first months were hard. I had never worked at night before, and I couldn’t stay awake! That was my biggest problem. The medical lessons were fine, actually, because we had a very good teacher. And driving an ambulance was easy for me after my old job."],
     ["F", "Is the job like what we see on television?"],
-    ["M", "Not really. On television, every call is a big accident. In real life, most of our calls are to elderly people who have fallen at home, or who feel ill and are alone. Road accidents are only a small part of our work."],
+    ["M", "Not really. On television, every call is a big accident. In real life, most of our calls are to elderly people who have fallen at home, or who feel ill and are alone. Road accidents are only a small part of our work. And people think we get lots of calls from people who are not really ill. That happens, but not often."],
     ["F", "What do you do after a difficult day?"],
-    ["M", "Some of my colleagues go to the gym, and others talk to their families about it. I prefer not to take work home. So I cook. I put some music on and spend an hour in the kitchen. When dinner is ready, I’ve forgotten the bad moments."],
+    ["M", "I go straight to the kitchen. I put some music on and make dinner for my family, and after an hour I’ve forgotten the bad moments. My wife thinks I should go to the gym with my colleagues instead, but I’m too tired for that. And I never talk about work at home."],
     ["F", "Has the job changed in twelve years?"],
-    ["M", "A lot. The ambulances are more comfortable now, but that’s not the main thing. The biggest change is the technology. Today we can send a patient’s information to the hospital before we arrive, so the doctors are ready. The traffic, sadly, is as bad as ever."],
-    ["F", "And what would you say to a young person who wants to do this job?"],
-    ["M", "Many people say you must be strong, or very good at science. Those things help. But my advice is: learn to listen. A frightened patient will tell you what is wrong, if you give them time. That’s more important than anything."]
+    ["M", "A lot. The ambulances are more comfortable now, but that’s not the main thing. What has really changed is how we work with the hospital. Today we can send a patient’s information from a small computer in the ambulance before we arrive, so the doctors are ready. The traffic, sadly, is as bad as ever."],
+    ["F", "And finally, what kind of person makes a good paramedic?"],
+    ["M", "You need to be fit, of course, and it helps if you were good at science at school. But I’ve worked with strong, clever people who were not good paramedics, because they got nervous. If you are calm, the patient feels safe, and you make better decisions. For me, that comes first."]
    ],
    "questions": [
     {
-     "q": "Why did Sultan decide to become a paramedic?",
-     "options": ["His father told him to.", "He saw a paramedic at work.", "He could not get into medical school."],
+     "q": "What did Sultan dislike about his first job?",
+     "options": ["the pay", "being alone", "the driving"],
      "key": 1,
-     "evidence": ["I saw a paramedic help a man after a car accident", "That was the moment I decided"],
-     "why_ar": "شاف مسعف يساعد رجل بعد حادث، وقرر وقتها",
-     "wrong_ar": ["أبوه دكتور والكل توقع يدرس طب، بس ما أحد قال له يصير مسعف", null, "هو اللي ما بغى سنين في الجامعة. ما قال إنه ما انقبل"]
+     "evidence": "I was alone in the van all day, with nobody to talk to",
+     "why_ar": "كان لحاله في السيارة طول اليوم وما أحد يكلمه",
+     "wrong_ar": ["الراتب كان زين: The money was good", null, "كان يحب السواقة: I enjoyed being on the road"]
     },
     {
      "q": "What did Sultan find most difficult during his training?",
      "options": ["learning to drive an ambulance", "the medical lessons", "working at night"],
      "key": 2,
-     "evidence": "the real difficulty was staying awake on night shifts",
-     "why_ar": "الصعوبة الحقيقية: السهر في مناوبات الليل",
-     "wrong_ar": ["كان يسوق زين من قبل: I already drove well", "الجزء الطبي استمتع فيه: I enjoyed that", null]
+     "evidence": ["I had never worked at night before", "That was my biggest problem"],
+     "why_ar": "أكبر مشكلة عنده الشغل بالليل: ما كان يقدر يصحى",
+     "wrong_ar": ["سواقة الإسعاف كانت سهلة عليه بعد شغله القديم", "الدروس الطبية كانت زينة، لأن المدرس ممتاز", null]
     },
     {
-     "q": "What does Sultan say about most of his calls?",
-     "options": ["They are to old people at home.", "They are to road accidents.", "They are not real emergencies."],
+     "q": "According to Sultan, who are most of his calls for?",
+     "options": ["old people at home", "people in road accidents", "people who are not really ill"],
      "key": 0,
      "evidence": "most of our calls are to elderly people who have fallen at home",
      "why_ar": "elderly people = كبار السن. أغلب البلاغات لهم في بيوتهم",
-     "wrong_ar": [null, "الحوادث جزء صغير بس: only a small part", "ما قال إنها مو طوارئ"]
+     "wrong_ar": [null, "الحوادث جزء صغير بس: only a small part", "يصير، بس مو كثير: not often"]
     },
     {
      "q": "How does Sultan relax after a hard day?",
-     "options": ["He makes a meal.", "He does some exercise.", "He talks to his family."],
+     "options": ["He makes a meal.", "He does some exercise.", "He talks about his day."],
      "key": 0,
-     "evidence": "So I cook",
-     "why_ar": "يطبخ: So I cook، ويقضي ساعة في المطبخ",
-     "wrong_ar": [null, "زملاه هم اللي يروحون النادي", "ما يحب ياخذ الشغل للبيت: I prefer not to take work home"]
+     "evidence": "I put some music on and make dinner for my family",
+     "why_ar": "يروح المطبخ ويسوي العشا لأهله، وبعد ساعة ينسى",
+     "wrong_ar": [null, "زوجته تقترح النادي، بس هو تعبان", "ما يتكلم عن الشغل في البيت أبد: I never talk about work at home"]
     },
     {
      "q": "What does Sultan think is the biggest change in his job?",
      "options": ["better ambulances", "new technology", "less traffic"],
      "key": 1,
-     "evidence": "The biggest change is the technology",
-     "why_ar": "أكبر تغيير: التقنية. يرسلون معلومات المريض قبل ما يوصلون",
+     "evidence": "Today we can send a patient’s information from a small computer in the ambulance before we arrive",
+     "why_ar": "اللي تغيّر فعلاً: يرسلون معلومات المريض من كمبيوتر في الإسعاف قبل ما يوصلون. هذي تقنية جديدة",
      "wrong_ar": ["السيارات أريح، بس that’s not the main thing", null, "الزحمة مثل ما هي: as bad as ever"]
     },
     {
-     "q": "What advice does Sultan give to young people?",
-     "options": ["to get fit", "to study science", "to be a good listener"],
+     "q": "According to Sultan, what is most important for a paramedic?",
+     "options": ["being fit", "knowing a lot of science", "staying calm"],
      "key": 2,
-     "evidence": "my advice is: learn to listen",
-     "why_ar": "نصيحته: learn to listen = تعلّم تسمع",
-     "wrong_ar": ["القوة تساعد، بس مو نصيحته", "العلوم تساعد، بس مو نصيحته", null]
+     "evidence": ["If you are calm, the patient feels safe", "For me, that comes first"],
+     "why_ar": "أهم شي عنده الهدوء: إذا كنت هادي، المريض يحس بالأمان",
+     "wrong_ar": ["اللياقة لازمة، بس مو الأهم عنده", "العلوم تساعد، بس مو الأهم عنده", null]
     }
    ]
   }
