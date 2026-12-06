@@ -6,7 +6,7 @@ A personal English study site for one user. Static files, no build step, served 
 |---|---|---|
 | `index.html` | Landing page with two links. No scripts. | none |
 | `grammar-map.html` | Grammar Map (A2–B1 grammar). Moved from `index.html` unchanged. | `grammar_map_v2` |
-| `b1-training.html` | B1 practice: an exam-style simulator in the B1 Preliminary format (not an official test). | `omar_b1_trainer_v1`, `omar_b1_w1`, `omar_b1_w2` |
+| `b1-training.html` | B1 practice: an exam-style simulator in the B1 Preliminary format (not an official test). | the `omar_b1_*` keys listed below |
 
 All three files share one origin, so the browser keeps the Grammar Map progress after the move. Never rename the storage keys.
 
@@ -16,17 +16,59 @@ Everything the learner reads or hears is in one JSON block in `b1-training.html`
 
 - One array of sets per part, named `<paper>_part<number>`: `reading_part4`, `listening_part2`, `writing_part1`, `speaking_part2`, and so on. A part appears on the page only when it has sets.
 - To add a set, append it to the part's array with a new `id` (for example `r4-d`). Set ids are what the record is saved under: do not rename or reuse them.
-- Gaps are written `{question number}`. `key` is the correct option (index from 0, or the sentence letter in Reading Part 4). `accept` lists every answer accepted for a typed gap. `why_ar` is the Arabic explanation shown after checking. Where `accept` holds two different words, `why_ar` must name each of them (the check fails otherwise).
+- Gaps are written `{question number}`. `key` is the correct option (index from 0, or the sentence letter in Reading Part 4, or the text letter in Reading Part 2). `accept` lists every answer accepted for a typed gap. `why_ar` is the Arabic explanation shown after checking. Where `accept` holds two different words, `why_ar` must name each of them (the check fails otherwise).
+- Every scored question written after the first three sets also carries the answer-key audit: `evidence` (the exact phrase in the text or script that gives the answer; the check compares it word for word) and `wrong_ar` (why each other option is wrong). Both are shown after checking.
 - Listening Part 3: an answer that repeats a word printed beside the gap ("90 minutes" for "about {14} minutes") is marked correct and gets the note in `repeat_note_ar`. Reading Part 6 stays strict: one word.
-- Ready for content with no new code: Reading Parts 1 and 3 and Listening Part 1 (same shape as Listening Parts 2 and 4). Reading Part 2 and Speaking Parts 1, 3 and 4 need a small display function first.
+- Listening Part 1 options are pictures, drawn by the page as inline SVG: `{"pic":"clock","time":"7:45"}`, `{"pic":"calendar","top":"MAY","big":"12"}`, `{"pic":"tag","big":"45","sub":"riyals"}`, `{"pic":"sign","big":"B2"}`, or `{"pic":"icon","name":"bus"}` with the drawing stored once in `pictures`. Every picture needs `alt`. No image files.
+- Writing and Speaking are not scored. Each task has a timer, a `model` answer (shown only when asked for) and a short checklist. A story task has `kind: "story"` and its first `sentence`. Speaking Part 3 prompts are pictures from the same library.
+- `tips_ar` holds the short practice tips per part. They are never shown in a full test.
+
+### Sets rule
+
+Every scored part (Reading 1–6, Listening 1–4) has at least three practice sets and exactly one reserved set marked `"full_test": true` (ids `r1-t` … `l4-t`). Reserved sets are used only by the full test: practice navigation, progress, recommendations and practice scores never see them. `tests/b1-check.mjs` fails if a part falls below this.
+
+### Full test
+
+- One Reading paper (32 questions: 5 + 5 + 5 + 5 + 6 + 6, 45 minutes) and one Listening paper (25 questions: 7 + 6 + 6 + 6), built from the reserved sets. No question is used twice.
+- A started test stores a snapshot of its set ids, every answer, the position and, for Reading, the **deadline** (not a running timer). It is saved after every answer and every move, and it is resumed after a reload, a closed tab or a browser restart. It is never restarted automatically. At the deadline the test is submitted and locked.
+- Listening: the whole paper plays in order, each recording twice, with no pause or replay. If the page is closed, the test waits; after “Continue” the interrupted recording starts again from its beginning and finished recordings are not repeated. After the last recording there are two minutes to check, then the test is submitted.
+- No feedback of any kind until the end. A full test never writes the practice record.
+- Result: the raw score first, then an estimate, always with the label “Approximate practice estimate - not an official Cambridge score.”
+
+Estimate formula (only these anchors are used; between two anchors the estimate moves in a straight line and is rounded to a whole number):
+
+| Paper | Anchors (raw = estimate) | Between the anchors |
+|---|---|---|
+| Reading /32 | 13 = 120, 23 = 140, 29 = 160 | 13–23: `120 + (raw − 13) × 2` · 23–29: `140 + (raw − 23) × 20 ÷ 6` |
+| Listening /25 | 11 = 120, 18 = 140, 23 = 160 | 11–18: `120 + (raw − 11) × 20 ÷ 7` · 18–23: `140 + (raw − 18) × 4` |
+
+Below the first anchor the page says only “below 120”; above the last anchor only “above 160”.
+
+### Browser storage (never rename, reset or migrate these)
+
+| Key | Holds |
+|---|---|
+| `omar_b1_trainer_v1` | Practice record: `{v:2, sets:{<setId>:{first:{score,max,at}, reps:[…up to 20], done}}}`. Only the first attempt at a set counts. |
+| `omar_b1_w1`, `omar_b1_w2` | Writing drafts of the first email (`w1-a`) and the first article (`w2-a`). |
+| `omar_b1_w_<setId>` | Writing drafts of the other tasks. |
+| `omar_b1_s_<setId>` | Speaking notes. |
+| `omar_b1_fulltest_v1` | Full tests: `{v:1, active:{reading, listening}, attempts:[{paper, startedAt, endedAt, reason, ids, ans, score, max, parts}]}`. Separate from practice. |
+| `omar_b1_backup_v1` | Dates of the last export and import on this device. Never exported. |
+
+**Progress backup** (home screen): “Export progress” saves a JSON file with the keys above from an explicit allowlist (everything except `omar_b1_backup_v1`). “Import progress” checks the file, shows what it holds and asks before it replaces anything; “Cancel” and invalid files change nothing. The page never reads or writes the Grammar Map's storage key.
 
 ## Checks
 
-Run both before pushing:
+Run before pushing:
 
 ```
-node tests/check.mjs      # Grammar Map content and answer checker
-node tests/b1-check.mjs   # B1 practice content block and Listening Part 3 marking
+node tests/check.mjs        # Grammar Map content and answer checker
+node tests/b1-check.mjs     # B1 practice: every key, evidence phrase, sets rule, full-test blueprint and estimate, marking, backup format
+node tests/b1-browser.mjs   # B1 practice in headless Chromium (needs Playwright; a test tool, not a dependency of the site)
 ```
 
-Render auto-deploys every commit on `main`: merging a pull request publishes it.
+`tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.
+
+Passing checks do not prove that an answer key is right, and a headless browser is not a phone: the teacher reviews the keys, and real voices, file download and import are checked by hand on the device.
+
+Nothing is published by a merge alone: the owner deploys by hand.
