@@ -305,7 +305,7 @@ else {
 // (The others are in tests/b1-browser.mjs.)
 // ---------------------------------------------------------------------------
 if (mk) {
-  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec};')();
+  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec,backupKeys:backupKeys,backupMake:backupMake,backupRead:backupRead,backupSummary:backupSummary};')();
   // 5. Long recordings are spoken sentence by sentence: no utterance may be long enough to be cut off.
   const lines = [];
   const addScript = (s, w) => { if (typeof s === 'string') lines.push([w, s]); else (s || []).forEach(l => lines.push([w, l[1]])); };
@@ -339,6 +339,29 @@ if (mk) {
   if (!starts('sami was about to leave work when his phone rang. He stopped.')[0] || starts('One day Sami was about to leave work when his phone rang.')[0]) bad('page', 'story check does not test the first sentence');
   if (pure.writeChecks('write', { email: [] }, 'x').some(c => /begins with/.test(c[1]))) bad('page', 'the first-sentence check appears on an email');
   for (const k of ['writing_part1', 'writing_part2']) (C[k] || []).forEach(s => pure.writeChecks('write', s, s.model || '').forEach(c => { if (!c[0] && !/^Check yourself/.test(c[1])) bad(`${k} ${s.id}`, 'the model answer fails the page\'s own check: ' + c[1]); }));
+  // Progress backup: an explicit list of keys, nothing else is ever read from or written to the browser.
+  {
+    const drafts = ['omar_b1_w_w1-b', 'omar_b1_s_s2-a', 'omar_b1_s_s2-a', 'grammar_map_v2', 'omar_b1_backup_v1', 'omar_b1_w1', 'other', 'omar_b1_x_1', '__proto__'];
+    const allow = pure.backupKeys(drafts);
+    if (allow.join() !== 'omar_b1_trainer_v1,omar_b1_fulltest_v1,omar_b1_w1,omar_b1_w2,omar_b1_w_w1-b,omar_b1_s_s2-a') bad('backup', 'allowlist is wrong: ' + allow.join());
+    const rec = JSON.stringify({ v: 2, sets: { 'r4-a': { first: { score: 4, max: 5, at: 1 } }, 'w1-a': { done: 3 } } });
+    const stored = { omar_b1_trainer_v1: rec, omar_b1_w1: 'Hi Ms Noura,\n', 'omar_b1_s_s2-a': '', grammar_map_v2: '{"secret":1}', omar_b1_backup_v1: '{}' };
+    const made = pure.backupMake(allow, k => (k in stored ? stored[k] : null), Date.UTC(2026, 11, 6, 12));
+    if (made.app !== 'b1-practice' || made.format !== 1 || made.exportedAt !== '2026-12-06T12:00:00.000Z') bad('backup', 'export header is wrong');
+    if (Object.keys(made.keys).join() !== 'omar_b1_trainer_v1,omar_b1_w1,omar_b1_s_s2-a' || made.keys.omar_b1_trainer_v1 !== rec) bad('backup', 'export holds the wrong keys: ' + Object.keys(made.keys).join());
+    if (/grammar_map|omar_b1_backup_v1/.test(JSON.stringify(made))) bad('backup', 'export holds a key that is not on the allowlist');
+    const back = pure.backupRead(JSON.stringify(made), allow);
+    if (!back.ok || JSON.stringify(back.keys) !== JSON.stringify(made.keys) || back.skipped.length) bad('backup', 'a file made by export is not read back exactly');
+    const file = (keys, extra) => JSON.stringify(Object.assign({ app: 'b1-practice', format: 1, exportedAt: 'x', keys }, extra || {}));
+    const mixed = pure.backupRead(file({ grammar_map_v2: '{"hacked":1}', omar_b1_w2: 'text', other: 'x', omar_b1_backup_v1: '{}', omar_b1_w1: 5 }), allow);
+    if (!mixed.ok || Object.keys(mixed.keys).join() !== 'omar_b1_w2' || mixed.skipped.length !== 4) bad('backup', 'keys that are not on the allowlist must be ignored: ' + JSON.stringify(mixed));
+    const refuse = [['', 'empty'], ['not json', 'not JSON'], ['[]', 'array'], ['null', 'null'], ['{"app":"other","format":1,"keys":{}}', 'other app'], [file({}, { format: 2 }), 'other format'],
+      [JSON.stringify({ app: 'b1-practice', format: 1 }), 'no keys'], [file([]), 'keys is a list'], [file({}), 'no data'], [file({ grammar_map_v2: '{}' }), 'only a foreign key'],
+      [file({ omar_b1_trainer_v1: 'x' }), 'record not JSON'], [file({ omar_b1_trainer_v1: '{"v":1,"sets":{}}' }), 'old record version'], [file({ omar_b1_trainer_v1: '{"v":2,"sets":{"a":{"first":{"score":9,"max":5,"at":1}}}}' }), 'impossible score'],
+      [file({ omar_b1_trainer_v1: rec, omar_b1_fulltest_v1: '[]' }), 'damaged full test record'], [file({ omar_b1_w1: 'x'.repeat(200001) }), 'text too long'], ['x'.repeat(3000001), 'file too big']];
+    for (const [t, what] of refuse) { const r = pure.backupRead(t, allow); if (r.ok || typeof r.error !== 'string' || !r.error) bad('backup', 'an invalid file is accepted: ' + what); }
+    if (pure.backupSummary({ omar_b1_trainer_v1: rec, omar_b1_w1: 'a', omar_b1_w2: ' ', 'omar_b1_s_s2-a': 'b' }) !== 'practice record (2 sets), 1 writing draft, 1 speaking note') bad('backup', 'summary is wrong: ' + pure.backupSummary({ omar_b1_trainer_v1: rec, omar_b1_w1: 'a', omar_b1_w2: ' ', 'omar_b1_s_s2-a': 'b' }));
+  }
   // 7. A damaged stored record never breaks the page and is never "repaired" into invented scores.
   const empty = JSON.stringify({ v: 2, sets: {} });
   for (const raw of [null, 'x', 7, [], {}, { v: 1, sets: {} }, { v: 2 }, { v: 2, sets: [] }, { r6: 18 }]) if (JSON.stringify(pure.cleanRec(raw)) !== empty) bad('page', 'cleanRec() accepts a bad record: ' + JSON.stringify(raw));
@@ -373,7 +396,7 @@ if (!/<title>B1 practice<\/title>/.test(html)) bad('page', 'title must be "B1 pr
 // The page itself: storage keys, indexing, self-containment.
 if (/grammar_map/.test(html)) bad('page', 'must not mention the Grammar Map storage key');
 const keys = new Set([...html.matchAll(/['"](omar_b1_[a-z0-9_]*)['"]/g)].map(x => x[1]));
-for (const k of ['omar_b1_trainer_v1', 'omar_b1_w1', 'omar_b1_w2']) if (!keys.has(k)) bad('page', 'storage key missing: ' + k);
+for (const k of ['omar_b1_trainer_v1', 'omar_b1_w1', 'omar_b1_w2', 'omar_b1_backup_v1']) if (!keys.has(k)) bad('page', 'storage key missing: ' + k);
 if (/localStorage\.(clear|removeItem|key)\b/.test(html)) bad('page', 'must not clear or walk localStorage');
 if (!/<meta name="robots" content="noindex">/.test(html)) bad('page', 'robots noindex missing');
 if (/<(script|link|img)[^>]+(src|href)=["']https?:/i.test(html)) bad('page', 'external dependency found');

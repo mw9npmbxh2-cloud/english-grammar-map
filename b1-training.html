@@ -50,6 +50,14 @@ button:disabled{cursor:default}
 .scores li.ok{border-color:var(--ok);color:var(--ok)}
 .scores li.no{border-color:var(--warn);color:var(--warn)}
 .scores li.new{color:var(--soft);border-style:dashed}
+.backup .row{margin-top:10px}
+.bkask{margin-top:12px;padding:12px;border:2px solid var(--warn);border-radius:6px;background:var(--warnbg)}
+.bkask p{margin-bottom:8px}
+.bkmsg{margin-top:8px;min-height:1px}
+.bkmsg.bad{color:var(--bad);font-weight:700}
+.bkalt{margin-top:10px}
+.bkalt summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px}
+.bkalt textarea{margin-top:8px;min-height:110px;font-size:13px}
 .nosave{margin-top:14px;padding:8px 12px;background:var(--warnbg);border:1px solid var(--warn);border-radius:6px;font-size:14px}
 
 /* ---------- exam frame ---------- */
@@ -2433,6 +2441,52 @@ function arHtml(t){
  t.replace(LAT,function(m,off){out+=ar(t.slice(last,off))+'<span lang="en" dir="ltr">'+esc(m)+'</span>';last=off+m.length;return m});
  return out+ar(t.slice(last));
 }
+/* ---- Progress backup. Only the keys in this list are ever exported or imported; every other key in the browser is left alone. ---- */
+var BK_FIXED=['omar_b1_trainer_v1','omar_b1_fulltest_v1','omar_b1_w1','omar_b1_w2'];
+function backupKeys(drafts){return BK_FIXED.concat((drafts||[]).filter(function(k,i,a){return /^omar_b1_[ws]_[a-z0-9-]+$/.test(k)&&BK_FIXED.indexOf(k)<0&&a.indexOf(k)===i}))}
+function backupMake(keys,get,now){
+ var out={app:'b1-practice',format:1,exportedAt:new Date(now).toISOString(),keys:{}};
+ keys.forEach(function(k){var v=get(k);if(typeof v==='string')out.keys[k]=v});
+ return out;
+}
+/* what a set of stored values holds, in words */
+function backupSummary(k){
+ var parts=[],w=0,sp=0,n=-1;
+ try{n=Object.keys(JSON.parse(k.omar_b1_trainer_v1).sets).length}catch(e){}
+ Object.keys(k).forEach(function(x){if(!String(k[x]).trim())return;if(/^omar_b1_w(1|2|_)/.test(x))w++;else if(/^omar_b1_s_/.test(x))sp++});
+ if(n>=0)parts.push('practice record ('+n+' set'+(n===1?'':'s')+')');
+ if(w)parts.push(w+' writing draft'+(w>1?'s':''));
+ if(sp)parts.push(sp+' speaking note'+(sp>1?'s':''));
+ if(k.omar_b1_fulltest_v1)parts.push('full test record');
+ return parts.join(', ')||'nothing';
+}
+/* reads a backup file. {ok:true,keys:{key:string},skipped:[names],exportedAt} or {ok:false,error:text}. Nothing is stored here. */
+function backupRead(text,keys){
+ var d,out={},skipped=[],bad='';
+ if(typeof text!=='string'||!text.trim())return {ok:false,error:'The file is empty.'};
+ if(text.length>3000000)return {ok:false,error:'The file is too big to be a backup.'};
+ try{d=JSON.parse(text)}catch(e){return {ok:false,error:'This is not a backup file (it could not be read as JSON).'}}
+ if(!d||typeof d!=='object'||Array.isArray(d)||d.app!=='b1-practice')return {ok:false,error:'This is not a B1 practice backup.'};
+ if(d.format!==1)return {ok:false,error:'This backup was made by a different version and cannot be read.'};
+ if(!d.keys||typeof d.keys!=='object'||Array.isArray(d.keys))return {ok:false,error:'The backup holds no data.'};
+ Object.keys(d.keys).forEach(function(k){
+  var v=d.keys[k],o;
+  if(keys.indexOf(k)<0||typeof v!=='string'){skipped.push(k);return}
+  if(k==='omar_b1_trainer_v1'){
+   try{o=JSON.parse(v)}catch(e){o=null}
+   if(!o||typeof o!=='object'||o.v!==2||!o.sets||typeof o.sets!=='object'||Array.isArray(o.sets)||Object.keys(cleanRec(o).sets).length!==Object.keys(o.sets).length){bad='The practice record in this backup is damaged.';return}
+  }
+  if(k==='omar_b1_fulltest_v1'){
+   try{o=JSON.parse(v)}catch(e){o=null}
+   if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==1){bad='The full test record in this backup is damaged.';return}
+  }
+  if(v.length>200000&&k!=='omar_b1_trainer_v1'&&k!=='omar_b1_fulltest_v1'){bad='A text in this backup is too long.';return}
+  out[k]=v;
+ });
+ if(bad)return {ok:false,error:bad+' Nothing was imported.'};
+ if(!Object.keys(out).length)return {ok:false,error:'The backup holds no B1 practice data.'};
+ return {ok:true,keys:out,skipped:skipped,exportedAt:typeof d.exportedAt==='string'?d.exportedAt:''};
+}
 /*B1-MARK-END*/
 function optLabel(o){return (o&&typeof o==='object')?(o.title||o.alt||''):String(o==null?'':o)}
 /* after checking: the Arabic reason, the words in the text or recording that prove it, and why each other option is wrong */
@@ -2732,7 +2786,80 @@ function showHome(){
   });
   h+='</ul></section>';
  });
+ h+='<section class="paper backup" id="backup" aria-label="Progress backup">'+backupHtml()+'</section>';
  $('#home').innerHTML=h+'</main>';
+}
+/* ---- Progress backup (home screen). Export makes a file; import shows what would be replaced and waits for a clear yes. ---- */
+var BKEY='omar_b1_backup_v1',BK={msg:'',err:false,pending:null,text:'',alt:false};
+function allDraftKeys(){var k=[];PARTS.forEach(function(p){if(hasDraft(p))(CONTENT[p.paper+'_part'+p.n]||[]).forEach(function(s){if(s&&typeof s.id==='string')k.push(draftKey(p,s))})});return k}
+function bkGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function bkMeta(){var m=null;try{m=JSON.parse(localStorage.getItem(BKEY))}catch(e){}return m&&typeof m==='object'&&!Array.isArray(m)?m:{v:1}}
+function bkNote(field,info){var m=bkMeta();m.v=1;m[field]=info;try{localStorage.setItem(BKEY,JSON.stringify(m))}catch(e){}}
+function bkWhen(t){var d=new Date(t);if(isNaN(d))return 'unknown date';try{return d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return d.toISOString().slice(0,16).replace('T',' ')}}
+function bkData(){return backupMake(backupKeys(allDraftKeys()),bkGet,Date.now())}
+function backupHtml(){
+ var m=bkMeta(),h='<h2>Progress backup</h2><p class="pmeta">Your progress is kept only in this browser. Export it to a file to keep a copy, or to move it to another phone or computer.</p>';
+ if(BK.pending){
+  var now={};Object.keys(BK.pending.keys).forEach(function(k){var v=bkGet(k);if(typeof v==='string')now[k]=v});
+  h+='<div class="bkask" role="alertdialog" aria-labelledby="bkq"><p id="bkq"><b>Replace the progress on this device?</b></p>'+
+   '<p>The backup'+(BK.pending.exportedAt?' (exported '+esc(bkWhen(BK.pending.exportedAt))+')':'')+' holds: <b>'+esc(backupSummary(BK.pending.keys))+'</b>.</p>'+
+   '<p>On this device now: <b>'+esc(backupSummary(now))+'</b>.</p>'+
+   '<p>These items on this device will be replaced by the backup. Anything that is not in the backup stays as it is.</p>'+
+   (BK.pending.skipped.length?'<p>'+BK.pending.skipped.length+' item'+(BK.pending.skipped.length>1?'s':'')+' in the file do not belong to B1 practice and will be ignored.</p>':'')+
+   '<div class="row"><button type="button" class="btn" data-bk="cancel">Cancel</button><button type="button" class="btn primary" data-bk="confirm">Replace with the backup</button></div></div>';
+ }else{
+  h+='<div class="row"><button type="button" class="btn" data-bk="export">Export progress</button><button type="button" class="btn" data-bk="import">Import progress</button>'+
+   '<input type="file" id="bkfile" accept=".json,application/json" hidden aria-label="Backup file to import"></div>';
+ }
+ h+='<p class="pwarn bkmsg'+(BK.err?' bad':'')+'" id="bkmsg" role="status">'+esc(BK.msg)+'</p>';
+ if(m.lastExport||m.lastImport)h+='<p class="pmeta">'+(m.lastExport&&m.lastExport.at?'Last export: '+esc(bkWhen(m.lastExport.at))+'. ':'')+(m.lastImport&&m.lastImport.at?'Last import: '+esc(bkWhen(m.lastImport.at))+'.':'')+'</p>';
+ if(!BK.pending)h+='<details class="bkalt"'+(BK.alt?' open':'')+'><summary>No file? Use text instead</summary><p class="pmeta">Copy this text to keep a backup, or paste a backup text here to import it.</p>'+
+  '<textarea id="bktext" class="wtxt short" aria-label="Backup text" spellcheck="false" autocorrect="off" autocapitalize="none">'+esc(BK.text)+'</textarea>'+
+  '<div class="row"><button type="button" class="btn" data-bk="showtext">Show my backup as text</button><button type="button" class="btn" data-bk="readtext">Import from this text</button></div></details>';
+ return h;
+}
+function drawBackup(focus){var b=$('#backup');if(!b)return;b.innerHTML=backupHtml();if(focus){var f=$(focus,b);if(f)f.focus()}}
+function bkSay(msg,err){BK.msg=msg;BK.err=!!err}
+function bkExport(){
+ var data=bkData(),n=Object.keys(data.keys).length;
+ if(!n){bkSay('There is no progress to export yet.',true);drawBackup();return}
+ var name='b1-practice-backup-'+data.exportedAt.slice(0,10)+'.json';
+ try{
+  var url=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'})),a=document.createElement('a');
+  a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){try{URL.revokeObjectURL(url)}catch(e){}},20000);
+  bkNote('lastExport',{at:Date.now(),items:n});
+  bkSay('Backup made: '+name+' ('+backupSummary(data.keys)+'). Look in Downloads or Files and keep it somewhere safe.');
+ }catch(e){bkSay('This browser could not make a file. Open "No file? Use text instead" below.',true)}
+ drawBackup();
+}
+function bkOffer(text){
+ var r=backupRead(text,backupKeys(allDraftKeys()));
+ if(!r.ok){BK.pending=null;bkSay(r.error+' Your progress was not changed.',true);drawBackup();return}
+ BK.pending=r;bkSay('');drawBackup('[data-bk=cancel]');
+}
+function bkApply(){
+ var pend=BK.pending;if(!pend)return;BK.pending=null;
+ var ks=Object.keys(pend.keys),old={},done=[],fail=false;
+ ks.forEach(function(k){old[k]=bkGet(k)});
+ try{ks.forEach(function(k){localStorage.setItem(k,pend.keys[k]);done.push(k)})}catch(e){fail=true}
+ if(fail){
+  done.forEach(function(k){if(typeof old[k]==='string'){try{localStorage.setItem(k,old[k])}catch(e){}}});
+  bkSay('This browser could not save the import (storage is blocked or full). Your earlier progress was put back.',true);
+ }else{
+  bkNote('lastImport',{at:Date.now(),exportedAt:pend.exportedAt,items:ks.length});
+  bkSay('Imported: '+backupSummary(pend.keys)+'.');BK.text='';
+ }
+ REC=loadRec();SES={};CURSET={};
+ showHome();var b=$('#backup');if(b){try{b.scrollIntoView({block:'center'})}catch(e){}}
+}
+function bkClick(act){
+ if(act==='export')bkExport();
+ else if(act==='import'){bkSay('');var f=$('#bkfile');if(f){f.value='';f.click()}}
+ else if(act==='cancel'){BK.pending=null;bkSay('Import cancelled. Nothing was changed.');drawBackup('[data-bk=import]')}
+ else if(act==='confirm')bkApply();
+ else if(act==='showtext'){var d=bkData();BK.alt=true;BK.text=Object.keys(d.keys).length?JSON.stringify(d):'';bkSay(BK.text?'':'There is no progress to export yet.',!BK.text);drawBackup();var ta=$('#bktext');if(ta&&BK.text){ta.focus();ta.select()}}
+ else if(act==='readtext'){var t=$('#bktext');BK.alt=true;BK.text=t?t.value:'';bkOffer(BK.text)}
 }
 function hashOf(p){return '#'+p.paper+'-'+p.n}
 function parseHash(){
@@ -2932,6 +3059,7 @@ function refreshGaps(i){drawBody();drawNav();if(cur.p.type==='bank'||cur.p.type=
 document.addEventListener('click',function(e){
  var t=e.target.closest('button,[data-act]');if(!t)return;
  var d=t.dataset,p=cur.p,act=d.act;
+ if(d.bk){bkClick(d.bk);return}
  if(d.go){var gp=null;PARTS.forEach(function(x){if(x.id===d.go)gp=x});if(gp){fromHome=true;location.hash=hashOf(gp)}return}
  if(!p)return;
  var set=curSet(p),s=ses(p,set);
@@ -2969,7 +3097,16 @@ document.addEventListener('input',function(e){
   if(w!==answered(t.value))drawNav()}
 });
 document.addEventListener('change',function(e){
- var t=e.target,p=cur.p;if(!p||!t.matches('input[type=radio]'))return;
+ var t=e.target,p=cur.p;
+ if(t.id==='bkfile'){
+  var file=t.files&&t.files[0];if(!file)return;
+  if(file.size>3000000){bkSay('The file is too big to be a backup. Your progress was not changed.',true);drawBackup();return}
+  var rd=new FileReader();
+  rd.onload=function(){bkOffer(String(rd.result||''))};
+  rd.onerror=function(){bkSay('The file could not be read. Your progress was not changed.',true);drawBackup()};
+  rd.readAsText(file);return;
+ }
+ if(!p||!t.matches('input[type=radio]'))return;
  var f=t.closest('fieldset');if(!f)return;
  setAnswer(+f.dataset.i,t.value);setCur(+f.dataset.i);drawNav();
 });

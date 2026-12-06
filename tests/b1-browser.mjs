@@ -427,6 +427,81 @@ if (want('robust')) {
   log('robust: ' + cases.length + ' failure cases handled');
 }
 
+// ============================================================================
+// 6. Progress backup: export, import with a clear yes, cancel, invalid files
+// ============================================================================
+if (want('backup')) {
+  const { ctx, p, errs } = await newPage(browser, { viewport: { width: 390, height: 844 }, acceptDownloads: true });
+  const { readFileSync, writeFileSync, mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+  const dir = mkdtempSync(join(tmpdir(), 'b1-backup-'));
+  const b1 = o => Object.fromEntries(Object.entries(o).filter(([k]) => k !== 'omar_b1_backup_v1'));
+  await p.goto(BASE); await seed(p); await p.goto(U);
+  ok(await p.locator('#backup [data-bk=export]').count() === 1 && await p.locator('#backup [data-bk=import]').count() === 1, 'backup: Export progress and Import progress are on the home screen');
+  // export
+  const [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-bk=export]')]);
+  const fileA = join(dir, 'a.json'); await dl.saveAs(fileA);
+  ok(/^b1-practice-backup-\d{4}-\d\d-\d\d\.json$/.test(dl.suggestedFilename()), 'backup: file name ' + dl.suggestedFilename());
+  const A = JSON.parse(readFileSync(fileA, 'utf8'));
+  ok(A.app === 'b1-practice' && A.format === 1 && !isNaN(Date.parse(A.exportedAt)), 'backup: file header');
+  ok(same(Object.keys(A.keys).sort(), ['omar_b1_trainer_v1', 'omar_b1_w1', 'omar_b1_w2']) && Object.keys(A.keys).every(k => A.keys[k] === FIXTURE[k]), 'backup: the file holds exactly the stored B1 values');
+  ok(!/grammar_map/.test(readFileSync(fileA, 'utf8')), 'backup: the other app\'s data is not in the file');
+  let st = await store(p);
+  ok(same(b1(st), FIXTURE) && JSON.parse(st.omar_b1_backup_v1).lastExport.items === 3, 'backup: export changes nothing except its own note (omar_b1_backup_v1)');
+  ok(/Backup made/.test(await p.textContent('#bkmsg')) && /Last export/.test(await p.textContent('#backup')), 'backup: export is confirmed on screen');
+  // a different state on the device
+  const OTHER = { 'r4-a': { first: { score: 1, max: 5, at: T0 + 9e8 } }, 'r1-a': { first: { score: 5, max: 5, at: T0 + 9e8 } } };
+  const DEVICE = { grammar_map_v2: FIXTURE.grammar_map_v2, omar_b1_trainer_v1: JSON.stringify({ v: 2, sets: OTHER }), omar_b1_w1: 'Other draft', 'omar_b1_s_s1-a': 'A note that is not in the backup', 'omar_b1_w_w2-c': 'A story draft that is not in the backup' };
+  const reset = async () => { await clearB1(p); await seed(p, DEVICE); await p.goto(U); };
+  const choose = async (file) => { await p.setInputFiles('#bkfile', file); };
+  await reset(); const before = await store(p);
+  // cancel
+  await choose(fileA); await p.waitForSelector('.bkask');
+  ok(/practice record \(11 sets\), 2 writing drafts/.test(await p.textContent('.bkask')) && /practice record \(2 sets\), 1 writing draft/.test(await p.textContent('.bkask')), 'backup: the question shows what the file holds and what is on the device');
+  ok(same(await store(p), before), 'backup: nothing is written before the answer');
+  ok(await p.evaluate(() => document.activeElement && document.activeElement.dataset.bk) === 'cancel', 'backup: focus starts on Cancel');
+  await p.click('[data-bk=cancel]');
+  ok(same(await store(p), before) && /cancelled/.test(await p.textContent('#bkmsg')) && await p.locator('.bkask').count() === 0, 'backup: Cancel leaves every stored value as it was');
+  await p.reload(); ok(same(await store(p), before), 'backup: still unchanged after a reload');
+  // invalid files
+  const bad = { 'not-json.json': 'hello', 'array.json': '[]', 'other-app.json': '{"app":"x","format":1,"keys":{"omar_b1_w1":"x"}}', 'format.json': JSON.stringify({ ...A, format: 9 }), 'no-keys.json': '{"app":"b1-practice","format":1}',
+    'foreign-only.json': JSON.stringify({ ...A, keys: { grammar_map_v2: '{"x":1}' } }), 'damaged-record.json': JSON.stringify({ ...A, keys: { ...A.keys, omar_b1_trainer_v1: '{"v":2,"sets":{"r4-a":{"first":{"score":99,"max":5,"at":1}}}}' } }), 'empty.json': '' };
+  for (const [name, text] of Object.entries(bad)) {
+    const f = join(dir, name); writeFileSync(f, text); await p.goto(U); await choose(f);
+    await p.waitForFunction(() => document.querySelector('#bkmsg').textContent.length > 0);
+    ok(await p.locator('.bkask').count() === 0 && /not changed|Nothing was imported/.test(await p.textContent('#bkmsg')) && same(await store(p), before), `backup: invalid file refused, nothing changed (${name}): ${await p.textContent('#bkmsg')}`);
+  }
+  // a file that also carries keys that do not belong to the trainer
+  const fileMixed = join(dir, 'mixed.json'); writeFileSync(fileMixed, JSON.stringify({ ...A, keys: { ...A.keys, grammar_map_v2: '{"hacked":true}', other_key: 'x' } }));
+  await p.goto(U); await choose(fileMixed); await p.waitForSelector('.bkask');
+  ok(/2 items in the file do not belong/.test(await p.textContent('.bkask')), 'backup: foreign keys in a file are announced as ignored');
+  await p.click('[data-bk=confirm]'); await p.waitForSelector('#bkmsg:not(:empty)');
+  st = await store(p);
+  ok(st.grammar_map_v2 === FIXTURE.grammar_map_v2 && !('other_key' in st), 'backup: import never writes a key outside the trainer (the other app\'s data is untouched)');
+  ok(Object.keys(A.keys).every(k => st[k] === A.keys[k]), 'backup: after "Replace", the stored values equal the file exactly');
+  ok(st['omar_b1_s_s1-a'] === DEVICE['omar_b1_s_s1-a'] && st['omar_b1_w_w2-c'] === DEVICE['omar_b1_w_w2-c'], 'backup: items that are not in the file stay as they were');
+  ok(/Imported: practice record \(11 sets\)/.test(await p.textContent('#bkmsg')) && JSON.parse(st.omar_b1_backup_v1).lastImport.items === 3, 'backup: import is confirmed on screen and noted');
+  const row = await p.locator('.prow', { has: p.locator('[data-go="r4"]') }).innerText();
+  ok(/Set A · 4\/5/.test(row) && /Set B · 3\/5/.test(row), 'backup: the home screen shows the imported first-attempt scores at once');
+  const sorted = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
+  await p.reload(); ok(same(b1(await store(p)), sorted({ ...FIXTURE, 'omar_b1_s_s1-a': DEVICE['omar_b1_s_s1-a'], 'omar_b1_w_w2-c': DEVICE['omar_b1_w_w2-c'] })), 'backup: imported data identical after a reload');
+  await open(p, 'w1'); await pickSet(p, 'w1-a'); ok((await p.inputValue('#g0')) === FIXTURE.omar_b1_w1, 'backup: an imported draft is shown in its task');
+  // text instead of a file
+  await p.goto(U); await p.click('.bkalt summary'); await p.click('[data-bk=showtext]');
+  const text = await p.inputValue('#bktext'); const T = JSON.parse(text);
+  ok(T.app === 'b1-practice' && T.keys.omar_b1_trainer_v1 === FIXTURE.omar_b1_trainer_v1 && !/grammar_map/.test(text), 'backup: the text version holds the same data');
+  await reset(); await p.click('.bkalt summary'); await p.fill('#bktext', 'nonsense'); await p.click('[data-bk=readtext]');
+  ok(/not a backup/.test(await p.textContent('#bkmsg')) && same(await store(p), before), 'backup: bad text refused, nothing changed');
+  await p.fill('#bktext', text); await p.click('[data-bk=readtext]'); await p.waitForSelector('.bkask'); await p.click('[data-bk=confirm]');
+  st = await store(p); ok(st.omar_b1_trainer_v1 === FIXTURE.omar_b1_trainer_v1 && st.grammar_map_v2 === FIXTURE.grammar_map_v2, 'backup: import from text works after the same question');
+  // nothing to export
+  await clearB1(p); await p.goto(U); await p.click('[data-bk=export]');
+  ok(/no progress to export/.test(await p.textContent('#bkmsg')), 'backup: an empty record is not exported');
+  await p.setViewportSize({ width: 360, height: 740 }); await p.goto(U); await noOverflow(p, 'backup 360');
+  ok(!errs.length, 'backup: console errors ' + JSON.stringify(errs));
+  await ctx.close();
+  log('backup: export, import, cancel and invalid files checked');
+}
+
 await browser.close(); server.close();
 console.log(`\n${passed} browser checks passed, ${fails} failed.`);
 process.exit(fails ? 1 : 0);
