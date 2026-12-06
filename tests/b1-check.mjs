@@ -43,6 +43,7 @@ const wrongOk = (wr, n, key, w) => {
   wr.forEach((x, j) => { if (j === key ? x !== null : (typeof x !== 'string' || !x.trim())) bad(w, j === key ? 'wrong_ar must be null for the correct option' : `no reason why option ${j + 1} is wrong`); });
 };
 const audited = { questions: 0 };
+const splitQ1 = t => /^.*?[.!?]\s+\S/.test(String(t || ''));
 const whyOk = (list, n, w) => { if (!Array.isArray(list) || list.length !== n || list.some(x => typeof x !== 'string' || !x.trim())) bad(w, `needs ${n} why_ar explanations`); };
 const mcq = (q, n, w, stemOptional) => {
   if (!(stemOptional && q.q === undefined) && (typeof q.q !== 'string' || !q.q.trim())) bad(w, 'no question text');
@@ -133,6 +134,41 @@ each('reading_part6', (s, w) => {
     if (!new RegExp('(^|[^A-Za-z])' + a[0] + '([^A-Za-z]|$)', 'i').test(s.evidence[i])) bad(`${w} gap ${27 + i}`, 'the evidence phrase must contain the correct word');
     audited.questions++;
   });
+});
+// pictures: clocks, dates, prices and signs are drawn by the page; every other drawing comes from "pictures" in the content block
+const PICS = C.pictures || {};
+Object.keys(PICS).forEach(name => {
+  const v = PICS[name], w = `pictures.${name}`;
+  if (typeof v !== 'string' || !v.trim()) return bad(w, 'no drawing');
+  if (/<\s*(script|image|foreignObject|use|a|style|iframe)\b|\son\w+\s*=|href|url\(|javascript:|&#/i.test(v)) bad(w, 'only plain shapes are allowed in a drawing');
+  [...v.matchAll(/<\s*([a-zA-Z]+)/g)].forEach(t => { if (!['path', 'circle', 'rect', 'text', 'ellipse', 'line', 'g'].includes(t[1])) bad(w, `tag <${t[1]}> is not allowed`); });
+  if (/"/.test(v)) bad(w, 'use single quotes inside a drawing');
+});
+const usedPics = new Set();
+const picOk = (o, w) => {
+  if (!o || typeof o !== 'object' || typeof o.alt !== 'string' || !o.alt.trim()) return bad(w, 'a picture needs a description (alt)');
+  if (o.pic === 'clock') { if (!/^([1-9]|1[0-2]):[0-5]\d$/.test(o.time || '')) bad(w, 'clock time must look like 7:45'); }
+  else if (o.pic === 'calendar') { if (!o.top || !o.big) bad(w, 'calendar needs top and big'); }
+  else if (o.pic === 'tag' || o.pic === 'sign') { if (!o.big || !o.sub) bad(w, `${o.pic} needs big and sub`); }
+  else if (o.pic === 'icon') { if (!PICS[o.name]) bad(w, `no drawing called "${o.name}"`); usedPics.add(o.name); }
+  else bad(w, 'unknown kind of picture');
+};
+each('listening_part1', (s, w) => {
+  if (!Array.isArray(s.items) || s.items.length !== 7) return bad(w, 'needs seven recordings');
+  s.items.forEach((q, i) => {
+    const wi = `${w} question ${i + 1}`;
+    mcq(q, 3, wi);
+    if (splitQ1(q.q)) bad(wi, 'the question must be one sentence (it is read aloud before the recording)');
+    if (!isScript(q.script)) return bad(wi, 'script must be [["M"|"F", line], ...]');
+    (q.options || []).forEach((o, j) => picOk(o, `${wi} picture ${'ABC'[j]}`));
+    if (new Set((q.options || []).map(o => JSON.stringify([o && o.pic, o && o.name, o && o.time, o && o.top, o && o.big, o && o.sub]))).size !== 3 || new Set((q.options || []).map(o => o && o.alt)).size !== 3) bad(wi, 'two pictures are the same');
+    if (new Set((q.options || []).map(o => o && o.pic)).size !== 1) bad(wi, 'the three pictures must be of the same kind');
+    audit(q, scriptText(q.script), wi);
+  });
+  const mono = s.items.filter(q => isScript(q.script) && q.script.length === 1).length;
+  if (mono < 1 || mono > 3) bad(w, 'use one to three monologues and dialogues for the rest');
+  s.items.forEach((q, i) => { if (isScript(q.script) && q.script.length > 1 && new Set(q.script.map(l => l[0])).size < 2) bad(`${w} question ${i + 1}`, 'a dialogue needs two different voices'); });
+  spread(s.items.map(q => q.key), 3, 3, w);
 });
 each('listening_part2', (s, w) => {
   if (!Array.isArray(s.items) || s.items.length !== 6) return bad(w, 'needs six dialogues');

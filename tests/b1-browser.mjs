@@ -332,6 +332,18 @@ if (want('audio')) {
   const set4 = await p.$eval('.setb[aria-pressed=true]', e => e.dataset.set), line4 = C.listening_part4.find(s => s.id === set4).script[0][1].split(/[.?!]/)[0];
   await p.evaluate(() => { window.__mode = 'ok'; window.__spoken = []; }); await p.click('[data-act=audio]'); await finished();
   ok((await spoken()).filter(x => x.includes(line4)).length === 2, 'audio: after a failed start both listens remain');
+  // Listening Part 1: three pictures per question, the question itself is read before its recording
+  await p.goto(U); await open(p, 'l1'); await pickSet(p, 'l1-a');
+  ok(await p.locator('#g0 .opts.pics label.opt svg.pic[role=img]').count() === 3, 'Part 1: three picture options');
+  ok((await p.$$eval('#g0 svg.pic', a => a.map(e => e.getAttribute('aria-label')))).every(x => x && x.length > 2), 'Part 1: every picture has a text description for screen readers');
+  ok(await p.locator('#g0 .cap').count() === 0, 'Part 1: no caption under a picture before checking');
+  await p.evaluate(() => { window.__spoken = []; }); await p.click('[data-act=audio]');
+  await p.waitForFunction(() => /Question 2/.test(document.querySelector('#audio').textContent), null, { timeout: 30000 });
+  sp = await spoken(); const q1 = C.listening_part1[0].items[0];
+  ok(sp.filter(x => x.includes(q1.q)).length === 1, 'Part 1: the narrator reads the question once, before the recording');
+  ok(sp.filter(x => x.includes(q1.script[0][1].split(/[.?!]/)[0])).length === 2, 'Part 1: recording 1 played twice before recording 2');
+  await p.click('#g1 label.opt >> nth=0'); await p.click('[data-act=check]'); await p.click('[data-act=check]');
+  ok(await p.locator('#body .cap').count() === 21 && await p.locator('#body .script').count() === 7, 'Part 1 after checking: captions under all pictures and seven scripts');
   ok(!errs.length, 'audio: console errors ' + JSON.stringify(errs));
   await ctx.close();
   log('audio: simulated speech engine checks done');

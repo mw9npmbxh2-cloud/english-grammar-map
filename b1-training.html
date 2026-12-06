@@ -145,6 +145,12 @@ input.gap:focus::placeholder{opacity:.35}
 .opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}
 .opt span.ot{flex:1;min-width:0}
 .opt svg{max-width:150px;height:auto;display:block}
+.opts.pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts.pics .opt{display:grid;grid-template-columns:auto 1fr;gap:4px 6px;padding:8px 6px;align-items:center;align-content:start}
+.opts.pics .ol{font-size:15px}
+.opts.pics .ot{grid-column:1/-1;display:flex;justify-content:center}
+.opts.pics .cap,.opts.pics .note{grid-column:1/-1;text-align:center;white-space:normal;font-size:13px;line-height:1.25}
+.pic{display:block;width:100%;max-width:120px;height:auto;color:var(--ink)}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}
 .opt .note{font-size:13px;font-weight:700;white-space:nowrap}
@@ -293,7 +299,45 @@ input.gap:focus::placeholder{opacity:.35}
   "speaking_part2": ["ابدأ بالمكان: In this picture I can see…", "كل شخص وش يسوي بـ is + ing: a man is reading…", "وين مكانه: on the left, on the right, in the middle, at the back, next to…", "اختم برأيك: I think they are…"],
   "reading_part1": ["اقرأ النص القصير كله أول، وبعدين الخيارات.", "الجواب الصح يقول نفس المعنى بكلمات ثانية، مو نفس الكلمات.", "انتبه للكلمات الصغيرة: not, only, until, instead, if."],
   "reading_part2": ["حط خط تحت الثلاثة أشياء اللي يبيها كل شخص.", "النص الصح لازم يغطي الثلاثة كلها. إذا ناقص واحد، مو هو.", "ثلاثة نصوص زيادة ما تستخدمها."],
-  "reading_part3": ["اقرأ السؤال أول، وبعدين دوّر الفقرة اللي فيها الجواب. الأسئلة بنفس ترتيب النص.", "انتبه للرأي والشعور: I thought, I expected, but, in fact.", "السؤال الأخير عن النص كله، مو عن جملة وحدة."]
+  "reading_part3": ["اقرأ السؤال أول، وبعدين دوّر الفقرة اللي فيها الجواب. الأسئلة بنفس ترتيب النص.", "انتبه للرأي والشعور: I thought, I expected, but, in fact.", "السؤال الأخير عن النص كله، مو عن جملة وحدة."],
+  "listening_part1": ["شوف الصور الثلاث قبل ما تسمع، وفكّر وش الفرق بينها.", "راح تسمع الثلاثة كلها في الحوار. الصح هو اللي يتفقون عليه في الآخر.", "انتبه لـ but، actually، no، instead: بعدها يتغير الكلام."]
+ },
+ "pictures": {
+  "bus": "<rect x='14' y='24' width='72' height='48' rx='8'/><path d='M14 48h72M32 24v24M50 24v24M68 24v24'/><circle cx='30' cy='76' r='7'/><circle cx='70' cy='76' r='7'/>",
+  "car": "<path d='M10 64V52l12-4 10-16h32l12 16 14 4v12z'/><path d='M34 48h36M50 32v16'/><circle cx='30' cy='66' r='8'/><circle cx='72' cy='66' r='8'/>",
+  "taxi": "<path d='M10 68V56l12-4 10-14h32l12 14 14 4v12z'/><path d='M34 52h36'/><circle cx='30' cy='70' r='8'/><circle cx='72' cy='70' r='8'/><rect x='34' y='20' width='32' height='14' rx='3'/><text x='50' y='31' font-size='10' font-weight='700' text-anchor='middle' stroke='none' fill='currentColor'>TAXI</text>",
+  "bicycle": "<circle cx='24' cy='64' r='16'/><circle cx='76' cy='64' r='16'/><path d='M24 64l18-28h22l12 28M42 36l14 28H24M58 26h12M36 30h12'/>",
+  "sun": "<circle cx='50' cy='50' r='16'/><path d='M50 14v10M50 76v10M14 50h10M76 50h10M24 24l8 8M68 68l8 8M76 24l-8 8M32 68l-8 8'/>",
+  "cloud": "<path d='M28 70a16 16 0 0 1 2-32 22 22 0 0 1 42 4 14 14 0 0 1 0 28z'/>",
+  "rain": "<path d='M28 56a14 14 0 0 1 2-28 20 20 0 0 1 38 4 12 12 0 0 1 2 24z'/><path d='M34 66l-5 14M50 66l-5 14M66 66l-5 14'/>",
+  "suitcase": "<rect x='26' y='26' width='48' height='56' rx='6'/><path d='M40 26V14h20v12M40 38v32M60 38v32'/><circle cx='36' cy='88' r='4'/><circle cx='64' cy='88' r='4'/>",
+  "handbag": "<path d='M22 44h56l6 40H16z'/><path d='M36 44v-8a14 14 0 0 1 28 0v8'/><circle cx='50' cy='60' r='3'/>",
+  "backpack": "<rect x='28' y='30' width='44' height='54' rx='12'/><path d='M40 30v-8a10 10 0 0 1 20 0v8M38 58h24v14H38zM28 46l-8 6v18M72 46l8 6v18'/>",
+  "keys": "<circle cx='32' cy='34' r='14'/><circle cx='30' cy='32' r='3'/><path d='M42 44l36 36M64 66l8-8M72 74l8-8'/>",
+  "phone": "<rect x='32' y='12' width='36' height='76' rx='7'/><path d='M44 20h12'/><circle cx='50' cy='78' r='3'/>",
+  "glasses": "<circle cx='30' cy='56' r='14'/><circle cx='70' cy='56' r='14'/><path d='M44 54q6-6 12 0M16 52l-6-18M84 52l6-18'/>",
+  "cup": "<path d='M22 40h46v22a18 18 0 0 1-18 18H40a18 18 0 0 1-18-18z'/><path d='M68 46h6a9 9 0 0 1 0 18h-6M16 88h58M36 16q-6 7 0 14M52 16q-6 7 0 14'/>",
+  "teapot": "<path d='M28 46h38v20a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14z'/><path d='M66 52l18-12v10L66 64M28 52a10 10 0 0 0 0 18M38 46v-8h18v8M47 30v8'/>",
+  "juice": "<path d='M30 34h36l-5 52H35z'/><path d='M32 50h32M52 34l10-22'/><circle cx='72' cy='38' r='10'/><path d='M72 28v20M62 38h20'/>",
+  "park": "<circle cx='40' cy='36' r='24'/><path d='M40 60v28M22 88h36M40 72l10-10M66 74h26M70 74v14M88 74v14M66 64h26'/>",
+  "library": "<rect x='16' y='20' width='16' height='64'/><rect x='32' y='30' width='14' height='54'/><path d='M54 32l14-4 16 54-14 4zM10 84h80M20 32h8M36 42h6'/>",
+  "ball": "<circle cx='50' cy='50' r='34'/><path d='M50 34l15 11-6 18H41l-6-18zM50 16v18M65 45l17-6M59 63l10 16M41 63L31 79M35 45l-17-6'/>",
+  "book": "<path d='M50 28c-10-8-24-8-36-4v52c12-4 26-4 36 4 10-8 24-8 36-4V24c-12-4-26-4-36 4zM50 28v52'/>",
+  "flowers": "<path d='M50 54v34M50 74q-14-2-16-14M50 68q14-2 16-14'/><circle cx='50' cy='32' r='7'/><circle cx='50' cy='16' r='7'/><circle cx='36' cy='24' r='7'/><circle cx='64' cy='24' r='7'/><circle cx='38' cy='40' r='7'/><circle cx='62' cy='40' r='7'/>",
+  "cake": "<path d='M18 52h64v32H18zM18 66q8 8 16 0t16 0 16 0 16 0M26 52V42h48v10M50 42V30'/><path d='M50 20q-5 5 0 9 5-4 0-9z'/>",
+  "fruit": "<path d='M16 56h68l-8 30H24z'/><circle cx='36' cy='44' r='12'/><circle cx='60' cy='42' r='14'/><path d='M36 32v-6M60 28q2-8 8-8M30 62l4 24M50 56v30M70 62l-4 24'/>",
+  "laptop": "<rect x='22' y='22' width='56' height='40' rx='4'/><path d='M10 78h80l-8-16H18z'/>",
+  "idcard": "<rect x='12' y='26' width='76' height='50' rx='6'/><circle cx='32' cy='46' r='8'/><path d='M20 68q12-14 24 0M54 42h24M54 54h24M54 64h14'/>",
+  "notebook": "<rect x='26' y='14' width='50' height='72' rx='4'/><path d='M38 14v72M20 28h10M20 44h10M20 60h10M20 76h10M48 34h18M48 46h18'/>",
+  "shower": "<path d='M28 90V22a11 11 0 0 1 22 0v8M34 30h32l6 12H28zM40 52v8M50 52v8M60 52v8M38 70v8M50 70v8M62 70v8'/>",
+  "tv": "<rect x='12' y='20' width='76' height='48' rx='4'/><path d='M36 84h28M50 68v16'/>",
+  "lamp": "<path d='M34 16h32l12 34H22zM50 50v32M34 84h32'/>",
+  "sandwich": "<path d='M12 66l38-46 38 46z'/><path d='M12 66q7 10 13 0t13 0 12 0 13 0 13 0 12 0M14 80h72'/>",
+  "salad": "<path d='M12 52h76a38 34 0 0 1-76 0z'/><path d='M28 52q-4-16 10-20 2 12-2 20M48 52q0-20 14-24 4 14-4 24M68 52q2-10 12-12 0 8-4 12'/>",
+  "soup": "<path d='M12 52h76a38 32 0 0 1-76 0z'/><path d='M34 22q-6 8 0 16M48 18q-6 8 0 16M62 22q-6 8 0 16M72 52l16-24'/>",
+  "watch": "<circle cx='50' cy='50' r='20'/><path d='M50 38v12l8 6M38 34l4-22h16l4 22M38 66l4 22h16l4-22'/>",
+  "desk": "<path d='M8 38h84M14 38v48M86 38v48M56 38v28h30M56 52h30'/><rect x='22' y='24' width='22' height='14'/>",
+  "bottle": "<path d='M42 10h16v12l8 14v48a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V36l8-14z'/><path d='M34 50h32M34 70h32M42 22h16'/>"
  },
  "reading_part1": [
   {
@@ -1047,6 +1091,390 @@ input.gap:focus::placeholder{opacity:.35}
    "why_ar": ["next to = جنب", "from … to … = من … إلى …", "one of them = واحد منهم", "pay by card = يدفع بالبطاقة. وصح كذلك: pay with card", "النفي في المضارع مع you: do not", "what you think = وش رأيك"]
   }
  ],
+ "listening_part1": [
+  {
+   "id": "l1-a",
+   "items": [
+    {
+     "q": "What time is the man’s appointment now?",
+     "options": [
+      {"pic": "clock", "time": "10:00", "alt": "ten o’clock"},
+      {"pic": "clock", "time": "11:15", "alt": "quarter past eleven"},
+      {"pic": "clock", "time": "2:30", "alt": "half past two"}
+     ],
+     "key": 1,
+     "script": [
+      ["M", "Hello, I have an appointment with Doctor Salem tomorrow at ten o’clock. Is it possible to come a bit later?"],
+      ["F", "Let me see. He’s free at quarter past eleven, or there’s half past two in the afternoon."],
+      ["M", "I’ll take the morning one, please. I start work at two, so half past two is impossible."],
+      ["F", "No problem. I’ve changed it for you."]
+     ],
+     "evidence": ["He’s free at quarter past eleven", "I’ll take the morning one"],
+     "why_ar": "عرضت عليه موعدين جدد، واختار موعد الصبح: quarter past eleven",
+     "wrong_ar": ["الساعة عشر الموعد القديم اللي يبي يغيّره", null, "half past two مستحيل: يبدأ دوامه الساعة ثنتين"]
+    },
+    {
+     "q": "Which bag does the woman decide to buy?",
+     "options": [
+      {"pic": "icon", "name": "suitcase", "alt": "a suitcase"},
+      {"pic": "icon", "name": "handbag", "alt": "a handbag"},
+      {"pic": "icon", "name": "backpack", "alt": "a backpack"}
+     ],
+     "key": 2,
+     "script": [
+      ["F", "I need a new bag for my trip. I was thinking about a suitcase like my old one."],
+      ["M", "For three days? A suitcase is too big. What about this handbag?"],
+      ["F", "It’s pretty, but I can’t put my laptop in it. Actually, this backpack is the right size, and my hands will be free."],
+      ["M", "Good choice."]
+     ],
+     "evidence": "this backpack is the right size",
+     "why_ar": "بعد Actually اختارت الـ backpack: المقاس مناسب ويدينها فاضية",
+     "wrong_ar": ["الشنطة الكبيرة كثيرة على ثلاث أيام", "حلوة، بس اللابتوب ما يدخل فيها", null]
+    },
+    {
+     "q": "What will the weather be like tomorrow afternoon?",
+     "options": [
+      {"pic": "icon", "name": "cloud", "alt": "cloudy"},
+      {"pic": "icon", "name": "sun", "alt": "sunny"},
+      {"pic": "icon", "name": "rain", "alt": "rainy"}
+     ],
+     "key": 1,
+     "script": [
+      ["F", "And now the weather for Jeddah. Tomorrow afternoon will be hot and sunny, so don’t forget your sunglasses. But the morning will start cloudy and cool. And it’s still raining in some parts of the city this evening. The rain will stop before midnight."]
+     ],
+     "evidence": "Tomorrow afternoon will be hot and sunny",
+     "why_ar": "السؤال عن بكرة بعد الظهر: hot and sunny",
+     "wrong_ar": ["الغيوم بكرة الصبح بس", null, "المطر الليلة هذي، وبيوقف قبل نص الليل"]
+    },
+    {
+     "q": "How will the man get to the airport?",
+     "options": [
+      {"pic": "icon", "name": "car", "alt": "by car"},
+      {"pic": "icon", "name": "bus", "alt": "by bus"},
+      {"pic": "icon", "name": "taxi", "alt": "by taxi"}
+     ],
+     "key": 0,
+     "script": [
+      ["F", "Your flight is very early. How are you getting to the airport?"],
+      ["M", "My brother’s taking me in his car. He’s going that way."],
+      ["F", "That’s lucky. The airport bus takes over an hour."],
+      ["M", "I know. And I checked the price of a taxi for that time of the morning. It was too expensive."]
+     ],
+     "evidence": "My brother’s taking me in his car",
+     "why_ar": "أخوه بيوصله بسيارته",
+     "wrong_ar": [null, "الباص ياخذ أكثر من ساعة، وما راح يركبه", "شاف سعر التاكسي ولقاه غالي"]
+    },
+    {
+     "q": "What did the woman leave at the restaurant?",
+     "options": [
+      {"pic": "icon", "name": "keys", "alt": "her keys"},
+      {"pic": "icon", "name": "phone", "alt": "her phone"},
+      {"pic": "icon", "name": "glasses", "alt": "her glasses"}
+     ],
+     "key": 2,
+     "script": [
+      ["F", "Hello, I had lunch at your restaurant today, and I think I left my glasses on the table by the window. They’re in a blue case."],
+      ["M", "One moment, please. Today we found a phone and some car keys."],
+      ["F", "No, my phone is here, and my keys are in my hand."],
+      ["M", "Ah, wait. The waiter has just brought a blue case."]
+     ],
+     "evidence": "I left my glasses on the table by the window",
+     "why_ar": "قالت من البداية إنها نست نظارتها على الطاولة",
+     "wrong_ar": ["المفاتيح في يدها", "الجوال معها", null]
+    },
+    {
+     "q": "How much will the man pay for his ticket?",
+     "options": [
+      {"pic": "tag", "big": "45", "sub": "riyals", "alt": "45 riyals"},
+      {"pic": "tag", "big": "60", "sub": "riyals", "alt": "60 riyals"},
+      {"pic": "tag", "big": "75", "sub": "riyals", "alt": "75 riyals"}
+     ],
+     "key": 0,
+     "script": [
+      ["M", "One ticket for the university museum, please. Is it sixty riyals?"],
+      ["F", "That was last year, I’m afraid. It’s seventy-five now. Are you a student?"],
+      ["M", "No, but I work at the university hospital."],
+      ["F", "Then you get the staff price. That’s forty-five riyals. Can I see your card, please?"]
+     ],
+     "evidence": "That’s forty-five riyals",
+     "why_ar": "هو موظف في مستشفى الجامعة، فله سعر الموظفين: forty-five",
+     "wrong_ar": [null, "ستين سعر السنة اللي فاتت", "خمسة وسبعين السعر العادي الحين، وهو له خصم"]
+    },
+    {
+     "q": "Where will they meet?",
+     "options": [
+      {"pic": "icon", "name": "park", "alt": "in the park"},
+      {"pic": "icon", "name": "library", "alt": "at the library"},
+      {"pic": "icon", "name": "cup", "alt": "at the café"}
+     ],
+     "key": 1,
+     "script": [
+      ["F", "Shall we meet at the café near your office, as usual?"],
+      ["M", "It’s closed this week. They’re painting it. What about the library? It’s quiet and cool."],
+      ["F", "Good idea. I was going to say the park, but it’s too hot to walk there."],
+      ["M", "Much too hot. See you at five."]
+     ],
+     "evidence": ["What about the library?", "Good idea"],
+     "why_ar": "هو اقترح المكتبة وهي وافقت: Good idea",
+     "wrong_ar": ["الحديقة حر على المشي", null, "الكافيه مقفل هالأسبوع"]
+    }
+   ]
+  },
+  {
+   "id": "l1-b",
+   "items": [
+    {
+     "q": "Which day is the woman’s interview?",
+     "options": [
+      {"pic": "calendar", "top": "MON", "big": "3", "alt": "Monday the third"},
+      {"pic": "calendar", "top": "WED", "big": "5", "alt": "Wednesday the fifth"},
+      {"pic": "calendar", "top": "THU", "big": "6", "alt": "Thursday the sixth"}
+     ],
+     "key": 2,
+     "script": [
+      ["M", "Good news about the job! When is your interview?"],
+      ["F", "At first they said Monday the third, but the manager is travelling that day. So now it’s on Thursday the sixth."],
+      ["M", "Not Wednesday? I thought you said Wednesday."],
+      ["F", "No, Wednesday the fifth is my dentist appointment."]
+     ],
+     "evidence": "So now it’s on Thursday the sixth",
+     "why_ar": "الموعد تغيّر من الاثنين إلى الخميس 6",
+     "wrong_ar": ["الاثنين كان أول موعد وتغيّر", "الأربعاء موعد دكتور الأسنان", null]
+    },
+    {
+     "q": "What does the man order to drink?",
+     "options": [
+      {"pic": "icon", "name": "teapot", "alt": "tea"},
+      {"pic": "icon", "name": "juice", "alt": "orange juice"},
+      {"pic": "icon", "name": "bottle", "alt": "water"}
+     ],
+     "key": 0,
+     "script": [
+      ["F", "Good afternoon. What can I get you?"],
+      ["M", "Do you have fresh orange juice?"],
+      ["F", "Sorry, the machine is broken today. I can make you a mint tea."],
+      ["M", "OK. A large mint tea, please."],
+      ["F", "Anything else? A bottle of water?"],
+      ["M", "No, thanks. I’ve got water at my desk."]
+     ],
+     "evidence": "A large mint tea, please",
+     "why_ar": "العصير ما فيه، فطلب شاي بالنعناع",
+     "wrong_ar": [null, "مكينة العصير خربانة اليوم", "رفض المويه: عنده في مكتبه"]
+    },
+    {
+     "q": "Which floor is the X-ray department on?",
+     "options": [
+      {"pic": "sign", "sub": "FLOOR", "big": "1", "alt": "the first floor"},
+      {"pic": "sign", "sub": "FLOOR", "big": "2", "alt": "the second floor"},
+      {"pic": "sign", "sub": "FLOOR", "big": "3", "alt": "the third floor"}
+     ],
+     "key": 2,
+     "script": [
+      ["M", "Excuse me, is the X-ray department on this floor?"],
+      ["F", "No, you need the third floor. Take the lift and turn left."],
+      ["M", "The third? My letter says the second floor."],
+      ["F", "It moved last month. This is the first floor. Only the pharmacy and the café are here."]
+     ],
+     "evidence": "you need the third floor",
+     "why_ar": "الأشعة انتقلت الشهر اللي فات، والحين في الدور الثالث",
+     "wrong_ar": ["الدور الأول فيه الصيدلية والكافيه بس", "الدور الثاني مكتوب في خطابه القديم، والقسم انتقل", null]
+    },
+    {
+     "q": "What did the man do on Saturday?",
+     "options": [
+      {"pic": "icon", "name": "ball", "alt": "played football"},
+      {"pic": "icon", "name": "book", "alt": "read a book"},
+      {"pic": "icon", "name": "bicycle", "alt": "went cycling"}
+     ],
+     "key": 1,
+     "script": [
+      ["F", "Did you play football with your friends on Saturday, like you planned?"],
+      ["M", "No. Two of them were ill, so we cancelled the game. I wanted to go cycling instead, but my bike had a flat tyre."],
+      ["F", "Oh no. So what did you do?"],
+      ["M", "I stayed at home and finished that book you gave me. It was great, actually."]
+     ],
+     "evidence": "I stayed at home and finished that book you gave me",
+     "why_ar": "جلس في البيت وخلّص الكتاب",
+     "wrong_ar": ["المباراة انلغت", null, "كان يبي يركب الدراجة، بس الكفر مبنشر"]
+    },
+    {
+     "q": "What time does the supermarket close today?",
+     "options": [
+      {"pic": "clock", "time": "10:00", "alt": "ten o’clock"},
+      {"pic": "clock", "time": "11:30", "alt": "half past eleven"},
+      {"pic": "clock", "time": "9:00", "alt": "nine o’clock"}
+     ],
+     "key": 0,
+     "script": [
+      ["M", "Attention, customers. Today the supermarket will close at ten o’clock because of repairs to the building. We usually close at half past eleven. The café on the first floor closed at nine. Please finish your shopping soon. Thank you."]
+     ],
+     "evidence": "Today the supermarket will close at ten o’clock",
+     "why_ar": "اليوم بس يقفل السوبرماركت الساعة عشر",
+     "wrong_ar": [null, "half past eleven وقت الإقفال العادي، مو اليوم", "الساعة تسع قفل الكافيه، مو السوبرماركت"]
+    },
+    {
+     "q": "What will the woman take to Maha’s dinner?",
+     "options": [
+      {"pic": "icon", "name": "flowers", "alt": "flowers"},
+      {"pic": "icon", "name": "cake", "alt": "a cake"},
+      {"pic": "icon", "name": "fruit", "alt": "a basket of fruit"}
+     ],
+     "key": 2,
+     "script": [
+      ["M", "Are you taking flowers to Maha’s dinner tonight?"],
+      ["F", "I took flowers last time. I wanted to make a cake, but I got home too late from work."],
+      ["M", "You could buy one."],
+      ["F", "Cakes from a shop are never as good as home-made ones. I’ve got a basket of fresh fruit from my father’s farm. I’ll take that."]
+     ],
+     "evidence": ["I’ve got a basket of fresh fruit", "I’ll take that"],
+     "why_ar": "عندها سلة فواكه من مزرعة أبوها وبتاخذها",
+     "wrong_ar": ["الورد أخذته المرة اللي فاتت", "ما لحقت تسوي كيكة، وما تبي تشتري", null]
+    },
+    {
+     "q": "What must the man bring to the training course?",
+     "options": [
+      {"pic": "icon", "name": "laptop", "alt": "a laptop"},
+      {"pic": "icon", "name": "idcard", "alt": "his staff ID card"},
+      {"pic": "icon", "name": "notebook", "alt": "a notebook"}
+     ],
+     "key": 1,
+     "script": [
+      ["F", "Hi Sami. About tomorrow’s training course: you don’t need to bring your laptop. There are computers in the room. But you must bring your staff ID card. You can’t enter the building without it."],
+      ["M", "OK. What about a notebook?"],
+      ["F", "No need. They give everyone a notebook and a pen."]
+     ],
+     "evidence": "you must bring your staff ID card",
+     "why_ar": "اللازم بطاقة الموظف: ما يدخل المبنى بدونها",
+     "wrong_ar": ["ما يحتاج لابتوب، فيه كمبيوترات", null, "الدفتر يعطونه للكل"]
+    }
+   ]
+  },
+  {
+   "id": "l1-c",
+   "items": [
+    {
+     "q": "How much does the man pay for parking?",
+     "options": [
+      {"pic": "tag", "big": "5", "sub": "riyals", "alt": "5 riyals"},
+      {"pic": "tag", "big": "10", "sub": "riyals", "alt": "10 riyals"},
+      {"pic": "tag", "big": "15", "sub": "riyals", "alt": "15 riyals"}
+     ],
+     "key": 1,
+     "script": [
+      ["M", "Excuse me, how much is the car park? The sign says five riyals."],
+      ["F", "That’s for one hour. How long were you here?"],
+      ["M", "About three hours."],
+      ["F", "Then it’s fifteen riyals. But you were at the hospital pharmacy, weren’t you? Show me the receipt and you only pay ten."],
+      ["M", "Great. Here it is."]
+     ],
+     "evidence": "Show me the receipt and you only pay ten",
+     "why_ar": "معه فاتورة الصيدلية، فيدفع عشرة بس",
+     "wrong_ar": ["خمسة سعر الساعة الوحدة", null, "خمسطعش السعر بدون الفاتورة"]
+    },
+    {
+     "q": "What is not working in the man’s hotel room?",
+     "options": [
+      {"pic": "icon", "name": "shower", "alt": "the shower"},
+      {"pic": "icon", "name": "tv", "alt": "the television"},
+      {"pic": "icon", "name": "lamp", "alt": "the lights"}
+     ],
+     "key": 0,
+     "script": [
+      ["M", "Hello, reception? This is room two one four. There’s no hot water in my shower. It’s completely cold."],
+      ["F", "I’m so sorry, sir. I’ll send someone immediately. Is everything else all right? The television and the lights?"],
+      ["M", "Yes, they’re both working fine, thanks."]
+     ],
+     "evidence": "There’s no hot water in my shower",
+     "why_ar": "المشكلة في الشاور: ما فيه مويه حارة",
+     "wrong_ar": [null, "التلفزيون شغال: both working fine", "الأنوار شغالة: both working fine"]
+    },
+    {
+     "q": "Which platform does the train to Dammam leave from?",
+     "options": [
+      {"pic": "sign", "sub": "PLATFORM", "big": "2", "alt": "platform 2"},
+      {"pic": "sign", "sub": "PLATFORM", "big": "4", "alt": "platform 4"},
+      {"pic": "sign", "sub": "PLATFORM", "big": "5", "alt": "platform 5"}
+     ],
+     "key": 2,
+     "script": [
+      ["F", "Good afternoon. This is an announcement for passengers travelling to Dammam. The quarter past two train will not leave from platform two today. Please go to platform five. I repeat, platform five for Dammam. The train on platform four is for Hofuf only."]
+     ],
+     "evidence": "platform five for Dammam",
+     "why_ar": "قطار الدمام اليوم من الرصيف خمسة",
+     "wrong_ar": ["اليوم ما يطلع من الرصيف ثنين: will not leave", "رصيف أربعة لقطار الهفوف", null]
+    },
+    {
+     "q": "What will the woman have for lunch?",
+     "options": [
+      {"pic": "icon", "name": "soup", "alt": "soup"},
+      {"pic": "icon", "name": "sandwich", "alt": "a sandwich"},
+      {"pic": "icon", "name": "salad", "alt": "a salad"}
+     ],
+     "key": 2,
+     "script": [
+      ["M", "I’m going to the canteen. Do you want your usual chicken sandwich?"],
+      ["F", "I had a sandwich yesterday and the day before. Is there any soup today?"],
+      ["M", "I think it’s tomato soup on Tuesdays."],
+      ["F", "Oh, I don’t like tomato. Just get me a salad, please. The one with cheese."]
+     ],
+     "evidence": "Just get me a salad, please",
+     "why_ar": "طلبت سلطة بالجبن",
+     "wrong_ar": ["الشوربة طماطم وهي ما تحبها", "أكلت ساندويتش أمس وقبله، وما تبيه", null]
+    },
+    {
+     "q": "What is the man going to buy for Faris?",
+     "options": [
+      {"pic": "icon", "name": "phone", "alt": "a phone"},
+      {"pic": "icon", "name": "bicycle", "alt": "a bike"},
+      {"pic": "icon", "name": "watch", "alt": "a watch"}
+     ],
+     "key": 1,
+     "script": [
+      ["F", "Have you decided what to get Faris for his birthday? He wants a new phone, doesn’t he?"],
+      ["M", "He does, but he’s only eleven. I think he should wait. I’m going to get him a bike. His old one is too small."],
+      ["F", "Good idea. I thought you were looking at watches."],
+      ["M", "I was, but he never wears one."]
+     ],
+     "evidence": "I’m going to get him a bike",
+     "why_ar": "قال: I’m going to get him a bike، لأن دراجته القديمة صغيرة",
+     "wrong_ar": ["فارس يبي جوال، بس عمره 11 ولازم ينتظر", null, "شاف ساعات، بس فارس ما يلبس ساعة أبداً"]
+    },
+    {
+     "q": "When will the new clinic open?",
+     "options": [
+      {"pic": "calendar", "top": "MARCH", "big": "1", "alt": "the first of March"},
+      {"pic": "calendar", "top": "MARCH", "big": "15", "alt": "the fifteenth of March"},
+      {"pic": "calendar", "top": "APRIL", "big": "1", "alt": "the first of April"}
+     ],
+     "key": 2,
+     "script": [
+      ["M", "I have some news about the new children’s clinic. It will open on the first of April. As you know, we wanted to open on the first of March, but the building work finished late. The equipment will arrive on the fifteenth of March, and after that we need two weeks to test everything."]
+     ],
+     "evidence": "It will open on the first of April",
+     "why_ar": "الافتتاح أول أبريل",
+     "wrong_ar": ["أول مارس كان الموعد القديم وتأخر", "15 مارس توصل الأجهزة بس", null]
+    },
+    {
+     "q": "Where were the woman’s keys?",
+     "options": [
+      {"pic": "icon", "name": "desk", "alt": "on her desk"},
+      {"pic": "icon", "name": "handbag", "alt": "in her bag"},
+      {"pic": "icon", "name": "car", "alt": "in the car"}
+     ],
+     "key": 0,
+     "script": [
+      ["M", "You look happy. Did you find your keys?"],
+      ["F", "Yes, finally! I looked in my bag three times, and I even went back to the car park to check the car."],
+      ["M", "And?"],
+      ["F", "Nothing. Then the cleaner came in and said, ‘Are these yours? They were on your desk, under some papers.’"]
+     ],
+     "evidence": "They were on your desk, under some papers",
+     "why_ar": "عاملة النظافة لقتها على المكتب تحت الأوراق",
+     "wrong_ar": [null, "دوّرت في الشنطة ثلاث مرات وما لقتها", "راحت للسيارة وما لقت شي: Nothing"]
+    }
+   ]
+  }
+ ],
  "listening_part2": [
   {
    "id": "l2-a",
@@ -1667,7 +2095,7 @@ var SES={},CURSET={},cur={p:null,i:0},fromHome=false,timerHidden=false;
 function curSet(p){var ss=setsOf(p),id=CURSET[p.id],s=null;ss.forEach(function(x){if(x.id===id)s=x});if(!s){s=pickSet(p);CURSET[p.id]=s.id}return s}
 function recordings(p,set){
  if(!p.audio)return [];
- if(p.audio==='each')return (set.items||[]).map(function(it){return {script:it.script,intro:splitQ(it.q)[0]}});
+ if(p.audio==='each')return (set.items||[]).map(function(it){return {script:it.script,intro:splitQ(it.q)[0]||it.q}});
  return [{script:set.script,voice:set.voice,intro:set.intro||firstSentence(set.instruction||'')}];
 }
 function draftKey(p,set){return set.draft_key||((p.paper==='speaking'?'omar_b1_s_':'omar_b1_w_')+set.id)}
@@ -1847,7 +2275,22 @@ BODY.match=function(p,set,s){
  }).join('');
  return '<div class="split m"><section aria-label="People"><ul class="people">'+people+'</ul></section><section aria-label="Texts"><ul class="mtexts">'+texts+'</ul></section></div>';
 };
-function optHtml(o){return (o&&typeof o==='object')?(o.svg||esc(o.alt||'')):esc(o)}
+/* pictures (Listening Part 1, Speaking Part 3): drawn from a short description. Clocks, dates, prices and signs are built here; other drawings come from "pictures" in the content block. */
+function pic(o){
+ var b='',T=function(x,y,size,t,w){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+(w||700)+'" text-anchor="middle" stroke="none" fill="currentColor">'+esc(t)+'</text>'};
+ if(o.pic==='clock'){
+  var m=/^(\d{1,2}):(\d\d)$/.exec(o.time||'')||[0,12,0],mi=+m[2],ha=((+m[1]%12)+mi/60)*30,ticks='';
+  var pt=function(a,r){var x=(a-90)*Math.PI/180;return (50+r*Math.cos(x)).toFixed(1)+' '+(42+r*Math.sin(x)).toFixed(1)};
+  for(var i=0;i<12;i++)ticks+='M'+pt(i*30,i%3?32:29)+'L'+pt(i*30,35);
+  b='<circle cx="50" cy="42" r="38"/><path stroke-width="2" d="'+ticks+'"/><path stroke-width="5" d="M50 42L'+pt(ha,18)+'"/><path d="M50 42L'+pt(mi*6,28)+'"/><circle cx="50" cy="42" r="2.5" fill="currentColor"/>'+T(50,98,14,o.time);
+ }
+ else if(o.pic==='calendar')b='<rect x="14" y="14" width="72" height="76" rx="6"/><path d="M14 38h72M32 7v14M68 7v14"/>'+T(50,33,o.top&&o.top.length>4?12:14,o.top)+T(50,78,36,o.big);
+ else if(o.pic==='tag')b='<path d="M32 18h56v64H32L8 50z"/><circle cx="26" cy="50" r="4"/>'+T(60,56,28,o.big)+T(60,72,11,o.sub,400);
+ else if(o.pic==='sign')b='<rect x="8" y="16" width="84" height="68" rx="6"/><path stroke-width="2" d="M8 40h84"/>'+T(50,33,o.sub&&o.sub.length>6?11:13,o.sub)+T(50,74,32,o.big);
+ else b=(CONTENT.pictures||{})[o.name]||'';
+ return '<svg class="pic" viewBox="0 0 100 100" role="img" aria-label="'+esc(o.alt||'')+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+b+'</svg>';
+}
+function optHtml(o){return (o&&typeof o==='object')?(o.pic?pic(o):(o.svg||esc(o.alt||''))):esc(o)}
 function scriptHtml(lines,voice){
  if(typeof lines==='string')return '<p>'+esc(lines)+'</p>';
  return (lines||[]).map(function(l){return '<p><b>'+(l[0]==='M'?'Man':l[0]==='F'?'Woman':esc(l[0]))+':</b> '+esc(l[1])+'</p>'}).join('');
@@ -1860,14 +2303,16 @@ BODY.mcq=function(p,set,s){
   var opts=(q.options||[]).map(function(o,j){
    var sel=answered(s.ans[i])&&+s.ans[i]===j,cls='',note='';
    if(s.checked){if(j===q.key){cls=' ok';note='<span class="note">✓ Correct answer</span>'}else if(sel){cls=' bad';note='<span class="note">✗ Your answer</span>'}}
-   return '<label class="opt'+cls+'"><input type="radio" name="q'+i+'" value="'+j+'"'+(sel?' checked':'')+(s.checked?' disabled':'')+'><span class="ot">'+optHtml(o)+'</span>'+note+'</label>';
+   var isPic=o&&typeof o==='object'&&o.pic;
+   return '<label class="opt'+cls+'"><input type="radio" name="q'+i+'" value="'+j+'"'+(sel?' checked':'')+(s.checked?' disabled':'')+'>'+(isPic?'<b class="ol" aria-hidden="true">'+'ABC'.charAt(j)+'</b>':'')+'<span class="ot">'+optHtml(o)+'</span>'+(isPic&&s.checked?'<span class="cap">'+esc(o.alt||'')+'</span>':'')+note+'</label>';
   }).join('');
+  var pics=(q.options||[]).some(function(o){return o&&typeof o==='object'&&o.pic});
   var extra='';
   if(s.checked){extra=why(q);if(p.audio==='each')extra+='<div class="script"><h3>Script</h3>'+scriptHtml(q.script)+'<div class="row">'+replayBtn(s,i)+'</div></div>'}
   else if(p.audio==='each'&&s.audio.script)extra='<div class="script"><h3>Script</h3>'+scriptHtml(q.script)+'</div>';
   return '<fieldset class="q'+(cur.i===i&&!s.checked?' cur':'')+'" id="g'+i+'" data-i="'+i+'"'+(paged&&cur.i!==i?' hidden':'')+'><legend class="sr">Question '+n+'. '+esc(q.q||'')+'</legend>'+
    '<div class="qh" aria-hidden="true"><span class="qn">'+n+'</span><span class="qt">'+(parts[0]?'<span>'+esc(parts[0])+'</span><span class="ask">'+esc(parts[1])+'</span>':'<span>'+esc(parts[1])+'</span>')+'</span></div>'+
-   card(q)+'<div class="opts">'+opts+'</div>'+extra+'</fieldset>';
+   card(q)+'<div class="opts'+(pics?' pics':'')+'">'+opts+'</div>'+extra+'</fieldset>';
  }).join('');
  var shared='';
  if(p.audio==='one'&&(s.checked||s.audio.script))shared='<div class="script"><h3>Script</h3>'+scriptHtml(set.script)+(s.checked?'<div class="row">'+replayBtn(s,0)+'</div>':'')+'</div>';
