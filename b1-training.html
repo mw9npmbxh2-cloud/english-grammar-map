@@ -127,6 +127,13 @@ input.gap:focus::placeholder{opacity:.35}
 .opt .note{font-size:13px;font-weight:700;white-space:nowrap}
 .opt.ok .note{color:var(--ok)}.opt.bad .note{color:var(--bad)}
 .why{margin-top:8px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--soft);border-radius:4px}
+.ev{margin-top:6px;font-size:15px}
+.ev span{color:var(--soft);font-weight:600}
+.ev q{font-style:italic}
+.wrong{margin-top:6px;padding:6px 12px;border-inline-start:4px solid var(--line);font-size:15px}
+.wrong li{padding:1px 0}
+.wrong b{font-family:var(--lat);font-weight:600;unicode-bidi:isolate;margin-inline-end:6px}
+.wrong b::after{content:":"}
 .script{margin-top:8px;padding:10px 12px;border:1px dashed var(--soft);border-radius:4px;font-size:15px;line-height:1.6;max-width:800px}
 .script p{margin:0 0 4px}
 .script h3{font-size:14px;color:var(--soft);margin-bottom:4px;font-weight:600}
@@ -172,8 +179,8 @@ input.gap:focus::placeholder{opacity:.35}
 .counted{margin:6px 0 12px;font-size:14px;color:var(--soft)}
 .pwarn{font-size:14px;color:var(--warn);font-weight:600}
 .fb{margin-top:16px;display:grid;gap:10px}
-.fb li{display:flex;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--bad);border-radius:4px}
-.fb li.ok{border-inline-start-color:var(--ok)}
+.fb>li{display:flex;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--bad);border-radius:4px}
+.fb>li.ok{border-inline-start-color:var(--ok)}
 .fb .fbn{flex:none;min-width:28px;font-weight:700}
 .fb .fbb{flex:1;min-width:0}
 .fb .ans{overflow-wrap:anywhere}
@@ -331,6 +338,54 @@ input.gap:focus::placeholder{opacity:.35}
    ],
    "key": [1, 2, 0, 3, 1, 2],
    "why_ar": ["allow + شخص + to (let و make بدون to)", "save time = يوفر وقت (takes time عكس المعنى)", "pay attention = ينتبه", "suggest that… (tell لازم بعدها شخص)", "take a break = استراحة قصيرة", "not for everyone = مو مناسب للكل"]
+  },
+  {
+   "id": "r5-b",
+   "title": "The emergency department",
+   "text": "Working in a hospital emergency department is never boring. Every day, the staff have to {21} with all kinds of problems, from small cuts to serious accidents. When patients arrive, a nurse checks them first and decides who needs to see a doctor {22} away. This system is important because it {23} sure that the most serious cases are treated first. Of course, it also means that some people have to wait for a long time, and not everyone is {24} about that. Nurses say the most difficult part of the job is {25} calm when the department is full of worried people. However, most of them would not change their job. As one nurse explained, ‘At the end of a shift I am very tired, {26} I know I have really helped people.’",
+   "options": [
+    ["manage", "handle", "deal", "solve"],
+    ["right", "just", "soon", "now"],
+    ["does", "gets", "puts", "makes"],
+    ["fond", "happy", "interested", "popular"],
+    ["staying", "holding", "leaving", "waiting"],
+    ["so", "or", "but", "because"]
+   ],
+   "key": [2, 0, 3, 1, 0, 2],
+   "evidence": ["deal with all kinds of problems", "see a doctor right away", "it makes sure that", "not everyone is happy about that", "staying calm", "I am very tired, but I know I have really helped people"],
+   "why_ar": ["deal with = يتعامل مع. هو الفعل الوحيد هنا اللي يجي بعده with", "right away = فوراً، كلمتين دايم مع بعض", "make sure = يتأكد، دايم مع make", "happy about = راضي عن الشي", "stay calm = يبقى هادي", "تعبان، لكن أعرف إني ساعدت الناس: فكرتين عكس بعض → but"],
+   "wrong_ar": [
+    ["manage problems بدون with", "handle problems بدون with", null, "solve problems بدون with"],
+    [null, "just away ما لها معنى", "soon تجي لحالها بدون away", "now تجي لحالها بدون away"],
+    ["ما نقول does sure", "ما نقول gets sure", "ما نقول puts sure", null],
+    ["fond تجي مع of مو about", null, "interested تجي مع in", "popular تجي مع with ومعناها محبوب"],
+    [null, "holding calm مو صحيحة", "leaving معناها يترك، والمعنى ما يمشي", "waiting تحتاج calmly مو calm"],
+    ["so للنتيجة: التعب مو سبب إنه ساعد الناس", "or للاختيار بين شيئين", null, "because للسبب، وهنا عكس مو سبب"]
+   ]
+  },
+  {
+   "id": "r5-c",
+   "title": "My first long train journey",
+   "text": "Last month I {21} by train from Riyadh to Dammam for the first time. I usually drive, but a colleague {22} me to try the train instead. I booked my ticket online, which only {23} a few minutes. On the day, I arrived at the station early because I was {24} of missing the train. The seats were comfortable and there was plenty of {25} for my bags. During the journey, I read a book, had a coffee and even slept a little. We arrived exactly on time. The journey was cheaper than driving, and I felt much more relaxed when I got there. I would definitely {26} this trip to anyone who is tired of spending long hours on the road.",
+   "options": [
+    ["drove", "travelled", "visited", "reached"],
+    ["suggested", "said", "explained", "advised"],
+    ["took", "spent", "kept", "passed"],
+    ["worried", "upset", "afraid", "sorry"],
+    ["place", "area", "part", "room"],
+    ["advise", "recommend", "tell", "agree"]
+   ],
+   "key": [1, 3, 0, 2, 3, 1],
+   "evidence": ["I travelled by train from Riyadh to Dammam", "a colleague advised me to try the train", "which only took a few minutes", "I was afraid of missing the train", "plenty of room for my bags", "recommend this trip to anyone"],
+   "why_ar": ["travel by train = يسافر بالقطار", "advise + شخص + to + فعل = ينصحه يسوي شي", "take + وقت: الحجز أخذ دقايق", "afraid of + ing = خايف من", "room هنا معناها مساحة فاضية، وما تنعد: plenty of room", "recommend + شي + to + شخص = ينصح فيه"],
+   "wrong_ar": [
+    ["drove by train ما تجي: drive للسيارة", null, "visited لازم بعدها المكان على طول", "reached لازم بعدها المكان على طول"],
+    ["suggested ما يجي بعدها me to", "said ما يجي بعدها me", "explained ما يجي بعدها me to", null],
+    [null, "spent فاعلها شخص: I spent a few minutes", "kept ما تجي مع الوقت كذا", "passed ما تجي كذا: الوقت هو اللي يمر"],
+    ["worried تجي مع about", "upset تجي مع about", null, "sorry تجي مع about أو for"],
+    ["place تنعد، وما نقول plenty of place", "area ما تجي مع plenty of بهالمعنى", "part معناها جزء", null],
+    ["advise + شخص + to، مو advise this trip", null, "tell + شخص أول", "agree تجي مع with أو to"]
+   ]
   }
  ],
  "reading_part6": [
@@ -375,6 +430,36 @@ input.gap:focus::placeholder{opacity:.35}
     ["which", "and"]
    ],
    "why_ar": ["Thank you for", "at + وقت (at 9.30)", "so that = عشان", "الأدوية اللي تاخذها → that أو which", "at least = على الأقل", "بعد فاصلة ويرجع على car park → which. وصح كذلك: and (تربط الجملتين: خلف المبنى ومجاني)"]
+  },
+  {
+   "id": "r6-d",
+   "title": "An email to a friend",
+   "text": "Hi Faisal,\n\nI’m writing to tell you about my new flat. I moved here two weeks {27}, and I already love it. It’s much bigger {28} my old one, and it’s only ten minutes from the hospital, so I can walk to work. There {29} also a nice park opposite the building, where I go running in the evenings. The only problem is {30} my neighbours are a bit noisy at night! I haven’t bought all the furniture yet, but I’m going to get a new sofa as soon {31} I get my salary.\n\nWhy don’t you come and visit me next weekend? I’m really looking forward {32} seeing you.\n\nKhalid",
+   "accept": [
+    ["ago", "back"],
+    ["than"],
+    ["is"],
+    ["that"],
+    ["as"],
+    ["to"]
+   ],
+   "evidence": ["I moved here two weeks ago", "much bigger than my old one", "There is also a nice park", "The only problem is that my neighbours are a bit noisy", "as soon as I get my salary", "looking forward to seeing you"],
+   "why_ar": ["two weeks ago = قبل أسبوعين، مع الماضي moved. وصح كذلك: two weeks back (غير رسمي)", "مقارنة: bigger → than", "There is + اسم مفرد (a nice park)", "The problem is that + جملة", "as soon as = أول ما", "look forward to + ing"]
+  },
+  {
+   "id": "r6-e",
+   "title": "New staff restaurant",
+   "text": "The hospital’s new staff restaurant opened last Monday. It is on the ground floor, next {27} the main entrance. The restaurant is open every day {28} 6 am to 10 pm, so staff who work at night can also have a hot meal. There are three different main dishes every day, and at least one {29} them is vegetarian. Prices are lower than in the old café, and you can pay {30} card or cash. If you {31} not have much time, you can order your meal on the hospital app and collect it later. Please tell us {32} you think about the food. Your ideas will help us to improve.",
+   "accept": [
+    ["to"],
+    ["from"],
+    ["of"],
+    ["by", "with"],
+    ["do"],
+    ["what"]
+   ],
+   "evidence": ["next to the main entrance", "from 6 am to 10 pm", "at least one of them", "you can pay by card or cash", "If you do not have much time", "tell us what you think about the food"],
+   "why_ar": ["next to = جنب", "from … to … = من … إلى …", "one of them = واحد منهم", "pay by card = يدفع بالبطاقة. وصح كذلك: pay with card", "النفي في المضارع مع you: do not", "what you think = وش رأيك"]
   }
  ],
  "listening_part2": [
@@ -654,6 +739,42 @@ input.gap:focus::placeholder{opacity:.35}
     ["5", "five", "5 o'clock", "five o'clock", "5 pm", "5pm", "five pm", "5.00", "17.00", "5.00 pm", "5.00pm"]
    ],
    "why_ar": ["«about ninety minutes» → 90", "«our collection of old cars» → cars", "«the space room, which is the most popular» → space room (كلمتين)", "«Please don’t take photos» → photos. وصح كذلك: photographs أو pictures (نفس المعنى)", "«At eleven thirty» → 11.30", "«closes at five o’clock» → 5"]
+  },
+  {
+   "id": "l3-b",
+   "title": "First-aid course for new staff",
+   "intro": "You will hear a woman telling new hospital staff about a first-aid course.",
+   "voice": "F",
+   "script": "Good morning, everyone, and welcome to the hospital. Before you go to your departments, I’d like to tell you about our first-aid course for new staff. We planned to have it on Tuesday, but the room wasn’t free, so it will now be on Thursday. Please put that in your diary. Our courses are usually in the lecture hall, but this time we will be in the library on the second floor, because the group is small. The doors open at quarter past eight, so you can come in and have a coffee. The course itself starts at half past eight exactly, and it finishes at one o’clock. You don’t need a laptop or special clothes. Just bring a notebook, because there is a lot to write down. Pens are on the tables. Your teacher will be Doctor Malik. That’s M, A, L, I, K. He has taught this course for ten years. Finally, the price. The course is free for hospital staff. If you want to bring a friend from outside the hospital, they pay one hundred and fifty riyals. It was two hundred last year, so it’s cheaper now. Thank you, and see you there.",
+   "lines": ["The course will be on {14}.", "It will take place in the {15} on the second floor.", "The course starts at {16}.", "Everybody should bring a {17}.", "The teacher’s name is Doctor {18}.", "People from outside the hospital pay {19} riyals."],
+   "accept": [
+    ["Thursday"],
+    ["library"],
+    ["8.30", "eight thirty", "half past eight", "half past 8", "8.30 am", "8.30am", "08.30"],
+    ["notebook", "note book"],
+    ["Malik", "Dr Malik"],
+    ["150", "one hundred and fifty", "a hundred and fifty", "one hundred fifty", "a hundred fifty"]
+   ],
+   "evidence": ["so it will now be on Thursday", "this time we will be in the library on the second floor", "starts at half past eight exactly", "Just bring a notebook", "That’s M, A, L, I, K", "they pay one hundred and fifty riyals"],
+   "why_ar": ["قالت Tuesday أول، بس الغرفة ما كانت فاضية → Thursday", "العادة lecture hall، بس هالمرة → library", "الباب يفتح quarter past eight، والدورة نفسها تبدأ half past eight → 8.30", "ما تحتاج laptop، والأقلام موجودة → notebook", "تهجّت الاسم حرف حرف → Malik", "مجانية للموظفين، ومن برا المستشفى → 150. الـ two hundred كان سعر السنة اللي فاتت"]
+  },
+  {
+   "id": "l3-c",
+   "title": "Island boat trip",
+   "intro": "You will hear a guide talking to a group of tourists about a boat trip to an island.",
+   "voice": "M",
+   "script": "Good morning, everybody. My name is Yousef and I’m your guide for today’s boat trip. First, some information. Our boat doesn’t leave from the main harbour, where the big ships are. It leaves from the fish market, so please follow me there in a moment. With the old boat, the trip took an hour and a half. But we have a new, faster boat now, so we’ll be on the island in forty-five minutes. When we arrive, some of you will want to go straight to the beach. Actually, we’ll do that in the afternoon. First, we’re going to visit a small museum about the history of the island. Then it’s time for lunch. The restaurant usually cooks chicken for our groups, but today they are making fish and rice for us, because the fishermen caught a lot this morning. In the afternoon you can swim. You don’t need to bring a towel, because we give you one. But you must take a hat with you. The sun is very strong here. Finally, we planned to come back at five o’clock. But the sea is often rough in the late afternoon, so the boat will leave the island at quarter past four. Please don’t be late!",
+   "lines": ["The boat leaves from the {14}.", "The trip to the island takes {15} minutes.", "First, the group will visit a small {16}.", "For lunch, the group will have {17} and rice.", "Everybody must take a {18}.", "The boat will leave the island at {19}."],
+   "accept": [
+    ["fish market"],
+    ["45", "forty five"],
+    ["museum"],
+    ["fish"],
+    ["hat"],
+    ["4.15", "four fifteen", "quarter past four", "a quarter past four", "quarter past 4", "4.15 pm", "4.15pm", "16.15"]
+   ],
+   "evidence": ["It leaves from the fish market", "we’ll be on the island in forty-five minutes", "we’re going to visit a small museum", "today they are making fish and rice for us", "you must take a hat with you", "the boat will leave the island at quarter past four"],
+   "why_ar": ["مو من main harbour → fish market (كلمتين)", "القارب القديم كان ياخذ ساعة ونص، والجديد → 45", "البحر بعد الظهر، وأول شي → museum", "العادة chicken، بس اليوم → fish", "المنشفة يعطونك إياها، واللي لازم تجيبه → hat", "كانت الخطة five o’clock، بس البحر يصير قوي → quarter past four = 4.15"]
   }
  ],
  "listening_part4": [
@@ -920,10 +1041,11 @@ function b1line(max){return Math.ceil(max*0.72)}
 /* questions of a set, in one shape for every scored type */
 function questions(p,set){
  if(p.type==='mcq')return (set.items||set.questions||[]).map(function(x){return x});
- if(p.type==='bank')return (set.key||[]).map(function(k,i){return {key:k,why_ar:(set.why_ar||[])[i]}});
- if(p.type==='cloze')return (set.key||[]).map(function(k,i){return {key:k,options:(set.options||[])[i]||[],why_ar:(set.why_ar||[])[i]}});
- if(p.type==='open')return (set.accept||[]).map(function(a,i){return {accept:a,why_ar:(set.why_ar||[])[i]}});
- if(p.type==='notes')return (set.accept||[]).map(function(a,i){var x=gapSides(set.lines,p.first+i);return {accept:a,why_ar:(set.why_ar||[])[i],before:x[0],after:x[1]}});
+ var ev=function(i){return (set.evidence||[])[i]},wr=function(i){return (set.wrong_ar||[])[i]};
+ if(p.type==='bank')return (set.key||[]).map(function(k,i){return {key:k,why_ar:(set.why_ar||[])[i],evidence:ev(i)}});
+ if(p.type==='cloze')return (set.key||[]).map(function(k,i){return {key:k,options:(set.options||[])[i]||[],why_ar:(set.why_ar||[])[i],evidence:ev(i),wrong_ar:wr(i)}});
+ if(p.type==='open')return (set.accept||[]).map(function(a,i){return {accept:a,why_ar:(set.why_ar||[])[i],evidence:ev(i)}});
+ if(p.type==='notes')return (set.accept||[]).map(function(a,i){var x=gapSides(set.lines,p.first+i);return {accept:a,why_ar:(set.why_ar||[])[i],evidence:ev(i),before:x[0],after:x[1]}});
  return [{}];
 }
 function qno(p,i){return p.first+i}
@@ -1064,7 +1186,18 @@ function arHtml(t){
  return out+ar(t.slice(last));
 }
 /*B1-MARK-END*/
-function why(q){return q&&q.why_ar?'<div class="why ar" lang="ar" dir="rtl">'+arHtml(q.why_ar)+'</div>':''}
+function optLabel(o){return (o&&typeof o==='object')?(o.title||o.alt||''):String(o==null?'':o)}
+/* after checking: the Arabic reason, the words in the text or recording that prove it, and why each other option is wrong */
+function why(q){
+ if(!q)return '';
+ var h=q.why_ar?'<div class="why ar" lang="ar" dir="rtl">'+arHtml(q.why_ar)+'</div>':'';
+ if(q.evidence)h+='<div class="ev"><span>Evidence:</span> '+[].concat(q.evidence).map(function(x){return '<q>'+esc(x)+'</q>'}).join(' … ')+'</div>';
+ var w=q.wrong_ar,li='';
+ if(Array.isArray(w))li=w.map(function(t,j){return t?'<li><b lang="en" dir="ltr">'+esc(optLabel((q.options||[])[j]))+'</b> '+arHtml(t)+'</li>':''}).join('');
+ else if(w&&typeof w==='object')li=Object.keys(w).map(function(k){return '<li><b lang="en" dir="ltr">'+esc(k)+'</b> '+arHtml(w[k])+'</li>'}).join('');
+ if(li)h+='<ul class="wrong ar" lang="ar" dir="rtl" aria-label="Why the other options are wrong">'+li+'</ul>';
+ return h;
+}
 function paras(text,gapFn){
  return String(text||'').split(/\n\s*\n/).map(function(par){
   return '<p>'+esc(par).replace(/\{(\d+)\}/g,function(m,n){return gapFn(+n)})+'</p>'}).join('');

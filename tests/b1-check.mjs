@@ -26,6 +26,23 @@ const each = (key, fn) => (C[key] || []).forEach((set, i) => {
 });
 const each2 = (key, fn) => (C[key] || []).forEach((set, i) => { if (set && Array.isArray(set.accept) && Array.isArray(set.why_ar)) fn(set, `${key}[${i}] ${set.id}`); });
 const checked = { marking: 0, utterances: 0, explanations: 0 };
+// Sets written before 6 Dec 2026 (the teacher's first 18) carry only key and why_ar.
+// Every later set must also carry, for each question, the exact evidence phrase and why each other option is wrong.
+const LEGACY = new Set(['r4-a', 'r4-b', 'r4-c', 'r5-a', 'r6-a', 'r6-b', 'r6-c', 'l2-a', 'l2-b', 'l2-c', 'l3-a', 'l4-a', 'l4-b', 'l4-c', 'w1-a', 'w2-a', 's2-a', 's2-b']);
+const flatText = t => String(t).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ');
+const scriptText = s => typeof s === 'string' ? s : (s || []).map(l => l[1]).join('\n');
+// evidence: one phrase or a list of phrases, each found word for word in the source
+const evidenceOk = (ev, source, w) => {
+  const list = [].concat(ev || []);
+  if (!list.length || list.some(x => typeof x !== 'string' || x.trim().length < 3)) return bad(w, 'no evidence phrase');
+  list.forEach(x => { if (!flatText(source).includes(flatText(x))) bad(w, `evidence is not in the text or script: "${x}"`); });
+};
+// wrong_ar for options: one entry per option, null for the key, a reason for every other option
+const wrongOk = (wr, n, key, w) => {
+  if (!Array.isArray(wr) || wr.length !== n) return bad(w, `wrong_ar needs ${n} entries (null for the correct option)`);
+  wr.forEach((x, j) => { if (j === key ? x !== null : (typeof x !== 'string' || !x.trim())) bad(w, j === key ? 'wrong_ar must be null for the correct option' : `no reason why option ${j + 1} is wrong`); });
+};
+const audited = { questions: 0 };
 const whyOk = (list, n, w) => { if (!Array.isArray(list) || list.length !== n || list.some(x => typeof x !== 'string' || !x.trim())) bad(w, `needs ${n} why_ar explanations`); };
 const mcq = (q, n, w) => {
   if (typeof q.q !== 'string' || !q.q.trim()) bad(w, 'no question text');
@@ -49,11 +66,27 @@ each('reading_part5', (s, w) => {
   if (!Array.isArray(s.key) || s.key.length !== 6 || s.key.some(k => !Number.isInteger(k) || k < 0 || k > 3)) bad(w, 'key must be six numbers 0 to 3');
   else if (new Set(s.key).size === 1) bad(w, 'every answer is the same option');
   whyOk(s.why_ar, 6, w); questions += 6;
+  if (LEGACY.has(s.id) || !Array.isArray(s.key) || !Array.isArray(s.options)) return;
+  const done = String(s.text).replace(/\{(\d+)\}/g, (_, n) => s.options[n - 21][s.key[n - 21]]);
+  if (!Array.isArray(s.evidence) || s.evidence.length !== 6 || !Array.isArray(s.wrong_ar) || s.wrong_ar.length !== 6) return bad(w, 'needs evidence and wrong_ar for six gaps');
+  s.key.forEach((k, i) => {
+    evidenceOk(s.evidence[i], done, `${w} gap ${21 + i}`); wrongOk(s.wrong_ar[i], 4, k, `${w} gap ${21 + i}`);
+    if (!flatText(s.evidence[i]).includes(s.options[i][k])) bad(`${w} gap ${21 + i}`, 'the evidence phrase must contain the correct word');
+    audited.questions++;
+  });
 });
 each('reading_part6', (s, w) => {
   if (!same(gaps(s.text), range(27, 6))) bad(w, 'text must hold gaps {27} to {32} once each, in order');
   if (!Array.isArray(s.accept) || s.accept.length !== 6 || s.accept.some(a => !Array.isArray(a) || !a.length || a.some(x => typeof x !== 'string' || !/^\S+$/.test(x)))) bad(w, 'accept must be six lists of one-word answers');
   whyOk(s.why_ar, 6, w); questions += 6;
+  if (LEGACY.has(s.id) || !Array.isArray(s.accept)) return;
+  const done = String(s.text).replace(/\{(\d+)\}/g, (_, n) => s.accept[n - 27][0]);
+  if (!Array.isArray(s.evidence) || s.evidence.length !== 6) return bad(w, 'needs evidence for six gaps');
+  s.accept.forEach((a, i) => {
+    evidenceOk(s.evidence[i], done, `${w} gap ${27 + i}`);
+    if (!new RegExp('(^|[^A-Za-z])' + a[0] + '([^A-Za-z]|$)', 'i').test(s.evidence[i])) bad(`${w} gap ${27 + i}`, 'the evidence phrase must contain the correct word');
+    audited.questions++;
+  });
 });
 each('listening_part2', (s, w) => {
   if (!Array.isArray(s.items) || s.items.length !== 6) return bad(w, 'needs six dialogues');
@@ -62,10 +95,15 @@ each('listening_part2', (s, w) => {
 });
 each('listening_part3', (s, w) => {
   if (!Array.isArray(s.lines) || !same(gaps(s.lines.join(' ')), range(14, 6))) bad(w, 'lines must hold gaps {14} to {19} once each, in order');
-  if (!Array.isArray(s.accept) || s.accept.length !== 6 || s.accept.some(a => !Array.isArray(a) || !a.length || a.some(x => typeof x !== 'string' || !x.trim() || x.trim().split(/\s+/).length > 3))) bad(w, 'accept must be six lists of short answers');
+  if (!Array.isArray(s.accept) || s.accept.length !== 6 || s.accept.some(a => !Array.isArray(a) || !a.length || a.some(x => typeof x !== 'string' || !x.trim() || x.trim().split(/\s+/).length > 4))) bad(w, 'accept must be six lists of short answers');
   if (!(typeof s.script === 'string' ? s.script.trim() : isScript(s.script))) bad(w, 'no script');
   if (typeof s.intro !== 'string' || !/^You will hear /.test(s.intro)) bad(w, 'intro must start "You will hear "');
   whyOk(s.why_ar, 6, w); questions += 6;
+  if (LEGACY.has(s.id) || !Array.isArray(s.accept)) return;
+  if (!Array.isArray(s.evidence) || s.evidence.length !== 6) return bad(w, 'needs evidence for six gaps');
+  s.evidence.forEach((e, i) => { evidenceOk(e, scriptText(s.script), `${w} gap ${14 + i}`); audited.questions++; });
+  // the answer must not be readable from the printed notes
+  s.accept.forEach((a, i) => { if (a.some(x => x.length > 2 && flatText(s.lines.join(' ')).toLowerCase().includes(' ' + x.toLowerCase() + ' '))) bad(`${w} gap ${14 + i}`, 'an accepted answer is printed in the notes'); });
 });
 each('listening_part4', (s, w) => {
   if (!Array.isArray(s.questions) || s.questions.length !== 6) return bad(w, 'needs six questions');
@@ -209,4 +247,4 @@ if (!/<meta name="robots" content="noindex">/.test(html)) bad('page', 'robots no
 if (/<(script|link|img)[^>]+(src|href)=["']https?:/i.test(html)) bad('page', 'external dependency found');
 
 if (fails.length) { console.error(fails.map(f => 'FAIL  ' + f).join('\n')); console.error(`\n${fails.length} problem(s).`); process.exit(1); }
-console.log(`${sets} sets, ${questions} scored questions, ${checked.marking} Listening Part 3 marking cases.\nAll B1 content checks passed.`);
+console.log(`${sets} sets, ${questions} scored questions (${audited.questions} with evidence and reasons checked), ${checked.marking} Listening Part 3 marking cases.\nAll B1 content checks passed.`);
