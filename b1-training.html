@@ -883,7 +883,6 @@ input.gap:focus::placeholder{opacity:.35}
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 
 /* ================= 1. Content ================= */
 var CONTENT={};
@@ -931,20 +930,10 @@ function qno(p,i){return p.first+i}
 
 /* ================= 3. Record (localStorage, key kept: omar_b1_trainer_v1) ================= */
 var KEY='omar_b1_trainer_v1',saveFailed=false;
-function okScore(x){return x&&typeof x==='object'&&isFinite(x.score)&&isFinite(x.max)&&x.max>0&&x.score>=0&&x.score<=x.max&&isFinite(x.at)}
 function loadRec(){
- var out={v:2,sets:{}},raw=null;
+ var raw=null;
  try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==2||!raw.sets||typeof raw.sets!=='object'||Array.isArray(raw.sets))return out;
- Object.keys(raw.sets).forEach(function(id){
-  var e=raw.sets[id];if(!e||typeof e!=='object')return;
-  var c={};
-  if(okScore(e.first))c.first={score:+e.first.score,max:+e.first.max,at:+e.first.at};
-  if(Array.isArray(e.reps))c.reps=e.reps.filter(okScore).slice(-20).map(function(r){return {score:+r.score,max:+r.max,at:+r.at}});
-  if(isFinite(e.done)&&e.done>0)c.done=+e.done;
-  if(c.first||c.done||(c.reps&&c.reps.length))out.sets[id]=c;
- });
- return out;
+ return cleanRec(raw);
 }
 var REC=loadRec();
 function saveRec(){try{localStorage.setItem(KEY,JSON.stringify(REC));saveFailed=false}catch(e){saveFailed=true}}
@@ -973,10 +962,11 @@ function recordings(p,set){
  if(p.audio==='each')return (set.items||[]).map(function(it){return {script:it.script,intro:splitQ(it.q)[0]}});
  return [{script:set.script,voice:set.voice,intro:set.intro||firstSentence(set.instruction||'')}];
 }
-function draftKey(set){return set.draft_key||('omar_b1_w_'+set.id)}
+function draftKey(p,set){return set.draft_key||((p.paper==='speaking'?'omar_b1_s_':'omar_b1_w_')+set.id)}
+function hasDraft(p){return p.type==='write'||p.type==='photo'}
 function newSes(p,set){
  var n=questions(p,set).length,ans=[];for(var i=0;i<n;i++)ans.push('');
- if(p.type==='write'){try{ans[0]=localStorage.getItem(draftKey(set))||''}catch(e){}}
+ if(hasDraft(p)){try{ans[0]=localStorage.getItem(draftKey(p,set))||''}catch(e){}}
  var r=recOf(set.id);
  return {ans:ans,checked:false,marks:null,score:0,t0:0,tEnd:0,armed:false,repeat:!!(r&&r.first),showModel:false,checks:null,
   audio:{plays:recordings(p,set).map(function(){return 0}),state:'idle',at:null,script:false,replay:-1}};
@@ -986,7 +976,23 @@ function answered(v){return String(v==null?'':v).trim()!==''}
 function countAnswered(s){return s.ans.filter(answered).length}
 
 /* ================= 5. Marking ================= */
-/*B1-MARK-START: tests/b1-check.mjs runs the code between these two markers. Keep it free of page objects. */
+/*B1-MARK-START: tests/b1-check.mjs runs the code between these two markers. Declarations only; nothing here may touch the page or storage when it is loaded. */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* the practice record as stored: anything that is not a valid entry is left out, nothing is invented */
+function okScore(x){return x&&typeof x==='object'&&isFinite(x.score)&&isFinite(x.max)&&x.max>0&&x.score>=0&&x.score<=x.max&&isFinite(x.at)}
+function cleanRec(raw){
+ var out={v:2,sets:{}};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==2||!raw.sets||typeof raw.sets!=='object'||Array.isArray(raw.sets))return out;
+ Object.keys(raw.sets).forEach(function(id){
+  var e=raw.sets[id];if(!e||typeof e!=='object')return;
+  var c={};
+  if(okScore(e.first))c.first={score:+e.first.score,max:+e.first.max,at:+e.first.at};
+  if(Array.isArray(e.reps))c.reps=e.reps.filter(okScore).slice(-20).map(function(r){return {score:+r.score,max:+r.max,at:+r.at}});
+  if(isFinite(e.done)&&e.done>0)c.done=+e.done;
+  if(c.first||c.done||(c.reps&&c.reps.length))out.sets[id]=c;
+ });
+ return out;
+}
 function norm(s){return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[-–—]/g,' ').replace(/[.,!?;:"“”]/g,'').replace(/\bo'? ?clock\b/g,'oclock').replace(/\s+/g,' ').trim()}
 function noArticle(s){return s.replace(/^(the|a|an) /,'')}
 /* the words printed before and after gap {n} on its line (up to the next gap) */
@@ -1013,7 +1019,6 @@ function noteMark(accept,v,before,after){
  }
  return bare.indexOf(noArticle(a))>=0?1:0;
 }
-/*B1-MARK-END*/
 function isRight(p,q,v){
  if(!answered(v))return false;
  if(p.type==='mcq'||p.type==='cloze')return +v===q.key;
@@ -1027,6 +1032,19 @@ function rightText(p,set,q){
  return q.accept[0];
 }
 function words(t){return String(t).split(/\s+/).filter(function(w){return /[A-Za-z0-9]/.test(w)}).length}
+/* self-check lists for writing and speaking; each entry is [passed, text] */
+function writeChecks(type,set,t){
+ var n=words(t);
+ if(type==='photo'){
+  var ing=(t.match(/\b(is|are|['’]s|['’]re)\s+(not\s+)?\w+ing\b/gi)||[]).length;
+  var pos=(t.match(/\b(on the left|on the right|in the middle|at the back|at the front|in the background|in the foreground|next to|behind|in front of|between|near)\b/gi)||[]).length;
+  return [[n>=70,n+' words (one minute of speaking is about 80 to 100 words)'],[ing>=3,ing+' verbs with is/are + -ing (aim for 3 or more)'],[pos>=2,pos+' position phrases such as "on the left" or "next to" (aim for 2 or more)'],[/\bI think\b/i.test(t),'An opinion at the end ("I think…")']];
+ }
+ var glue=(t.match(/[a-z]{3,}[.!?,][A-Za-z]/g)||[]).length,lowI=(t.match(/(^|[\s(])i(?=[\s'’.,!?]|$)/gm)||[]).length,lowS=(t.match(/[.!?]\s+[a-z]/g)||[]).length;
+ return [[n>=90&&n<=120,n+' words (the task asks for about 100)'],[glue===0,glue?glue+' place'+(glue>1?'s':'')+' with no space after a full stop or comma':'A space after every full stop and comma'],
+  [lowS===0,lowS?lowS+' sentence'+(lowS>1?'s':'')+' starting with a small letter':'Every sentence starts with a capital letter'],[lowI===0,lowI?'"i" on its own must be a capital "I"':'"I" is always a capital letter'],
+  [false,set.email?'Check yourself: did you answer all four notes?':'Check yourself: did you answer every question in the notice?']];
+}
 
 /* ================= 6. Text helpers ================= */
 function firstSentence(t){return splitQ(t)[0]}
@@ -1034,7 +1052,7 @@ function splitQ(t){t=String(t||'');var m=/^(.*?[.!?])\s+(\S.*)$/.exec(t);return 
 function sentences(t){
  var w=String(t).split(/\s+/).filter(Boolean),out=[],cur=[];
  w.forEach(function(x,i){cur.push(x);var nx=w[i+1];
-  if(/[.!?]["”’']?$/.test(x)&&(!nx||/^["“‘']?[A-Z]/.test(nx))){out.push(cur.join(' '));cur=[]}});
+  if(/[.!?]["”’']?$/.test(x)&&!/^(Mr|Mrs|Ms|Dr|Prof|St)\.$/.test(x)&&(!nx||/^["“‘']?[A-Z]/.test(nx))){out.push(cur.join(' '));cur=[]}});
  if(cur.length)out.push(cur.join(' '));return out;
 }
 /* Arabic explanation: right to left, with every English fragment isolated and marked lang="en" */
@@ -1045,6 +1063,7 @@ function arHtml(t){
  t.replace(LAT,function(m,off){out+=ar(t.slice(last,off))+'<span lang="en" dir="ltr">'+esc(m)+'</span>';last=off+m.length;return m});
  return out+ar(t.slice(last));
 }
+/*B1-MARK-END*/
 function why(q){return q&&q.why_ar?'<div class="why ar" lang="ar" dir="rtl">'+arHtml(q.why_ar)+'</div>':''}
 function paras(text,gapFn){
  return String(text||'').split(/\n\s*\n/).map(function(par){
@@ -1429,18 +1448,6 @@ function again(setId){
  var s=ses(p,set);if(!s.t0&&p.type!=='photo')s.t0=Date.now();
  cur.i=0;draw();window.scrollTo(0,0);
 }
-function writeChecks(p,set,s){
- var t=s.ans[0],n=words(t);
- if(p.type==='photo'){
-  var ing=(t.match(/\b(is|are|['’]s|['’]re)\s+(not\s+)?\w+ing\b/gi)||[]).length;
-  var pos=(t.match(/\b(on the left|on the right|in the middle|at the back|at the front|in the background|in the foreground|next to|behind|in front of|between|near)\b/gi)||[]).length;
-  return [[n>=70,n+' words (one minute of speaking is about 80 to 100 words)'],[ing>=3,ing+' verbs with is/are + -ing (aim for 3 or more)'],[pos>=2,pos+' position phrases such as "on the left" or "next to" (aim for 2 or more)'],[/\bI think\b/i.test(t),'An opinion at the end ("I think…")']];
- }
- var glue=(t.match(/[a-z]{3,}[.!?,][A-Za-z]/g)||[]).length,lowI=(t.match(/(^|[\s(])i(?=[\s'’.,!?]|$)/gm)||[]).length,lowS=(t.match(/[.!?]\s+[a-z]/g)||[]).length;
- return [[n>=90&&n<=120,n+' words (the task asks for about 100)'],[glue===0,glue?glue+' place'+(glue>1?'s':'')+' with no space after a full stop or comma':'A space after every full stop and comma'],
-  [lowS===0,lowS?lowS+' sentence'+(lowS>1?'s':'')+' starting with a small letter':'Every sentence starts with a capital letter'],[lowI===0,lowI?'"i" on its own must be a capital "I"':'"I" is always a capital letter'],
-  [false,set.email?'Check yourself: did you answer all four notes?':'Check yourself: did you answer every question in the notice?']];
-}
 function copyText(txt){
  var done=function(ok){flash(ok?'Copied.':'Could not copy. Select your text and copy it yourself.')};
  var old=function(){
@@ -1503,7 +1510,7 @@ document.addEventListener('click',function(e){
  if(act==='audio'){startAudio();return}
  if(act==='script'){s.audio.script=true;drawAudio();drawBody();return}
  if(act==='talk'){s.t0=Date.now();s.tEnd=0;t.textContent='Start the minute again';tick();return}
- if(act==='wcheck'){s.checks=writeChecks(p,set,s);markDone(set);drawPractice();return}
+ if(act==='wcheck'){s.checks=writeChecks(p.type,set,s.ans[0]);markDone(set);drawPractice();return}
  if(act==='model'){s.showModel=!s.showModel;drawPractice();return}
  if(act==='copy'){markDone(set);copyText('B1 '+(p.paper==='writing'?'Writing':'Speaking')+' Part '+p.n+' ('+words(s.ans[0])+' words)\n\n'+s.ans[0]);return}
 });
@@ -1512,7 +1519,7 @@ document.addEventListener('input',function(e){
  var set=curSet(p),s=ses(p,set),i=+t.dataset.i;
  if(t.matches('input.gap')){var was=answered(s.ans[i]);setAnswer(i,t.value);if(was!==answered(t.value))drawNav()}
  else if(t.matches('textarea')){var w=answered(s.ans[0]);s.ans[0]=t.value;$('#wc').textContent='Words: '+words(t.value);
-  if(p.type==='write'){try{localStorage.setItem(draftKey(set),t.value)}catch(err){}}
+  if(hasDraft(p)){try{localStorage.setItem(draftKey(p,set),t.value)}catch(err){}}
   if(w!==answered(t.value))drawNav()}
 });
 document.addEventListener('change',function(e){

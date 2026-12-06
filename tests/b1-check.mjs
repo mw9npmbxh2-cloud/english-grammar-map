@@ -25,7 +25,7 @@ const each = (key, fn) => (C[key] || []).forEach((set, i) => {
   fn(set, w);
 });
 const each2 = (key, fn) => (C[key] || []).forEach((set, i) => { if (set && Array.isArray(set.accept) && Array.isArray(set.why_ar)) fn(set, `${key}[${i}] ${set.id}`); });
-const checked = { marking: 0 };
+const checked = { marking: 0, utterances: 0, explanations: 0 };
 const whyOk = (list, n, w) => { if (!Array.isArray(list) || list.length !== n || list.some(x => typeof x !== 'string' || !x.trim())) bad(w, `needs ${n} why_ar explanations`); };
 const mcq = (q, n, w) => {
   if (typeof q.q !== 'string' || !q.q.trim()) bad(w, 'no question text');
@@ -134,6 +134,70 @@ else {
     [19, '5', 1], [19, "five o'clock", 1], [19, "at five o'clock", 2], [19, 'closes at 5 pm', 2], [19, 'at 6', 0],
   ].forEach(([n, a, want]) => expect(A, n, a, want));
   checked.marking = cases;
+}
+
+// ---------------------------------------------------------------------------
+// Review of PR #3, "should fix later" items that can be checked without a browser.
+// (The others are in tests/b1-browser.mjs.)
+// ---------------------------------------------------------------------------
+if (mk) {
+  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec};')();
+  // 5. Long recordings are spoken sentence by sentence: no utterance may be long enough to be cut off.
+  const lines = [];
+  const addScript = (s, w) => { if (typeof s === 'string') lines.push([w, s]); else (s || []).forEach(l => lines.push([w, l[1]])); };
+  for (const k of ['listening_part1', 'listening_part2']) (C[k] || []).forEach(s => (s.items || []).forEach((q, i) => addScript(q.script, `${s.id} item ${i + 1}`)));
+  for (const k of ['listening_part3', 'listening_part4']) (C[k] || []).forEach(s => addScript(s.script, s.id));
+  let utter = 0;
+  lines.forEach(([w, t]) => pure.sentences(t).forEach(x => { utter++; if (x.length > 220) bad(w, `one spoken sentence is ${x.length} characters (220 at most): "${x.slice(0, 50)}…"`); }));
+  if (pure.sentences('It costs 3.50 today. Dr. Ali is here! Is he? Yes.').length !== 4) bad('page', 'sentences() splits wrongly');
+  checked.utterances = utter;
+  // 8. Arabic explanations: every English fragment is isolated, arrows point the reading way.
+  const strip = h => h.replace(/<span lang="en" dir="ltr">[^<]*<\/span>/g, '');
+  const allWhy = [];
+  const walk = (o, k) => { if (typeof o === 'string') { if (/^(why_ar|wrong_ar|extra_ar|repeat_note_ar|tips_ar)$/.test(k)) allWhy.push(o); } else if (Array.isArray(o)) o.forEach(x => walk(x, k)); else if (o && typeof o === 'object') Object.keys(o).forEach(x => walk(o[x], /^(why_ar|wrong_ar|extra_ar|tips_ar)$/.test(k) ? k : x)); };
+  walk(C, '');
+  allWhy.forEach(t => {
+    const h = pure.arHtml(t), rest = strip(h);
+    if (/[A-Za-z]/.test(rest.replace(/&(amp|lt|gt|quot|#39);/g, ''))) bad('explanation', `English outside an isolated span: "${t.slice(0, 60)}"`);
+    if (/→/.test(rest)) bad('explanation', `arrow not turned for right-to-left reading: "${t.slice(0, 60)}"`);
+  });
+  if (allWhy.length < 81) bad('content', 'explanations not found for the isolation check');
+  if (!/<span lang="en" dir="ltr">more<\/span>/.test(pure.arHtml('بعد more ومقارنة → than')) || !/←/.test(pure.arHtml('بعد more ومقارنة → than'))) bad('page', 'arHtml() does not isolate English or turn the arrow');
+  checked.explanations = allWhy.length;
+  // 11. Writing self-check: "p.m." is not a missing space; "idea.See" is.
+  const glue = t => pure.writeChecks('write', { email: [] }, t)[1];
+  if (!glue('See you at 5 p.m. tomorrow, at 9.30 a.m. Thanks.')[0]) bad('page', 'writing check flags "p.m." as a missing space');
+  if (glue('It is a great idea.See you.')[0]) bad('page', 'writing check misses "idea.See"');
+  if (pure.words('See you at 5 p.m. tomorrow') !== 6) bad('page', 'word count is wrong for "p.m."');
+  // 7. A damaged stored record never breaks the page and is never "repaired" into invented scores.
+  const empty = JSON.stringify({ v: 2, sets: {} });
+  for (const raw of [null, 'x', 7, [], {}, { v: 1, sets: {} }, { v: 2 }, { v: 2, sets: [] }, { r6: 18 }]) if (JSON.stringify(pure.cleanRec(raw)) !== empty) bad('page', 'cleanRec() accepts a bad record: ' + JSON.stringify(raw));
+  const good = { v: 2, sets: { 'r4-a': { first: { score: 4, max: 5, at: 1 }, reps: [{ score: 5, max: 5, at: 2 }] }, 'w1-a': { done: 3 } } };
+  if (JSON.stringify(pure.cleanRec(good)) !== JSON.stringify(good)) bad('page', 'cleanRec() changes a valid record');
+  const mixed = pure.cleanRec({ v: 2, sets: { a: { first: { score: 9, max: 5, at: 1 } }, b: 7, c: { first: { score: 4, max: 5, at: 5 } } } });
+  if (JSON.stringify(mixed) !== JSON.stringify({ v: 2, sets: { c: { first: { score: 4, max: 5, at: 5 } } } })) bad('page', 'cleanRec() keeps an impossible score');
+}
+// 9. The focus ring is visible on the page and card backgrounds in both colour schemes (3:1 or better).
+{
+  const lum = hex => { const v = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const themes = [html.match(/:root\{color-scheme:light;([^}]*)\}/), html.match(/\(prefers-color-scheme:dark\)\{:root\{color-scheme:dark;([^}]*)\}/)];
+  themes.forEach((t, i) => {
+    if (!t) return bad('page', 'colour variables not found');
+    const v = Object.fromEntries([...t[1].matchAll(/--([a-z]+):(#[0-9a-f]{6})/g)].map(x => [x[1], x[2]]));
+    for (const bg of ['bg', 'card', 'nav']) if (ratio(v.focus, v[bg]) < 3) bad('page', `focus ring contrast ${ratio(v.focus, v[bg]).toFixed(1)}:1 on --${bg} (${i ? 'dark' : 'light'})`);
+    for (const [fg, bg] of [['ink', 'bg'], ['ink', 'card'], ['soft', 'bg'], ['soft', 'card'], ['ok', 'okbg'], ['bad', 'badbg'], ['warn', 'warnbg'], ['acc', 'card']]) if (ratio(v[fg], v[bg]) < 4.5) bad('page', `text contrast --${fg} on --${bg} is ${ratio(v[fg], v[bg]).toFixed(1)}:1 (${i ? 'dark' : 'light'})`);
+  });
+}
+// 13. Leftovers of the first version.
+if ((html.match(/<style/g) || []).length !== 1 || html.indexOf('<style') > html.indexOf('</head>')) bad('page', 'one <style> block, inside <head>');
+if (/data-theme|onvoiceschanged/.test(html)) bad('page', 'leftover data-theme rule or onvoiceschanged handler');
+// 14. Not indexed, and no personal name in the title.
+if (!/<title>B1 practice<\/title>/.test(html)) bad('page', 'title must be "B1 practice"');
+{
+  const landing = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8');
+  if (!/<meta name="robots" content="noindex">/.test(landing)) bad('index.html', 'robots noindex missing');
+  if (/<script/i.test(landing)) bad('index.html', 'the landing page must stay script-free');
 }
 
 // The page itself: storage keys, indexing, self-containment.
