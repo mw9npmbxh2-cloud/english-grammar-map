@@ -150,7 +150,8 @@ if (want('fixture')) {
     await open(p, id); await p.click('#xhome'); await p.waitForSelector('#home:not([hidden])');
   }
   ok(same(await store(p), FIXTURE), 'fixture: opening and leaving every part changes nothing');
-  await open(p, 'w1'); ok((await p.inputValue('#g0')) === FIXTURE.omar_b1_w1, 'fixture: writing draft is shown as saved');
+  await open(p, 'w1'); ok(await p.$eval('.setb[aria-pressed=true]', e => e.dataset.set) === 'w1-b', 'fixture: with email A done, the page offers the next new email');
+  await pickSet(p, 'w1-a'); ok((await p.inputValue('#g0')) === FIXTURE.omar_b1_w1, 'fixture: writing draft is shown as saved');
   await p.goto(BASE + 'grammar-map.html'); await p.waitForTimeout(200);
   ok((await store(p)).omar_b1_trainer_v1 === FIXTURE.omar_b1_trainer_v1, 'fixture: the Grammar Map leaves the B1 record alone');
   await p.goto(U); await p.reload();
@@ -308,6 +309,23 @@ if (want('rules')) {
     ok(bare === 0, `${id}: the text box has a label`);
   }
   await p.goto(U); ok(/Sets done: 1 of 3/.test(await p.locator('.prow', { has: p.locator('[data-go="s3"]') }).innerText()), 'speaking: the home screen counts the practised set');
+  // Writing: every task opens, has a model answer on request, and keeps its own draft
+  for (const [id, key] of [['w1', 'writing_part1'], ['w2', 'writing_part2']]) for (const set of C[key]) {
+    const dk = set.draft_key || 'omar_b1_w_' + set.id, text = `Draft for ${set.id}. It has two sentences.`;
+    await open(p, id); await pickSet(p, set.id);
+    ok(await p.locator(set.email ? '.email .el .note' : set.sentence ? '.notice.story b' : '.notice h3').count() === (set.email ? 4 : 1), `${set.id}: the task is shown`);
+    ok(await p.locator('.model').count() === 0, `${set.id}: model answer hidden at first`);
+    await p.click('[data-act=model]'); ok((await p.locator('.model').innerText()).includes(set.model.split('\n')[0]), `${set.id}: model answer shown on request`);
+    await p.fill('#g0', text); ok((await store(p))[dk] === text, `${set.id}: draft saved under ${dk}`);
+    if (set.sentence) {
+      await p.click('[data-act=wcheck]'); ok(await p.locator('.checks li:not(.y)', { hasText: 'begins with the sentence' }).count() === 1, `${set.id}: a story that does not begin with the given sentence is flagged`);
+      await p.fill('#g0', set.sentence + ' Then I went home.'); await p.click('[data-act=wcheck]');
+      ok(await p.locator('.checks li.y', { hasText: 'begins with the sentence' }).count() === 1, `${set.id}: the given first sentence is recognised`);
+      await p.fill('#g0', text);
+    }
+  }
+  await p.reload(); await p.waitForSelector('#exam:not([hidden]) .rq');
+  for (const set of C.writing_part2) { await pickSet(p, set.id); ok((await p.inputValue('#g0')) === `Draft for ${set.id}. It has two sentences.`, `${set.id}: draft kept after a reload`); }
   // review item 11 and word count
   await open(p, 'w1'); await p.fill('#g0', 'Hello Ms Noura. i think it is a great idea.See you at 5 p.m. tomorrow');
   ok((await p.textContent('#wc')) === 'Words: 15', 'word count: ' + await p.textContent('#wc'));

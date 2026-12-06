@@ -219,7 +219,10 @@ input.gap:focus::placeholder{opacity:.35}
 .checks li::before{content:"○";position:absolute;inset-inline-start:4px}
 .checks li.y::before{content:"✓";color:var(--ok);font-weight:700}
 .model{margin-top:12px}
+.model p{white-space:pre-line}
+.model p+p{margin-top:8px}
 .model .mq{font-weight:700;margin:8px 0 0}
+.notice.story p{margin-bottom:6px}
 .selfc{margin-top:14px}
 .selfc h3{font-size:15px}
 .selfc .checks{margin-top:6px}
@@ -1998,7 +2001,45 @@ input.gap:focus::placeholder{opacity:.35}
     {"t": "Thanks,"},
     {"t": "Noura"}
    ],
-   "task": "Write your email to Ms Noura using all the notes."
+   "task": "Write your email to Ms Noura using all the notes.",
+   "name": "Training day",
+   "model": "Hi Ms Noura,\n\nThank you for your email. A training day for the team is a great idea!\n\nI would prefer a visit to a training centre, because in the office people always call us and we can’t concentrate.\n\nI think we should include a session about writing clear reports. Another useful topic would be how to talk to patients’ families.\n\nFor the day, I will need a laptop, because mine is being repaired this month. I also don’t eat meat, so could you order a vegetarian lunch for me, please?\n\nBest wishes,\nKhalid"
+  },
+  {
+   "id": "w1-b",
+   "name": "A visit",
+   "lead": "Read this email from your English-speaking friend Sam and the notes you have made.",
+   "from": "Sam",
+   "subject": "My visit",
+   "email": [
+    {"t": "Hi,"},
+    {"t": "Good news! I’m coming to your city for a conference next month, and I’ll have a free weekend.", "note": "Great news!"},
+    {"t": "Would it be better to stay in a hotel in the centre or near the airport?", "note": "Say which and why"},
+    {"t": "What do you think we should do together on Saturday?", "note": "Suggest…"},
+    {"t": "Is there anything I should bring with me?", "note": "Tell Sam"},
+    {"t": "See you soon,"},
+    {"t": "Sam"}
+   ],
+   "task": "Write your email to Sam using all the notes.",
+   "model": "Hi Sam,\n\nThat’s great news! I’m really happy that you’re coming.\n\nI think you should stay in a hotel in the centre, because it’s close to the restaurants and the old market. The airport is far from everything.\n\nOn Saturday, why don’t we visit the national museum in the morning? In the evening, we could have dinner at my favourite traditional restaurant.\n\nIt will be very hot here next month, so bring light clothes, sunglasses and a hat. You should also bring a jacket, because the air conditioning is cold inside.\n\nSee you soon,\nKhalid"
+  },
+  {
+   "id": "w1-c",
+   "name": "Staff room",
+   "lead": "Read this email from your colleague Hana and the notes you have made.",
+   "from": "Hana",
+   "subject": "New staff room",
+   "email": [
+    {"t": "Hi,"},
+    {"t": "The hospital is going to give our department a new staff room!", "note": "Good news!"},
+    {"t": "Should we spend the money on comfortable sofas or on a small kitchen?", "note": "Say which and why"},
+    {"t": "What else would make the room better?", "note": "Suggest…"},
+    {"t": "Can you help me move the furniture on Thursday afternoon?", "note": "No, because…"},
+    {"t": "Thanks,"},
+    {"t": "Hana"}
+   ],
+   "task": "Write your email to Hana using all the notes.",
+   "model": "Hi Hana,\n\nThat’s really good news! We have needed a better staff room for a long time.\n\nI think we should spend the money on a small kitchen. Many of us bring food from home, so a fridge and a microwave would be more useful than sofas.\n\nWhy don’t we also put some plants in the room? A notice board for our news would be a good idea too.\n\nI’m sorry, but I can’t help you on Thursday afternoon, because I have a training course until five o’clock. I’m free on Wednesday if that helps.\n\nBest wishes,\nKhalid"
   }
  ],
  "writing_part2": [
@@ -2012,7 +2053,40 @@ input.gap:focus::placeholder{opacity:.35}
     "title": "MY FAVOURITE DAY OF THE WEEK",
     "body": "Which day of the week do you like most? What do you usually do on that day? Why is it special for you?"
    },
-   "task": "Write your article."
+   "task": "Write your article.",
+   "name": "Article",
+   "model": "My favourite day of the week\n\nMy favourite day of the week is Friday, because it is the first day of the weekend in my country.\n\nIn the morning, I usually wake up late and have a big breakfast with my family. At midday, I go to the mosque with my father and my brothers. After that, we all have lunch at my parents’ house, and my mother cooks kabsa for everybody.\n\nFriday is special for me because it is the only day when the whole family is together. Nobody is working, nobody is in a hurry, and we have time to talk and laugh."
+  },
+  {
+   "id": "w2-b",
+   "name": "Article",
+   "kind": "article",
+   "lead": "You see this notice in an English-language magazine.",
+   "notice": {
+    "head": "Articles wanted!",
+    "title": "A PLACE I LOVE TO VISIT",
+    "body": "Where is your favourite place to visit in your country? What can people do there? Why do you like it so much?"
+   },
+   "task": "Write your article.",
+   "model": "A place I love to visit\n\nMy favourite place in my country is Abha, a small city in the mountains in the south of Saudi Arabia.\n\nThere are many things to do there. You can walk in the green hills, take the cable car over the valley, or visit the old villages with their colourful houses. In the evening, families have picnics in the parks.\n\nI love Abha because the weather is cool, even in summer, and the air is fresh. When I am there, I forget about work and feel completely relaxed. If you visit Saudi Arabia, don’t miss it!"
+  },
+  {
+   "id": "w2-c",
+   "name": "Story",
+   "kind": "story",
+   "lead": "Your English teacher has asked you to write a story.",
+   "sentence": "When I got to the airport, I realised I had left my passport at home.",
+   "task": "Write your story.",
+   "model": "When I got to the airport, I realised I had left my passport at home. My flight was in two hours, and my house was forty minutes away. I felt terrible.\n\nI called my brother immediately. Luckily, he was at home, and he found the passport on my desk. He jumped into his car and drove to the airport.\n\nI waited at the entrance and looked at my watch every minute. Finally, I saw his car. He gave me the passport through the window, and I ran to the desk.\n\nI caught my flight with only five minutes to spare. Now I always check my bag twice!"
+  },
+  {
+   "id": "w2-d",
+   "name": "Story",
+   "kind": "story",
+   "lead": "Your English teacher has asked you to write a story.",
+   "sentence": "Sami was about to leave work when his phone rang.",
+   "task": "Write your story.",
+   "model": "Sami was about to leave work when his phone rang. It was a nurse from the children’s ward. ‘Please come quickly,’ she said. ‘We need your help.’\n\nSami was worried. He ran up the stairs to the third floor and opened the door. The room was dark and quiet.\n\nSuddenly, the lights came on. All his colleagues were there, and there was a big cake on the table. ‘Congratulations!’ they shouted. Sami had forgotten that it was his tenth year at the hospital.\n\nThey ate cake, laughed and took photos together. It was the best surprise of his life."
   }
  ],
  "speaking_part1": [
@@ -2338,7 +2412,8 @@ function writeChecks(type,set,t){
  var glue=(t.match(/[a-z]{3,}[.!?,][A-Za-z]/g)||[]).length,lowI=(t.match(/(^|[\s(])i(?=[\s'’.,!?]|$)/gm)||[]).length,lowS=(t.match(/[.!?]\s+[a-z]/g)||[]).length;
  return [[n>=90&&n<=120,n+' words (the task asks for about 100)'],[glue===0,glue?glue+' place'+(glue>1?'s':'')+' with no space after a full stop or comma':'A space after every full stop and comma'],
   [lowS===0,lowS?lowS+' sentence'+(lowS>1?'s':'')+' starting with a small letter':'Every sentence starts with a capital letter'],[lowI===0,lowI?'"i" on its own must be a capital "I"':'"I" is always a capital letter'],
-  [false,set.email?'Check yourself: did you answer all four notes?':'Check yourself: did you answer every question in the notice?']];
+  set.sentence?[norm(t).indexOf(norm(set.sentence))===0,'Your story begins with the sentence you were given']:null,
+  [false,set.email?'Check yourself: did you answer all four notes?':set.sentence?'Check yourself: does your story have a beginning, a middle and an end?':'Check yourself: did you answer every question in the notice?']].filter(Boolean);
 }
 
 /* ================= 6. Text helpers ================= */
@@ -2488,6 +2563,7 @@ BODY.write=function(p,set,s){
  if(set.email)task+='<div class="email"><h3>EMAIL</h3><div class="eh">From: <span>'+esc(set.from)+'</span></div><div class="eh">Subject: <span>'+esc(set.subject)+'</span></div><div class="ebody">'+
   set.email.map(function(l){return '<div class="el"><span>'+esc(l.t)+'</span>'+(l.note?'<span class="note">'+esc(l.note)+'</span>':'<span></span>')+'</div>'}).join('')+'</div></div>';
  if(set.notice)task+='<div class="notice"><h3>'+esc(set.notice.head)+'</h3><b>'+esc(set.notice.title)+'</b><p>'+esc(set.notice.body)+'</p></div>';
+ if(set.sentence)task+='<div class="notice story"><p>Your story must begin with this sentence.</p><b>'+esc(set.sentence)+'</b></div>';
  if(set.task)task+='<p class="do">'+esc(set.task)+'</p>';
  return '<div class="split w"><section class="task" aria-label="Task">'+task+'</section><section class="ans"><label class="sr" for="g0">Your answer</label>'+
   '<textarea class="wtxt" id="g0" data-i="0" spellcheck="false" autocorrect="off" autocapitalize="sentences">'+esc(s.ans[0])+'</textarea><div class="wc" id="wc">Words: '+words(s.ans[0])+'</div></section></div>';

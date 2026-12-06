@@ -194,11 +194,24 @@ each('listening_part4', (s, w) => {
   if (typeof s.instruction !== 'string' || !/^You will hear /.test(s.instruction)) bad(w, 'instruction must start "You will hear "');
   if (new Set(s.questions.map(q => q.key)).size < 3) bad(w, 'the key does not use all three positions');
 });
+// Writing: every task has a model answer of about 100 words (shown only when asked for).
+const modelOk = (s, w) => { const n = (String(s.model || '').match(/\S*[A-Za-z0-9]\S*/g) || []).length; if (n < 90 || n > 120) bad(w, `model answer is ${n} words (90 to 120 wanted)`); };
 each('writing_part1', (s, w) => {
   if (!Array.isArray(s.email) || s.email.filter(l => l.note).length !== 4) bad(w, 'the email needs exactly four notes');
-  if (!s.task) bad(w, 'no task line');
+  if (!s.task || !s.lead || !s.from || !s.subject) bad(w, 'needs a lead, a sender, a subject and a task line');
+  modelOk(s, w);
 });
-each('writing_part2', (s, w) => { if (!s.notice || !s.task) bad(w, 'needs a notice and a task line'); });
+each('writing_part2', (s, w) => {
+  if (!s.task || !s.lead) bad(w, 'needs a lead and a task line');
+  if (s.kind === 'story') {
+    if (typeof s.sentence !== 'string' || !/[.!?]$/.test(s.sentence) || s.notice) bad(w, 'a story needs its first sentence and no notice');
+    else if (!String(s.model || '').startsWith(s.sentence)) bad(w, 'the model story must begin with the given sentence');
+  } else if (s.kind === 'article') { if (!s.notice || !s.notice.head || !s.notice.title || !s.notice.body) bad(w, 'an article needs a notice'); }
+  else bad(w, 'kind must be article or story');
+  modelOk(s, w);
+});
+for (const [k, n, what] of [['writing_part1', 3, 'emails'], ['writing_part2', 4, 'tasks']]) if ((C[k] || []).length < n) bad(k, `needs ${n} ${what}`);
+for (const kind of ['article', 'story']) if ((C.writing_part2 || []).filter(s => s.kind === kind).length < 2) bad('writing_part2', `needs two ${kind} tasks`);
 each('speaking_part2', (s, w) => {
   if (typeof s.svg !== 'string' || !/^<svg[\s>]/.test(s.svg) || /<script|\son\w+=/i.test(s.svg)) bad(w, 'picture must be a plain <svg>');
   const n = (String(s.model || '').match(/\S+/g) || []).length;
@@ -320,6 +333,12 @@ if (mk) {
   if (!glue('See you at 5 p.m. tomorrow, at 9.30 a.m. Thanks.')[0]) bad('page', 'writing check flags "p.m." as a missing space');
   if (glue('It is a great idea.See you.')[0]) bad('page', 'writing check misses "idea.See"');
   if (pure.words('See you at 5 p.m. tomorrow') !== 6) bad('page', 'word count is wrong for "p.m."');
+  // a story must begin with the sentence that was given; every writing model passes the automatic checks
+  const story = { sentence: 'Sami was about to leave work when his phone rang.' };
+  const starts = t => pure.writeChecks('write', story, t).find(c => /begins with the sentence/.test(c[1]));
+  if (!starts('sami was about to leave work when his phone rang. He stopped.')[0] || starts('One day Sami was about to leave work when his phone rang.')[0]) bad('page', 'story check does not test the first sentence');
+  if (pure.writeChecks('write', { email: [] }, 'x').some(c => /begins with/.test(c[1]))) bad('page', 'the first-sentence check appears on an email');
+  for (const k of ['writing_part1', 'writing_part2']) (C[k] || []).forEach(s => pure.writeChecks('write', s, s.model || '').forEach(c => { if (!c[0] && !/^Check yourself/.test(c[1])) bad(`${k} ${s.id}`, 'the model answer fails the page\'s own check: ' + c[1]); }));
   // 7. A damaged stored record never breaks the page and is never "repaired" into invented scores.
   const empty = JSON.stringify({ v: 2, sets: {} });
   for (const raw of [null, 'x', 7, [], {}, { v: 1, sets: {} }, { v: 2 }, { v: 2, sets: [] }, { r6: 18 }]) if (JSON.stringify(pure.cleanRec(raw)) !== empty) bad('page', 'cleanRec() accepts a bad record: ' + JSON.stringify(raw));
