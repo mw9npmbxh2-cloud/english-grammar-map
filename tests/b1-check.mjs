@@ -329,7 +329,7 @@ else {
 // (The others are in tests/b1-browser.mjs.)
 // ---------------------------------------------------------------------------
 if (mk) {
-  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec,backupKeys:backupKeys,backupMake:backupMake,backupRead:backupRead,backupSummary:backupSummary,FT_PLAN:FT_PLAN,FT_LABEL:FT_LABEL,ftMax:ftMax,ftEstimate:ftEstimate,ftFormula:ftFormula,ftClean:ftClean,ftWhole:ftWhole};')();
+  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec,backupKeys:backupKeys,backupMake:backupMake,backupRead:backupRead,backupSummary:backupSummary,FT_PLAN:FT_PLAN,FT_LABEL:FT_LABEL,ftMax:ftMax,ftEstimate:ftEstimate,ftFormula:ftFormula,ftClean:ftClean,ftWhole:ftWhole,voiceClean:voiceClean,voiceOrder:voiceOrder,voicePick:voicePick,VOICE_RATES:VOICE_RATES,BK_FIXED:BK_FIXED};')();
   // 5. Long recordings are spoken sentence by sentence: no utterance may be long enough to be cut off.
   const lines = [];
   const addScript = (s, w) => { if (typeof s === 'string') lines.push([w, s]); else (s || []).forEach(l => lines.push([w, l[1]])); };
@@ -448,6 +448,37 @@ if (mk) {
     if (!stored.ok || stored.keys.omar_b1_fulltest_v1 !== JSON.stringify(state)) bad('backup', 'a valid full-test record is refused');
     if (pure.backupRead(JSON.stringify({ app: 'b1-practice', format: 1, exportedAt: 1, keys: { omar_b1_fulltest_v1: JSON.stringify(broken[3]) } }), ['omar_b1_fulltest_v1']).ok) bad('backup', 'a full-test record with an impossible score is accepted');
   }
+  // 6d. Listening voice: the stored setting and the automatic choice.
+  {
+    const def = JSON.stringify({ v: 1, f: '', m: '', rate: 1 });
+    for (const raw of [null, 'x', 7, [], {}, { v: 2, f: 'A' }, { v: 1, f: 5, m: ['x'], rate: 3 }, { v: 1, f: 'x'.repeat(121), rate: '0.85' }]) if (JSON.stringify(pure.voiceClean(raw)) !== def) bad('voice', 'voiceClean() accepts a bad setting: ' + JSON.stringify(raw).slice(0, 60));
+    const good = { v: 1, f: 'Google UK English Female', m: 'Daniel', rate: 0.85 };
+    if (JSON.stringify(pure.voiceClean({ ...good, extra: 1 })) !== JSON.stringify(good)) bad('voice', 'voiceClean() changes a valid setting');
+    if (JSON.stringify(pure.VOICE_RATES.map(r => r[0])) !== '[0.75,0.85,1,1.15]' || !pure.VOICE_RATES.every(r => JSON.stringify(pure.voiceClean({ v: 1, rate: r[0] }).rate) === String(r[0]))) bad('voice', 'the speeds are 0.75, 0.85, 1 and 1.15');
+    const V = [{ name: 'Samsung English Male', lang: 'en_US' }, { name: 'Google US English', lang: 'en-US' }, { name: 'Karen', lang: 'en-AU' }, { name: 'English India', lang: 'en-IN' }, { name: 'Daniel', lang: 'en-GB' },
+      { name: 'Microsoft Sonia Online (Natural)', lang: 'en-GB' }, { name: 'Google UK English Female', lang: 'en-GB' }, { name: 'Google Deutsch', lang: 'de-DE' }, { name: 'Bells', lang: 'en-US' }, { name: 'Google UK English Male', lang: 'en_GB' }, null, { name: 'x' }];
+    const names = l => l.map(v => v.name).join(' | ');
+    if (names(pure.voiceOrder(V)) !== 'Google UK English Female | Google UK English Male | Microsoft Sonia Online (Natural) | Daniel | Google US English | Samsung English Male | Karen | English India') bad('voice', 'order must be: en-GB first, Google first, then natural voices; found ' + names(pure.voiceOrder(V)));
+    if (pure.voiceOrder(V).some((v, k) => V[v.i].name !== v.name)) bad('voice', 'voiceOrder() must keep the index of each voice');
+    if (pure.voiceOrder([]).length || pure.voiceOrder(null).length || pure.voiceOrder([{ name: 'Google Deutsch', lang: 'de-DE' }]).length) bad('voice', 'no English voice means an empty list');
+    if (names(pure.voiceOrder([{ name: 'Bells', lang: 'en-US' }])) !== 'Bells') bad('voice', 'a novelty voice is used only when it is the only English voice');
+    const pick = (list, pref) => { const k = pure.voicePick(list, pref); return [k.F, k.M, k.N].map(i => i < 0 ? '-' : list[i].name).join(' / ') + (k.same ? ' (same)' : ''); };
+    const cases = [
+      [V, null, 'Google UK English Female / Google UK English Male / Microsoft Sonia Online (Natural)'],
+      [V, { f: '', m: 'Daniel' }, 'Google UK English Female / Daniel / Daniel'],
+      [V, { f: 'Karen', m: '' }, 'Karen / Google UK English Male / Karen'],
+      [V, { f: 'Daniel', m: 'Daniel' }, 'Daniel / Daniel / Daniel (same)'],
+      [V, { f: 'Not Here', m: 'Gone' }, 'Google UK English Female / Google UK English Male / Microsoft Sonia Online (Natural)'],
+      [V, { f: 'Google Deutsch', m: 'Bells' }, 'Google UK English Female / Google UK English Male / Microsoft Sonia Online (Natural)'],
+      [[{ name: 'Daniel', lang: 'en-GB' }, { name: 'Kate', lang: 'en-GB' }, { name: 'Samantha', lang: 'en-US' }], null, 'Kate / Daniel / Samantha'],
+      [[{ name: 'English United Kingdom', lang: 'en_GB' }], null, 'English United Kingdom / English United Kingdom / English United Kingdom (same)'],
+      [[{ name: 'English United Kingdom', lang: 'en_GB' }, { name: 'English United States', lang: 'en_US' }], null, 'English United Kingdom / English United States / English United Kingdom'],
+      [[{ name: 'English United Kingdom', lang: 'en_GB' }, { name: 'English United States', lang: 'en_US' }], { f: 'English United States', m: '' }, 'English United States / English United Kingdom / English United States'],
+      [[], null, '- / - / - (same)'], [[{ name: 'Google Deutsch', lang: 'de-DE' }], { f: 'Google Deutsch' }, '- / - / - (same)'],
+    ];
+    for (const [list, pref, want] of cases) if (pick(list, pref) !== want) bad('voice', `voicePick(${JSON.stringify(pref)}) on ${list.length} voices: ${pick(list, pref)}, expected ${want}`);
+    if (pure.BK_FIXED.includes('omar_b1_voice') || pure.backupKeys(['omar_b1_voice']).includes('omar_b1_voice')) bad('backup', 'the voice setting is a device setting and must not be exported');
+  }
   // 7. A damaged stored record never breaks the page and is never "repaired" into invented scores.
   const empty = JSON.stringify({ v: 2, sets: {} });
   for (const raw of [null, 'x', 7, [], {}, { v: 1, sets: {} }, { v: 2 }, { v: 2, sets: [] }, { r6: 18 }]) if (JSON.stringify(pure.cleanRec(raw)) !== empty) bad('page', 'cleanRec() accepts a bad record: ' + JSON.stringify(raw));
@@ -482,7 +513,7 @@ if (!/<title>B1 practice<\/title>/.test(html)) bad('page', 'title must be "B1 pr
 // The page itself: storage keys, indexing, self-containment.
 if (/grammar_map/.test(html)) bad('page', 'must not mention the Grammar Map storage key');
 const keys = new Set([...html.matchAll(/['"](omar_b1_[a-z0-9_]*)['"]/g)].map(x => x[1]));
-for (const k of ['omar_b1_trainer_v1', 'omar_b1_w1', 'omar_b1_w2', 'omar_b1_backup_v1', 'omar_b1_fulltest_v1']) if (!keys.has(k)) bad('page', 'storage key missing: ' + k);
+for (const k of ['omar_b1_trainer_v1', 'omar_b1_w1', 'omar_b1_w2', 'omar_b1_backup_v1', 'omar_b1_fulltest_v1', 'omar_b1_voice']) if (!keys.has(k)) bad('page', 'storage key missing: ' + k);
 if (!html.includes('Approximate practice estimate - not an official Cambridge score.')) bad('page', 'the estimate label is missing');
 if ((html.match(/Cambridge/g) || []).length > 6) bad('page', 'the word "Cambridge" is used more often than the disclaimer and the estimate label need');
 if (/localStorage\.(clear|removeItem|key)\b/.test(html)) bad('page', 'must not clear or walk localStorage');

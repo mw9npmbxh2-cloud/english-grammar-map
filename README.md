@@ -44,6 +44,15 @@ Estimate formula (only these anchors are used; between two anchors the estimate 
 
 Below the first anchor the page says only “below 120”; above the last anchor only “above 160”.
 
+### Listening audio
+
+The page reads the scripts aloud with the browser's own speech engine (no audio files), one sentence at a time.
+
+- **Voice and speed** (home screen, and under the player in practice): a voice for women's lines, a voice for men's lines and a speed. Only English voices are listed, British English first, Google voices first, then other "natural" voices. "Automatic" picks from the same order. A stored voice that the device does not have is kept in the setting and automatic is used.
+- **Practice:** Play, Pause, Replay and Skip for every recording, with no limit. Each recording still plays twice by default, as in the exam. Pause stops at the sentence; Continue goes on from that sentence. Replay starts the current recording again; Skip goes to the next recording. When the page is hidden (another app, another tab, screen off) the audio stops and "Continue" is shown on return; the answers stay. Listening again never changes a score: only checking does, and only the first attempt counts.
+- **Full test:** unchanged. Every recording twice, no pause, no replay, no skip, always at normal speed. It uses the chosen voices.
+- The screen is kept awake while audio plays (Screen Wake Lock, where the browser has it).
+
 ### Browser storage (never rename, reset or migrate these)
 
 | Key | Holds |
@@ -54,6 +63,7 @@ Below the first anchor the page says only “below 120”; above the last anchor
 | `omar_b1_s_<setId>` | Speaking notes. |
 | `omar_b1_fulltest_v1` | Full tests: `{v:1, active:{reading, listening}, attempts:[{paper, startedAt, endedAt, reason, ids, ans, score, max, parts}]}`. Separate from practice. |
 | `omar_b1_backup_v1` | Dates of the last export and import on this device. Never exported. |
+| `omar_b1_voice` | Listening voice and speed chosen on this device: `{v:1, f, m, rate}` (`f`, `m` = voice names, `''` = automatic). Written only when a choice is made. Never exported. |
 
 **Progress backup** (home screen): “Export progress” saves a JSON file with the keys above from an explicit allowlist (everything except `omar_b1_backup_v1`). “Import progress” checks the file, shows what it holds and asks before it replaces anything; “Cancel” and invalid files change nothing. The page never reads or writes the Grammar Map's storage key.
 
@@ -67,7 +77,7 @@ node tests/b1-check.mjs     # B1 practice: every key, evidence phrase, sets rule
 node tests/b1-browser.mjs   # B1 practice in headless Chromium (needs Playwright; a test tool, not a dependency of the site)
 ```
 
-`tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.
+`tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,voice,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.
 
 Passing checks do not prove that an answer key is right, and a headless browser is not a phone: the teacher reviews the keys, and real voices, file download and import are checked by hand on the device.
 
