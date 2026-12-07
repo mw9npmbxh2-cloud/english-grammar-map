@@ -31,7 +31,7 @@ Every scored part (Reading 1–6, Listening 1–4) has at least three practice s
 
 - One Reading paper (32 questions: 5 + 5 + 5 + 5 + 6 + 6, 45 minutes) and one Listening paper (25 questions: 7 + 6 + 6 + 6), built from the reserved sets. No question is used twice.
 - A started test stores a snapshot of its set ids, every answer, the position and, for Reading, the **deadline** (not a running timer). It is saved after every answer and every move, and it is resumed after a reload, a closed tab or a browser restart. It is never restarted automatically. At the deadline the test is submitted and locked.
-- Listening: the whole paper plays in order, each recording twice, with no pause or replay. If the page is closed, the test waits; after “Continue” the interrupted recording starts again from its beginning and finished recordings are not repeated. After the last recording there are two minutes to check, then the test is submitted.
+- Listening: the whole paper plays in order, each recording twice, with no pause or replay. If the page is hidden (another app, another tab, screen off) or closed, the audio stops and the test waits; nothing plays on return. After “Continue” the interrupted recording starts again from its beginning as the same play (first or second), so no recording gets a third play, and finished recordings are not repeated. A play counts as finished when its last sentence has been spoken. The answers are kept. There is still no pause, replay or skip button. After the last recording there are two minutes to check, then the test is submitted.
 - No feedback of any kind until the end. A full test never writes the practice record.
 - Result: the raw score first, then an estimate, always with the label “Approximate practice estimate - not an official Cambridge score.”
 
@@ -44,6 +44,15 @@ Estimate formula (only these anchors are used; between two anchors the estimate 
 
 Below the first anchor the page says only “below 120”; above the last anchor only “above 160”.
 
+### Listening audio
+
+The page reads the scripts aloud with the browser's own speech engine (no audio files), one sentence at a time.
+
+- **Voice and speed** (home screen, and under the player in practice): a voice for women's lines, a voice for men's lines and a speed. Only English voices are listed, British English first, Google voices first, then other "natural" voices. "Automatic" picks from the same order. A stored voice that the device does not have is kept in the setting and automatic is used.
+- **Practice:** Play, Pause, Replay and Skip for every recording, with no limit. Each recording still plays twice by default, as in the exam. Pause stops at the sentence; Continue goes on from that sentence. Replay starts the current recording again; Skip goes to the next recording. When the page is hidden (another app, another tab, screen off) the audio stops and "Continue" is shown on return; the answers stay. Listening again never changes a score: only checking does, and only the first attempt counts.
+- **Full test:** every recording twice, no pause, no replay, no skip, always at normal speed. It uses the chosen voices. A hidden page stops the audio and shows “Continue” on return (see “Full test” above).
+- The screen is kept awake while audio plays (Screen Wake Lock, where the browser has it).
+
 ### Browser storage (never rename, reset or migrate these)
 
 | Key | Holds |
@@ -54,6 +63,7 @@ Below the first anchor the page says only “below 120”; above the last anchor
 | `omar_b1_s_<setId>` | Speaking notes. |
 | `omar_b1_fulltest_v1` | Full tests: `{v:1, active:{reading, listening}, attempts:[{paper, startedAt, endedAt, reason, ids, ans, score, max, parts}]}`. Separate from practice. |
 | `omar_b1_backup_v1` | Dates of the last export and import on this device. Never exported. |
+| `omar_b1_voice` | Listening voice and speed chosen on this device: `{v:1, f, m, rate}` (`f`, `m` = voice names, `''` = automatic). Written only when a choice is made. Never exported. |
 
 **Progress backup** (home screen): “Export progress” saves a JSON file with the keys above from an explicit allowlist (everything except `omar_b1_backup_v1`). “Import progress” checks the file, shows what it holds and asks before it replaces anything; “Cancel” and invalid files change nothing. The page never reads or writes the Grammar Map's storage key.
 
@@ -67,7 +77,7 @@ node tests/b1-check.mjs     # B1 practice: every key, evidence phrase, sets rule
 node tests/b1-browser.mjs   # B1 practice in headless Chromium (needs Playwright; a test tool, not a dependency of the site)
 ```
 
-`tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.
+`tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,voice,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.
 
 Passing checks do not prove that an answer key is right, and a headless browser is not a phone: the teacher reviews the keys, and real voices, file download and import are checked by hand on the device.
 

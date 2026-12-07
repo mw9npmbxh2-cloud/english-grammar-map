@@ -198,6 +198,14 @@ input.gap:focus::placeholder{opacity:.35}
 .audio p{color:var(--soft);font-size:14px;flex:1 1 220px}
 .playing{display:flex;align-items:center;gap:10px;font-weight:700}
 .playing small{display:block;font-weight:400;color:var(--soft)}
+.playing.off{color:var(--soft)}
+.aubtns{display:flex;flex-wrap:wrap;gap:8px}
+.audio .auck{flex:1 1 100%}
+.vset{margin:-6px 0 14px}
+.vrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0}
+.vrow label{flex:1 1 100%;font-weight:600;font-size:15px}
+.vrow select{flex:1 1 180px;min-width:0;max-width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:6px}
+.vsmsg{color:var(--bad);font-size:14px;min-height:1em}
 .eq{display:inline-flex;gap:3px;align-items:flex-end;height:22px}
 .eq i{width:4px;height:100%;background:var(--acc);transform-origin:bottom;animation:eq 1s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
@@ -2933,7 +2941,7 @@ function newSes(p,set){
  if(hasDraft(p)){try{ans[0]=localStorage.getItem(draftKey(p,set))||''}catch(e){}}
  var r=recOf(set.id);
  return {ans:ans,checked:false,marks:null,score:0,t0:0,tEnd:0,armed:false,repeat:!!(r&&r.first),showModel:false,checks:null,
-  audio:{plays:recordings(p,set).map(function(){return 0}),state:'idle',at:null,script:false,replay:-1}};
+  audio:{plays:recordings(p,set).map(function(){return 0}),state:'idle',at:null,script:false,replay:-1,pos:{ri:0,k:0,si:0},why:''}};
 }
 function ses(p,set){if(MODE&&MODE.ses[set.id])return MODE.ses[set.id];if(!SES[set.id])SES[set.id]=newSes(p,set);return SES[set.id]}
 function answered(v){return String(v==null?'':v).trim()!==''}
@@ -3124,6 +3132,39 @@ function ftWhole(o){
  var c=ftClean(o);
  return c.attempts.length===(Array.isArray(o.attempts)?o.attempts.length:0)&&['reading','listening'].every(function(p){return !!(o.active&&o.active[p])===!!c.active[p]});
 }
+/* ---- Listening voice. The stored choice (key omar_b1_voice): {v:1, f: name of the voice for women's lines, m: for men's lines, rate}. '' = automatic. ---- */
+var VOICE_RATES=[[0.75,'Slower'],[0.85,'Slow'],[1,'Normal'],[1.15,'Fast']];
+function voiceClean(raw){
+ var o={v:1,f:'',m:'',rate:1};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==1)return o;
+ if(typeof raw.f==='string'&&raw.f.length<=120)o.f=raw.f;
+ if(typeof raw.m==='string'&&raw.m.length<=120)o.m=raw.m;
+ if(VOICE_RATES.some(function(r){return r[0]===raw.rate}))o.rate=raw.rate;
+ return o;
+}
+/* The English voices of a device, best first: en-GB before other English; inside each, Google voices, then other "natural" voices, then the rest.
+   list: [{name,lang}] as the browser gives it. Returns [{i: index in list, name, lang}]. */
+function voiceOrder(list){
+ var odd=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i,en=[];
+ (list||[]).forEach(function(v,i){if(v&&/^en([-_]|$)/i.test(v.lang||''))en.push({i:i,name:String(v.name||''),lang:String(v.lang||'')})});
+ var plain=en.filter(function(v){return !odd.test(v.name)});if(plain.length)en=plain;
+ var lr=function(v){return /^en[-_]GB/i.test(v.lang)?0:/^en[-_](US|AU|IE)/i.test(v.lang)?1:2};
+ var qr=function(v){return /google/i.test(v.name)?0:/natural|neural|enhanced|premium/i.test(v.name)?1:2};
+ return en.sort(function(a,b){return lr(a)-lr(b)||qr(a)-qr(b)||a.i-b.i});
+}
+/* Which voice speaks which role. pref: the stored choice or null. Returns indexes into list (-1 = none): F woman, M man, N narrator. */
+function voicePick(list,pref){
+ var en=voiceOrder(list);
+ var FEM=/female|woman|samantha|victoria|karen|serena|zira|susan|libby|sonia|hazel|kate|martha|moira|tessa|fiona|catherine|allison|ava|jenny|aria|emma|amy|olivia|stephanie/i;
+ var MAL=/\bmale|\bman\b|daniel|alex|george|ryan|guy|arthur|oliver|thomas|aaron|gordon|david|mark|james|brian|william|liam|rishi|tom\b/i;
+ var by=function(name){var r=null;if(name)en.forEach(function(v){if(!r&&v.name===name)r=v});return r};
+ var f=by(pref&&pref.f),m=by(pref&&pref.m);
+ var F=f||en.filter(function(v){return FEM.test(v.name)&&v!==m})[0]||en.filter(function(v){return v!==m})[0]||en[0]||null;
+ var M=m||en.filter(function(v){return MAL.test(v.name)&&v!==F})[0]||en.filter(function(v){return v!==F})[0]||F;
+ var N=f||m||en.filter(function(v){return v!==F&&v!==M})[0]||F;
+ var ix=function(v){return v?v.i:-1};
+ return {F:ix(F),M:ix(M),N:ix(N),same:F===M};
+}
 /*B1-MARK-END*/
 function optLabel(o){return (o&&typeof o==='object')?(o.title||o.alt||''):String(o==null?'':o)}
 /* after checking: the Arabic reason, the words in the text or recording that prove it, and why each other option is wrong */
@@ -3288,30 +3329,25 @@ function modelHtml(set){
 var TTS={
  ok:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),
  token:0,keep:[],t1:0,t2:0,
+ list:function(){var all=[];try{all=speechSynthesis.getVoices()||[]}catch(e){}return all},
  voices:function(){
-  var all=[];try{all=speechSynthesis.getVoices()||[]}catch(e){}
-  var en=all.filter(function(v){return /^en([-_]|$)/i.test(v.lang||'')});
-  var odd=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
-  var plain=en.filter(function(v){return !odd.test(v.name||'')});if(plain.length)en=plain;
-  var rank=function(v){return /^en[-_]GB/i.test(v.lang)?0:/^en[-_](US|AU|IE)/i.test(v.lang)?1:2};
-  en=en.map(function(v,i){return [v,i]}).sort(function(a,b){return rank(a[0])-rank(b[0])||a[1]-b[1]}).map(function(x){return x[0]});
-  var FEM=/female|woman|samantha|victoria|karen|serena|zira|susan|libby|sonia|hazel|kate|martha|moira|tessa|fiona|catherine|allison|ava|jenny|aria|emma|amy|olivia|stephanie/i;
-  var MAL=/\bmale|\bman\b|daniel|alex|george|ryan|guy|arthur|oliver|thomas|aaron|gordon|david|mark|james|brian|william|liam|rishi|tom\b/i;
-  var F=en.filter(function(v){return FEM.test(v.name)})[0]||en[0]||null;
-  var M=en.filter(function(v){return MAL.test(v.name)&&v!==F})[0]||en.filter(function(v){return v!==F})[0]||F;
-  var N=en.filter(function(v){return v!==F&&v!==M})[0]||F;
-  return {F:F,M:M,N:N,same:F===M};
+  var all=this.list(),k=voicePick(all,VOICE);
+  return {F:all[k.F]||null,M:all[k.M]||null,N:all[k.N]||null,same:k.same};
  },
- stop:function(){this.token++;clearTimeout(this.t1);clearTimeout(this.t2);this.keep=[];if(this.ok){try{speechSynthesis.cancel()}catch(e){}}},
- /* segs: {v:'M'|'F'|'N', t:text, onstart} | {pause:ms} | {mark:fn}; spoken one sentence at a time, chained on "end" */
- run:function(segs,cb){
-  var self=this;self.stop();
+ stop:function(){this.token++;clearTimeout(this.t1);clearTimeout(this.t2);this.keep=[];WAKE.off();if(this.ok){try{speechSynthesis.cancel()}catch(e){}}},
+ /* segs: {v:'M'|'F'|'N', t:text, onstart} | {pause:ms} | {mark:fn}; spoken one sentence at a time, chained on "end".
+    opt.rate: speed factor (practice only; the full test passes none). The screen is kept awake from the start to the end of a run. */
+ run:function(segs,cb,opt){
+  var self=this,busy=false;
+  if(self.ok){try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}}
+  self.stop();
   if(!self.ok){cb.onfail&&cb.onfail();return}
-  var tk=self.token,i=0,spoke=false,vs=self.voices();
+  var tk=self.token,i=0,spoke=false,vs=self.voices(),speed=opt&&opt.rate>0?opt.rate:1;
   var fail=function(){if(tk!==self.token)return;self.stop();cb.onfail&&cb.onfail()};
+  WAKE.on();
   var next=function(){
    if(tk!==self.token)return;
-   if(i>=segs.length){cb.ondone&&cb.ondone();return}
+   if(i>=segs.length){WAKE.off();cb.ondone&&cb.ondone();return}
    var s=segs[i++];
    if(s.pause){self.t1=setTimeout(next,s.pause);return}
    if(s.mark){s.mark();next();return}
@@ -3319,12 +3355,12 @@ var TTS={
    try{u=new SpeechSynthesisUtterance(s.t)}catch(e){fail();return}
    var v=vs[s.v]||null;
    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
-   u.rate=s.v==='N'?0.9:0.95;
-   u.pitch=s.v==='N'?1:(s.v==='M'?(vs.same?0.7:0.95):(vs.same?1.2:1.05));
+   u.rate=(s.v==='N'?0.9:0.95)*speed;
+   u.pitch=s.v==='N'?1:(s.v==='M'?(vs.same?0.8:0.95):(vs.same?1.15:1.05)); /* one voice for both speakers: a small change of pitch tells them apart */
    var begin=function(){if(began)return;began=true;clearTimeout(self.t2);if(!spoke){spoke=true;cb.onspeech&&cb.onspeech()}s.onstart&&s.onstart()};
    u.onstart=function(){if(tk===self.token)begin()};
    u.onend=function(){if(tk!==self.token||fin)return;fin=true;begin();self.t1=setTimeout(next,160)};
-   u.onerror=function(ev){if(tk!==self.token||fin)return;fin=true;if(ev&&(ev.error==='interrupted'||ev.error==='canceled'))return;fail()};
+   u.onerror=function(){if(tk!==self.token||fin)return;fin=true;fail()}; /* our own stop() changes the token first, so an error that arrives here was not caused by this page */
    self.keep.push(u);
    try{speechSynthesis.speak(u)}catch(e){fail();return}
    /* nothing started: no voice, or speech blocked */
@@ -3337,69 +3373,178 @@ var TTS={
    };
    self.t2=setTimeout(watch,1500);
   };
-  next();
+  /* some phones drop a sentence that is sent in the same moment as a stop: wait a little when something was speaking */
+  if(busy)self.t1=setTimeout(next,150);else next();
  }
 };
+/* Keeps the screen awake while audio plays (Screen Wake Lock, where the browser has it). Released when the audio stops or ends. */
+var WAKE={lock:null,want:false,asking:false,
+ on:function(){this.want=true;this.get()},
+ get:function(){
+  var self=this;if(self.lock||self.asking||!self.want||document.hidden)return;
+  try{
+   if(!navigator.wakeLock||!navigator.wakeLock.request)return;
+   self.asking=true;
+   navigator.wakeLock.request('screen').then(function(l){
+    self.asking=false;
+    if(!self.want){try{l.release()}catch(e){}return}
+    self.lock=l;try{l.addEventListener('release',function(){if(self.lock===l)self.lock=null})}catch(e){}
+   },function(){self.asking=false});
+  }catch(e){self.asking=false}
+ },
+ off:function(){this.want=false;var l=this.lock;this.lock=null;if(l){try{l.release()}catch(e){}}}
+};
+/* the voice and speed chosen on this device */
+var VKEY='omar_b1_voice';
+function voiceLoad(){var raw=null;try{raw=JSON.parse(localStorage.getItem(VKEY))}catch(e){}return voiceClean(raw)}
+var VOICE=voiceLoad();
+function voiceSave(){try{localStorage.setItem(VKEY,JSON.stringify(VOICE))}catch(e){}}
 if(TTS.ok){try{speechSynthesis.getVoices()}catch(e){}} /* asks the browser to load its voice list early */
 function lineSegs(rec,first){
  var lines=typeof rec.script==='string'?[[rec.voice||'F',rec.script]]:(rec.script||[]),segs=[];
  lines.forEach(function(l,li){sentences(l[1]).forEach(function(t,si){segs.push({v:l[0]==='M'?'M':'F',t:t,onstart:(li===0&&si===0)?first:null})})});
  return segs;
 }
-function startAudio(){
- if(MODE){ftAudioStart();return}
- var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio,recs=recordings(p,set),segs=[];
- if(s.checked)return;
+/* ---- Practice player: Play, Pause, Replay, Skip for every recording, as often as he likes. (The full test has its own sequence and no controls.) ----
+   A.pos = where to go on: recording, first or second time, sentence. A.at = the recording that is playing or paused. */
+function auCtx(){var p=cur.p;if(!p||!p.audio||MODE)return null;var set=curSet(p),s=ses(p,set);return {p:p,set:set,s:s,A:s.audio,recs:recordings(p,set)}}
+function auBusy(A){return A.state==='starting'||A.state==='playing'}
+function auPlay(from){
+ var x=auCtx();if(!x)return;
+ var p=x.p,A=x.A,recs=x.recs,many=recs.length>1,segs=[];
+ if(from)A.pos=from;
+ if(!recs.length)return;
+ if(A.pos.ri>=recs.length||A.pos.ri<0)A.pos={ri:0,k:0,si:0};
+ var pos=A.pos,wasReplay=A.replay>=0;A.replay=-1;
  recs.forEach(function(r,ri){
-  for(var k=A.plays[ri];k<2;k++){(function(k){
-   segs.push({mark:function(){A.at={ri:ri,k:k};if(p.paged&&cur.p===p)setCur(ri,{scroll:true});drawAudio()}});
-   if(k===0&&r.intro)segs.push({v:'N',t:(recs.length>1?qno(p,ri)+'. ':'')+r.intro},{pause:600});
-   if(k===1)segs.push({v:'N',t:'Now listen again.'},{pause:400});
-   segs=segs.concat(lineSegs(r,function(){A.plays[ri]=k+1;drawAudio()}));
-   segs.push({pause:k===0?1400:2200});
+  if(ri<pos.ri)return;
+  for(var k=ri===pos.ri?pos.k:0;k<2;k++){(function(k){
+   var si0=ri===pos.ri&&k===pos.k?pos.si:0,last=ri===recs.length-1&&k===1;
+   segs.push({mark:function(){A.at={ri:ri,k:k};A.pos={ri:ri,k:k,si:si0};if(p.paged&&cur.p===p&&cur.i!==ri)setCur(ri,{scroll:true});drawAudio()}});
+   if(si0===0&&!(pos.q&&ri===pos.ri&&k===pos.k)){ /* "Replay" goes straight to the recording, without the announcement */
+    if(k===0&&r.intro)segs.push({v:'N',t:(many?qno(p,ri)+'. ':'')+r.intro},{pause:600});
+    if(k===1)segs.push({v:'N',t:'Now listen again.'},{pause:400});
+   }
+   lineSegs(r,null).forEach(function(sg,si){
+    if(si<si0)return;
+    sg.onstart=function(){A.pos={ri:ri,k:k,si:si};A.plays[ri]=Math.max(A.plays[ri]||0,k+1)};
+    segs.push(sg);
+   });
+   segs.push({mark:function(){A.pos=k===0?{ri:ri,k:1,si:0}:{ri:last?0:ri+1,k:0,si:0}}});
+   if(!last)segs.push({pause:k===0?1400:2200});
   })(k)}
  });
- if(!segs.length){A.state='done';drawAudio();return}
- A.state='starting';drawAudio();
+ A.state='starting';A.why='';drawAudio();if(wasReplay)drawBody();
  TTS.run(segs,{
   onspeech:function(){A.state='playing';drawAudio()},
-  ondone:function(){A.state='done';A.at=null;drawAudio()},
-  onfail:function(){A.state=A.plays.some(function(n){return n>0})?'stopped':'fail';A.at=null;drawAudio()}
- });
+  ondone:function(){A.state='done';A.at=null;A.pos={ri:0,k:0,si:0};drawAudio()},
+  onfail:function(){
+   if(A.plays.some(function(n){return n>0})){A.state='paused';A.why='error'}else{A.state='fail';A.at=null}
+   drawAudio();
+  }
+ },{rate:VOICE.rate});
 }
-function leaveAudio(){
+/* stops the sound and remembers the sentence, so that "Continue" goes on from there */
+function auPause(why){
+ var x=auCtx();if(!x||!auBusy(x.A))return false;
+ TTS.stop();x.A.state='paused';x.A.why=why||'user';drawAudio();return true;
+}
+/* the main button: Play (from the question on screen) or Continue (from the sentence where it stopped) */
+function startAudio(){
+ if(MODE){ftAudioStart();return}
+ var x=auCtx();if(!x||auBusy(x.A))return;
+ var A=x.A,here=x.p.paged?cur.i:0;
+ if(A.state==='paused'&&(!x.p.paged||A.pos.ri===here))auPlay();
+ else auPlay({ri:here,k:0,si:0});
+}
+function auReplay(){
+ var x=auCtx();if(!x)return;var A=x.A;
+ if(A.at)auPlay({ri:A.at.ri,k:A.at.k,si:0,q:1});else auPlay({ri:x.p.paged?cur.i:0,k:0,si:0,q:1});
+}
+function auSkip(){
+ var x=auCtx();if(!x)return;var A=x.A,ri=A.at?A.at.ri:A.pos.ri;
+ if(ri+1<x.recs.length){auPlay({ri:ri+1,k:0,si:0});return}
+ TTS.stop();A.state='done';A.at=null;A.pos={ri:0,k:0,si:0};drawAudio();
+}
+/* coming back to a part whose audio is paused: open it at the question of that recording */
+function pausedAt(p){var s=!MODE&&p.paged&&p.audio?SES[CURSET[p.id]]:null;return s&&s.audio.state==='paused'?s.audio.pos.ri:0}
+function leaveAudio(why){
  TTS.stop();
  var p=cur.p;if(!p||!p.audio)return;
  var s=SES[CURSET[p.id]];if(!s)return;
- if(s.audio.state==='starting'||s.audio.state==='playing'){s.audio.state=s.audio.plays.every(function(n){return n>=2})?'done':'stopped';s.audio.at=null}
+ if(auBusy(s.audio)){s.audio.state='paused';s.audio.why=why||'left'}
  s.audio.replay=-1;
 }
 function replay(ri){
  var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio;
  if(A.replay===ri){TTS.stop();A.replay=-1;drawBody();return}
  var done=function(){A.replay=-1;if(cur.p===p)drawBody()};
+ auPause('user');
  A.replay=ri;drawBody();
- TTS.run(lineSegs(recordings(p,set)[ri],null),{ondone:done,onfail:function(){done();flash('Audio is not available in this browser.')}});
+ TTS.run(lineSegs(recordings(p,set)[ri],null),{ondone:done,onfail:function(){done();flash('Audio is not available in this browser.')}},MODE?null:{rate:VOICE.rate});
 }
 function drawAudio(){
  var box=$('#audio');if(!box)return;
  if(MODE&&!MODE.review){box.innerHTML=ftAudioHtml();return}
- var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio,recs=recordings(p,set),h='';
- var many=recs.length>1;
- if(s.checked){h='<p><b>Checked.</b> The script is shown below and you can play the audio as often as you like.</p>'}
- else if(!TTS.ok||A.state==='fail'){
-  h='<p><b>Audio is not available in this browser.</b> Nothing was counted as a listen.</p>'+(TTS.ok?'<button type="button" class="btn" data-act="audio">Try again</button>':'')+
-   (A.script?'':'<button type="button" class="btn" data-act="script">Read the script instead</button>');
+ if(MODE){box.innerHTML='<p><b>Checked.</b> The script is shown below and you can play the audio as often as you like.</p>';return}
+ var p=cur.p,set=curSet(p),s=ses(p,set),A=s.audio,recs=recordings(p,set),h='',st=A.state;
+ var many=recs.length>1,at=A.at,where=at?(many?'Question '+qno(p,at.ri)+' · ':'')+(at.k?'second time':'first time'):'';
+ var here=p.paged?cur.i:0,qn=many?' question '+qno(p,here):'';
+ var script=(s.checked||A.script)?'':'<button type="button" class="btn" data-act="script">Read the script instead</button>';
+ if(!TTS.ok)h='<p><b>Audio is not available in this browser.</b></p>'+script;
+ else if(st==='fail')h='<p><b>The audio did not start.</b> Check the sound of your phone, or choose another voice below.</p><div class="aubtns"><button type="button" class="btn primary" data-act="audio">▶ Try again</button>'+script+'</div>';
+ else{
+  var ctl='<button type="button" class="btn" data-au="replay" aria-label="Replay this recording from the beginning">↺ Replay</button><button type="button" class="btn" data-au="skip" aria-label="'+(many?'Skip to the next recording':'Skip this recording')+'">⏭︎ Skip</button>';
+  if(auBusy(A)){
+   h='<div class="playing" role="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>'+(st==='starting'?'Starting the audio…':'Audio is playing')+'<small>'+where+'</small></span></div>'+
+    '<div class="aubtns"><button type="button" class="btn primary" data-au="pause">⏸︎ Pause</button>'+ctl+'</div>';
+  }else if(st==='paused'){
+   var same=!p.paged||A.pos.ri===here;
+   var why=A.why==='hidden'?'The audio stopped because you left the page. Your answers are kept.':A.why==='left'?'The audio stopped when you left this part. Your answers are kept.':A.why==='error'?'The audio stopped. Press Continue to go on from the same sentence.':'';
+   h='<div class="playing off" role="status"><span>Paused<small>'+where+'</small></span></div>'+
+    '<div class="aubtns"><button type="button" class="btn primary" data-act="audio">▶ '+(same?'Continue':'Play'+qn)+'</button>'+ctl+'</div>'+(why?'<p>'+why+'</p>':'');
+  }else{
+   h='<div class="aubtns"><button type="button" class="btn primary" data-act="audio">▶ Play'+(p.paged?qn:st==='done'?' again':'')+'</button></div>'+
+    (st==='done'?'<p><b>The recording has finished.</b> You can play it again as often as you like.</p>':s.checked?'':'<p>'+(many?'Each recording':'The recording')+' plays twice, as in the exam. In practice you can pause, replay or skip.</p>');
+  }
  }
- else if(A.state==='idle')h='<button type="button" class="btn primary" data-act="audio">▶ Start the recording</button><p>You will hear '+(many?'each recording':'the recording')+' twice. You cannot pause it or go back.</p>';
- else if(A.state==='starting')h='<div class="playing" role="status">Starting the audio…</div>';
- else if(A.state==='playing'){
-  var at=A.at||{ri:0,k:0};
-  h='<div class="playing" role="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Audio is playing<small>'+(many?'Question '+qno(p,at.ri)+' · ':'')+(at.k?'second time':'first time')+'</small></span></div>';
- }
- else if(A.state==='stopped')h='<button type="button" class="btn primary" data-act="audio">▶ Continue the recording</button><p>The audio stopped. It continues from where it stopped; a recording that already started is not played again from the beginning.</p>';
- else h='<p><b>The recording has finished.</b> Answer the questions, then check your answers.</p>';
- box.innerHTML=h;
+ box.innerHTML=(s.checked?'<p class="auck"><b>Checked.</b> The script is shown below.</p>':'')+h;
+}
+/* ---- Voice and speed (home screen and practice listening parts; never changed from inside a full test) ---- */
+function voiceHtml(){
+ if(!TTS.ok)return '<p class="pmeta">This browser cannot read text aloud, so there is no voice to choose.</p>';
+ var all=TTS.list(),en=voiceOrder(all),auto=voicePick(all,null);
+ if(!en.length)return '<p class="pmeta">No English voice was found on this device yet. Open this page again in a moment, or add an English voice in the phone’s text-to-speech settings.</p>';
+ var lang=function(l){return String(l||'').replace('_','-')};
+ var sel=function(role,label){
+  var chosen=VOICE[role],a=all[role==='f'?auto.F:auto.M],found=false;
+  var h='<option value="">Automatic'+(a?' ('+esc(a.name)+')':'')+'</option>';
+  en.forEach(function(v){var on=v.name===chosen&&!found;if(on)found=true;h+='<option value="'+esc(v.name)+'"'+(on?' selected':'')+'>'+esc(v.name)+' · '+esc(lang(v.lang))+'</option>'});
+  if(chosen&&!found)h+='<option value="'+esc(chosen)+'" selected>'+esc(chosen)+' (not on this device, automatic is used)</option>';
+  return '<div class="vrow"><label for="vs'+role+'">'+label+'</label><select id="vs'+role+'" data-vs="'+role+'">'+h+'</select><button type="button" class="btn" data-vs="test'+role+'">▶ Test</button></div>';
+ };
+ return sel('f','Voice for women’s lines')+sel('m','Voice for men’s lines')+
+  '<div class="vrow"><label for="vsrate">Speed in practice</label><select id="vsrate" data-vs="rate">'+VOICE_RATES.map(function(r){return '<option value="'+r[0]+'"'+(r[0]===VOICE.rate?' selected':'')+'>'+r[1]+(r[0]===1?'':' ('+r[0]+'×)')+'</option>'}).join('')+'</select></div>'+
+  '<p class="pmeta">Voices come from this phone. British English is listed first, Google voices first. The choice is kept on this device. The full test uses your voices at normal speed.</p>'+
+  '<p class="vsmsg" id="vsmsg" role="status"></p>';
+}
+function drawVoice(){var b=$('#vsbody');if(b)b.innerHTML=voiceHtml()}
+function voiceSet(role,value){
+ if(role==='rate'){var r=+value;if(!VOICE_RATES.some(function(x){return x[0]===r}))return;VOICE.rate=r}
+ else if(role==='f'||role==='m')VOICE[role]=String(value||'').slice(0,120);
+ else return;
+ voiceSave();
+ var x=auCtx();if(x&&auBusy(x.A))auPlay(); /* a new voice or speed is used at once, from the sentence that was playing */
+ drawVoice();
+ var f=$('#vs'+role);if(f){try{f.focus()}catch(e){}}
+}
+function voiceTest(role){
+ var m=$('#vsmsg'),say=function(t){if(m)m.textContent=t};
+ auPause('user');
+ var x=auCtx();if(x&&x.A.replay>=0){x.A.replay=-1;drawBody()}
+ say('');
+ TTS.run([{v:role==='m'?'M':'F',t:'Hello. This is the voice for the '+(role==='m'?'man’s':'woman’s')+' lines.'},{v:role==='m'?'M':'F',t:'I work at the hospital, and I usually start at seven o’clock.'}],
+  {onfail:function(){say('This voice did not play. Check the sound of your phone, or choose another voice.')}},MODE?null:{rate:VOICE.rate});
 }
 
 /* ================= 9. Screens ================= */
@@ -3426,6 +3571,7 @@ function showHome(){
   });
   h+='</ul></section>';
  });
+ h+='<section class="paper vsec" aria-label="Listening voice"><h2>Listening voice</h2><div id="vsbody">'+voiceHtml()+'</div></section>';
  h+='<section class="paper backup" id="backup" aria-label="Progress backup">'+backupHtml()+'</section>';
  $('#home').innerHTML=h+'</main>';
 }
@@ -3514,7 +3660,7 @@ function route(){
  ftExpire(true);
  var p=parseHash();
  if(!p){showHome();return}
- if(cur.p!==p){leaveAudio();closeSheet();cur.p=p;cur.i=0}
+ if(cur.p!==p){leaveAudio();closeSheet();cur.p=p;cur.i=pausedAt(p)}
  var s=ses(p,curSet(p));
  if(!s.t0&&!s.checked&&!spoken(p))s.t0=Date.now();
  $('#home').hidden=true;$('#exam').hidden=false;
@@ -3557,9 +3703,10 @@ function draw(){
   else rt=set.instruction?esc(set.instruction):p.ins;
  }
  var tips=(CONTENT.tips_ar||{})[p.paper+'_part'+p.n];
+ var hv=$('#home #vsbody');if(hv){hv.removeAttribute('id');hv.innerHTML=''} /* the hidden home screen must not keep a second copy of the voice settings */
  $('#stage').innerHTML='<section class="rubric" aria-label="Instructions"><b class="rq">'+rq+'</b><span>'+rt+'</span></section>'+
   (!MODE&&Array.isArray(tips)&&tips.length?'<details class="tips"><summary>Tips (practice only)</summary><ol class="ar" lang="ar" dir="rtl">'+tips.map(function(t){return '<li>'+arHtml(t)+'</li>'}).join('')+'</ol></details>':'')+
-  (p.audio?'<div class="audio" id="audio"></div>':'')+'<div id="body"></div><section class="practice" id="practice" aria-label="Practice tools"></section>';
+  (p.audio?'<div class="audio" id="audio"></div>'+(MODE?'':'<details class="tips vset"><summary>Voice and speed</summary><div id="vsbody">'+voiceHtml()+'</div></details>'):'')+'<div id="body"></div><section class="practice" id="practice" aria-label="Practice tools"></section>';
  drawAudio();drawBody();drawPractice();drawNav();tick();
 }
 function drawStrip(){
@@ -3646,6 +3793,7 @@ function setCur(i,o){
  if(el&&o.scroll){try{el.scrollIntoView({block:'center'})}catch(e){el.scrollIntoView()}}
  if(el&&o.focus){var f=el.matches('fieldset')?($('input:checked',el)||$('input',el)):el;if(f&&!f.disabled){try{f.focus({preventScroll:true})}catch(e){f.focus()}}}
  if(MODE&&changed)ftPersist();
+ if(!MODE&&changed&&p.audio)drawAudio(); /* the Play button names the question on screen */
 }
 function flash(msg){var m=$('#pmsg')||$('.pwarn');if(m)m.textContent=msg}
 
@@ -3663,7 +3811,7 @@ function check(){
  var p=cur.p,set=curSet(p),s=ses(p,set),qs=questions(p,set);
  if(s.checked)return;
  if(countAnswered(s)<qs.length&&!s.armed){s.armed=true;drawPractice();return}
- leaveAudio();closeSheet();
+ leaveAudio('user');closeSheet();
  s.marks=qs.map(function(q,i){return isRight(p,q,s.ans[i])});
  s.score=s.marks.filter(Boolean).length;s.checked=true;s.tEnd=Date.now();
  var r=REC.sets[set.id]||(REC.sets[set.id]={}),entry={score:s.score,max:qs.length,at:Date.now()};
@@ -3720,6 +3868,7 @@ document.addEventListener('click',function(e){
  var d=t.dataset,p=cur.p,act=d.act;
  if(d.bk){bkClick(d.bk);return}
  if(d.ft){ftClick(d.ft,t);return}
+ if(d.vs){if(d.vs==='testf'||d.vs==='testm')voiceTest(d.vs.slice(4));return}
  if(d.go){var gp=null;PARTS.forEach(function(x){if(x.id===d.go)gp=x});if(gp){fromHome=true;location.hash=hashOf(gp)}return}
  if(!p)return;
  var set=curSet(p),s=ses(p,set);
@@ -3727,7 +3876,7 @@ document.addEventListener('click',function(e){
  if(t.id==='xtimer'){timerHidden=!timerHidden;tick();return}
  if(act==='closesheet'){closeSheet(true);return}
  if(t.closest('#sheet')&&d.v!=null){var i=sheetFor;setAnswer(i,d.v);closeSheet();refreshGaps(i);return}
- if(d.part){var np=null;PARTS.forEach(function(x){if(x.id===d.part)np=x});if(np)go(np,0,true);return}
+ if(d.part){var np=null;PARTS.forEach(function(x){if(x.id===d.part)np=x});if(np)go(np,pausedAt(np),true);return}
  if(t.classList.contains('nb')){setCur(+d.i,{scroll:true,focus:true});return}
  if(d.set){if(d.set!==set.id)again(d.set);return}
  if(d.replay!=null){replay(+d.replay);return}
@@ -3741,6 +3890,7 @@ document.addEventListener('click',function(e){
  if(act==='check'){check();return}
  if(act==='again'){SES[set.id]=null;again();return}
  if(act==='audio'){startAudio();return}
+ if(d.au){if(MODE)return;if(d.au==='pause')auPause('user');else if(d.au==='replay')auReplay();else if(d.au==='skip')auSkip();return}
  if(act==='script'){s.audio.script=true;drawAudio();drawBody();return}
  if(act==='talk'){s.t0=Date.now();s.tEnd=0;t.textContent=p.type==='photo'?'Start the minute again':'Start the time again';tick();return}
  if(act==='done'){markDone(set);drawPractice();flash('Saved. This set is marked as practised.');return}
@@ -3758,6 +3908,7 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('change',function(e){
  var t=e.target,p=cur.p;
+ if(t.dataset&&t.dataset.vs&&t.matches('select')){voiceSet(t.dataset.vs,t.value);return}
  if(t.id==='bkfile'){
   var file=t.files&&t.files[0];if(!file)return;
   if(file.size>3000000){bkSay('The file is too big to be a backup. Your progress was not changed.',true);drawBackup();return}
@@ -3784,6 +3935,17 @@ document.addEventListener('keydown',function(e){
  else if(e.key==='Home'){e.preventDefault();os[0].focus()}
  else if(e.key==='End'){e.preventDefault();os[os.length-1].focus()}
 });
+/* When the page is hidden (another app, another tab, screen off) the audio stops and waits; "Continue" is shown on return.
+   Practice goes on from the sentence, the full test from the beginning of the interrupted recording (ftAudioHide).
+   Back on the page, the screen lock is taken again if audio is still running. */
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden){WAKE.get();return}
+ if(MODE){ftAudioHide();return}
+ var x=auCtx();
+ if(x&&x.A.replay>=0){TTS.stop();x.A.replay=-1;drawBody()}
+ if(!auPause('hidden')&&!x)TTS.stop(); /* a voice test on the home screen */
+});
+try{if(TTS.ok&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',function(){var a=document.activeElement;if(!a||!a.matches||!a.matches('#vsbody select'))drawVoice()})}catch(e){}
 /* drag a sentence into a gap (Reading Part 4, desktop) */
 document.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.chip[data-opt]');if(c&&e.dataTransfer){e.dataTransfer.setData('text/plain',c.dataset.opt);e.dataTransfer.effectAllowed='move'}});
 document.addEventListener('dragover',function(e){var g=e.target.closest&&e.target.closest('.bank-gap');if(g&&!g.disabled){e.preventDefault();g.classList.add('over')}});
@@ -3836,7 +3998,7 @@ function ftEnter(paper,attempt,n){
    audio:{plays:recordings(p,set).map(function(){return attempt?2:0}),state:'idle',at:null,script:false,replay:-1}};
  });
  if(!ok)return false;
- MODE={paper:paper,review:!!attempt,n:n||0,src:src,sets:sets,ses:S,armed:false,aud:{state:'idle',at:null}};
+ MODE={paper:paper,review:!!attempt,n:n||0,src:src,sets:sets,ses:S,armed:false,aud:{state:'idle',at:null,why:''}};
  return true;
 }
 /* after every answer and every move: answers and position go to storage */
@@ -3905,7 +4067,7 @@ function ftPast(paper){
 function ftIntro(paper){
  var P=FT_PLAN[paper],ready=!!ftPaper(paper),n=ftAttempts(paper).length,counts=P.parts.map(function(x){return x[1]}).join(', '),rules;
  if(paper==='reading')rules=['<b>'+ftMax(paper)+' questions</b> in six parts ('+counts+').','<b>'+P.mins+' minutes.</b> The clock starts when you press Start. It does not stop, even if you close the page.','No answers and no explanations are shown until the end.','Your answers are saved after every change. If the page closes, open it again and press Continue.','When the time is up, the test is submitted automatically and your answers are locked.'];
- else rules=['<b>'+ftMax(paper)+' questions</b> in four parts ('+counts+'). About 25 minutes.','Each recording plays <b>twice</b>. You cannot pause it or go back.','Use a quiet place and keep this page open. If the page closes, the test waits for you; the recording that was playing starts again from its beginning.','After the last recording you have '+P.check+' minutes to check your answers. Then the test is submitted automatically.','No answers and no explanations are shown until the end.'];
+ else rules=['<b>'+ftMax(paper)+' questions</b> in four parts ('+counts+'). About 25 minutes.','Each recording plays <b>twice</b>. You cannot pause it or go back.','Use a quiet place and keep this page open. If you leave the page or it closes, the test waits for you; after “Continue” the recording that was playing starts again from its beginning.','After the last recording you have '+P.check+' minutes to check your answers. Then the test is submitted automatically.','No answers and no explanations are shown until the end.'];
  rules.push('This paper is kept for the full test. Its questions never appear in practice, and the result does not change your practice record.');
  var h=ftHead(P.name+' full test')+'<main><section class="paper"><h2>Before you start</h2><ul class="ftrules">'+rules.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul>';
  if(n)h+='<p class="nosave">You have already done this paper '+(n===1?'once':n+' times')+'. There is only one full-test paper, so a repeat also shows what you remember. Only your first attempt is a fair measure.</p>';
@@ -4025,18 +4187,31 @@ function ftAudioStart(){
    }else if(x.r.intro)segs.push({v:'N',t:qno(x.p,x.ri)+'. '+x.r.intro},{pause:3000});
   }else segs.push({v:'N',t:'Now listen again.'},{pause:400});
   segs=segs.concat(lineSegs(x.r,null));
+  /* this play is finished: an interruption in the silence after it does not play it again */
+  segs.push({mark:function(){if(MODE!==M)return;t.play=n+1;ftSave()}});
   segs.push({pause:x.k===0?1500:(x.many?4000:8000)});
  })(n)}
  segs.push({mark:function(){
   if(MODE!==M)return;
   t.play=plays.length;t.checkUntil=Date.now()+FT_PLAN.listening.check*60000;ftSave();A.at=null;A.state='done';drawAudio();drawPractice();tick();
  }},{v:'N',t:'That is the end of the test. You now have two minutes to check your answers.'});
- A.state='starting';drawAudio();
+ A.state='starting';A.why='';drawAudio();
  TTS.run(segs,{
   onspeech:function(){if(MODE!==M)return;A.state='playing';drawAudio()},
   ondone:function(){if(MODE!==M)return;A.state='done';A.at=null;drawAudio()},
   onfail:function(){if(MODE!==M)return;A.state=t.heard?'stopped':'fail';A.at=null;drawAudio()}
  });
+}
+/* The page is hidden during the Listening test (another app, another tab, screen off): the sound stops cleanly and the test waits.
+   Nothing plays on return. "Continue" starts the interrupted recording again from its beginning, as the same play (first or second time),
+   so no recording gets an extra play. No control is added: the only button is the one that is also shown after a reload. */
+function ftAudioHide(){
+ var M=MODE,A=M.aud,t=M.src;
+ if(M.review||M.paper!=='listening')return;
+ if(t.checkUntil){TTS.stop();return} /* only the closing sentence can still be speaking */
+ if(A.state!=='starting'&&A.state!=='playing')return;
+ TTS.stop();A.at=null;A.state=t.heard?'stopped':'idle';A.why='hidden';
+ drawAudio();
 }
 function ftAudioHtml(){
  var t=MODE.src,A=MODE.aud,at=A.at;
@@ -4044,7 +4219,7 @@ function ftAudioHtml(){
  if(!TTS.ok||A.state==='fail')return '<p><b>Audio is not available in this browser.</b> The Listening test needs the browser’s English voice. Nothing was played.</p>'+(TTS.ok?'<button type="button" class="btn" data-act="audio">Try again</button>':'');
  if(A.state==='starting'||(A.state==='playing'&&!at))return '<div class="playing" role="status">Starting the audio…</div>';
  if(A.state==='playing')return '<div class="playing" role="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Audio is playing<small>Part '+at.p.n+(at.many?' · Question '+qno(at.p,at.ri):'')+' · '+(at.k?'second time':'first time')+'</small></span></div>';
- if(t.heard)return '<button type="button" class="btn primary" data-act="audio">▶ Continue the recording</button><p>The test was interrupted. It continues from the beginning of the recording that was playing. Recordings that have finished are not played again.</p>';
+ if(t.heard)return '<button type="button" class="btn primary" data-act="audio">▶ Continue the recording</button><p>'+(A.why==='hidden'?'The audio stopped because you left the page.':'The test was interrupted.')+' Your answers are kept. It continues from the beginning of the recording that was playing. Recordings that have finished are not played again.</p>';
  return '<button type="button" class="btn primary" data-act="audio">▶ Start the recording</button><p>The whole test plays from here: every recording twice, with no pause and no way back. Keep this page open.</p>';
 }
 function ftClick(act,t){
