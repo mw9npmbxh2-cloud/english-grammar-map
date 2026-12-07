@@ -31,7 +31,7 @@ Every scored part (Reading 1–6, Listening 1–4) has at least three practice s
 
 - One Reading paper (32 questions: 5 + 5 + 5 + 5 + 6 + 6, 45 minutes) and one Listening paper (25 questions: 7 + 6 + 6 + 6), built from the reserved sets. No question is used twice.
 - A started test stores a snapshot of its set ids, every answer, the position and, for Reading, the **deadline** (not a running timer). It is saved after every answer and every move, and it is resumed after a reload, a closed tab or a browser restart. It is never restarted automatically. At the deadline the test is submitted and locked.
-- Listening: the whole paper plays in order, each recording twice, with no pause or replay. If the page is closed, the test waits; after “Continue” the interrupted recording starts again from its beginning and finished recordings are not repeated. After the last recording there are two minutes to check, then the test is submitted.
+- Listening: the whole paper plays in order, each recording twice, with no pause or replay. If the page is hidden (another app, another tab, screen off) or closed, the audio stops and the test waits; nothing plays on return. After “Continue” the interrupted recording starts again from its beginning as the same play (first or second), so no recording gets a third play, and finished recordings are not repeated. A play counts as finished when its last sentence has been spoken. The answers are kept. There is still no pause, replay or skip button. After the last recording there are two minutes to check, then the test is submitted.
 - No feedback of any kind until the end. A full test never writes the practice record.
 - Result: the raw score first, then an estimate, always with the label “Approximate practice estimate - not an official Cambridge score.”
 
@@ -50,7 +50,7 @@ The page reads the scripts aloud with the browser's own speech engine (no audio 
 
 - **Voice and speed** (home screen, and under the player in practice): a voice for women's lines, a voice for men's lines and a speed. Only English voices are listed, British English first, Google voices first, then other "natural" voices. "Automatic" picks from the same order. A stored voice that the device does not have is kept in the setting and automatic is used.
 - **Practice:** Play, Pause, Replay and Skip for every recording, with no limit. Each recording still plays twice by default, as in the exam. Pause stops at the sentence; Continue goes on from that sentence. Replay starts the current recording again; Skip goes to the next recording. When the page is hidden (another app, another tab, screen off) the audio stops and "Continue" is shown on return; the answers stay. Listening again never changes a score: only checking does, and only the first attempt counts.
-- **Full test:** unchanged. Every recording twice, no pause, no replay, no skip, always at normal speed. It uses the chosen voices.
+- **Full test:** every recording twice, no pause, no replay, no skip, always at normal speed. It uses the chosen voices. A hidden page stops the audio and shows “Continue” on return (see “Full test” above).
 - The screen is kept awake while audio plays (Screen Wake Lock, where the browser has it).
 
 ### Browser storage (never rename, reset or migrate these)

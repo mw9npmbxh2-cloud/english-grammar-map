@@ -531,7 +531,8 @@ if (want('voice')) {
   ok(await p.locator('#audio button').count() === 0 && await p.locator('[data-au]').count() === 0, 'full test: still no pause, replay or skip');
   ok((await p.evaluate(() => window.__wake))[0] === 'on:screen', 'full test: the screen is kept awake while the test plays');
   await p.evaluate(() => window.__hide(true)); await p.waitForTimeout(100); await p.evaluate(() => window.__hide(false));
-  ok(/Audio is playing/.test(await p.textContent('#audio')) && await p.locator('#audio button').count() === 0, 'full test: hiding the page does not add a pause (unchanged)');
+  ok(/Continue the recording/.test(await p.textContent('#audio')) && await p.locator('#audio button').count() === 1 && await p.locator('[data-au]').count() === 0, 'full test: a hidden page stops the test and shows only "Continue"');
+  await p.click('[data-act=audio]');
   await p.waitForFunction(k => JSON.parse(localStorage.getItem(k)).active.listening.checkUntil > 0, 'omar_b1_fulltest_v1', { timeout: 60000, polling: 50 });
   sp = await spoken(); rates = await p.evaluate(() => window.__rates);
   ok(rates.length > 100 && rates.every(r => r === 0.95 || r === 0.9), 'full test: always at normal speed, whatever the practice speed is ' + [...new Set(rates)]);
@@ -801,6 +802,8 @@ if (want('fulltest')) {
   ok((await p.evaluate(() => window.__spoken.filter(x => /Now listen again/.test(x)).length)) === 15, 'listening: "Now listen again" before every second play');
   ok(await p.locator('.np.on').innerText().then(t => /Part 4/.test(t)), 'listening: the screen follows the recording to the last part');
   ok(/recordings have finished/.test(await p.textContent('#audio')) && await p.locator('#audio button').count() === 0, 'listening: after the end there is no way to play anything again');
+  await p.evaluate(() => window.__hide(true)); await p.evaluate(() => window.__hide(false));
+  ok(/recordings have finished/.test(await p.textContent('#audio')) && await p.locator('#audio button').count() === 0 && (await ft(p)).active.listening.checkUntil > 0, 'listening: hiding the page in the check time changes nothing');
   ok(/Check: [12]:\d\d left/.test(await p.textContent('#xtimer')), 'listening: two minutes of check time are counted down');
   const cu = (await ft(p)).active.listening.checkUntil; ok(Math.abs(cu - Date.now() - 120000) < 8000, 'listening: the end of the check time is stored');
   for (const id of LP) { await part(p, id); await answer(p, id, reserved(id)[0], id === 'l2' ? 'wrong1' : 'right'); }
@@ -815,6 +818,11 @@ if (want('fulltest')) {
 
   // an interrupted Listening test: nothing plays by itself, finished recordings are not repeated
   await p.goto(U + '#test-listening'); await p.click('[data-ft=start]'); await p.waitForSelector('#exam:not([hidden]) .rq');
+  // the page is hidden before any sound was heard: the test has not begun
+  await p.evaluate(() => { window.__fast = 1; window.__mode = 'silent'; window.__spoken = []; });
+  await p.click('[data-act=audio]'); await p.evaluate(() => window.__hide(true));
+  ok(await p.locator('#audio [data-act=audio]').count() === 1 && await p.locator('#audio button').count() === 1 && (await ft(p)).active.listening.play === 0 && (await p.evaluate(() => window.__spoken.length)) === 0, 'listening: hidden before any sound, the test waits at the first recording');
+  await p.evaluate(() => { window.__hide(false); window.__mode = 'ok'; });
   await p.evaluate(() => { window.__fast = 25; window.__spoken = []; });
   await p.click('[data-act=audio]');
   await p.waitForFunction(() => /Part 1 · Question 1 · first time/.test(document.querySelector('#audio').textContent), null, { polling: 20 });
@@ -823,6 +831,58 @@ if (want('fulltest')) {
   ok(/Audio is playing/.test(await p.textContent('#audio')), 'listening: looking at another part does not stop the recording');
   await p.waitForFunction(() => /Question 2/.test(document.querySelector('#audio').textContent), null, { polling: 20 });
   ok((await p.evaluate(() => window.__spoken.length)) > n1 && await p.locator('.np.on').innerText().then(t => /Part 1/.test(t)), 'listening: the screen moves on with the next recording');
+  // ---- the page is hidden during the test: it stops cleanly, "Continue" on return, no extra play ----
+  const label = re => p.waitForFunction(r => new RegExp(r).test(document.querySelector('#audio').textContent), re, { polling: 10, timeout: 30000 });
+  const said = (r, n) => p.waitForFunction(([r, n]) => window.__spoken.filter(x => x.includes(r)).length >= n, [r, n], { polling: 10, timeout: 30000 });
+  const hide = h => p.evaluate(h => window.__hide(h), h);
+  const nlisten = () => p.evaluate(() => window.__spoken.filter(x => /Now listen again/.test(x)).length);
+  const play = async () => (await ft(p)).active.listening.play;
+  const audioBtns = async () => [await p.locator('#audio button').count(), await p.locator('#audio [data-act=audio]').count(), await p.locator('[data-au]').count()];
+  // (a) in the middle of a first play
+  await p.evaluate(() => { window.__utt = 250; });
+  await label('Question 3 · first time');
+  await part(p, 'l3'); await p.fill('#g0', 'kept answer');
+  const ansBefore = JSON.stringify((await ft(p)).active.listening.ans);
+  await said(recs[2], 1);
+  await p.evaluate(() => { window.__wake = []; });
+  await hide(true);
+  let nH = await p.evaluate(() => window.__spoken.length); await p.waitForTimeout(700);
+  ok((await p.evaluate(() => window.__spoken.length)) === nH, 'hidden page: the test audio stops at once');
+  let at = await p.textContent('#audio');
+  ok(/Continue the recording/.test(at) && /left the page/.test(at) && /answers are kept/.test(at), 'hidden page: "Continue" and "Your answers are kept" are shown');
+  ok(same(await audioBtns(), [1, 1, 0]), 'hidden page: the only button is "Continue"; no pause, replay or skip ' + await audioBtns());
+  ok(await play() === 4 && (await ft(p)).active.listening.heard, 'hidden page: the place in the test is the interrupted play (first play of question 3)');
+  ok((await p.evaluate(() => window.__wake)).includes('off'), 'hidden page: the screen lock is released');
+  await hide(false); await p.waitForTimeout(500);
+  ok((await p.evaluate(() => window.__spoken.length)) === nH && /Continue the recording/.test(await p.textContent('#audio')), 'hidden page: nothing plays by itself on return');
+  ok((await p.inputValue('#g0')) === 'kept answer' && JSON.stringify((await ft(p)).active.listening.ans) === ansBefore, 'hidden page: the answers are kept');
+  await p.evaluate(() => { window.__spoken = []; window.__wake = []; window.__utt = 3; });
+  await p.click('[data-act=audio]');
+  await label('Question 3 · first time');
+  ok(same(await audioBtns(), [0, 0, 0]) && (await p.evaluate(() => window.__wake))[0] === 'on:screen', 'after "Continue": the test plays again with no controls, screen kept awake');
+  await p.evaluate(() => { window.__utt = 250; });
+  await label('Question 4 · second time'); await said(recs[3], 2);
+  let hd = await heard(p);
+  ok(hd[2] === 2 && hd[1] === 0 && hd[0] === 0, 'after "Continue": the interrupted recording starts again from its beginning and gets its two plays, no third; finished recordings are not repeated ' + hd.slice(0, 5));
+  // (b) in the middle of a second play
+  await hide(true); await hide(false);
+  ok(await play() === 7 && /Continue the recording/.test(await p.textContent('#audio')), 'hidden in a second play: the place is that second play');
+  await p.evaluate(() => { window.__spoken = []; window.__utt = 3; });
+  await p.click('[data-act=audio]');
+  await label('Question 5 · first time');
+  hd = await heard(p);
+  ok(hd[3] === 1 && await nlisten() === 1, 'hidden in a second play: "Continue" plays it once more as the second play, not a first and a second ' + hd.slice(0, 5));
+  // (c) in the silence after a second play: that recording is finished
+  await p.evaluate(() => { window.__fast = 1; });
+  await p.waitForFunction(k => JSON.parse(localStorage.getItem(k)).active.listening.play === 10, FK, { polling: 10, timeout: 60000 });
+  ok(/Question 5 · second time/.test(await p.textContent('#audio')), 'the silence after the second play of question 5');
+  await hide(true); await hide(false);
+  ok(await play() === 10 && /Continue the recording/.test(await p.textContent('#audio')), 'hidden in the silence after a second play: the test stops');
+  await p.evaluate(() => { window.__spoken = []; window.__fast = 25; });
+  await p.click('[data-act=audio]');
+  await label('Question 6 · first time'); await said(recs[5], 1);
+  hd = await heard(p);
+  ok(hd[4] === 0 && hd[5] === 1, 'hidden in the silence after a second play: "Continue" goes on with the next recording, the finished one gets no third play ' + hd.slice(0, 7));
   await until(p, k => JSON.parse(localStorage.getItem(k)).active.listening.play >= 5);
   await p.reload(); await p.waitForSelector('#exam:not([hidden]) .rq');
   const P = (await ft(p)).active.listening.play;

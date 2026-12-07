@@ -3935,11 +3935,12 @@ document.addEventListener('keydown',function(e){
  else if(e.key==='Home'){e.preventDefault();os[0].focus()}
  else if(e.key==='End'){e.preventDefault();os[os.length-1].focus()}
 });
-/* Practice: when the page is hidden (another app, another tab, screen off) the audio stops and waits; "Continue" is shown on return.
-   The full test is not touched here. Back on the page, the screen lock is taken again if audio is still running. */
+/* When the page is hidden (another app, another tab, screen off) the audio stops and waits; "Continue" is shown on return.
+   Practice goes on from the sentence, the full test from the beginning of the interrupted recording (ftAudioHide).
+   Back on the page, the screen lock is taken again if audio is still running. */
 document.addEventListener('visibilitychange',function(){
  if(!document.hidden){WAKE.get();return}
- if(MODE)return;
+ if(MODE){ftAudioHide();return}
  var x=auCtx();
  if(x&&x.A.replay>=0){TTS.stop();x.A.replay=-1;drawBody()}
  if(!auPause('hidden')&&!x)TTS.stop(); /* a voice test on the home screen */
@@ -3997,7 +3998,7 @@ function ftEnter(paper,attempt,n){
    audio:{plays:recordings(p,set).map(function(){return attempt?2:0}),state:'idle',at:null,script:false,replay:-1}};
  });
  if(!ok)return false;
- MODE={paper:paper,review:!!attempt,n:n||0,src:src,sets:sets,ses:S,armed:false,aud:{state:'idle',at:null}};
+ MODE={paper:paper,review:!!attempt,n:n||0,src:src,sets:sets,ses:S,armed:false,aud:{state:'idle',at:null,why:''}};
  return true;
 }
 /* after every answer and every move: answers and position go to storage */
@@ -4066,7 +4067,7 @@ function ftPast(paper){
 function ftIntro(paper){
  var P=FT_PLAN[paper],ready=!!ftPaper(paper),n=ftAttempts(paper).length,counts=P.parts.map(function(x){return x[1]}).join(', '),rules;
  if(paper==='reading')rules=['<b>'+ftMax(paper)+' questions</b> in six parts ('+counts+').','<b>'+P.mins+' minutes.</b> The clock starts when you press Start. It does not stop, even if you close the page.','No answers and no explanations are shown until the end.','Your answers are saved after every change. If the page closes, open it again and press Continue.','When the time is up, the test is submitted automatically and your answers are locked.'];
- else rules=['<b>'+ftMax(paper)+' questions</b> in four parts ('+counts+'). About 25 minutes.','Each recording plays <b>twice</b>. You cannot pause it or go back.','Use a quiet place and keep this page open. If the page closes, the test waits for you; the recording that was playing starts again from its beginning.','After the last recording you have '+P.check+' minutes to check your answers. Then the test is submitted automatically.','No answers and no explanations are shown until the end.'];
+ else rules=['<b>'+ftMax(paper)+' questions</b> in four parts ('+counts+'). About 25 minutes.','Each recording plays <b>twice</b>. You cannot pause it or go back.','Use a quiet place and keep this page open. If you leave the page or it closes, the test waits for you; after “Continue” the recording that was playing starts again from its beginning.','After the last recording you have '+P.check+' minutes to check your answers. Then the test is submitted automatically.','No answers and no explanations are shown until the end.'];
  rules.push('This paper is kept for the full test. Its questions never appear in practice, and the result does not change your practice record.');
  var h=ftHead(P.name+' full test')+'<main><section class="paper"><h2>Before you start</h2><ul class="ftrules">'+rules.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul>';
  if(n)h+='<p class="nosave">You have already done this paper '+(n===1?'once':n+' times')+'. There is only one full-test paper, so a repeat also shows what you remember. Only your first attempt is a fair measure.</p>';
@@ -4186,18 +4187,31 @@ function ftAudioStart(){
    }else if(x.r.intro)segs.push({v:'N',t:qno(x.p,x.ri)+'. '+x.r.intro},{pause:3000});
   }else segs.push({v:'N',t:'Now listen again.'},{pause:400});
   segs=segs.concat(lineSegs(x.r,null));
+  /* this play is finished: an interruption in the silence after it does not play it again */
+  segs.push({mark:function(){if(MODE!==M)return;t.play=n+1;ftSave()}});
   segs.push({pause:x.k===0?1500:(x.many?4000:8000)});
  })(n)}
  segs.push({mark:function(){
   if(MODE!==M)return;
   t.play=plays.length;t.checkUntil=Date.now()+FT_PLAN.listening.check*60000;ftSave();A.at=null;A.state='done';drawAudio();drawPractice();tick();
  }},{v:'N',t:'That is the end of the test. You now have two minutes to check your answers.'});
- A.state='starting';drawAudio();
+ A.state='starting';A.why='';drawAudio();
  TTS.run(segs,{
   onspeech:function(){if(MODE!==M)return;A.state='playing';drawAudio()},
   ondone:function(){if(MODE!==M)return;A.state='done';A.at=null;drawAudio()},
   onfail:function(){if(MODE!==M)return;A.state=t.heard?'stopped':'fail';A.at=null;drawAudio()}
  });
+}
+/* The page is hidden during the Listening test (another app, another tab, screen off): the sound stops cleanly and the test waits.
+   Nothing plays on return. "Continue" starts the interrupted recording again from its beginning, as the same play (first or second time),
+   so no recording gets an extra play. No control is added: the only button is the one that is also shown after a reload. */
+function ftAudioHide(){
+ var M=MODE,A=M.aud,t=M.src;
+ if(M.review||M.paper!=='listening')return;
+ if(t.checkUntil){TTS.stop();return} /* only the closing sentence can still be speaking */
+ if(A.state!=='starting'&&A.state!=='playing')return;
+ TTS.stop();A.at=null;A.state=t.heard?'stopped':'idle';A.why='hidden';
+ drawAudio();
 }
 function ftAudioHtml(){
  var t=MODE.src,A=MODE.aud,at=A.at;
@@ -4205,7 +4219,7 @@ function ftAudioHtml(){
  if(!TTS.ok||A.state==='fail')return '<p><b>Audio is not available in this browser.</b> The Listening test needs the browser’s English voice. Nothing was played.</p>'+(TTS.ok?'<button type="button" class="btn" data-act="audio">Try again</button>':'');
  if(A.state==='starting'||(A.state==='playing'&&!at))return '<div class="playing" role="status">Starting the audio…</div>';
  if(A.state==='playing')return '<div class="playing" role="status"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Audio is playing<small>Part '+at.p.n+(at.many?' · Question '+qno(at.p,at.ri):'')+' · '+(at.k?'second time':'first time')+'</small></span></div>';
- if(t.heard)return '<button type="button" class="btn primary" data-act="audio">▶ Continue the recording</button><p>The test was interrupted. It continues from the beginning of the recording that was playing. Recordings that have finished are not played again.</p>';
+ if(t.heard)return '<button type="button" class="btn primary" data-act="audio">▶ Continue the recording</button><p>'+(A.why==='hidden'?'The audio stopped because you left the page.':'The test was interrupted.')+' Your answers are kept. It continues from the beginning of the recording that was playing. Recordings that have finished are not played again.</p>';
  return '<button type="button" class="btn primary" data-act="audio">▶ Start the recording</button><p>The whole test plays from here: every recording twice, with no pause and no way back. Keep this page open.</p>';
 }
 function ftClick(act,t){
