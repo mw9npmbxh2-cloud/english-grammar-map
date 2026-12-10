@@ -6,10 +6,24 @@ A personal English study site for one user. Static files, no build step, served 
 |---|---|---|
 | `index.html` | Landing page with a link to each app. No scripts. | none |
 | `grammar-map.html` | Grammar Map (A2–B1 grammar). Moved from `index.html` unchanged. | `grammar_map_v2` |
+| `b2-grammar.html` | B2 Grammar Map: 28 rules for B2 First in 4 groups, on the Grammar Map's engine. | `omar_b2_grammar_v1` |
 | `b1-training.html` | B1 practice: an exam-style simulator in the B1 Preliminary format (not an official test). | the `omar_b1_*` keys listed below |
 | `vocabulary.html` | Vocabulary: 100 word clusters (B1, some B2), five new a day, typed practice, American audio. | `omar_vocab_v1` |
 
 All files share one origin, so the browser keeps the Grammar Map progress after the move. Never rename the storage keys. Each page reads and writes only its own key.
+
+## B2 Grammar Map
+
+`b2-grammar.html` is the Grammar Map's engine and look with its own content and its own storage key. It was derived from `grammar-map.html` once; from now on the two files are edited separately, and `grammar-map.html` is not changed by it.
+
+- **Content** (in the page, `BRANCHES`, `TOPICS`, `WHY`): 28 rules in 4 groups: Exam Gaps (7), Core B2 Grammar (11), Accuracy (6), Score Boosters 165+ (4). For every rule the titles, the formula lines with their labels (`f`, `fl`), the key tip (`key`), the first wrong/right example (`fx[0]`) and its Arabic "why" (`WHY[id][0]`) are the owner's draft, word for word; `tests/b2-draft.json` holds that draft and the check compares it. The Arabic explanation (`ex`), six more correction sentences and two quiz questions per rule were written for this site.
+- Rule ids (1–28) and the position of a sentence inside `fx` / `qz` are what progress is saved under (`t<id>k`, `t<id>f<i>`, `t<id>q<i>`): add new sentences at the end, do not reorder or reuse.
+- A correction sentence can list several accepted answers (`[wrong, [answer shown first, other accepted answers…]]`). A quiz question has three options, the first is the right one.
+- **Mastery:** a card counts after it was answered right on 3 different days (`MASTER_B=3`; the days are day 1, the next day, then 3 days later), without help: "show me" counts as a wrong answer. A rule is mastered when 85% of its cards are there and none was wrong in its last review. There is no button that marks a rule as mastered.
+- **"أعرفها، اختبرني"** (5 questions, all right at the first try): a pass counts as day 1 of the 3 only. Every card of the rule goes to step 1 and comes back the next day and again 3 days later; only then is the rule mastered. The test is offered while the rule still has cards that were never answered.
+- Differences from the Grammar Map besides the content: no A2 / B1 filter, formula lines carry the draft's labels, the voice starts as American (it can be changed in Settings), and there is no cloud copy: progress is on the device, with the page's own backup text in Settings and the site's Export / Import file.
+
+Stored under `omar_b2_grammar_v1`: `{items:{<cardId>:{b,d,r,w[,x]}}, sound, updatedAt, log, theme, voice}`, the same shape as the Grammar Map's record.
 
 ## B1 practice content
 
@@ -96,10 +110,13 @@ Run before pushing:
 
 ```
 node tests/check.mjs        # Grammar Map content and answer checker
+node tests/b2-check.mjs     # B2 Grammar: 28 rules against the owner's draft, answer lists, 3-day mastery, test-out = day 1, storage key
 node tests/b1-check.mjs     # B1 practice: every key, evidence phrase, sets rule, full-test blueprint and estimate, marking, backup format
 node tests/b1-browser.mjs   # B1 practice in headless Chromium (needs Playwright; a test tool, not a dependency of the site)
 node tests/vocab-check.mjs  # Vocabulary: every cluster, levels against the CEFR-J snapshot, typed-answer rules, states, storage key
 node tests/vocab-browser.mjs # Vocabulary in headless Chromium at phone width (needs Playwright)
+node tests/b2-browser.mjs   # B2 Grammar in headless Chromium at phone width (needs Playwright)
+node tests/backup-browser.mjs # Export on one device, Import on another: B2 Grammar and Vocabulary progress travel in the file
 ```
 
 `tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,voice,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.

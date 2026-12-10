@@ -29,6 +29,8 @@ jobs:
         run: node tests/check.mjs
       - name: B1 practice (includes the Export / Import allowlist)
         run: node tests/b1-check.mjs
+      - name: B2 Grammar
+        run: node tests/b2-check.mjs
       - name: Vocabulary
         run: node tests/vocab-check.mjs
 
@@ -45,7 +47,11 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
+      - name: B2 Grammar at phone width
+        run: node tests/b2-browser.mjs
       - name: Vocabulary at phone width
         run: node tests/vocab-browser.mjs
+      - name: Export / Import across the pages
+        run: node tests/backup-browser.mjs
       - name: B1 practice
         run: node tests/b1-browser.mjs
