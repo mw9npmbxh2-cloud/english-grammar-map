@@ -154,7 +154,25 @@ for (const t of TOPICS) {
     })));
   });
 }
-section('one answer per question, no repeated or copied exercise', fxTotal + qzTotal, mark);
+// The teacher's rule: an acceptable sentence is not a mistake. These were taken out of the "wrong" side
+// in the review of PR #6 (acceptable in everyday English) and must not come back as mistakes.
+const ACCEPTABLE = [
+  'Neither of the answers are correct.',
+  'She acts as if she is the manager, but she only started last week.',
+  'He spends money as though he has millions, but he is always in debt.',
+  'My colleague treats me as if I am a child.',
+  'Suppose you win the lottery tomorrow, what would you do?', 'Suppose you win the lottery, what would you do?',
+  'Imagine you can travel anywhere for free. Where would you go?',
+  "Imagine we don't have the internet. How would we work?",
+  'Did you used to play football at school?', 'By 2030, the company will open ten new branches.',
+];
+for (const s of ACCEPTABLE) for (const t of TOPICS) t.fx.forEach((p, i) => {
+  if (norm(p[0]) === norm(s)) fail('one answer', `rule ${t.id} fx[${i}]: an acceptable sentence is shown as a mistake: "${s}"`);
+});
+// where the page asks for the unreal past, the present form the teacher called acceptable is accepted as a correction
+for (const [i, s] of [[1, ACCEPTABLE[1]], [2, ACCEPTABLE[5]], [3, ACCEPTABLE[6]], [4, ACCEPTABLE[2]], [5, ACCEPTABLE[3]], [6, ACCEPTABLE[7]]])
+  if (!accepts(s, rule(28).fx[i][1], false)) fail('one answer', `rule 28 fx[${i}] refuses an acceptable sentence: "${s}"`);
+section('one answer per question, no repeated or copied exercise; acceptable sentences are not mistakes', fxTotal + qzTotal + ACCEPTABLE.length + 6, mark);
 
 // ---- 5. model sentences shown and spoken after a quiz answer -------------------------------
 mark = fails.length;
@@ -208,7 +226,12 @@ const cases = [
   [3, 5, 'Since the weather was bad, the school trip was postponed.', true],
   [18, 2, 'My father would take us fishing every weekend when we were kids.', true],
   [18, 2, 'My father was used to taking us fishing every weekend when we were kids.', false],
-  [28, 2, 'Suppose you win the lottery tomorrow, what will you do?', true],
+  [28, 2, 'Suppose you won the lottery, what would you do?', true],
+  [28, 2, 'Suppose you win the lottery, what would you do?', true],          // acceptable today, so it is accepted
+  [28, 2, 'Suppose you would won the lottery, what would you do?', false],
+  [28, 5, 'My colleague treats me as if I am a child.', true],
+  [28, 5, 'My colleague treats me as if I being a child.', false],
+  [19, 4, 'The results of the blood test are ready.', true],
 ];
 for (const [id, i, typed, want] of cases) {
   const p = rule(id).fx[i];
