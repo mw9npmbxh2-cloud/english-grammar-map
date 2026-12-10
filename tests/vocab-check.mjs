@@ -267,9 +267,8 @@ let n6b = 0;
     }
     if (!sentenceKeys(c).length) fail('sentence', `${c.id}: no word to look for`); n6b++;
   }
-  // saving is as before: only after the meaning is known; Learning becomes Using; never Acquired
+  // saving: Learning becomes Using; never Acquired
   const S = blankState(); introduce(S, ['h03'], D0);
-  if (addSentence(S, 'h03', 'Only a doctor can prescribe this medicine.', D0) === null || S.sentences) fail('sentence', 'a sentence is not saved before the meaning is known'); n6b++;
   markKnown(S, 'h03', D0);
   if (addSentence(S, 'h03', 'The doctor gave me some good advice.', D0) === null || S.sentences) fail('sentence', 'a refused sentence is not saved'); n6b++;
   eq('sentence', [addSentence(S, 'h03', ' Only a doctor can prescribe this medicine. ', D0), S.items.h03.s, S.items.h03.c, S.sentences], [null, 2, [], { h03: [{ t: D0, s: 'Only a doctor can prescribe this medicine.' }] }], 'a sentence with a family word is saved with its day; Learning becomes Using'); n6b++;
@@ -278,6 +277,56 @@ let n6b = 0;
   if (!/clusterHtml\(c,true\)\+stateBox\(c\)/.test(html) || !/اسمعها واقرأ مثالها<\/p>'\+clusterHtml\(c\)\+/.test(html)) fail('sentence', 'the writing box must be on the word card only'); n6b++;
 }
 section('my own sentence (the word, a family word or a form of one)', n6b);
+
+// ---- 6c. a sentence for any word: New and Learning become Using; the day still has its five new words ----
+let n6c = 0;
+{
+  const D0 = 20000, order = newOrder('mix'), SENT = { h01: 'He recovered quickly after the operation.', w01: 'She was promoted to manager last year.', h02: 'A fever is a common symptom of flu.', t01: 'We left our luggage at the hotel.', d01: 'He apologized to me for being late.' };
+  const E = (cond, msg) => { if (!cond) fail('any word', msg); n6c++; };
+  for (const id of Object.keys(SENT)) E(sentenceCheck(SENT[id], W.find(c => c.id === id)) === null, `${id}: the test sentence itself must be valid`);
+  // a New word that no lesson has shown
+  let S = blankState();
+  E(addSentence(S, 'h01', 'Too short recover.', D0) !== null && !S.items.h01 && !S.sentences, 'a refused sentence on a New word saves nothing and leaves it New');
+  E(addSentence(S, 'h01', 'I like to eat rice every day.', D0) !== null && !S.items.h01, 'a sentence without the word leaves a New word New');
+  E(addSentence(S, 'zz99', SENT.h01, D0) !== null && !Object.keys(S.items).length, 'an unknown id saves nothing');
+  eq('any word', [addSentence(S, 'h01', SENT.h01, D0), S.items.h01, S.sentences], [null, { s: 2, n: D0, b: 0, d: D0, r: 0, w: 0, c: [], e: 1 }, { h01: [{ t: D0, s: SENT.h01 }] }], 'a valid sentence on a New word: Using, saved with its day'); n6c++;
+  eq('any word', [stateOf(S, 'h01'), counts(S)], [2, [99, 0, 1, 0]], 'the word counts as Using'); n6c++;
+  // five new words a day all the same, and the word does not come back as new
+  eq('any word', [shownOn(S, D0), pickNew(S, D0, 'mix'), lessonIds(S, D0, 'mix')], [[], order.filter(id => id !== 'h01').slice(0, 5), order.filter(id => id !== 'h01').slice(0, 5)], 'the same day: still five new words, without the one that has a sentence'); n6c++;
+  addSentence(S, 'w01', SENT.w01, D0); addSentence(S, 'h02', SENT.h02, D0);
+  const rest = order.filter(id => ['h01', 'w01', 'h02'].indexOf(id) < 0);
+  eq('any word', [pickNew(S, D0, 'mix'), pickNew(S, D0, 'travel').length, pickNew(S, D0, 'hospital').some(id => S.items[id])], [rest.slice(0, 5), 5, false], 'three sentences on New words: still five new words today, none of the three'); n6c++;
+  introduce(S, pickNew(S, D0, 'mix'), D0);
+  eq('any word', [shownOn(S, D0).sort(), pickNew(S, D0, 'mix')], [rest.slice(0, 5).sort(), []], 'after today\'s five, no sixth: the words with a sentence are not counted and not added'); n6c++;
+  addSentence(S, rest[7], 'one two three four ' + W.find(c => c.id === rest[7]).w, D0);
+  eq('any word', [shownOn(S, D0).length, pickNew(S, D0, 'mix'), S.items[rest[7]].e], [5, [], 1], 'a sentence after the lesson does not open a sixth new word'); n6c++;
+  rest.slice(0, 5).forEach(id => markKnown(S, id, D0));
+  eq('any word', [pickNew(S, D0 + 1, 'mix'), lessonIds(S, D0 + 1, 'mix')], [rest.slice(5, 7).concat(rest.slice(8, 11)), rest.slice(5, 7).concat(rest.slice(8, 11))], 'the next day: the next five, and no word with a sentence among them'); n6c++;
+  for (let d = 0; d < 30; d++) { const ids = lessonIds(S, D0 + 2 + d, 'mix'); E(ids.length <= 5 && !ids.some(id => S.items[id] && S.items[id].e), `day ${d + 2}: at most five, none with a sentence`); introduce(S, ids, D0 + 2 + d); ids.forEach(id => markKnown(S, id, D0 + 2 + d)); }
+  E(Object.keys(S.items).length === 100 && pickNew(S, D0 + 40, 'mix').length === 0, 'every word is given once: 96 by lessons, 4 by a sentence');
+  // a word a lesson has shown, meaning not known yet (state 0)
+  S = blankState(); introduce(S, ['t01', 'd01'], D0);
+  eq('any word', [addSentence(S, 't01', SENT.t01, D0 + 1), S.items.t01, lessonIds(S, D0 + 1, 'mix').indexOf('t01'), lessonIds(S, D0 + 1, 'mix')[0]], [null, { s: 2, n: D0, b: 0, d: D0, r: 0, w: 0, c: [] }, -1, 'd01'], 'a shown word whose meaning question is still open: Using, and it leaves the lesson; the other open word stays'); n6c++;
+  eq('any word', shownOn(S, D0).sort(), ['d01', 't01'], 'it was one of its day\'s new words and still counts as one'); n6c++;
+  // Learning, Using, Acquired
+  markKnown(S, 'd01', D0 + 1);
+  eq('any word', [addSentence(S, 'd01', SENT.d01, D0 + 1), S.items.d01.s, 'e' in S.items.d01], [null, 2, false], 'Learning becomes Using, as before'); n6c++;
+  for (let i = 0; i < 6; i++) addSentence(S, 'd01', SENT.d01, D0 + 2 + i);
+  eq('any word', [S.items.d01.s, S.items.d01.c, S.sentences.d01.length], [2, [], 7], 'sentences on many days never make a word Acquired'); n6c++;
+  [0, 1, 2].forEach(d => confirmFree(S, 'd01', D0 + 10 + d)); addSentence(S, 'd01', SENT.d01, D0 + 20);
+  eq('any word', S.items.d01.s, 3, 'an Acquired word stays Acquired'); n6c++;
+  // the word made Using by a sentence is in the typed review at once, and is graded like any other
+  S = blankState(); addSentence(S, 'h01', SENT.h01, D0);
+  eq('any word', [dueIds(S, D0), gradeTyped(S, 'h01', true, D0)], [['h01'], { s: 2, n: D0, b: 1, d: D0 + 1, r: 1, w: 0, c: [], e: 1 }], 'its typed review is due the same day; a right answer moves it one step'); n6c++;
+  E(confirmFree(S, 'h01', D0) && S.items.h01.c.length === 1, 'the teacher can confirm it like any Using word');
+  // storage: the mark is kept, anything else in its place is dropped, and the backup accepts it
+  eq('any word', [cleanState(JSON.parse(JSON.stringify(S))), wholeState(S)], [S, true], 'the state is read back whole'); n6c++;
+  for (const e of [0, 2, true, '1', null]) E(!('e' in cleanState({ v: 1, items: { h01: { s: 2, n: D0, b: 0, d: D0, r: 0, w: 0, c: [], e } } }).items.h01), `e:${JSON.stringify(e)} is not kept`);
+  const b1 = readFileSync(fileURLToPath(new URL('../b1-training.html', import.meta.url)), 'utf8'), mk = b1.match(/\/\*B1-MARK-START[\s\S]*?\*\/([\s\S]*?)\/\*B1-MARK-END\*\//);
+  E(mk && new Function(mk[1] + '\nreturn {bkAppOk:bkAppOk};')().bkAppOk('omar_vocab_v1', JSON.stringify(S)), 'the site\'s backup accepts a state with a word that came in by a sentence');
+  E(!/تعلّم معناها أولاً/.test(html), 'the refusal "learn its meaning first" is gone from the page');
+}
+section('a sentence for any word (New and Learning become Using; five new words a day)', n6c);
 
 // ---- 7. meaning questions: three wrong meanings, never a near-synonym ------------------------
 let n7 = 0;

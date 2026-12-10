@@ -306,6 +306,53 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   await ctx.close();
 }
 
+// ---------- 6c. my own sentence for a New word: Using at once; the day still has its five new words ----------
+{
+  const { ctx, page } = await open();
+  const T = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+  const msSave = async t => { await page.fill('#sheet-panel .ms-in', t); await tap(page, '#sheet-panel [data-act="ms-save"]'); };
+  await tap(page, '.w-row[data-id="h01"]');
+  ok(/جديدة/.test(await page.locator('#sheet-panel .state-box h4').innerText()), 'h01 is New before the sentence');
+  await msSave('I recovered fast.');
+  ok(/5 كلمات/.test(await page.locator('#sheet-panel .ms-res').innerText()) && await page.evaluate(k => localStorage.getItem(k), KEY) === null, 'a short sentence on a New word is refused and nothing is stored');
+  await msSave('I like to eat rice every day.');
+  ok(/تحتوي الكلمة/.test(await page.locator('#sheet-panel .ms-res').innerText()) && await page.evaluate(k => localStorage.getItem(k), KEY) === null, 'a sentence without the word is refused and nothing is stored');
+  await msSave('He recovered quickly after the operation.');
+  eq(await page.locator('#sheet-panel .ms-list li').count(), 1, 'a valid sentence on a New word is saved and listed on the card');
+  ok(!/تعلّم معناها/.test(await page.locator('#sheet-panel').innerText()), 'no "learn its meaning first" refusal');
+  ok(/أستخدمها/.test(await page.locator('#sheet-panel .state-box h4').innerText()), 'the card shows the word as Using');
+  await noOverflow(page, 'word card of a New word with a sentence');
+  await shot(page, 'vocab-new-word-sentence');
+  await page.keyboard.press('Escape');
+  let S = await state(page);
+  eq([S.items, S.sentences], [{ h01: { s: 2, n: T, b: 0, d: T, r: 0, w: 0, c: [], e: 1 } }, { h01: [{ t: T, s: 'He recovered quickly after the operation.' }] }], 'stored: Using, never Acquired, with the sentence and its day');
+  eq(await page.locator('#stats .stat b').allInnerTexts(), ['0 / 100', '1', '0', '99'], 'header: one word Using, 99 New');
+  ok(/0 \/ 5/.test(await page.locator('#today').innerText()), 'today counter is still 0 / 5: the sentence did not use up a new word');
+  ok(/\(5\)/.test(await page.locator(visible('[data-act="lesson"]')).innerText()), 'the lesson still has five new words');
+  await tap(page, visible('[data-act="lesson"]'));
+  const les = await runSession(page);
+  eq(les.study, ['w01', 't01', 'd01', 'h02', 'w02'], 'the lesson gives five new words, and the word with a sentence is not one of them');
+  await tap(page, '#drill-panel [data-act="close-drill"]');
+  ok(/5 \/ 5/.test(await page.locator('#today').innerText()) && await page.locator('[data-act="lesson"]').count() === 0, 'five new words today, no sixth');
+  // a sentence for another New word after the lesson: Using, and still no sixth new word
+  await tap(page, '.w-row[data-id="t02"]');
+  await msSave('The train will depart from platform three.');
+  eq(await page.locator('#sheet-panel .ms-list li').count(), 1, 'a second New word takes a sentence after the lesson');
+  await page.keyboard.press('Escape');
+  S = await state(page);
+  eq([S.items.t02.s, S.items.t02.e, Object.keys(S.items).length], [2, 1, 7], 'it is Using; seven words are stored');
+  ok(/5 \/ 5/.test(await page.locator('#today').innerText()) && await page.locator('[data-act="lesson"]').count() === 0, 'today counter stays 5 / 5');
+  eq(await page.locator('#stats .stat b').allInnerTexts(), ['0 / 100', '7', '0', '93'], 'header: seven Using, 93 New');
+  await ctx.close();
+  // the next day: five more new words, and neither word with a sentence comes back as new
+  const next = await open({ days: 1, storage: { [KEY]: JSON.stringify(S) } });
+  ok(/\(5\)/.test(await next.page.locator(visible('[data-act="lesson"]')).innerText()), 'the next day: five new words');
+  await tap(next.page, visible('[data-act="lesson"]'));
+  const les2 = await runSession(next.page);
+  eq(les2.study, ['d02', 'h03', 'w03', 't03', 'd03'], 'the next five in the usual order: t02 (it has a sentence) is passed over, h01 does not come back');
+  await next.ctx.close();
+}
+
 // ---------- 7. voice picker, speed, order of new words ----------
 {
   const { ctx, page } = await open({ storage: { [KEY]: JSON.stringify({ v: 1, items: {}, voice: { name: 'Gone Voice', rate: 0.85 }, topic: 'mix', log: {}, updatedAt: 1 }) } });

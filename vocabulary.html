@@ -467,6 +467,7 @@ function cleanItem(r){
   const c=Array.isArray(r.c)?r.c.filter(isDay).filter((d,i,a)=>a.indexOf(d)===i).sort((p,q)=>p-q).slice(0,CONFIRM_DAYS):[];
   const o={s:r.s,n:r.n,b:r.b,d:r.d,r:r.r,w:r.w,c:c};
   if(r.x===1||r.x===2)o.x=r.x;
+  if(r.e===1)o.e=1;
   if(o.s===3&&c.length<CONFIRM_DAYS)o.s=2;   /* Acquired only with the three confirmed days */
   return o;
 }
@@ -508,7 +509,8 @@ function newOrder(topic){
   for(let i=0;rows.some(r=>r.length>i);i++)rows.forEach(r=>{if(r[i])out.push(r[i].id);});
   return out;
 }
-const shownOn=(S,t)=>Object.keys(S.items).filter(id=>BY_ID[id]&&S.items[id].n===t);
+/* the clusters a lesson gave as new on day t. One that came in by the learner's own sentence (e:1) is not one of them. */
+const shownOn=(S,t)=>Object.keys(S.items).filter(id=>BY_ID[id]&&S.items[id].n===t&&!S.items[id].e);
 /* new clusters that may still be given today (never more than DAILY_NEW a day) */
 function pickNew(S,t,topic){
   const left=Math.max(DAILY_NEW-shownOn(S,t).length,0);
@@ -551,7 +553,9 @@ function unconfirm(S,id,t){
   return true;
 }
 /* my own sentence: it must have the word (or a form of it: recover / recovered / recovery) and at least 5 words.
-   A valid one makes Learning into Using (never Acquired: that needs three free days, confirmed by the teacher).
+   It can be written for any word. A valid one makes New or Learning into Using (never Acquired: that needs three
+   free days, confirmed by the teacher). A word that was never in a lesson comes in with e:1: it is not one of the
+   day's five new words, it is not given as new later, and its typed review is due at once.
    A form counts for the headword and for every family word on the card (prescribe for prescription), with the
    spelling changes of words in -y and -e (deny / denied, hire / hiring) and the irregular forms of the list's verbs. */
 const IRREG={bleed:['bled'],forgive:['forgave'],misunderstand:['misunderstood'],run:['ran']};
@@ -570,11 +574,12 @@ function sentenceCheck(text,c){
   return null;
 }
 function addSentence(S,id,text,t){
-  const r=S.items[id];if(!r||r.s<1)return 'تعلّم معناها أولاً في «كلمات اليوم».';
-  const msg=sentenceCheck(text,BY_ID[id]);if(msg)return msg;
+  const c=BY_ID[id];if(!c)return 'ما لقيت الكلمة.';
+  const msg=sentenceCheck(text,c);if(msg)return msg;
+  const r=S.items[id]||(S.items[id]={s:2,n:t,b:0,d:t,r:0,w:0,c:[],e:1});
   const L=(S.sentences||(S.sentences={}))[id]||((S.sentences[id]=[]));
   L.push({t:t,s:String(text).trim().slice(0,400)});if(L.length>50)L.splice(0,L.length-50);
-  if(r.s===1)r.s=2;
+  if(r.s<2)r.s=2;
   return null;
 }
 const dayDate=t=>new Date(t*864e5).toISOString().slice(0,10);
@@ -752,7 +757,7 @@ function renderList(){
   const mine=allSentences();
   h+='<div class="box"><h4>جملي</h4><p class="note">'+mine.length+' جملة</p>'+
     (mine.length?'<div class="row"><button type="button" class="btn small" data-act="copy-sent">انسخ الكل لمعلّمي</button></div><p class="note" id="copy-msg" aria-live="polite"></p>':'<p class="note">ما كتبت جمل بعد. اكتبها في كل كلمة تحت «جرّبها».</p>')+'</div>';
-  h+='<p class="legend">جديدة ← أتعلّمها (عرفت معناها) ← أستخدمها (كتبتها صح بمساعدة الصفحة) ← مكتسبة (المعلّم أكّد إنك استخدمتها من نفسك في '+CONFIRM_DAYS+' أيام مختلفة).</p>';
+  h+='<p class="legend">جديدة ← أتعلّمها (عرفت معناها) ← أستخدمها (كتبتها صح بمساعدة الصفحة، أو كتبت فيها جملتك) ← مكتسبة (المعلّم أكّد إنك استخدمتها من نفسك في '+CONFIRM_DAYS+' أيام مختلفة).</p>';
   $('#view-list').innerHTML=h;
 }
 
