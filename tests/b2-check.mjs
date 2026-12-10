@@ -199,6 +199,16 @@ const cases = [
   [28, 0, 'He talks as if he knew everything.', true],
   [28, 0, "He talks as if he knew everything (he doesn't).", true],
   [28, 0, "He talks as if he know everything.", false],
+  // corrections added after review: another right way to fix the same sentence is accepted too
+  [26, 0, 'He not only passed the test, but he also got top marks.', true],
+  [26, 1, 'I have never seen such a crowded airport.', true],
+  [26, 1, 'Never I have seen such a crowded airport.', false],
+  [16, 0, 'This exam is harder than the last one.', true],
+  [16, 0, 'This exam is so harder than the last one.', false],
+  [3, 5, 'Since the weather was bad, the school trip was postponed.', true],
+  [18, 2, 'My father would take us fishing every weekend when we were kids.', true],
+  [18, 2, 'My father was used to taking us fishing every weekend when we were kids.', false],
+  [28, 2, 'Suppose you win the lottery tomorrow, what will you do?', true],
 ];
 for (const [id, i, typed, want] of cases) {
   const p = rule(id).fx[i];
