@@ -38,14 +38,33 @@ const byId = Object.fromEntries(DATA.clusters.map(c => [c.id, c]));
 const KEY = 'omar_vocab_v1';
 
 // A speech engine that records what it is asked to say, and a clock that can be moved by whole days.
-const setup = ({ days, voices }) => {
+// Like a real engine it reports start and end a moment later, and "speaking" while it talks. A voice can be made
+// silent (nothing happens), stuck (it says it is speaking but never starts) or failing (it reports an error);
+// the key 'engine' stands for a sentence sent without a voice object.
+const setup = ({ days, voices, silent = [], stuck = [], failing = [] }) => {
   const shift = days * 864e5, now = Date.now.bind(Date);
   Date.now = () => now() + shift;
   window.__spoken = [];
   const list = voices.map(v => ({ name: v[0], lang: v[1], localService: true, default: false, voiceURI: v[0] }));
-  class U { constructor(t) { this.text = t; this.lang = ''; this.rate = 1; this.voice = null; } }
-  const synth = { speaking: false, pending: false, getVoices: () => list, cancel() {}, addEventListener() {}, removeEventListener() {},
-    speak(u) { window.__spoken.push({ t: u.text, lang: u.lang, voice: u.voice ? u.voice.name : '', rate: u.rate }); } };
+  window.__log = [];
+  class U { constructor(t) { this.text = t; this.lang = ''; this.rate = 1; this.voice = null; this.onstart = this.onend = this.onerror = null; } }
+  let cur = null, timer = 0;
+  const synth = { speaking: false, pending: false, getVoices: () => list, addEventListener() {}, removeEventListener() {},
+    cancel() {
+      window.__log.push(['cancel', Math.round(performance.now())]);
+      clearTimeout(timer); const u = cur; cur = null; synth.speaking = false;
+      if (u) setTimeout(() => { if (u.onerror) u.onerror({ error: 'interrupted' }); }, 0);   // a real engine reports the interruption to the sentence it dropped
+    },
+    speak(u) {
+      const name = u.voice ? u.voice.name : '', key = name || 'engine';
+      window.__log.push(['speak', Math.round(performance.now())]);
+      window.__spoken.push({ t: u.text, lang: u.lang, voice: name, rate: u.rate });
+      if (silent.includes(key)) return;
+      if (stuck.includes(key)) { synth.speaking = true; return; }
+      if (failing.includes(key)) { setTimeout(() => { if (u.onerror) u.onerror({ error: 'synthesis-failed' }); }, 0); return; }
+      cur = u; synth.speaking = true;
+      timer = setTimeout(() => { if (u.onstart) u.onstart({}); timer = setTimeout(() => { if (cur === u) { cur = null; synth.speaking = false; } if (u.onend) u.onend({}); }, 60); }, 20);
+    } };
   try { Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: synth }); } catch (e) {}
   window.SpeechSynthesisUtterance = U;
 };
@@ -53,9 +72,9 @@ const VOICES = [['Daniel', 'en-GB'], ['Majed', 'ar-SA'], ['Samantha', 'en-US'], 
 
 const browser = await chromium.launch();
 const errors = [];
-async function open({ width = 390, height = 844, days = 0, voices = VOICES, storage = null } = {}) {
+async function open({ width = 390, height = 844, days = 0, voices = VOICES, storage = null, silent = [], stuck = [], failing = [] } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, locale: 'ar-SA' });
-  await ctx.addInitScript(setup, { days, voices });
+  await ctx.addInitScript(setup, { days, voices, silent, stuck, failing });
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(String(e)));
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.g|net::ERR/.test(m.text())) errors.push(m.text()); });
@@ -75,6 +94,9 @@ const noOverflow = async (page, where) => {
 const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, name + '.png') }); };
 const tap = (page, sel) => page.locator(sel).first().click();
 const visible = sel => `${sel}:visible`;
+// what the engine was asked to say, read after a stop-and-wait (150 ms) can have passed
+const spoken = async (page, wait = 300) => { if (wait) await page.waitForTimeout(wait); return page.evaluate(() => window.__spoken); };
+const lastSpoken = async page => (await spoken(page)).pop();
 const curWord = page => page.evaluate(() => document.querySelector('#drill-panel .wc-word')?.textContent || '');
 
 // Works through a session: reads every study card, answers meanings and typed questions with `typed(cluster, n)`.
@@ -142,7 +164,11 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   await shot(page, 'vocab-card');
   await tap(page, '#sheet-panel .wc-head [data-act="speak"]');
   await tap(page, '#sheet-panel .ex-line [data-act="speak"]');
-  eq(await page.evaluate(() => window.__spoken), [{ t: 'recover', lang: 'en-US', voice: 'Google US English', rate: 0.95 }, { t: c.ex.replace(/[{}]/g, ''), lang: 'en-US', voice: 'Google US English', rate: 0.95 }], 'word and example are spoken with the American voice');
+  eq(await spoken(page), [{ t: 'recover', lang: 'en-US', voice: 'Google US English', rate: 0.95 }, { t: c.ex.replace(/[{}]/g, ''), lang: 'en-US', voice: 'Google US English', rate: 0.95 }], 'word and example are spoken with the American voice');
+  {  // the second press came while the first was speaking: stop, then a short wait, then the new sentence (as b1-training.html does)
+    const log = await page.evaluate(() => window.__log), sp = log.filter(x => x[0] === 'speak'), stop = log.filter(x => x[0] === 'cancel').pop();
+    ok(sp.length === 2 && sp[1][1] - stop[1] >= 140, 'a sentence sent while another is speaking waits after the stop ' + JSON.stringify(log));
+  }
   await page.keyboard.press('Escape');
   ok(await page.locator('#sheet').isHidden(), 'Escape closes the card');
   eq(await keys(page), Object.keys(other).sort(), 'looking at a card writes nothing');
@@ -190,7 +216,7 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   await noOverflow(page, 'upgrade view');
   await shot(page, 'vocab-upgrade');
   await tap(page, '#view-up .up-pair [data-act="speak"]');
-  eq((await page.evaluate(() => window.__spoken.pop())).t, 'I recovered quickly after the operation.', 'the upgraded sentence is spoken without braces');
+  eq((await lastSpoken(page)).t, 'I recovered quickly after the operation.', 'the upgraded sentence is spoken without braces');
   await tap(page, '#view-up .up-word button');
   ok((await page.locator('#sheet-panel .wc-word').innerText()) === 'recover', 'the word link opens its card');
   await page.keyboard.press('Escape');
@@ -266,13 +292,15 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   await shot(page, 'vocab-settings');
   eq(await page.locator('#vs-voice option').allInnerTexts(), ['تلقائي (Google US English)', 'Google US English · en-US', 'Samantha · en-US', 'Daniel · en-GB', 'Gone Voice (مو موجود على هذا الجهاز، فالتلقائي يشتغل)'], 'voices: American first, the missing stored voice is kept');
   await tap(page, '[data-act="voice-test"]');
-  eq(await page.evaluate(() => { const s = window.__spoken.pop(); return [s.voice, s.lang, Math.round(s.rate * 1000)]; }), ['Google US English', 'en-US', 808], 'a missing voice falls back to automatic; speed is used');
+  { const s = await lastSpoken(page); eq([s.voice, s.lang, Math.round(s.rate * 1000)], ['Google US English', 'en-US', 808], 'a missing voice falls back to automatic; speed is used'); }
+  eq(await page.textContent('#vs-msg'), 'اشتغل الصوت: Google US English · en-US', 'the test says which voice spoke');
   await page.selectOption('#vs-voice', 'Samantha');
   await page.selectOption('#vs-rate', '1');
   await page.selectOption('#vs-topic', 'travel');
   eq(await page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); return [s.voice, s.topic]; }, KEY), [{ name: 'Samantha', rate: 1 }, 'travel'], 'voice, speed and topic are stored in the page\'s own key');
   await tap(page, '[data-act="voice-test"]');
-  eq(await page.evaluate(() => window.__spoken.pop().voice), 'Samantha', 'the chosen voice speaks');
+  eq((await lastSpoken(page)).voice, 'Samantha', 'the chosen voice speaks');
+  eq(await page.textContent('#vs-msg'), 'اشتغل الصوت: Samantha · en-US', 'and the test names it');
   await page.keyboard.press('Escape');
   await tap(page, visible('[data-act="lesson"]'));
   eq(await curWord(page), 'luggage', 'new words start from the chosen topic');
@@ -283,16 +311,104 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
 {
   const a = await open({ voices: [['Daniel', 'en-GB']] });
   await tap(a.page, '.w-row[data-id="t01"]'); await tap(a.page, '#sheet-panel .wc-head [data-act="speak"]');
-  eq(await a.page.evaluate(() => window.__spoken.pop()), { t: 'luggage', lang: 'en-GB', voice: 'Daniel', rate: 0.95 }, 'no American voice: the nearest English voice');
+  eq(await lastSpoken(a.page), { t: 'luggage', lang: 'en-GB', voice: 'Daniel', rate: 0.95 }, 'no American voice: the nearest English voice');
   await a.ctx.close();
   const b = await open({ voices: [] });
   await tap(b.page, '.w-row[data-id="t01"]'); await tap(b.page, '#sheet-panel .wc-head [data-act="speak"]');
-  eq(await b.page.evaluate(() => window.__spoken.pop()), { t: 'luggage', lang: 'en-US', voice: '', rate: 0.95 }, 'no voice list yet: asks the engine for en-US');
+  eq(await lastSpoken(b.page), { t: 'luggage', lang: 'en-US', voice: '', rate: 0.95 }, 'no voice list yet: asks the engine for en-US');
   await b.ctx.close();
   const c = await open({ storage: { [KEY]: '{not json' } });
   eq(await c.page.locator('#stats .stat b').allInnerTexts(), ['0 / 100', '0', '0', '100'], 'damaged storage: the page starts clean');
   eq(await c.page.evaluate(k => localStorage.getItem(k), KEY), '{not json', 'and does not overwrite it until something is learned');
   await c.ctx.close();
+}
+
+// ---------- 8b. a voice that stays silent on the phone: the next voice speaks, and the page says so ----------
+{
+  const PHONE = [['English Australia', 'en_AU'], ['English Nigeria', 'en_NG'], ['English United Kingdom', 'en_GB'], ['English India', 'en_IN'], ['English United States', 'en_US'], ['Arabic', 'ar_SA']];
+  const voicesOf = async (page, wait) => (await spoken(page, wait)).map(x => (x.voice || '(engine)') + ' ' + x.lang);
+  const msg = (page, re) => page.waitForFunction(r => new RegExp(r).test((document.querySelector('#vs-msg') || {}).textContent || ''), re, { timeout: 20000 }).then(() => page.textContent('#vs-msg'), () => page.textContent('#vs-msg'));
+
+  // the order of the list on a phone: en-US, en-GB, other English, en-NG last
+  const a = await open({ voices: PHONE, silent: ['English United States'] });
+  await tap(a.page, '[data-act="menu"]');
+  eq(await a.page.locator('#vs-voice option').allInnerTexts(), ['تلقائي (English United States)', 'English United States · en-US', 'English United Kingdom · en-GB', 'English Australia · en-AU', 'English India · en-IN', 'English Nigeria · en-NG'], 'phone voices: en-US, en-GB, other English, en-NG last');
+  await noOverflow(a.page, 'settings with phone voices');
+  // the American voice object never starts (real timing: 3 seconds), so the engine is asked for en-US without it
+  const t0 = Date.now();
+  await tap(a.page, '[data-act="voice-test"]');
+  eq(await a.page.textContent('#vs-msg'), 'نجرّب الصوت…', 'test: says it is trying');
+  eq(await msg(a.page, 'اشتغل'), 'الصوت «English United States» ما اشتغل على هذا الجهاز. اشتغل بداله: صوت الجهاز · en-US', 'a silent voice: the next one speaks and the page says which');
+  const took = Date.now() - t0;
+  ok(took >= 2900 && took < 6000, 'the silent voice is left after about 3 seconds (' + took + ' ms)');
+  eq(await voicesOf(a.page), ['English United States en_US', '(engine) en-US'], 'tried in order: the en-US voice, then the engine\'s own en-US');
+  await shot(a.page, 'vocab-voice-fallback');
+  // the next press does not wait for the silent voice again
+  await a.page.evaluate(() => { window.__spoken.length = 0; });
+  await a.page.keyboard.press('Escape');
+  await tap(a.page, '.w-row[data-id="t01"]'); await tap(a.page, '#sheet-panel .wc-head [data-act="speak"]');
+  eq(await voicesOf(a.page), ['(engine) en-US'], 'the next word goes straight to the voice that works');
+  ok(!(await a.page.locator('#sheet-panel .wc-head .spk.mute').count()), 'and its button is not marked silent');
+  // choosing a voice by hand gives it a new chance
+  await a.page.keyboard.press('Escape');
+  await tap(a.page, '[data-act="menu"]');
+  await a.page.selectOption('#vs-voice', 'English United Kingdom');
+  await a.page.evaluate(() => { window.__spoken.length = 0; });
+  await tap(a.page, '[data-act="voice-test"]');
+  eq(await msg(a.page, 'اشتغل'), 'اشتغل الصوت: English United Kingdom · en-GB', 'a voice chosen by hand is tried first');
+  eq(await voicesOf(a.page), ['English United Kingdom en_GB'], 'only that voice was needed');
+  await a.ctx.close();
+
+  // the en-US voice and the engine's en-US both say "speaking" but never start: en-GB speaks (the page's clock is moved by hand)
+  const b = await open({ voices: PHONE, stuck: ['English United States', 'engine'] });
+  await tap(b.page, '[data-act="menu"]');
+  await b.page.clock.install();
+  await tap(b.page, '[data-act="voice-test"]');
+  await b.page.clock.runFor(5800);
+  eq(await voicesOf(b.page, 0), ['English United States en_US'], 'a voice that says it is speaking gets 6 seconds');
+  await b.page.clock.runFor(13000);
+  eq(await b.page.textContent('#vs-msg'), 'الصوت «English United States» ما اشتغل على هذا الجهاز. اشتغل بداله: English United Kingdom · en-GB', 'stuck en-US voices: en-GB speaks');
+  eq(await voicesOf(b.page, 0), ['English United States en_US', '(engine) en-US', 'English United Kingdom en_GB'], 'order of the tries: en-US, engine en-US, en-GB');
+  { const log = await b.page.evaluate(() => window.__log); let gap = true;
+    for (let i = 1; i < log.length; i++) if (log[i][0] === 'speak' && log[i - 1][0] === 'cancel' && log[i][1] - log[i - 1][1] < 140) gap = false;
+    ok(gap && log[0][0] === 'speak', 'no stop is sent to a quiet engine, and every new try waits after its stop ' + JSON.stringify(log)); }
+  await b.ctx.close();
+
+  // a voice that reports an error: no waiting at all
+  const c = await open({ voices: PHONE, failing: ['English United States'] });
+  await tap(c.page, '[data-act="menu"]');
+  const t1 = Date.now(); await tap(c.page, '[data-act="voice-test"]');
+  eq(await msg(c.page, 'اشتغل'), 'الصوت «English United States» ما اشتغل على هذا الجهاز. اشتغل بداله: صوت الجهاز · en-US', 'a voice that reports an error: the next one speaks');
+  ok(Date.now() - t1 < 1500, 'and at once, without the 3 seconds');
+  await c.ctx.close();
+
+  // nothing speaks at all: a clear message, and the word button is marked
+  const d = await open({ voices: PHONE, silent: PHONE.map(v => v[0]).concat('engine') });
+  await tap(d.page, '[data-act="menu"]');
+  await d.page.clock.install();
+  await tap(d.page, '[data-act="voice-test"]');
+  await d.page.clock.runFor(17000);
+  eq(await d.page.textContent('#vs-msg'), 'ما اشتغل أي صوت إنجليزي. شيّك على صوت الجوال، وعلى إعدادات «تحويل النص إلى كلام» فيه.', 'no voice speaks: a clear message');
+  eq(await voicesOf(d.page, 0), ['English United States en_US', '(engine) en-US', 'English United Kingdom en_GB', 'English Australia en_AU', 'English Nigeria en_NG'], 'every kind was tried, en-NG last, never the Arabic voice');
+  await d.page.keyboard.press('Escape');
+  await tap(d.page, '.w-row[data-id="t01"]'); await tap(d.page, '#sheet-panel .wc-head [data-act="speak"]');
+  await d.page.clock.runFor(17000);
+  ok(await d.page.locator('#sheet-panel .wc-head .spk.mute').count() === 1, 'a word that could not be spoken: its button is marked');
+  await d.ctx.close();
+
+  // the page is hidden while it waits for a voice: it stops, and no other voice starts later
+  const e = await open({ voices: PHONE, silent: ['English United States'] });
+  await tap(e.page, '.w-row[data-id="t01"]'); await tap(e.page, '#sheet-panel .wc-head [data-act="speak"]');
+  await e.page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  await e.page.waitForTimeout(3600);
+  eq(await voicesOf(e.page), ['English United States en_US'], 'hidden page: the waiting stops, nothing else is spoken');
+  await e.ctx.close();
+
+  // only en-NG on the device: it is still used (better than silence)
+  const f = await open({ voices: [['English Nigeria', 'en_NG'], ['Arabic', 'ar_SA']] });
+  await tap(f.page, '.w-row[data-id="t01"]'); await tap(f.page, '#sheet-panel .wc-head [data-act="speak"]');
+  eq(await voicesOf(f.page), ['English Nigeria en_NG'], 'en-NG is used only when it is the only English voice');
+  await f.ctx.close();
 }
 
 // ---------- 9. wide screen ----------
