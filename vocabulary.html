@@ -158,6 +158,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tr{margin:4px 0 0;font-size:15.5px;color:var(--muted)}
 .spk{display:inline-grid;place-items:center;vertical-align:middle;flex:0 0 auto;width:40px;height:40px;margin-inline-start:6px;border-radius:50%;border:1px solid var(--line);background:var(--solid);color:var(--accent)}
 .spk svg{width:20px;height:20px}
+.spk.mute{border-color:var(--bad);color:var(--bad)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row .btn{flex:1 1 150px}
 .note{margin:0;font-size:14px;color:var(--muted)}
@@ -548,13 +549,15 @@ function distractors(c,rnd){
   const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   return mix(pool.filter(x=>x.t===c.t)).concat(mix(pool.filter(x=>x.t!==c.t))).slice(0,3).map(x=>x.id);
 }
-/* ---- voices: English only, American first, Google voices first, then other "natural" voices (same approach as b1-training.html) */
+/* ---- voices: English only. Order: en-US, then en-GB, then other English, and en-NG last of all.
+   Inside each: Google voices, then other "natural" voices, then the rest (same approach as b1-training.html). */
+function voiceRank(lang){return /^en[-_]US/i.test(lang)?0:/^en[-_]GB/i.test(lang)?1:/^en[-_]NG/i.test(lang)?3:2;}
 function voiceOrder(list){
   const odd=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
   let en=[];
   (list||[]).forEach((v,i)=>{if(v&&/^en([-_]|$)/i.test(v.lang||''))en.push({i:i,name:String(v.name||''),lang:String(v.lang||'')});});
   const plain=en.filter(v=>!odd.test(v.name));if(plain.length)en=plain;
-  const lr=v=>/^en[-_]US/i.test(v.lang)?0:/^en[-_](CA|GB|AU|IE)/i.test(v.lang)?1:2;
+  const lr=v=>voiceRank(v.lang);
   const qr=v=>/google/i.test(v.name)?0:/natural|neural|enhanced|premium/i.test(v.name)?1:2;
   return en.sort((a,b)=>lr(a)-lr(b)||qr(a)-qr(b)||a.i-b.i);
 }
@@ -562,6 +565,20 @@ function voiceOrder(list){
 function voicePick(list,name){
   const en=voiceOrder(list),hit=name?en.filter(v=>v.name===name)[0]:null,v=hit||en[0]||null;
   return {i:v?v.i:-1,us:!!v&&/^en[-_]US/i.test(v.lang),found:!!hit};
+}
+/* What to try, one after the other, until the phone really starts to speak: [{i: index in list (-1 = no voice object, the engine chooses), lang, key}].
+   The voice of voicePick, the best en-US voice, the engine's own en-US voice, the best en-GB voice, the best other English voice, en-NG.
+   bad: {key:1} for the tries that stayed silent on this device since the page was opened; they are left out, unless nothing else is left. */
+function speakPlan(list,name,bad){
+  const en=voiceOrder(list),hit=name?en.filter(v=>v.name===name)[0]:null,out=[],seen={};
+  const add=v=>{const k=v?'v:'+v.name:'lang:en-US';if(seen[k])return;seen[k]=1;out.push({i:v?v.i:-1,lang:v?v.lang:'en-US',key:k});};
+  const first=r=>en.filter(v=>voiceRank(v.lang)===r)[0]||null;
+  if(hit||en[0])add(hit||en[0]);
+  if(first(0))add(first(0));
+  add(null);
+  [1,2,3].forEach(r=>{if(first(r))add(first(r));});
+  const good=out.filter(a=>!(bad&&bad[a.key]));
+  return good.length?good:out;
 }
 /* check:end */
 
@@ -586,18 +603,50 @@ function save(){
 }
 function logAnswer(ok){const t=today(),L=S.log[t]||(S.log[t]=[0,0]);L[0]++;if(ok)L[1]++;}
 
-/* ---------- audio: the device's own American English voice ---------- */
+/* ---------- audio: the device's own American English voice ----------
+   Same care as the listening audio of b1-training.html: the sentence is kept alive while it is spoken, a stop is followed by a
+   short wait, and the page checks that the voice really started. A voice that stays silent is left and the next one of
+   speakPlan() is tried, so one silent voice on a phone does not make the whole page silent. */
 const canSpeak=('speechSynthesis' in window)&&(typeof window.SpeechSynthesisUtterance!=='undefined');
 function voices(){let a=[];try{a=window.speechSynthesis.getVoices()||[];}catch(e){}return a;}
-function speak(text,onfail){
-  if(!canSpeak){if(onfail)onfail();return;}
-  try{
-    const list=voices(),k=voicePick(list,S.voice.name),v=list[k.i]||null,u=new SpeechSynthesisUtterance(text);
-    if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';
-    u.rate=.95*S.voice.rate;
-    if(onfail)u.onerror=onfail;
-    window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
-  }catch(e){if(onfail)onfail();}
+const TTS={token:0,t:0,keep:null,bad:{},stopAt:-1e9,WATCH:1500,GAP:150};
+function synthBusy(){let b=false;try{b=window.speechSynthesis.speaking||window.speechSynthesis.pending;}catch(e){}return !!b;}
+const clock=()=>(window.performance&&performance.now)?performance.now():Date.now();
+function synthStop(){TTS.stopAt=clock();try{window.speechSynthesis.cancel();}catch(e){}}
+/* stops what this page is saying. The engine is told to stop only when it has something: a stop sent to a quiet engine is not needed. */
+function stopSpeech(){TTS.token++;clearTimeout(TTS.t);TTS.keep=null;if(canSpeak&&synthBusy())synthStop();}
+/* cb.onplay({name,lang}): a voice started (name '' = the engine chose it). cb.onfail(): nothing on this device spoke. */
+function speak(text,cb){
+  cb=cb||{};
+  if(!canSpeak){if(cb.onfail)cb.onfail();return;}
+  stopSpeech();
+  const tk=TTS.token,list=voices(),plan=speakPlan(list,S.voice.name,TTS.bad);let n=0;
+  const attempt=()=>{
+    if(tk!==TTS.token)return;
+    if(n>=plan.length){TTS.keep=null;if(cb.onfail)cb.onfail();return;}
+    const a=plan[n++],v=a.i>=0?list[a.i]||null:null;let began=false,left=false,waited=0;
+    /* this voice did not speak: remember it, stop it, and after a short wait try the next one */
+    const next=()=>{if(tk!==TTS.token||began||left)return;left=true;clearTimeout(TTS.t);TTS.bad[a.key]=1;synthStop();TTS.t=setTimeout(attempt,TTS.GAP);};
+    const begin=()=>{if(tk!==TTS.token||began||left)return;began=true;clearTimeout(TTS.t);if(cb.onplay)cb.onplay({name:v?String(v.name||''):'',lang:a.lang});};
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      if(v)u.voice=v;
+      u.lang=a.lang;u.rate=.95*S.voice.rate;
+      u.onstart=begin;u.onend=begin;u.onerror=next;   /* our own stop changes the token first, so an error that arrives here was not caused by this page */
+      TTS.keep=u;
+      window.speechSynthesis.speak(u);
+    }catch(e){next();return;}
+    /* nothing started: 3 seconds with a quiet engine, or 6 seconds with an engine that says it is busy */
+    const watch=()=>{
+      if(tk!==TTS.token||began||left)return;waited+=TTS.WATCH;
+      if((!synthBusy()&&waited>=2*TTS.WATCH)||waited>=4*TTS.WATCH){next();return;}
+      TTS.t=setTimeout(watch,TTS.WATCH);
+    };
+    TTS.t=setTimeout(watch,TTS.WATCH);
+  };
+  /* some phones drop a sentence that is sent in the same moment as a stop: a sentence never goes out less than 150 ms after one */
+  const wait=TTS.GAP-(clock()-TTS.stopAt);
+  if(wait>0)TTS.t=setTimeout(attempt,wait);else attempt();
 }
 function spk(text,label){return canSpeak?'<button type="button" class="spk" data-act="speak" data-say="'+esc(text)+'" aria-label="'+esc(label||'استمع')+'">'+ICON.spk+'</button>':'';}
 if(canSpeak){
@@ -779,8 +828,21 @@ function openMenu(msg,focusSel){
   showOverlay('#menu');
   const f=focusSel&&$(focusSel);if(f)try{f.focus({preventScroll:true});}catch(e){}
 }
+/* "Test": says which voice really spoke, so a silent voice on a phone is seen at once */
+function voiceTest(){
+  const say=t=>{const m=$('#vs-msg');if(m)m.textContent=t;};
+  say('نجرّب الصوت…');
+  speak('Hello. This is the voice for your new words. Take one tablet every morning.',{
+    onplay:p=>{
+      const list=voices(),k=voicePick(list,S.voice.name),want=list[k.i]?String(list[k.i].name||''):'';
+      const got=(p.name||'صوت الجهاز')+' · '+p.lang.replace('_','-');
+      say(p.name&&p.name===want?'اشتغل الصوت: '+got:(want?'الصوت «'+want+'» ما اشتغل على هذا الجهاز. اشتغل بداله: ':'اشتغل: ')+got);
+    },
+    onfail:()=>say('ما اشتغل أي صوت إنجليزي. شيّك على صوت الجوال، وعلى إعدادات «تحويل النص إلى كلام» فيه.')
+  });
+}
 function setOption(k,val){
-  if(k==='voice')S.voice.name=String(val||'').slice(0,120);
+  if(k==='voice'){S.voice.name=String(val||'').slice(0,120);TTS.bad={};}
   else if(k==='rate'){const r=+val;if(RATES.indexOf(r)<0)return;S.voice.rate=r;}
   else if(k==='topic'){if(val!=='mix'&&!TOPICS.some(t=>t.id===val))return;S.topic=val;}
   else return;
@@ -914,14 +976,14 @@ document.addEventListener('click',e=>{
   if(e.target.id==='menu'){hideOverlay('#menu');return;}
   const el=e.target.closest('[data-act]');if(!el)return;
   const act=el.dataset.act;
-  if(act==='speak'){e.stopPropagation();speak(el.dataset.say);}
+  if(act==='speak'){e.stopPropagation();el.classList.remove('mute');el.removeAttribute('title');speak(el.dataset.say,{onfail:()=>{if(el.isConnected){el.classList.add('mute');el.title='الصوت ما اشتغل على هذا الجهاز';}}});}
   else if(act==='view')setView(el.dataset.v);
   else if(act==='filter'){if(el.dataset.k==='t')fTopic=el.dataset.f;else fState=el.dataset.f;renderList();const b=$('[data-act="filter"][data-k="'+el.dataset.k+'"][data-f="'+el.dataset.f+'"]');if(b)b.focus({preventScroll:true});}
   else if(act==='open-word')openWord(el.dataset.id);
   else if(act==='close-sheet')hideOverlay('#sheet');
   else if(act==='menu')openMenu();
   else if(act==='close-menu')hideOverlay('#menu');
-  else if(act==='voice-test'){const m=$('#vs-msg');m.textContent='';speak('Hello. This is the voice for your new words. Take one tablet every morning.',()=>{m.textContent='الصوت ما اشتغل. شيّك على صوت الجوال، أو اختر صوت ثاني.';});}
+  else if(act==='voice-test')voiceTest();
   else if(act==='lesson')startLesson();
   else if(act==='review')startReview();
   else if(act==='close-drill')closeDrill();
@@ -946,7 +1008,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();checkAnswer();}
 });
 /* the page was hidden and comes back on another day: show the new day's numbers */
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(canSpeak)try{window.speechSynthesis.cancel();}catch(e){}}else if(!D)renderAll();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();else if(!D)renderAll();});
 
 load();
 renderAll();

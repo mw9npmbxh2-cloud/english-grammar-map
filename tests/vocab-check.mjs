@@ -31,9 +31,9 @@ const blocks = script.split('/* check:start').slice(1).map(b => {
   return '/* check:start' + b.slice(0, j);
 });
 if (blocks.length !== 1) { console.error(`expected 1 check block, found ${blocks.length}`); process.exit(1); }
-const NAMES = 'KEY,DAILY_NEW,CONFIRM_DAYS,IV,normAns,coreAns,osa,checkTyped,pattern,exParts,blankState,cleanState,wholeState,stateOf,newOrder,shownOn,pickNew,lessonIds,introduce,markKnown,gradeTyped,confirmFree,unconfirm,dueIds,counts,distractors,voiceOrder,voicePick,RATES';
+const NAMES = 'KEY,DAILY_NEW,CONFIRM_DAYS,IV,normAns,coreAns,osa,checkTyped,pattern,exParts,blankState,cleanState,wholeState,stateOf,newOrder,shownOn,pickNew,lessonIds,introduce,markKnown,gradeTyped,confirmFree,unconfirm,dueIds,counts,distractors,voiceOrder,voicePick,voiceRank,speakPlan,RATES';
 const app = new Function('DATA', `'use strict';${blocks[0]}\nreturn {${NAMES}};`)(DATA);
-const { KEY, DAILY_NEW, CONFIRM_DAYS, checkTyped, pattern, exParts, blankState, cleanState, wholeState, stateOf, newOrder, shownOn, pickNew, lessonIds, introduce, markKnown, gradeTyped, confirmFree, unconfirm, dueIds, counts, distractors, voiceOrder, voicePick } = app;
+const { KEY, DAILY_NEW, CONFIRM_DAYS, checkTyped, pattern, exParts, blankState, cleanState, wholeState, stateOf, newOrder, shownOn, pickNew, lessonIds, introduce, markKnown, gradeTyped, confirmFree, unconfirm, dueIds, counts, distractors, voiceOrder, voicePick, speakPlan } = app;
 
 const TOPICS = DATA.topics, W = DATA.clusters;
 const byId = Object.fromEntries(W.map(c => [c.id, c]));
@@ -286,9 +286,27 @@ let n9 = 0;
   eq('voice', voicePick(list, 'Gone'), { i: 3, us: true, found: false }, 'a stored voice the device does not have: automatic'); n9++;
   eq('voice', voicePick([{ name: 'Daniel', lang: 'en-GB' }], ''), { i: 0, us: false, found: false }, 'no American voice: nearest English'); n9++;
   eq('voice', voicePick([{ name: 'Majed', lang: 'ar-SA' }], ''), { i: -1, us: false, found: false }, 'no English voice'); n9++;
-  if (!/u\.lang='en-US'/.test(script)) fail('voice', 'speech must ask for en-US when no voice is found'); n9++;
+  // the owner's order: en-US, then en-GB, then other English; en-NG is never ahead of another English voice
+  const phone = [{ name: 'English Australia', lang: 'en_AU' }, { name: 'English Nigeria', lang: 'en_NG' }, { name: 'English United Kingdom', lang: 'en_GB' }, { name: 'English India', lang: 'en_IN' }, { name: 'English United States', lang: 'en_US' }, { name: 'Arabic', lang: 'ar_SA' }];
+  eq('voice', voiceOrder(phone).map(v => v.lang), ['en_US', 'en_GB', 'en_AU', 'en_IN', 'en_NG'], 'en-US, en-GB, other English, en-NG last'); n9++;
+  eq('voice', voiceOrder([{ name: 'A', lang: 'en-NG' }, { name: 'Google B', lang: 'en-NG' }, { name: 'C', lang: 'en-ZA' }, { name: 'D', lang: 'en-CA' }, { name: 'E', lang: 'en-IE' }]).map(v => v.name), ['C', 'D', 'E', 'Google B', 'A'], 'en-NG after every other English voice, also a Google one'); n9++;
+  eq('voice', voicePick(phone.filter(v => !/US|GB/.test(v.lang)), '').i, 0, 'no en-US and no en-GB: another English voice, not en-NG'); n9++;
+  eq('voice', voicePick([{ name: 'English Nigeria', lang: 'en_NG' }], '').i, 0, 'en-NG only when it is the only English voice'); n9++;
+  // what is tried when a voice stays silent
+  const plan = (l, name, bad) => speakPlan(l, name, bad).map(a => (a.i < 0 ? '(engine)' : l[a.i].name) + ' ' + a.lang).join(' | ');
+  eq('voice', plan(phone, ''), 'English United States en_US | (engine) en-US | English United Kingdom en_GB | English Australia en_AU | English Nigeria en_NG', 'plan: en-US voice, the engine\'s en-US, en-GB, other English, en-NG'); n9++;
+  eq('voice', plan(phone, 'English India'), 'English India en_IN | English United States en_US | (engine) en-US | English United Kingdom en_GB | English Australia en_AU | English Nigeria en_NG', 'plan: the chosen voice first'); n9++;
+  eq('voice', plan(list, ''), 'Google US English en_US | (engine) en-US | Daniel en-GB | Karen en-AU', 'plan: one voice of each kind, no novelty voices'); n9++;
+  eq('voice', plan(phone, '', { 'v:English United States': 1, 'lang:en-US': 1 }), 'English United Kingdom en_GB | English Australia en_AU | English Nigeria en_NG', 'plan: voices that stayed silent are left out'); n9++;
+  eq('voice', plan([{ name: 'Daniel', lang: 'en-GB' }], '', { 'v:Daniel': 1, 'lang:en-US': 1 }), 'Daniel en-GB | (engine) en-US', 'plan: everything was silent: try all again'); n9++;
+  eq('voice', speakPlan([], '', {}), [{ i: -1, lang: 'en-US', key: 'lang:en-US' }], 'no voice list: the engine is asked for en-US'); n9++;
+  eq('voice', speakPlan([{ name: 'Majed', lang: 'ar-SA' }], 'Majed', {}), [{ i: -1, lang: 'en-US', key: 'lang:en-US' }], 'never a voice that is not English'); n9++;
+  // the speech code keeps what b1-training.html does: start check, a wait after a stop, the sentence kept alive
+  for (const [re, what] of [[/u\.onstart=begin/, 'checks that the voice started'], [/if\(wait>0\)TTS\.t=setTimeout\(attempt,wait\)/, 'waits after a stop before the next sentence'], [/TTS\.keep=u/, 'keeps the sentence alive while it is spoken'], [/u\.onerror=next/, 'goes to the next voice on an error']]) {
+    if (!re.test(script)) fail('voice', 'speech code no longer ' + what); n9++;
+  }
 }
-section('voice order (American English first)', n9);
+section('voice order (en-US, en-GB, other English, en-NG last) and fallback plan', n9);
 
 // ---- result -----------------------------------------------------------------------------------
 console.log(`\n${W.length} clusters: ${TOPICS.map(t => `${W.filter(c => c.t === t.id).length} ${t.id}`).join(', ')}. ${W.filter(c => c.lv === 'B1').length} B1, ${b2} B2 (${W.filter(c => c.est).length} estimated).`);
