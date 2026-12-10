@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مفرداتي · Vocabulary B1 → B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same visual language as grammar-map.html (colours, type, cards, sheets, drill). Follows the device's light or dark setting. */
+:root{
+  --bg:#f1f4fa; --solid:#ffffff; --surface:rgba(255,255,255,.88); --sunken:#e8edf6; --ink:#0f172a; --muted:#55627a;
+  --line:rgba(15,23,42,.12); --track:rgba(15,23,42,.11);
+  --a1:#0284c7; --a2:#4f46e5; --a3:#9333ea; --accent:#0369a1; --accent-ink:#ffffff;
+  --grad:linear-gradient(135deg,#0284c7 0%,#4f46e5 55%,#9333ea 100%);
+  --ok:#047857; --bad:#be123c; --due:#b45309;
+  --ok-bg:rgba(5,150,105,.12); --bad-bg:rgba(225,29,72,.10); --due-bg:rgba(217,119,6,.14); --use-bg:rgba(79,70,229,.12);
+  --glow1:rgba(14,165,233,.16); --glow2:rgba(147,51,234,.12); --dot:rgba(15,23,42,.07);
+  --scrim:rgba(15,23,42,.5); --on-bc:#0b1220;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+  --font-d:"Readex Pro","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-b:"IBM Plex Sans Arabic","Readex Pro","Segoe UI",Tahoma,sans-serif;
+  --font-en:"IBM Plex Sans","Readex Pro","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#060a13; --solid:#101929; --surface:rgba(16,25,41,.82); --sunken:rgba(5,9,18,.62); --ink:#eef3fa; --muted:#96a3b8;
+    --line:rgba(148,163,184,.18); --track:rgba(148,163,184,.17);
+    --a1:#38bdf8; --a2:#818cf8; --a3:#c084fc; --accent:#7dd3fc; --accent-ink:#04121f;
+    --grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 55%,#c084fc 100%);
+    --ok:#34d399; --bad:#fb7185; --due:#fbbf24;
+    --ok-bg:rgba(52,211,153,.13); --bad-bg:rgba(251,113,133,.13); --due-bg:rgba(251,191,36,.13); --use-bg:rgba(129,140,248,.16);
+    --glow1:rgba(56,189,248,.17); --glow2:rgba(192,132,252,.15); --dot:rgba(148,163,184,.13);
+    --scrim:rgba(2,6,14,.74); --on-bc:#06101d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.en{font-family:var(--font-en);unicode-bidi:isolate}
+.num-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(70% 45% at 92% -6%,var(--glow1),transparent 70%),
+  radial-gradient(62% 46% at -8% 104%,var(--glow2),transparent 70%),
+  radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 0) 0 0/28px 28px}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:14px 14px 116px}
+.back{display:inline-block;padding:6px 2px 10px;color:var(--accent);font-family:var(--font-d);font-weight:600;font-size:15px;text-decoration:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:20px 18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.16;pointer-events:none;-webkit-mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 62%);mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 62%)}
+.hero>*{position:relative}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lvl{display:inline-block;font-family:var(--font-d);font-weight:600;font-size:14px;letter-spacing:.02em;padding:3px 12px;border-radius:999px;background:var(--grad);color:var(--accent-ink)}
+.brand h1{margin:8px 0 4px;font-family:var(--font-d);font-size:28px;font-weight:700;line-height:1.25;text-wrap:balance}
+.brand p{margin:0;color:var(--muted);font-size:15px;max-width:46ch}
+.icon-btn{flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--sunken);display:grid;place-items:center;color:var(--ink)}
+.icon-btn svg{width:22px;height:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{border-radius:16px;padding:9px 10px;background:var(--sunken);border:1px solid var(--line);min-width:0}
+.stat b{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;font-family:var(--font-d);font-size:22px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.stat span i{display:block;font-style:normal;font-family:var(--font-en);font-size:11.5px;opacity:.85}
+.stat.s-ok b{color:var(--ok)} .stat.s-use b{color:var(--a2)} .stat.s-due b{color:var(--due)}
+@media (max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.today{margin:0;font-size:15px;color:var(--muted)}
+.today b{color:var(--ink);font-family:var(--font-d);font-weight:600}
+.actions{display:none;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--solid);border-radius:16px;padding:12px 20px;font-family:var(--font-d);font-weight:600;font-size:17px;min-height:54px;transition:transform .12s ease,filter .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--grad);border:0;color:var(--accent-ink);box-shadow:0 12px 28px -12px var(--a2)}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.small{min-height:44px;padding:8px 16px;font-size:15px;border-radius:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:10px;padding:12px 14px 16px;background:var(--surface);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.dock .btn{flex:1 1 0;min-width:0;max-width:340px;white-space:nowrap;padding-inline:12px}
+.dock .btn.primary{flex:1.6 1 0;max-width:460px}
+@media (min-width:920px){.wrap{padding:24px 24px 36px}.actions{display:flex}.actions .btn{min-width:210px}.dock{display:none}.brand h1{font-size:34px}}
+
+/* toolbar */
+.bar{display:flex;flex-direction:column;gap:12px;padding:18px 0 8px}
+.seg{display:flex;background:var(--sunken);border:1px solid var(--line);border-radius:16px;padding:4px}
+.seg button{flex:1 1 0;border:0;background:transparent;border-radius:12px;padding:9px 12px;font-family:var(--font-d);font-weight:600;font-size:16px;color:var(--muted);min-height:46px}
+.seg button[aria-pressed="true"]{background:var(--solid);color:var(--ink);box-shadow:var(--shadow)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0;max-width:100%;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--solid);border-radius:999px;padding:8px 16px;font-family:var(--font-d);font-size:15px;font-weight:500;color:var(--muted);min-height:44px}
+.chip-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* word list */
+.group{margin:14px 0 0}
+.g-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--surface);border:1.5px solid var(--bc);box-shadow:0 16px 36px -22px var(--bc),var(--shadow)}
+.g-head .num{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--bc);color:var(--on-bc);font-family:var(--font-d);font-weight:700;font-size:18px;display:grid;place-items:center}
+.g-head .g-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.g-head .g-ar{font-family:var(--font-d);font-size:18px;font-weight:600;line-height:1.4}
+.g-head .g-en{font-size:13.5px;color:var(--muted);line-height:1.35}
+.g-head .g-count{flex:0 0 auto;direction:ltr;unicode-bidi:isolate;font-family:var(--font-d);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--sunken);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.rows{display:flex;flex-direction:column;gap:8px;padding:10px 0 0}
+.w-row{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:var(--solid);border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-height:64px}
+.w-row .w-main{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+.w-row .w-en{font-family:var(--font-en);font-weight:600;font-size:18px;line-height:1.3;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.w-row .w-ar{font-size:14.5px;color:var(--muted);line-height:1.45}
+.w-row .w-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.lv{font-family:var(--font-en);font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:7px;padding:1px 7px;color:var(--muted);unicode-bidi:isolate}
+.st-chip{font-family:var(--font-d);font-size:13px;font-weight:500;border-radius:999px;padding:1px 10px;background:var(--sunken);color:var(--muted);white-space:nowrap}
+.st-chip.s1{background:var(--due-bg);color:var(--due)}
+.st-chip.s2{background:var(--use-bg);color:var(--a2)}
+.st-chip.s3{background:var(--ok-bg);color:var(--ok)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:22px;color:var(--muted);font-size:15px;text-align:center;margin-top:12px}
+.legend{margin:12px 2px 0;font-size:13.5px;color:var(--muted)}
+.foot{margin-top:26px;padding:16px 4px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.foot a{color:var(--accent)}
+
+/* upgrade my sentence */
+.up{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.up h2{font-family:var(--font-d);font-size:20px;margin:6px 0 0}
+.up p.sub{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.up-pair{display:flex;flex-direction:column;gap:6px}
+.up-lab{font-size:13px;color:var(--muted);margin:0}
+.sent{font-family:var(--font-en);direction:ltr;text-align:left;margin:0;font-size:17.5px;line-height:1.5;overflow-wrap:anywhere}
+.sent.was{color:var(--muted)} .sent.now{color:var(--ink)}
+.sent mark{background:var(--ok-bg);color:var(--ok);font-weight:600;border-radius:5px;padding:0 4px}
+.up-word{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+.up-word button{border:0;background:none;padding:0;color:var(--accent);font-family:var(--font-en);font-weight:600;text-decoration:underline}
+
+/* sheets */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .18s ease;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.panel{position:relative;background:var(--solid);color:var(--ink);width:100%;max-width:720px;max-height:94%;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 16px 30px;display:flex;flex-direction:column;gap:16px;animation:slideUp .24s ease;border:1px solid var(--line);border-bottom:0}
+.panel.tinted{border-top:4px solid var(--bc)}
+.drill .panel{height:100%;max-height:100%;border-radius:0;border:0}
+@media (min-width:720px){
+  .overlay{align-items:center;padding:24px}
+  .panel{border-radius:28px;max-height:100%;padding:26px;border-bottom:1px solid var(--line)}
+  .drill .panel{height:auto;min-height:480px;border-radius:28px;border:1px solid var(--line)}
+}
+.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.p-head h2{margin:4px 0 2px;font-family:var(--font-d);font-weight:600;font-size:24px;line-height:1.25}
+.x{flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--sunken);font-size:19px;line-height:1}
+.box{background:var(--sunken);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.box h4{margin:0 0 8px;font-family:var(--font-d);font-size:14px;font-weight:600;color:var(--muted)}
+.box p{margin:0;font-size:16.5px}
+.key{background:var(--due-bg);border-color:transparent;border-inline-start:5px solid var(--due)}
+.tr{margin:4px 0 0;font-size:15.5px;color:var(--muted)}
+.spk{display:inline-grid;place-items:center;vertical-align:middle;flex:0 0 auto;width:40px;height:40px;margin-inline-start:6px;border-radius:50%;border:1px solid var(--line);background:var(--solid);color:var(--accent)}
+.spk svg{width:20px;height:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 150px}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.set-row select{flex:1 1 180px;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--solid);padding:8px 10px;direction:ltr}
+
+/* cluster card */
+.wc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;direction:ltr;justify-content:flex-start}
+.wc-word{font-family:var(--font-en);font-weight:600;font-size:30px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.wc-tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pos{font-family:var(--font-en);font-size:13px;color:var(--muted);unicode-bidi:isolate}
+.wc-ar{margin:0;font-family:var(--font-d);font-size:19px;line-height:1.6}
+.fam{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;justify-content:flex-start}
+.fam span{font-family:var(--font-en);font-size:15.5px;font-weight:500;padding:3px 12px;border-radius:999px;background:var(--solid);border:1px solid var(--line)}
+.fam span i{font-style:normal;font-weight:400;font-size:12.5px;color:var(--muted);margin-left:6px}
+.col{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.col li{font-family:var(--font-en);direction:ltr;text-align:left;font-size:16.5px}
+.ex-line{display:flex;align-items:flex-start;gap:6px;direction:ltr}
+.ex-line .sent{flex:1 1 0;min-width:0}
+.state-box{display:flex;flex-direction:column;gap:10px}
+.steps{display:flex;gap:6px;direction:rtl}
+.steps i{flex:1 1 0;height:8px;border-radius:4px;background:var(--track)}
+.steps i.on{background:var(--grad)}
+.dots{display:inline-flex;gap:6px;vertical-align:middle;margin-inline-start:8px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ok);display:inline-block}
+.dots i.on{background:var(--ok)}
+
+/* drill */
+.d-top{display:flex;align-items:center;gap:12px}
+.d-top .d-title{font-family:var(--font-d);font-weight:600;font-size:18px;flex:1;min-width:0}
+.d-top .d-count{direction:ltr;unicode-bidi:isolate;font-family:var(--font-d);font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.d-bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.d-bar i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .25s}
+.kicker{margin:0;font-family:var(--font-d);font-size:15.5px;font-weight:500;color:var(--muted)}
+.q{font-family:var(--font-en);direction:ltr;text-align:left;font-size:21px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.q .gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--a1);margin:0 2px}
+.q-ar{margin:0;font-family:var(--font-d);font-size:22px;line-height:1.6}
+.pattern{margin:0;direction:ltr;text-align:left;font-family:var(--font-mono);font-size:20px;letter-spacing:.12em;color:var(--accent);overflow-wrap:anywhere}
+#ans{width:100%;font-family:var(--font-en);font-size:20px;line-height:1.5;direction:ltr;text-align:left;border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--sunken);min-height:60px}
+#ans:focus{border-color:var(--a1);outline:none;box-shadow:0 0 0 4px var(--glow1)}
+.hint{margin:0;font-size:14.5px;color:var(--due);min-height:1.6em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font-family:var(--font-b);text-align:right;font-size:17.5px;line-height:1.55;border:2px solid var(--line);background:var(--sunken);border-radius:16px;padding:12px 16px;min-height:60px;overflow-wrap:anywhere}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fb{border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;animation:slideUp .2s ease}
+.fb.good{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb-title{margin:0;font-family:var(--font-d);font-weight:700;font-size:19px}
+.fb.good .fb-title{color:var(--ok)} .fb.bad .fb-title{color:var(--bad)}
+.fb .spell{margin:0;font-size:16px;font-weight:600;color:var(--due)}
+.fb-label{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.sum-score{direction:ltr;unicode-bidi:isolate;text-align:right;font-family:var(--font-d);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin:0;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.verdict{margin:0;font-family:var(--font-d);font-size:19px;font-weight:600}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--due)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+<div class="wrap">
+  <a class="back" href="index.html">‹ كل التطبيقات</a>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="lvl" dir="ltr">B1 → B2</span>
+        <h1>مفرداتي</h1>
+        <p>خمس كلمات جديدة كل يوم. تعرف معناها، تكتبها بيدك، ثم تستخدمها في كلامك.</p>
+      </div>
+      <button type="button" class="icon-btn" data-act="menu" aria-label="الصوت والإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg></button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <p class="today" id="today"></p>
+    <div class="actions" id="actions"></div>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="طريقة العرض">
+      <button type="button" data-act="view" data-v="list" aria-pressed="true">الكلمات</button>
+      <button type="button" data-act="view" data-v="up" aria-pressed="false">طوّر جملتي</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="تصفية"></div>
+  </div>
+
+  <main>
+    <section id="view-list" aria-label="الكلمات"></section>
+    <section id="view-up" class="up" aria-label="طوّر جملتي" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <span id="savemsg">التقدّم محفوظ على هذا الجهاز.</span>
+    <span>النسخة الاحتياطية من صفحة <a href="b1-training.html">تدريب <bdi dir="ltr">B1</bdi></a>: زر <bdi dir="ltr">Export progress</bdi> يحفظ تقدّم المفردات معها.</span>
+    <span>المستويات حسب قائمة <bdi dir="ltr">CEFR-J</bdi> المفتوحة. التعريفات والأمثلة مكتوبة لهذا الموقع، ولم يراجعها المعلّم بعد.</span>
+  </footer>
+</div>
+
+<div class="dock" id="dock"></div>
+<div class="overlay" id="sheet" hidden><div class="panel tinted" id="sheet-panel" role="dialog" aria-modal="true" aria-label="تفاصيل الكلمة"></div></div>
+<div class="overlay drill" id="drill" hidden><div class="panel" id="drill-panel" role="dialog" aria-modal="true" aria-label="تدريب"></div></div>
+<div class="overlay" id="menu" hidden><div class="panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="الإعدادات"></div></div>
+
+<script type="application/json" id="vocab-data">
+{
+"note": "Vocabulary clusters. Every definition, example and task here was written for this site. Levels: CEFR-J Wordlist v1.5 (see tests/cefr-levels.json); est=true marks a phrase that is not in that list, so its level is an estimate. In ex the headword stands in {braces}, exactly as in w. Ids are what progress is saved under: never rename or reuse them.",
+"topics": [
+ {"id":"hospital","ar":"المستشفى ورعاية المريض","en":"Hospital & patient care","color":"#22d3ee"},
+ {"id":"work","ar":"العمل","en":"Work","color":"#a78bfa"},
+ {"id":"travel","ar":"السفر","en":"Travel","color":"#fbbf24"},
+ {"id":"daily","ar":"الحياة اليومية والتواصل","en":"Daily life & communication","color":"#a3e635"}
+],
+"clusters": [
+ {"id":"h01","t":"hospital","w":"recover","pos":"verb","lv":"B1","fam":[["recovery","noun"]],"col":["recover from an operation","make a full recovery"],"ar":"يتعافى: ترجع له صحته بعد مرض أو عملية","ex":"The doctor says she will {recover} in about two weeks.","ex_ar":"يقول الطبيب إنها ستتعافى خلال أسبوعين تقريباً.","task":"اكتب جملة عن شخص تعافى من مرض أو عملية.","near":["h16"]},
+ {"id":"h02","t":"hospital","w":"symptom","pos":"noun","lv":"B1","fam":[],"col":["a common symptom","show symptoms of flu"],"ar":"عَرَض: علامة تدل على المرض، مثل الحرارة أو الكحة","ex":"A high temperature is a common {symptom} of flu.","ex_ar":"ارتفاع الحرارة عَرَض شائع للإنفلونزا.","task":"اذكر عَرَضين لنزلة البرد في جملة واحدة."},
+ {"id":"h03","t":"hospital","w":"prescription","pos":"noun","lv":"B1","fam":[["prescribe","verb"]],"col":["write a prescription","a prescription for antibiotics"],"ar":"وصفة طبية: ورقة يكتب فيها الطبيب الدواء","ex":"You cannot buy this medicine without a {prescription}.","ex_ar":"لا يمكنك شراء هذا الدواء بدون وصفة طبية.","task":"اكتب جملة: من كتب لك وصفة، ولأي دواء؟"},
+ {"id":"h04","t":"hospital","w":"cure","pos":"noun","lv":"B1","fam":[["incurable","adjective"]],"col":["a cure for a disease","find a cure"],"ar":"علاج شافٍ يُنهي المرض تماماً","ex":"There is still no {cure} for the common cold.","ex_ar":"لا يوجد حتى الآن علاج شافٍ للزكام.","task":"اكتب جملة عن مرض لم يجدوا له علاجاً شافياً بعد."},
+ {"id":"h05","t":"hospital","w":"injury","pos":"noun","lv":"B1","fam":[["injure","verb"],["injured","adjective"]],"col":["a serious injury","a knee injury"],"ar":"إصابة: ضرر في الجسم بسبب حادث أو سقوط","ex":"He could not play for a month because of a knee {injury}.","ex_ar":"لم يستطع اللعب شهراً بسبب إصابة في الركبة.","task":"صف إصابة حصلت لك أو لشخص تعرفه.","near":["h14","h24"]},
+ {"id":"h06","t":"hospital","w":"infection","pos":"noun","lv":"B1","fam":[["infect","verb"],["infectious","adjective"]],"col":["an ear infection","prevent infection"],"ar":"عدوى أو التهاب: مرض تسببه جراثيم تدخل الجسم","ex":"Wash your hands to reduce the risk of {infection}.","ex_ar":"اغسل يديك لتقليل خطر العدوى.","task":"اكتب نصيحة للزوار تحميهم من العدوى.","not":["injection"]},
+ {"id":"h07","t":"hospital","w":"conscious","pos":"adjective","lv":"B1","fam":[["unconscious","adjective"],["consciousness","noun"]],"col":["fully conscious","conscious after the operation"],"ar":"واعٍ: صاحٍ ويدرك ما حوله","ex":"The patient was {conscious} and able to answer questions.","ex_ar":"كان المريض واعياً وقادراً على الإجابة عن الأسئلة.","task":"اكتب جملة عن مريض بعد العملية: هل كان واعياً؟","not":["conscience"]},
+ {"id":"h08","t":"hospital","w":"exhausted","pos":"adjective","lv":"B1","fam":[["exhausting","adjective"],["exhaustion","noun"]],"col":["completely exhausted","exhausted after a long shift"],"ar":"مُنهَك: متعب جداً وما بقي عنده طاقة","ex":"The nurses were {exhausted} after a twelve-hour shift.","ex_ar":"كانت الممرضات منهكات بعد مناوبة اثنتي عشرة ساعة.","task":"اكتب جملة: متى تشعر بالإنهاك؟"},
+ {"id":"h09","t":"hospital","w":"allergic","pos":"adjective","lv":"B1","fam":[["allergy","noun"]],"col":["allergic to penicillin","an allergic reaction"],"ar":"عنده حساسية من شيء، مثل أكل أو دواء","ex":"Tell the nurse if you are {allergic} to any medicine.","ex_ar":"أخبر الممرضة إذا كانت عندك حساسية من أي دواء.","task":"اكتب جملة: هل عندك حساسية من شيء؟"},
+ {"id":"h10","t":"hospital","w":"examine","pos":"verb","lv":"B1","fam":[["examination","noun"]],"col":["examine a patient","examine the results carefully"],"ar":"يفحص المريض أو الشيء بدقة","ex":"The doctor will {examine} your eye in a few minutes.","ex_ar":"سيفحص الطبيب عينك بعد دقائق.","task":"اكتب جملة عن آخر مرة فحصك فيها طبيب."},
+ {"id":"h11","t":"hospital","w":"severe","pos":"adjective","lv":"B1","fam":[["severely","adverb"]],"col":["severe pain","a severe headache"],"ar":"شديد، حاد: ألم أو حالة سيئة جداً","ex":"He came to the emergency room with {severe} chest pain.","ex_ar":"جاء إلى الطوارئ وعنده ألم شديد في الصدر.","task":"اكتب جملة عن ألم شديد أو طقس شديد.","not":["sever","several"]},
+ {"id":"h12","t":"hospital","w":"painful","pos":"adjective","lv":"B1","fam":[["pain","noun"],["painless","adjective"]],"col":["a painful injury","painful to walk"],"ar":"مؤلم: يسبب وجعاً","ex":"The injection was not {painful} at all.","ex_ar":"لم تكن الإبرة مؤلمة أبداً.","task":"اكتب جملة عن شيء كان مؤلماً لك.","near":["h19"]},
+ {"id":"h13","t":"hospital","w":"bandage","pos":"noun","lv":"B1","fam":[],"col":["put on a bandage","change the bandage"],"ar":"ضماد: شاش يُلف على الجرح","ex":"The nurse put a clean {bandage} on his arm.","ex_ar":"وضعت الممرضة ضماداً نظيفاً على ذراعه.","task":"اكتب جملة: متى يحتاج الشخص إلى ضماد؟","not":["bondage"]},
+ {"id":"h14","t":"hospital","w":"wound","pos":"noun","lv":"B1","fam":[["wounded","adjective"]],"col":["clean the wound","a deep wound"],"ar":"جرح في الجلد أو الجسم","ex":"Clean the {wound} with water before you cover it.","ex_ar":"نظّف الجرح بالماء قبل أن تغطيه.","task":"اكتب جملتين عن طريقة تنظيف الجرح.","not":["would","wind","wand"],"near":["h05","h24"]},
+ {"id":"h15","t":"hospital","w":"swollen","pos":"adjective","lv":"B1","fam":[["swell","verb"],["swelling","noun"]],"col":["a swollen ankle","badly swollen"],"ar":"متورّم، منتفخ","ex":"Her ankle was {swollen} after she fell on the stairs.","ex_ar":"كان كاحلها متورماً بعد أن سقطت على الدرج.","task":"اكتب جملة عن جزء من الجسم تورّم بعد إصابة."},
+ {"id":"h16","t":"hospital","w":"heal","pos":"verb","lv":"B1","fam":[["healing","noun"]],"col":["heal quickly","take time to heal"],"ar":"يلتئم ويُشفى: الجرح أو الكسر","ex":"A small cut will {heal} in a few days.","ex_ar":"الجرح الصغير يلتئم خلال أيام قليلة.","task":"اكتب جملة: كم يحتاج الكسر حتى يلتئم؟","near":["h01"]},
+ {"id":"h17","t":"hospital","w":"bleed","pos":"verb","lv":"B1","fam":[["blood","noun"],["bleeding","noun"]],"col":["bleed heavily","stop the bleeding"],"ar":"ينزف: يخرج منه دم","ex":"Press here hard if the cut starts to {bleed} again.","ex_ar":"اضغط هنا بقوة إذا بدأ الجرح ينزف مرة ثانية.","task":"اكتب جملة: ماذا تفعل إذا نزف أنف طفل؟","not":["breed","blend","bled"]},
+ {"id":"h18","t":"hospital","w":"suffer","pos":"verb","lv":"B1","fam":[["suffering","noun"]],"col":["suffer from asthma","suffer from back pain"],"ar":"يعاني من مرض أو ألم","ex":"Many office workers {suffer} from back pain.","ex_ar":"كثير من موظفي المكاتب يعانون من ألم الظهر.","task":"اكتب جملة عن مشكلة صحية يعاني منها كثير من الناس."},
+ {"id":"h19","t":"hospital","w":"sore","pos":"adjective","lv":"B1","fam":[["soreness","noun"]],"col":["a sore throat","sore muscles"],"ar":"ملتهب ويوجع عند اللمس أو الحركة: حلق أو عضلة","ex":"I have a {sore} throat and I cannot swallow easily.","ex_ar":"عندي التهاب في الحلق ولا أستطيع البلع بسهولة.","task":"اكتب جملة عن آخر مرة كان حلقك يوجعك.","near":["h12"]},
+ {"id":"h20","t":"hospital","w":"mild","pos":"adjective","lv":"B1","fam":[["mildly","adverb"]],"col":["a mild fever","mild symptoms"],"ar":"خفيف، غير شديد: مرض أو ألم أو طقس","ex":"It is only a {mild} infection, so you can go home.","ex_ar":"هي عدوى خفيفة فقط، فتستطيع الذهاب إلى البيت.","task":"اكتب جملة فيها مرض خفيف ومرض شديد."},
+ {"id":"h21","t":"hospital","w":"appetite","pos":"noun","lv":"B1","fam":[],"col":["lose your appetite","a good appetite"],"ar":"شهية للأكل","ex":"He has no {appetite} and has not eaten since yesterday.","ex_ar":"ليست عنده شهية ولم يأكل منذ أمس.","task":"اكتب جملة: متى تفقد شهيتك؟"},
+ {"id":"h22","t":"hospital","w":"dose","pos":"noun","lv":"B2","fam":[["dosage","noun"]],"col":["a high dose","take one dose every morning"],"ar":"جرعة: كمية الدواء في المرة الواحدة","ex":"Do not take more than one {dose} every six hours.","ex_ar":"لا تأخذ أكثر من جرعة واحدة كل ست ساعات.","task":"اكتب تعليمات دواء فيها الجرعة والوقت."},
+ {"id":"h23","t":"hospital","w":"relieve","pos":"verb","lv":"B2","fam":[["relief","noun"],["relieved","adjective"]],"col":["relieve pain","relieve stress"],"ar":"يخفّف الألم أو الضغط","ex":"These tablets will {relieve} the pain for a few hours.","ex_ar":"هذه الحبوب ستخفف الألم لعدة ساعات.","task":"اكتب جملة عن شيء يخفف عنك التعب أو الضغط.","not":["relive","believe"]},
+ {"id":"h24","t":"hospital","w":"bruise","pos":"noun","lv":"B2","fam":[["bruised","adjective"]],"col":["a big bruise","covered in bruises"],"ar":"كدمة: بقعة زرقاء على الجلد بعد ضربة","ex":"She has a dark {bruise} on her leg from the fall.","ex_ar":"عندها كدمة غامقة في ساقها بسبب السقوط.","task":"اكتب جملة: كيف حصلت لك كدمة؟","near":["h05","h14"]},
+ {"id":"h25","t":"hospital","w":"side effect","pos":"noun phrase","lv":"B2","est":true,"fam":[],"col":["a common side effect","have no side effects"],"ar":"أثر جانبي للدواء","ex":"Feeling sleepy is a common {side effect} of this medicine.","ex_ar":"الشعور بالنعاس أثر جانبي شائع لهذا الدواء.","task":"اكتب جملة عن دواء له أثر جانبي."},
+
+ {"id":"w01","t":"work","w":"promote","pos":"verb","lv":"B1","fam":[["promotion","noun"]],"col":["promote someone to manager","get a promotion"],"ar":"يرقّي موظفاً إلى منصب أعلى","ex":"The hospital will {promote} two nurses to team leader this year.","ex_ar":"سيرقّي المستشفى ممرضتين إلى قائدة فريق هذه السنة.","task":"اكتب جملة عن شخص يستحق الترقية ولماذا."},
+ {"id":"w02","t":"work","w":"hire","pos":"verb","lv":"B1","fam":[],"col":["hire new people","hire someone for the job"],"ar":"يوظّف شخصاً جديداً","ex":"We need to {hire} three more people for the night shift.","ex_ar":"نحتاج أن نوظّف ثلاثة أشخاص آخرين للمناوبة الليلية.","task":"اكتب جملة: من ستوظّف لو كنت المدير؟"},
+ {"id":"w03","t":"work","w":"responsible","pos":"adjective","lv":"B1","fam":[["responsibility","noun"]],"col":["responsible for the team","take responsibility"],"ar":"مسؤول عن شيء أو شخص: عليه أن يهتم به","ex":"Who is {responsible} for ordering the supplies?","ex_ar":"من المسؤول عن طلب المستلزمات؟","task":"اكتب جملة عن شيء أنت مسؤول عنه في العمل.","near":["w09","w25"]},
+ {"id":"w04","t":"work","w":"qualified","pos":"adjective","lv":"B1","fam":[["qualification","noun"],["qualify","verb"]],"col":["a qualified nurse","highly qualified"],"ar":"مؤهَّل: عنده الشهادة والتدريب المطلوبان","ex":"She is fully {qualified} to teach first aid.","ex_ar":"هي مؤهلة تماماً لتدريس الإسعافات الأولية.","task":"اكتب جملة عن وظيفة أنت مؤهل لها.","near":["w16"]},
+ {"id":"w05","t":"work","w":"attend","pos":"verb","lv":"B1","fam":[["attendance","noun"]],"col":["attend a meeting","attend a course"],"ar":"يحضر اجتماعاً أو دورة","ex":"All managers must {attend} the meeting on Sunday.","ex_ar":"يجب أن يحضر كل المدراء اجتماع يوم الأحد.","task":"اكتب جملة عن دورة أو اجتماع ستحضره قريباً."},
+ {"id":"w06","t":"work","w":"arrange","pos":"verb","lv":"B1","fam":[["arrangement","noun"]],"col":["arrange a meeting","arrange to meet"],"ar":"يرتّب وينظّم موعداً أو اجتماعاً","ex":"Can you {arrange} a meeting with the supplier for next week?","ex_ar":"هل تستطيع ترتيب اجتماع مع المورّد الأسبوع القادم؟","task":"اكتب جملة عن شيء رتّبته هذا الأسبوع."},
+ {"id":"w07","t":"work","w":"handle","pos":"verb","lv":"B1","fam":[],"col":["handle a problem","handle complaints"],"ar":"يتعامل مع مشكلة أو موقف ويتصرف فيه","ex":"She knows how to {handle} difficult customers.","ex_ar":"هي تعرف كيف تتعامل مع العملاء الصعبين.","task":"اكتب جملة عن موقف صعب تعاملت معه."},
+ {"id":"w08","t":"work","w":"efficient","pos":"adjective","lv":"B1","fam":[["efficiency","noun"],["efficiently","adverb"]],"col":["an efficient system","an efficient way to work"],"ar":"عالي الكفاءة: ينجز العمل بدون تضييع وقت أو جهد","ex":"The new system is more {efficient} than the old one.","ex_ar":"النظام الجديد أكثر كفاءة من القديم.","task":"اكتب جملة عن طريقة أكثر كفاءة لعمل شيء."},
+ {"id":"w09","t":"work","w":"reliable","pos":"adjective","lv":"B1","fam":[["rely","verb"],["reliably","adverb"]],"col":["a reliable colleague","reliable information"],"ar":"يُعتمد عليه، موثوق","ex":"We need a {reliable} person for this job.","ex_ar":"نحتاج شخصاً يُعتمد عليه لهذه الوظيفة.","task":"اكتب جملة عن زميل تعتمد عليه.","near":["w03"]},
+ {"id":"w10","t":"work","w":"permanent","pos":"adjective","lv":"B1","fam":[["permanently","adverb"]],"col":["a permanent job","a permanent contract"],"ar":"دائم: مستمر بدون تاريخ نهاية","ex":"After six months he got a {permanent} job at the hospital.","ex_ar":"بعد ستة أشهر حصل على وظيفة دائمة في المستشفى.","task":"اكتب جملة فيها وظيفة دائمة ووظيفة مؤقتة."},
+ {"id":"w11","t":"work","w":"temporary","pos":"adjective","lv":"B1","fam":[["temporarily","adverb"]],"col":["a temporary job","a temporary solution"],"ar":"مؤقت: لفترة قصيرة فقط","ex":"This is only a {temporary} solution until the new printer arrives.","ex_ar":"هذا حل مؤقت فقط إلى أن تصل الطابعة الجديدة.","task":"اكتب جملة عن حل مؤقت استخدمته."},
+ {"id":"w12","t":"work","w":"negotiate","pos":"verb","lv":"B1","fam":[["negotiation","noun"]],"col":["negotiate a price","negotiate with the supplier"],"ar":"يتفاوض على سعر أو شروط","ex":"We should {negotiate} a better price before we sign.","ex_ar":"ينبغي أن نتفاوض على سعر أفضل قبل أن نوقّع.","task":"اكتب جملة عن شيء تفاوضت عليه."},
+ {"id":"w13","t":"work","w":"career","pos":"noun","lv":"B1","fam":[],"col":["a career in nursing","start a career"],"ar":"مسيرة مهنية: مجال العمل الذي تبني فيه حياتك","ex":"She started her {career} as a nurse in a small clinic.","ex_ar":"بدأت مسيرتها المهنية ممرضة في عيادة صغيرة.","task":"اكتب جملة: كيف بدأت مسيرتك المهنية؟","not":["carer","carrier"]},
+ {"id":"w14","t":"work","w":"duty","pos":"noun","lv":"B1","fam":[],"col":["on duty","off duty"],"ar":"واجب أو نوبة عمل. on duty = على رأس العمل","ex":"Which doctor is on {duty} tonight?","ex_ar":"أي طبيب مناوب الليلة؟","task":"اكتب جملة: متى تكون على رأس العمل هذا الأسبوع؟"},
+ {"id":"w15","t":"work","w":"requirement","pos":"noun","lv":"B1","fam":[["require","verb"]],"col":["meet the requirements","a basic requirement"],"ar":"شرط أو متطلَّب يجب توفره","ex":"Good English is a {requirement} for this job.","ex_ar":"اللغة الإنجليزية الجيدة شرط لهذه الوظيفة.","task":"اكتب جملة عن شرط في وظيفتك."},
+ {"id":"w16","t":"work","w":"experienced","pos":"adjective","lv":"B1","fam":[["experience","noun"]],"col":["an experienced nurse","experienced in training"],"ar":"صاحب خبرة طويلة في عمله","ex":"We are looking for an {experienced} driver.","ex_ar":"نبحث عن سائق صاحب خبرة.","task":"اكتب جملة عن أكثر شخص خبرة في فريقك.","near":["w04"]},
+ {"id":"w17","t":"work","w":"challenging","pos":"adjective","lv":"B1","fam":[["challenge","noun"]],"col":["a challenging job","a challenging year"],"ar":"صعب ويحتاج جهداً، لكنه ممتع ومفيد","ex":"It was a {challenging} project, but we learned a lot.","ex_ar":"كان مشروعاً صعباً، لكننا تعلمنا كثيراً.","task":"اكتب جملة عن أصعب مهمة عملتها هذه السنة."},
+ {"id":"w18","t":"work","w":"absent","pos":"adjective","lv":"B1","fam":[["absence","noun"]],"col":["absent from work","absent without permission"],"ar":"غائب: غير موجود في العمل أو المدرسة","ex":"Two nurses are {absent} today because they are sick.","ex_ar":"ممرضتان غائبتان اليوم لأنهما مريضتان.","task":"اكتب جملة: ماذا تفعل إذا غاب زميلك؟"},
+ {"id":"w19","t":"work","w":"vacancy","pos":"noun","lv":"B1","fam":[["vacant","adjective"]],"col":["a job vacancy","fill a vacancy"],"ar":"وظيفة شاغرة","ex":"There is a {vacancy} for a receptionist in our department.","ex_ar":"توجد وظيفة شاغرة لموظف استقبال في قسمنا.","task":"اكتب إعلاناً قصيراً من جملة واحدة عن وظيفة شاغرة."},
+ {"id":"w20","t":"work","w":"propose","pos":"verb","lv":"B1","fam":[["proposal","noun"]],"col":["propose a plan","propose a new idea"],"ar":"يقترح خطة أو فكرة بشكل رسمي","ex":"I would like to {propose} a new plan for the weekend shifts.","ex_ar":"أود أن أقترح خطة جديدة لمناوبات نهاية الأسبوع.","task":"اكتب جملة تقترح فيها تغييراً في مكان عملك.","not":["purpose"]},
+ {"id":"w21","t":"work","w":"postpone","pos":"verb","lv":"B2","fam":[],"col":["postpone a meeting","postpone it until next week"],"ar":"يؤجّل إلى وقت لاحق","ex":"We have to {postpone} the training until next month.","ex_ar":"يجب أن نؤجل التدريب إلى الشهر القادم.","task":"اكتب جملة عن شيء أجّلته ولماذا."},
+ {"id":"w22","t":"work","w":"resign","pos":"verb","lv":"B2","fam":[["resignation","noun"]],"col":["resign from a job","decide to resign"],"ar":"يستقيل من وظيفته","ex":"He decided to {resign} after ten years in the same job.","ex_ar":"قرر أن يستقيل بعد عشر سنوات في الوظيفة نفسها.","task":"اكتب جملة: لماذا يستقيل الناس من وظائفهم؟","not":["resin","design","reign"]},
+ {"id":"w23","t":"work","w":"supervise","pos":"verb","lv":"B2","fam":[["supervisor","noun"],["supervision","noun"]],"col":["supervise a team","supervise the work"],"ar":"يشرف على فريق أو عمل","ex":"Her job is to {supervise} the new nurses during their first month.","ex_ar":"وظيفتها أن تشرف على الممرضات الجديدات في شهرهن الأول.","task":"اكتب جملة: من يشرف على عملك؟"},
+ {"id":"w24","t":"work","w":"overtime","pos":"noun","lv":"B2","fam":[],"col":["work overtime","overtime pay"],"ar":"وقت عمل إضافي بعد ساعات الدوام","ex":"Nurses get extra pay when they work {overtime}.","ex_ar":"تحصل الممرضات على أجر إضافي حين يعملن وقتاً إضافياً.","task":"اكتب جملة: هل تعمل وقتاً إضافياً؟ ومتى؟"},
+ {"id":"w25","t":"work","w":"in charge of","pos":"phrase","lv":"B1","est":true,"fam":[],"col":["be in charge of a team","put someone in charge of the project"],"ar":"هو الذي يدير الشيء ويقوده","ex":"Dr. Salem is {in charge of} the emergency department.","ex_ar":"الدكتور سالم هو الذي يدير قسم الطوارئ.","task":"اكتب جملة: من يدير قسمك؟","near":["w03"]},
+
+ {"id":"t01","t":"travel","w":"luggage","pos":"noun","lv":"B1","fam":[],"col":["hand luggage","collect your luggage"],"ar":"أمتعة السفر: الشنط التي تسافر بها","ex":"You can take one piece of hand {luggage} on the plane.","ex_ar":"تستطيع أن تأخذ قطعة واحدة من أمتعة اليد في الطائرة.","task":"اكتب جملة: كم شنطة تأخذ معك في السفر؟","near":["t24"]},
+ {"id":"t02","t":"travel","w":"departure","pos":"noun","lv":"B1","fam":[["depart","verb"]],"col":["the departure time","the departure gate"],"ar":"مغادرة: وقت إقلاع الرحلة أو تحرك القطار","ex":"Please be at the gate thirty minutes before {departure}.","ex_ar":"الرجاء الحضور عند البوابة قبل المغادرة بثلاثين دقيقة.","task":"اكتب جملة فيها وقت المغادرة لرحلة قادمة."},
+ {"id":"t03","t":"travel","w":"arrival","pos":"noun","lv":"B1","fam":[["arrive","verb"]],"col":["the arrival time","on arrival"],"ar":"وصول","ex":"A driver will meet you on {arrival} at the airport.","ex_ar":"سيستقبلك سائق عند وصولك إلى المطار.","task":"اكتب جملة فيها وقت الوصول."},
+ {"id":"t04","t":"travel","w":"destination","pos":"noun","lv":"B1","fam":[],"col":["a popular destination","reach your destination"],"ar":"وجهة: المكان الذي تسافر إليه","ex":"Dubai is a popular {destination} for families.","ex_ar":"دبي وجهة مشهورة عند العائلات.","task":"اكتب جملة عن وجهة تحب أن تزورها.","not":["distinction"]},
+ {"id":"t05","t":"travel","w":"reservation","pos":"noun","lv":"B1","fam":[["reserve","verb"]],"col":["make a reservation","a hotel reservation"],"ar":"حجز غرفة أو طاولة أو مقعد","ex":"I made a {reservation} for two nights at the hotel.","ex_ar":"عملت حجزاً لليلتين في الفندق.","task":"اكتب جملة تحجز فيها طاولة أو غرفة."},
+ {"id":"t06","t":"travel","w":"customs","pos":"noun","lv":"B1","fam":[],"col":["go through customs","a customs officer"],"ar":"الجمارك في المطار أو عند الحدود","ex":"It took us an hour to go through {customs}.","ex_ar":"أخذنا ساعة حتى مررنا من الجمارك.","task":"اكتب جملة عن تجربتك في الجمارك.","not":["custom","customer"]},
+ {"id":"t07","t":"travel","w":"currency","pos":"noun","lv":"B1","fam":[],"col":["foreign currency","the local currency"],"ar":"عملة بلد، مثل الريال والدولار واليورو","ex":"You can change {currency} at the airport or at a bank.","ex_ar":"تستطيع تغيير العملة في المطار أو في البنك.","task":"اكتب جملة: ما عملة البلد الذي تريد زيارته؟","not":["current"]},
+ {"id":"t08","t":"travel","w":"souvenir","pos":"noun","lv":"B1","fam":[],"col":["buy a souvenir","a souvenir shop"],"ar":"تذكار تشتريه من مكان زرته","ex":"I bought a small {souvenir} for my mother in Istanbul.","ex_ar":"اشتريت تذكاراً صغيراً لأمي من إسطنبول.","task":"اكتب جملة عن تذكار اشتريته من سفرة."},
+ {"id":"t09","t":"travel","w":"insurance","pos":"noun","lv":"B1","fam":[["insure","verb"]],"col":["travel insurance","health insurance"],"ar":"تأمين: سفر أو صحي أو سيارة","ex":"Do not travel abroad without travel {insurance}.","ex_ar":"لا تسافر إلى الخارج بدون تأمين سفر.","task":"اكتب جملة: لماذا تأمين السفر مهم؟","not":["assurance"]},
+ {"id":"t10","t":"travel","w":"refund","pos":"noun","lv":"B1","fam":[["refundable","adjective"]],"col":["get a refund","a full refund"],"ar":"استرجاع المبلغ المدفوع","ex":"The airline gave us a full {refund} for the canceled flight.","ex_ar":"أعادت لنا شركة الطيران المبلغ كاملاً عن الرحلة الملغاة.","task":"اكتب جملة تطلب فيها استرجاع مبلغ."},
+ {"id":"t11","t":"travel","w":"declare","pos":"verb","lv":"B1","fam":[["declaration","noun"]],"col":["declare goods at customs","nothing to declare"],"ar":"يصرّح عن أغراض أو مال في الجمارك","ex":"You must {declare} large amounts of cash when you enter the country.","ex_ar":"يجب أن تصرّح عن المبالغ النقدية الكبيرة عند دخولك البلد.","task":"اكتب جملة: ماذا يجب أن تصرّح عنه في المطار؟"},
+ {"id":"t12","t":"travel","w":"border","pos":"noun","lv":"B1","fam":[],"col":["cross the border","the border between two countries"],"ar":"حدود بين بلدين","ex":"We had to show our passports at the {border}.","ex_ar":"كان علينا أن نُري جوازاتنا عند الحدود.","task":"اكتب جملة عن مرة عبرت فيها الحدود بالسيارة.","not":["boarder","broader","bored"]},
+ {"id":"t13","t":"travel","w":"platform","pos":"noun","lv":"B1","fam":[],"col":["platform number four","wait on the platform"],"ar":"رصيف القطار في المحطة","ex":"The train to Riyadh leaves from {platform} two.","ex_ar":"قطار الرياض ينطلق من الرصيف رقم اثنين.","task":"اكتب جملة تسأل فيها عن رصيف قطارك."},
+ {"id":"t14","t":"travel","w":"ferry","pos":"noun","lv":"B1","fam":[],"col":["take the ferry","a ferry crossing"],"ar":"عبّارة: سفينة تنقل الناس والسيارات مسافة قصيرة","ex":"We took the {ferry} to the island because it was cheaper.","ex_ar":"أخذنا العبّارة إلى الجزيرة لأنها كانت أرخص.","task":"اكتب جملة عن رحلة بحرية قصيرة.","not":["furry","fairy","fiery"]},
+ {"id":"t15","t":"travel","w":"reception","pos":"noun","lv":"B1","fam":[["receptionist","noun"]],"col":["the hotel reception","ask at reception"],"ar":"الاستقبال في الفندق أو المبنى","ex":"Leave your key at {reception} when you go out.","ex_ar":"اترك مفتاحك عند الاستقبال حين تخرج.","task":"اكتب سؤالاً تسأله لموظف الاستقبال في الفندق."},
+ {"id":"t16","t":"travel","w":"deposit","pos":"noun","lv":"B1","fam":[],"col":["pay a deposit","get your deposit back"],"ar":"عربون أو مبلغ تأمين يُدفع مقدماً","ex":"We paid a small {deposit} to book the apartment.","ex_ar":"دفعنا عربوناً صغيراً لحجز الشقة.","task":"اكتب جملة عن شيء دفعت له عربوناً."},
+ {"id":"t17","t":"travel","w":"attraction","pos":"noun","lv":"B1","fam":[["attract","verb"],["attractive","adjective"]],"col":["a tourist attraction","the main attraction"],"ar":"مَعلَم أو مكان يجذب السياح","ex":"The old market is the main tourist {attraction} in the city.","ex_ar":"السوق القديم هو أهم مَعلَم سياحي في المدينة.","task":"اكتب جملة عن أشهر مَعلَم سياحي في مدينتك."},
+ {"id":"t18","t":"travel","w":"forecast","pos":"noun","lv":"B1","fam":[],"col":["the weather forecast","check the forecast"],"ar":"توقعات الطقس","ex":"Check the weather {forecast} before you drive to the mountains.","ex_ar":"تحقق من توقعات الطقس قبل أن تقود إلى الجبال.","task":"اكتب جملة عن توقعات الطقس لنهاية هذا الأسبوع."},
+ {"id":"t19","t":"travel","w":"reasonable","pos":"adjective","lv":"B1","fam":[["reasonably","adverb"]],"col":["a reasonable price","reasonable prices"],"ar":"معقول: مناسب وغير غالٍ","ex":"The hotel was clean and the price was {reasonable}.","ex_ar":"كان الفندق نظيفاً والسعر معقولاً.","task":"اكتب جملة عن مطعم أسعاره معقولة."},
+ {"id":"t20","t":"travel","w":"spectacular","pos":"adjective","lv":"B1","fam":[],"col":["a spectacular view","spectacular scenery"],"ar":"مذهل، رائع جداً: منظر أو عرض","ex":"The view from the top of the mountain was {spectacular}.","ex_ar":"كان المنظر من قمة الجبل مذهلاً.","task":"اكتب جملة عن أجمل منظر رأيته."},
+ {"id":"t21","t":"travel","w":"accommodation","pos":"noun","lv":"B2","fam":[["accommodate","verb"]],"col":["book accommodation","cheap accommodation"],"ar":"سكن: مكان الإقامة في السفر","ex":"The price includes flights and {accommodation} for five nights.","ex_ar":"السعر يشمل الطيران والسكن لخمس ليالٍ.","task":"اكتب جملة عن السكن في آخر سفرة لك."},
+ {"id":"t22","t":"travel","w":"valid","pos":"adjective","lv":"B2","fam":[["invalid","adjective"]],"col":["a valid passport","valid for six months"],"ar":"ساري المفعول: صالح للاستخدام","ex":"Your passport must be {valid} for at least six months.","ex_ar":"يجب أن يكون جوازك ساري المفعول ستة أشهر على الأقل.","task":"اكتب جملة: إلى متى جوازك ساري المفعول؟","not":["valet","value"]},
+ {"id":"t23","t":"travel","w":"route","pos":"noun","lv":"B2","fam":[],"col":["the shortest route","take a different route"],"ar":"مسار الرحلة من مكان إلى مكان","ex":"The app showed us the fastest {route} to the hotel.","ex_ar":"أرانا التطبيق أسرع مسار إلى الفندق.","task":"اكتب جملة عن المسار الذي تسلكه إلى عملك.","not":["router","rout","root","rote"]},
+ {"id":"t24","t":"travel","w":"belongings","pos":"noun","lv":"B2","fam":[["belong","verb"]],"col":["personal belongings","pack your belongings"],"ar":"أغراضك الشخصية التي معك","ex":"Please take all your {belongings} with you when you leave the plane.","ex_ar":"الرجاء أخذ كل أغراضك الشخصية معك عند مغادرة الطائرة.","task":"اكتب جملة عن أغراض لا تسافر بدونها.","near":["t01"]},
+ {"id":"t25","t":"travel","w":"check in","pos":"phrasal verb","lv":"B1","est":true,"fam":[["check-in","noun"]],"col":["check in online","check in at the hotel"],"ar":"يسجّل دخوله في الفندق أو يسجّل لرحلته في المطار","ex":"You can {check in} online the day before your flight.","ex_ar":"تستطيع أن تسجّل لرحلتك عبر الإنترنت قبلها بيوم.","task":"اكتب جملة: متى تسجّل لرحلتك عادةً؟"},
+
+ {"id":"d01","t":"daily","w":"apology","pos":"noun","lv":"B1","fam":[["apologize","verb"]],"col":["make an apology","accept an apology"],"ar":"اعتذار","ex":"I think you should send her an {apology}.","ex_ar":"أظن أنه ينبغي أن ترسل لها اعتذاراً.","task":"اكتب اعتذاراً قصيراً لزميل تأخرت عليه."},
+ {"id":"d02","t":"daily","w":"mention","pos":"verb","lv":"B1","fam":[],"col":["mention a problem","forget to mention"],"ar":"يذكر شيئاً باختصار في كلامه","ex":"Did she {mention} the meeting when you spoke to her?","ex_ar":"هل ذكرت الاجتماع حين كلّمتها؟","task":"اكتب جملة عن شيء نسيت أن تذكره لمديرك."},
+ {"id":"d03","t":"daily","w":"persuade","pos":"verb","lv":"B1","fam":[["persuasive","adjective"]],"col":["persuade someone to stay","try to persuade"],"ar":"يُقنع شخصاً أن يفعل شيئاً","ex":"I tried to {persuade} my brother to see a doctor.","ex_ar":"حاولت أن أقنع أخي بأن يراجع طبيباً.","task":"اكتب جملة عن شخص أقنعته أن يفعل شيئاً.","near":["d04"]},
+ {"id":"d04","t":"daily","w":"convince","pos":"verb","lv":"B1","fam":[["convinced","adjective"],["convincing","adjective"]],"col":["convince someone that it is true","hard to convince"],"ar":"يجعل شخصاً يصدّق أن شيئاً صحيح","ex":"The results did not {convince} the manager that the plan was working.","ex_ar":"لم تقنع النتائجُ المديرَ بأن الخطة ناجحة.","task":"اكتب جملة عن رأي أقنعك به صديق.","near":["d03"]},
+ {"id":"d05","t":"daily","w":"interrupt","pos":"verb","lv":"B1","fam":[["interruption","noun"]],"col":["interrupt a meeting","sorry to interrupt"],"ar":"يقاطع كلام شخص أو عمله","ex":"Sorry to {interrupt}, but there is a call for you.","ex_ar":"عذراً على المقاطعة، لكن هناك اتصال لك.","task":"اكتب جملة مهذبة تقاطع بها اجتماعاً."},
+ {"id":"d06","t":"daily","w":"ignore","pos":"verb","lv":"B1","fam":[],"col":["ignore a message","ignore the problem"],"ar":"يتجاهل: لا يهتم ولا يرد","ex":"Do not {ignore} the pain if it comes back.","ex_ar":"لا تتجاهل الألم إذا رجع.","task":"اكتب جملة عن رسالة تجاهلتها ولماذا."},
+ {"id":"d07","t":"daily","w":"respond","pos":"verb","lv":"B1","fam":[["response","noun"]],"col":["respond to an email","respond quickly"],"ar":"يرد على رسالة أو طلب","ex":"We try to {respond} to every message within one day.","ex_ar":"نحاول أن نرد على كل رسالة خلال يوم واحد.","task":"اكتب جملة: كم تأخذ حتى ترد على رسائل العمل؟"},
+ {"id":"d08","t":"daily","w":"insist","pos":"verb","lv":"B1","fam":[],"col":["insist on paying","insist that he stays"],"ar":"يُصرّ على شيء ولا يقبل غيره","ex":"My parents always {insist} on paying for dinner.","ex_ar":"والداي يصرّان دائماً على دفع ثمن العشاء.","task":"اكتب جملة عن شيء تصرّ عليه دائماً.","not":["assist","resist","inside"]},
+ {"id":"d09","t":"daily","w":"deny","pos":"verb","lv":"B1","fam":[["denial","noun"]],"col":["deny a mistake","deny that it happened"],"ar":"ينكر: يقول إن الشيء غير صحيح","ex":"He cannot {deny} that he was late again.","ex_ar":"لا يستطيع أن ينكر أنه تأخر مرة أخرى.","task":"اكتب جملة عن شخص أنكر شيئاً فعله."},
+ {"id":"d10","t":"daily","w":"forgive","pos":"verb","lv":"B1","fam":[["forgiveness","noun"]],"col":["forgive someone for a mistake","forgive and forget"],"ar":"يسامح","ex":"Please {forgive} me for forgetting your birthday.","ex_ar":"سامحني أرجوك على نسياني عيد ميلادك.","task":"اكتب جملة تطلب فيها السماح من صديق."},
+ {"id":"d11","t":"daily","w":"embarrassed","pos":"adjective","lv":"B1","fam":[["embarrassing","adjective"],["embarrass","verb"]],"col":["feel embarrassed","embarrassed about a mistake"],"ar":"محرَج: يشعر بالإحراج","ex":"I felt {embarrassed} when I forgot his name.","ex_ar":"شعرت بالإحراج حين نسيت اسمه.","task":"اكتب جملة عن موقف شعرت فيه بالإحراج."},
+ {"id":"d12","t":"daily","w":"annoyed","pos":"adjective","lv":"B1","fam":[["annoy","verb"],["annoying","adjective"]],"col":["annoyed with someone","get annoyed"],"ar":"متضايق ومنزعج قليلاً من شخص أو شيء","ex":"She was {annoyed} because nobody answered her email.","ex_ar":"كانت متضايقة لأن أحداً لم يرد على إيميلها.","task":"اكتب جملة عن شيء يضايقك في الطريق أو العمل.","near":["d18"]},
+ {"id":"d13","t":"daily","w":"misunderstanding","pos":"noun","lv":"B1","fam":[["misunderstand","verb"]],"col":["a small misunderstanding","clear up a misunderstanding"],"ar":"سوء فهم","ex":"It was just a {misunderstanding} about the time of the meeting.","ex_ar":"كان مجرد سوء فهم حول وقت الاجتماع.","task":"اكتب جملة عن سوء فهم حصل بينك وبين شخص."},
+ {"id":"d14","t":"daily","w":"patience","pos":"noun","lv":"B1","fam":[["patient","adjective"],["impatient","adjective"]],"col":["lose your patience","have patience with children"],"ar":"صبر","ex":"Teaching children needs a lot of {patience}.","ex_ar":"تعليم الأطفال يحتاج إلى صبر كثير.","task":"اكتب جملة عن موقف يحتاج إلى صبر.","not":["patients"]},
+ {"id":"d15","t":"daily","w":"honest","pos":"adjective","lv":"B1","fam":[["honesty","noun"],["honestly","adverb"]],"col":["to be honest","an honest answer"],"ar":"صادق وصريح","ex":"To be {honest}, I did not like the food.","ex_ar":"بصراحة، لم يعجبني الأكل.","task":"اكتب جملة تبدأ بـ To be honest."},
+ {"id":"d16","t":"daily","w":"generous","pos":"adjective","lv":"B1","fam":[["generosity","noun"]],"col":["a generous person","generous with his time"],"ar":"كريم","ex":"Our neighbors are very {generous} and often bring us food.","ex_ar":"جيراننا كرماء جداً ويحضرون لنا الطعام كثيراً.","task":"اكتب جملة عن أكرم شخص تعرفه."},
+ {"id":"d17","t":"daily","w":"curious","pos":"adjective","lv":"B1","fam":[["curiosity","noun"]],"col":["curious about something","a curious child"],"ar":"فضولي: يحب أن يعرف","ex":"Children are always {curious} about how things work.","ex_ar":"الأطفال فضوليون دائماً ويريدون أن يعرفوا كيف تعمل الأشياء.","task":"اكتب جملة عن شيء عندك فضول أن تعرفه.","not":["furious","curios"]},
+ {"id":"d18","t":"daily","w":"frustrated","pos":"adjective","lv":"B1","fam":[["frustrating","adjective"],["frustration","noun"]],"col":["feel frustrated","frustrated with the slow system"],"ar":"محبَط لأنه لا يستطيع أن يفعل ما يريد","ex":"He gets {frustrated} when the internet is slow.","ex_ar":"يشعر بالإحباط حين يكون الإنترنت بطيئاً.","task":"اكتب جملة عن شيء يجعلك محبطاً.","near":["d12"]},
+ {"id":"d19","t":"daily","w":"occasion","pos":"noun","lv":"B1","fam":[["occasionally","adverb"],["occasional","adjective"]],"col":["a special occasion","on one occasion"],"ar":"مناسبة خاصة أو رسمية","ex":"We only use these plates on a special {occasion}.","ex_ar":"نستخدم هذه الصحون في المناسبات الخاصة فقط.","task":"اكتب جملة عن آخر مناسبة خاصة حضرتها."},
+ {"id":"d20","t":"daily","w":"afford","pos":"verb","lv":"B1","fam":[["affordable","adjective"]],"col":["can afford a car","cannot afford to wait"],"ar":"يقدر على ثمن شيء: عنده مال يكفي","ex":"We cannot {afford} a new car this year.","ex_ar":"لا نقدر على شراء سيارة جديدة هذه السنة.","task":"اكتب جملة عن شيء تريده ولا تقدر على ثمنه الآن.","not":["effort"]},
+ {"id":"d21","t":"daily","w":"eventually","pos":"adverb","lv":"B1","fam":[["eventual","adjective"]],"col":["eventually arrive","eventually find a solution"],"ar":"في النهاية: بعد وقت طويل أو محاولات","ex":"We got lost twice, but {eventually} we found the hotel.","ex_ar":"ضعنا مرتين، لكننا وجدنا الفندق في النهاية.","task":"اكتب جملة عن شيء نجحت فيه في النهاية بعد محاولات."},
+ {"id":"d22","t":"daily","w":"sensible","pos":"adjective","lv":"B2","fam":[["sensibly","adverb"]],"col":["a sensible decision","a sensible idea"],"ar":"عاقل ومنطقي في قراراته. ليست بمعنى «حسّاس»","ex":"It was a {sensible} decision to leave early before the traffic.","ex_ar":"كان قراراً عاقلاً أن نخرج مبكرين قبل الزحمة.","task":"اكتب جملة عن قرار عاقل أخذته.","not":["sensitive"]},
+ {"id":"d23","t":"daily","w":"clarify","pos":"verb","lv":"B2","fam":[["clarification","noun"]],"col":["clarify a point","clarify what you mean"],"ar":"يوضّح شيئاً غير مفهوم","ex":"Could you {clarify} the last point, please?","ex_ar":"هل يمكن أن توضّح النقطة الأخيرة من فضلك؟","task":"اكتب سؤالاً مهذباً تطلب فيه توضيح شيء.","not":["clarity"]},
+ {"id":"d24","t":"daily","w":"look forward to","pos":"phrase","lv":"B1","est":true,"fam":[],"col":["look forward to the weekend","look forward to seeing you"],"ar":"يتطلع إلى شيء قادم وينتظره بسرور","ex":"I {look forward to} seeing you at the wedding.","ex_ar":"أتطلع إلى رؤيتك في الزواج.","task":"اكتب جملة عن شيء تنتظره بشوق هذا الشهر. بعد to يأتي الفعل بـ ‎-ing."},
+ {"id":"d25","t":"daily","w":"run out of","pos":"phrasal verb","lv":"B1","est":true,"fam":[],"col":["run out of time","run out of gas"],"ar":"يخلص ما عنده من شيء","ex":"We always {run out of} milk on Fridays.","ex_ar":"دائماً يخلص عندنا الحليب يوم الجمعة.","task":"اكتب جملة عن شيء خلص عندك هذا الأسبوع."}
+],
+"upgrades": [],
+"upgrade_examples": [
+ {"simple":"I got better fast after the operation.","better":"I {recovered} quickly after the operation.","word":"h01"},
+ {"simple":"We will do the meeting later, not this week.","better":"We have to {postpone} the meeting until next week.","word":"w21"},
+ {"simple":"The price of the hotel was good.","better":"The price of the hotel was {reasonable}.","word":"t19"},
+ {"simple":"I want to say sorry to her.","better":"I owe her an {apology}.","word":"d01"},
+ {"simple":"He has very bad pain in his back.","better":"He has {severe} back pain.","word":"h11"}
+]
+}
+</script>
+
+<script>
+(function(){
+'use strict';
+const DATA=JSON.parse(document.getElementById('vocab-data').textContent);
+
+/* check:start — pure logic (no DOM). tests/vocab-check.mjs runs this block as it is. */
+const KEY='omar_vocab_v1';       /* the only key this page reads or writes */
+const DAILY_NEW=5;               /* new clusters a day */
+const CONFIRM_DAYS=3;            /* teacher confirms free use on this many different days */
+const IV=[0,1,3,7,21];           /* days until the next typed review, by step */
+const ST_AR=['جديدة','أتعلّمها','أستخدمها','مكتسبة'];
+const ST_EN=['New','Learning','Using','Acquired'];
+const TOPICS=DATA.topics,WORDS=DATA.clusters;
+const BY_ID={};WORDS.forEach(c=>{BY_ID[c.id]=c;});
+
+/* what the learner typed, ready to compare: lower case, straight quotes, hyphen = space, no punctuation */
+function normAns(s){
+  return String(s==null?'':s).toLowerCase().replace(/[‘’ʼ]/g,"'").replace(/[‐-―-]/g,' ').replace(/[.,!?;:"()]/g,' ').replace(/\s+/g,' ').trim();
+}
+/* "to recover", "a symptom", "the border" are the same answer as the bare word */
+function coreAns(val,w){
+  const x=normAns(val),a=normAns(w),m=/^(to|a|an|the) (.+)$/.exec(x);
+  return m&&a.indexOf(m[1]+' ')!==0?m[2]:x;
+}
+/* edit distance where two swapped neighbours count as one change; stops caring above 2 */
+function osa(a,b){
+  if(Math.abs(a.length-b.length)>1)return 2;
+  const D=[];for(let i=0;i<=a.length;i++){D.push([i]);for(let j=1;j<=b.length;j++)D[i].push(i?0:j);}
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])D[i][j]=Math.min(D[i][j],D[i-2][j-2]+1);
+  }
+  return D[a.length][b.length];
+}
+/* every headword and family word in the data: none of them may pass as a spelling slip of another word */
+const KNOWN={};
+WORDS.forEach(c=>{[c.w].concat((c.fam||[]).map(f=>f[0])).forEach(x=>{const k=normAns(x);(KNOWN[k]=KNOWN[k]||[]).push(c.id);});});
+/* Typed answer against one cluster.
+   exact: the word. slip: one letter added, missing, changed or swapped in a word of 5 letters or more, same first letter,
+   and not another word we know (family word, another headword, a listed look-alike). Anything else is wrong.
+   Returns {ok, kind:'exact'|'slip'|'family'|'other'|'wrong'|'empty', fam?} */
+function checkTyped(val,c){
+  const a=normAns(c.w),x=coreAns(val,c.w);
+  if(!x)return {ok:false,kind:'empty'};
+  if(x===a)return {ok:true,kind:'exact'};
+  const fam=(c.fam||[]).filter(f=>normAns(f[0])===x)[0];
+  if(fam)return {ok:false,kind:'family',fam:fam};
+  if((c.not||[]).some(n=>normAns(n)===x)||KNOWN[x])return {ok:false,kind:'other'};
+  if(x.replace(/ /g,'')===a.replace(/ /g,''))return {ok:true,kind:'slip'};   /* "checkin" for "check in" */
+  const ta=a.split(' '),tx=x.split(' ');
+  if(ta.length===tx.length){
+    const diff=[];for(let i=0;i<ta.length;i++)if(ta[i]!==tx[i])diff.push(i);
+    if(diff.length===1){
+      const A=ta[diff[0]],X=tx[diff[0]];
+      if(A.length>=5&&/^[a-z']+$/.test(X)&&X[0]===A[0]&&osa(X,A)===1)return {ok:true,kind:'slip'};
+    }
+  }
+  return {ok:false,kind:'wrong'};
+}
+/* the letters hint under a typed question: first letter, then one mark for every other letter */
+function pattern(w){
+  return String(w).split(' ').map((p,i)=>(i?'_':p[0])+Array(p.length).join(' _')).join('   ');
+}
+/* the example with the headword taken out, and the headword marked */
+function exParts(c){const m=/^(.*)\{([^}]*)\}(.*)$/.exec(c.ex)||['',c.ex,'',''];return {a:m[1],w:m[2],b:m[3],full:m[1]+m[2]+m[3]};}
+
+/* ---- stored state: {v:1, items:{<id>:{s,n,b,d,r,w,c[,x]}}, voice:{name,rate}, topic, log:{<day>:[answers,right]}, updatedAt}
+   s: 0 shown but meaning not known yet, 1 Learning, 2 Using, 3 Acquired · n: day it was first shown · b: review step 0..4
+   d: day of the next typed review · r, w: right and wrong typed answers · c: days the teacher confirmed free use
+   x: 1 = last typed answer wrong, 2 = wrong today and typed right after seeing the answer (comes back tomorrow) */
+const RATES=[0.75,0.85,1];
+function blankState(){return {v:1,items:{},voice:{name:'',rate:1},topic:'mix',log:{},updatedAt:0};}
+const isDay=x=>typeof x==='number'&&isFinite(x)&&x>=0&&Math.floor(x)===x;
+function cleanItem(r){
+  if(!r||typeof r!=='object'||Array.isArray(r))return null;
+  if([0,1,2,3].indexOf(r.s)<0||!isDay(r.n)||!isDay(r.d)||!isDay(r.r)||!isDay(r.w)||[0,1,2,3,4].indexOf(r.b)<0)return null;
+  const c=Array.isArray(r.c)?r.c.filter(isDay).filter((d,i,a)=>a.indexOf(d)===i).sort((p,q)=>p-q).slice(0,CONFIRM_DAYS):[];
+  const o={s:r.s,n:r.n,b:r.b,d:r.d,r:r.r,w:r.w,c:c};
+  if(r.x===1||r.x===2)o.x=r.x;
+  if(o.s===3&&c.length<CONFIRM_DAYS)o.s=2;   /* Acquired only with the three confirmed days */
+  return o;
+}
+/* anything that is not a valid entry is left out; nothing is invented */
+function cleanState(raw){
+  const S=blankState();
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==1)return S;
+  if(raw.items&&typeof raw.items==='object'&&!Array.isArray(raw.items))Object.keys(raw.items).forEach(id=>{
+    if(!/^[a-z][0-9]{2,3}$/.test(id))return;
+    const r=cleanItem(raw.items[id]);if(r)S.items[id]=r;
+  });
+  if(raw.voice&&typeof raw.voice==='object'){
+    if(typeof raw.voice.name==='string'&&raw.voice.name.length<=120)S.voice.name=raw.voice.name;
+    if(RATES.indexOf(raw.voice.rate)>-1)S.voice.rate=raw.voice.rate;
+  }
+  if(raw.topic==='mix'||TOPICS.some(t=>t.id===raw.topic))S.topic=raw.topic;
+  if(raw.log&&typeof raw.log==='object'&&!Array.isArray(raw.log))Object.keys(raw.log).forEach(k=>{
+    const L=raw.log[k];if(/^\d{1,6}$/.test(k)&&Array.isArray(L)&&isDay(L[0])&&isDay(L[1]))S.log[k]=[L[0],L[1]];
+  });
+  if(typeof raw.updatedAt==='number'&&isFinite(raw.updatedAt))S.updatedAt=raw.updatedAt;
+  return S;
+}
+/* true when a stored value is whole (used before a backup is imported) */
+function wholeState(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.v!==1||!raw.items||typeof raw.items!=='object'||Array.isArray(raw.items))return false;
+  return Object.keys(cleanState(raw).items).length===Object.keys(raw.items).length;
+}
+const stateOf=(S,id)=>{const r=S.items[id];return r?r.s:0;};
+/* the order new clusters are given in: one from each topic in turn, or the chosen topic first */
+function newOrder(topic){
+  const rows=TOPICS.map(t=>WORDS.filter(c=>c.t===t.id)),out=[];
+  if(topic&&topic!=='mix'){const k=TOPICS.findIndex(t=>t.id===topic);if(k>-1)rows.splice(k,1)[0].forEach(c=>out.push(c.id));}
+  for(let i=0;rows.some(r=>r.length>i);i++)rows.forEach(r=>{if(r[i])out.push(r[i].id);});
+  return out;
+}
+const shownOn=(S,t)=>Object.keys(S.items).filter(id=>BY_ID[id]&&S.items[id].n===t);
+/* new clusters that may still be given today (never more than DAILY_NEW a day) */
+function pickNew(S,t,topic){
+  const left=Math.max(DAILY_NEW-shownOn(S,t).length,0);
+  return newOrder(topic).filter(id=>!S.items[id]).slice(0,left);
+}
+/* today's lesson: clusters shown before whose meaning is not known yet, then today's new ones */
+function lessonIds(S,t,topic){
+  const open=newOrder('mix').filter(id=>S.items[id]&&S.items[id].s===0);
+  return open.concat(pickNew(S,t,topic));
+}
+function introduce(S,ids,t){ids.forEach(id=>{if(BY_ID[id]&&!S.items[id])S.items[id]={s:0,n:t,b:0,d:t,r:0,w:0,c:[]};});}
+/* meaning question answered right: Learning. The typed review is due at once. */
+function markKnown(S,id,t){const r=S.items[id];if(r&&r.s<1){r.s=1;r.d=t;}return r;}
+/* typed answer. Right at the first try of the day: one step up, and Learning becomes Using.
+   Right only after the answer was shown today: no step, it comes back tomorrow. Wrong: one step down, once a day, due today. */
+function gradeTyped(S,id,ok,t){
+  const r=S.items[id];if(!r||r.s<1)return null;
+  const slipToday=(r.x===1&&r.d===t)||(r.x===2&&r.d===t+1);
+  if(ok){
+    r.r++;
+    if(r.x===1&&r.d===t){r.x=2;r.d=t+1;}
+    else if(r.d<=t){r.b=Math.min(r.b+1,4);r.d=t+IV[r.b];delete r.x;if(r.s<2)r.s=2;}
+  }else{
+    r.w++;
+    if(!slipToday)r.b=Math.max(r.b-1,0);
+    r.x=1;r.d=t;
+  }
+  return r;
+}
+/* the teacher confirms that the word was used freely today. Only a word in Using can be confirmed, once a day. */
+function confirmFree(S,id,t){
+  const r=S.items[id];if(!r||r.s!==2||r.c.indexOf(t)>-1)return false;
+  r.c.push(t);if(r.c.length>=CONFIRM_DAYS)r.s=3;
+  return true;
+}
+/* takes back today's confirmation (a wrong tap) */
+function unconfirm(S,id,t){
+  const r=S.items[id];if(!r)return false;const k=r.c.indexOf(t);if(k<0)return false;
+  r.c.splice(k,1);if(r.s===3)r.s=2;
+  return true;
+}
+const dueIds=(S,t)=>WORDS.filter(c=>{const r=S.items[c.id];return r&&r.s>=1&&r.d<=t;}).map(c=>c.id);
+function counts(S){const n=[0,0,0,0];WORDS.forEach(c=>{n[stateOf(S,c.id)]++;});return n;}
+/* three wrong meanings for a meaning question: same topic first, never a near-synonym */
+function distractors(c,rnd){
+  const bad=new Set([c.id].concat(c.near||[]));
+  const pool=WORDS.filter(x=>!bad.has(x.id)&&!(x.near||[]).some(n=>n===c.id)&&x.ar!==c.ar);
+  const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  return mix(pool.filter(x=>x.t===c.t)).concat(mix(pool.filter(x=>x.t!==c.t))).slice(0,3).map(x=>x.id);
+}
+/* ---- voices: English only, American first, Google voices first, then other "natural" voices (same approach as b1-training.html) */
+function voiceOrder(list){
+  const odd=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+  let en=[];
+  (list||[]).forEach((v,i)=>{if(v&&/^en([-_]|$)/i.test(v.lang||''))en.push({i:i,name:String(v.name||''),lang:String(v.lang||'')});});
+  const plain=en.filter(v=>!odd.test(v.name));if(plain.length)en=plain;
+  const lr=v=>/^en[-_]US/i.test(v.lang)?0:/^en[-_](CA|GB|AU|IE)/i.test(v.lang)?1:2;
+  const qr=v=>/google/i.test(v.name)?0:/natural|neural|enhanced|premium/i.test(v.name)?1:2;
+  return en.sort((a,b)=>lr(a)-lr(b)||qr(a)-qr(b)||a.i-b.i);
+}
+/* index into list of the voice to use (-1 = none): the stored name when the device has it, otherwise the first in the order */
+function voicePick(list,name){
+  const en=voiceOrder(list),hit=name?en.filter(v=>v.name===name)[0]:null,v=hit||en[0]||null;
+  return {i:v?v.i:-1,us:!!v&&/^en[-_]US/i.test(v.lang),found:!!hit};
+}
+/* check:end */
+
+/* ---------- tools ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const en=(s,cls)=>'<bdi class="en'+(cls?' '+cls:'')+'" dir="ltr">'+esc(s)+'</bdi>';
+/* number + noun: 1 كلمة، 2 كلمتين، 3-10 كلمات، 11+ كلمة */
+function nWords(n){return n===1?'كلمة واحدة':n===2?'كلمتين':'<b class="num-ltr">'+n+'</b> '+(n>=3&&n<=10?'كلمات':'كلمة');}
+const ICON={spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>'};
+
+/* ---------- storage ---------- */
+let S=blankState(),saveFailed=false;
+function load(){let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY));}catch(e){}S=cleanState(raw);}
+function save(){
+  S.updatedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S));saveFailed=false;}catch(e){saveFailed=true;}
+  $('#savemsg').textContent=saveFailed?'المتصفح ما يحفظ التقدّم (وضع خاص أو التخزين مقفّل). تقدر تتدرب، بس ما ينحفظ.':'التقدّم محفوظ على هذا الجهاز.';
+}
+function logAnswer(ok){const t=today(),L=S.log[t]||(S.log[t]=[0,0]);L[0]++;if(ok)L[1]++;}
+
+/* ---------- audio: the device's own American English voice ---------- */
+const canSpeak=('speechSynthesis' in window)&&(typeof window.SpeechSynthesisUtterance!=='undefined');
+function voices(){let a=[];try{a=window.speechSynthesis.getVoices()||[];}catch(e){}return a;}
+function speak(text,onfail){
+  if(!canSpeak){if(onfail)onfail();return;}
+  try{
+    const list=voices(),k=voicePick(list,S.voice.name),v=list[k.i]||null,u=new SpeechSynthesisUtterance(text);
+    if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';
+    u.rate=.95*S.voice.rate;
+    if(onfail)u.onerror=onfail;
+    window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+  }catch(e){if(onfail)onfail();}
+}
+function spk(text,label){return canSpeak?'<button type="button" class="spk" data-act="speak" data-say="'+esc(text)+'" aria-label="'+esc(label||'استمع')+'">'+ICON.spk+'</button>':'';}
+if(canSpeak){
+  voices();   /* asks the browser to load its voice list early */
+  try{window.speechSynthesis.addEventListener('voiceschanged',()=>{const a=document.activeElement;if(!$('#menu').hidden&&!(a&&a.matches&&a.matches('#menu select')))openMenu();});}catch(e){}
+}
+
+/* ---------- header ---------- */
+let view='list',fTopic='all',fState='all';
+function actionsHtml(){
+  const t=today(),lesson=lessonIds(S,t,S.topic),due=dueIds(S,t).length,done=shownOn(S,t).length;
+  let h='';
+  if(lesson.length)h+='<button type="button" class="btn primary" data-act="lesson">'+(done&&lesson.some(id=>S.items[id])?'كمّل كلمات اليوم':'كلمات اليوم')+' <span class="num-ltr">('+lesson.length+')</span></button>';
+  if(due)h+='<button type="button" class="btn'+(lesson.length?'':' primary')+'" data-act="review">راجع بالكتابة <span class="num-ltr">('+Math.min(due,20)+')</span></button>';
+  if(!h)h='<button type="button" class="btn" disabled>خلصت اليوم. الكلمات الجديدة بكرة</button>';
+  return h;
+}
+function renderHead(){
+  const n=counts(S),t=today(),got=shownOn(S,t).length;
+  $('#stats').innerHTML=
+    '<div class="stat s-ok"><b>'+n[3]+' / '+WORDS.length+'</b><span>مكتسبة<i>Acquired</i></span></div>'+
+    '<div class="stat s-use"><b>'+n[2]+'</b><span>أستخدمها<i>Using</i></span></div>'+
+    '<div class="stat s-due"><b>'+n[1]+'</b><span>أتعلّمها<i>Learning</i></span></div>'+
+    '<div class="stat"><b>'+n[0]+'</b><span>جديدة<i>New</i></span></div>';
+  const left=WORDS.filter(c=>!S.items[c.id]).length;
+  $('#today').innerHTML=!left&&!got?'شفت كل الكلمات. الباقي مراجعة واستخدام.':
+    'كلمات اليوم الجديدة: <b class="num-ltr">'+got+' / '+DAILY_NEW+'</b>'+(got>=DAILY_NEW?' · خلصت حصة اليوم، والجديدة بكرة.':'');
+  const h=actionsHtml();$('#actions').innerHTML=h;$('#dock').innerHTML=h;
+}
+
+/* ---------- word list ---------- */
+function chipsHtml(){
+  const b=(kind,val,label,on)=>'<button type="button" class="chip-btn" data-act="filter" data-k="'+kind+'" data-f="'+val+'" aria-pressed="'+on+'">'+label+'</button>';
+  let h=b('t','all','كل المواضيع',fTopic==='all');
+  TOPICS.forEach(t=>{h+=b('t',t.id,esc(t.ar),fTopic===t.id);});
+  h+=b('s','all','كل الحالات',fState==='all');
+  [1,2,3,0].forEach(s=>{h+=b('s',String(s),ST_AR[s],fState===String(s));});
+  return h;
+}
+function stChip(S_,id){
+  const s=stateOf(S_,id),r=S_.items[id];
+  return '<span class="st-chip s'+s+'">'+ST_AR[s]+(s===2&&r.c.length?' <span class="num-ltr">'+r.c.length+'/'+CONFIRM_DAYS+'</span>':'')+'</span>';
+}
+function renderList(){
+  $('#chips').innerHTML=chipsHtml();
+  let h='',shown=0;
+  TOPICS.forEach((tp,i)=>{
+    if(fTopic!=='all'&&fTopic!==tp.id)return;
+    const all=WORDS.filter(c=>c.t===tp.id),rows=all.filter(c=>fState==='all'||String(stateOf(S,c.id))===fState);
+    if(!rows.length)return;
+    const used=all.filter(c=>stateOf(S,c.id)>=2).length;
+    h+='<section class="group" style="--bc:'+tp.color+'"><div class="g-head"><span class="num">'+(i+1)+'</span><span class="g-txt"><span class="g-ar">'+esc(tp.ar)+'</span><span class="g-en en" dir="ltr">'+esc(tp.en)+'</span></span>'+
+      '<span class="g-count" aria-label="كلمات أستخدمها أو اكتسبتها">'+used+' / '+all.length+'</span></div><div class="rows">';
+    rows.forEach(c=>{
+      shown++;
+      h+='<button type="button" class="w-row" data-act="open-word" data-id="'+c.id+'" aria-label="'+esc(c.w+'، '+ST_AR[stateOf(S,c.id)])+'">'+
+        '<span class="w-main"><span class="w-en">'+esc(c.w)+'</span><span class="w-ar">'+esc(c.ar)+'</span></span>'+
+        '<span class="w-side"><span class="lv">'+esc(c.lv)+'</span>'+stChip(S,c.id)+'</span></button>';
+    });
+    h+='</div></section>';
+  });
+  if(!shown)h='<div class="empty">ما فيه كلمات بهذي التصفية.</div>';
+  h+='<p class="legend">جديدة ← أتعلّمها (عرفت معناها) ← أستخدمها (كتبتها صح بمساعدة الصفحة) ← مكتسبة (المعلّم أكّد إنك استخدمتها من نفسك في '+CONFIRM_DAYS+' أيام مختلفة).</p>';
+  $('#view-list').innerHTML=h;
+}
+
+/* ---------- upgrade my sentence ---------- */
+function markHtml(s){return esc(s).replace(/\{([^}]*)\}/g,'<mark>$1</mark>');}
+function renderUp(){
+  const real=DATA.upgrades||[],demo=!real.length,list=demo?(DATA.upgrade_examples||[]):real;
+  let h='<h2>طوّر جملتي</h2><p class="sub">جملتك البسيطة، ونفس الجملة بكلمة من مستوى <bdi dir="ltr">B1</bdi> أو <bdi dir="ltr">B2</bdi>. اقرأ الثانية بصوت عالي وجرّبها في كلامك.</p>';
+  if(demo)h+='<div class="empty" id="up-demo">هذي أمثلة للتجربة فقط. لما يضيف المعلّم جملك الحقيقية، تطلع هنا بدالها.</div>';
+  list.forEach(u=>{
+    const c=BY_ID[u.word],plain=String(u.better).replace(/[{}]/g,'');
+    h+='<div class="card up-pair"><p class="up-lab">جملتك</p><p class="sent was">'+esc(u.simple)+'</p>'+
+      '<p class="up-lab">بكلمة أقوى</p><div class="ex-line"><p class="sent now">'+markHtml(u.better)+'</p>'+spk(plain,'استمع للجملة')+'</div>'+
+      (c?'<p class="up-word">الكلمة: <button type="button" data-act="open-word" data-id="'+c.id+'">'+esc(c.w)+'</button> · '+esc(c.ar)+'</p>':'')+'</div>';
+  });
+  $('#view-up').innerHTML=h;
+}
+
+/* ---------- cluster card ---------- */
+function clusterHtml(c){
+  const x=exParts(c);
+  return '<div><div class="wc-head"><p class="wc-word">'+esc(c.w)+'</p>'+spk(c.w,'استمع للكلمة')+'</div>'+
+      '<div class="wc-tags" dir="ltr"><span class="pos">'+esc(c.pos)+'</span><span class="lv">'+esc(c.lv)+(c.est?' ≈':'')+'</span></div></div>'+
+    '<div class="box key"><h4>المعنى</h4><p class="wc-ar">'+esc(c.ar)+'</p></div>'+
+    ((c.fam||[]).length?'<div class="box"><h4>عائلة الكلمة</h4><div class="fam"><span>'+esc(c.w)+'<i>'+esc(c.pos)+'</i></span>'+c.fam.map(f=>'<span>'+esc(f[0])+'<i>'+esc(f[1])+'</i></span>').join('')+'</div></div>':'')+
+    '<div class="box"><h4>تجي مع</h4><ul class="col">'+c.col.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul></div>'+
+    '<div class="box"><h4>مثال</h4><div class="ex-line"><p class="sent now">'+esc(x.a)+'<mark>'+esc(x.w)+'</mark>'+esc(x.b)+'</p>'+spk(x.full,'استمع للمثال')+'</div><p class="tr">'+esc(c.ex_ar)+'</p></div>'+
+    '<div class="box"><h4>جرّبها</h4><p>'+esc(c.task)+'</p></div>';
+}
+let sheetId=null;
+function stateBox(c){
+  const r=S.items[c.id],s=stateOf(S,c.id),t=today();
+  let h='<div class="box state-box"><h4>حالتها: '+ST_AR[s]+' · <span class="en" dir="ltr">'+ST_EN[s]+'</span></h4>'+
+    '<div class="steps" aria-hidden="true">'+[1,2,3].map(k=>'<i'+(s>=k?' class="on"':'')+'></i>').join('')+'</div>';
+  if(!r)h+='<p class="note">بتجيك في «كلمات اليوم». خمس كلمات جديدة كل يوم.</p>';
+  else if(s===0)h+='<p class="note">شفتها، وباقي سؤال المعنى في «كلمات اليوم».</p>';
+  else if(s===1)h+='<p class="note">عرفت معناها. اكتبها صح في «راجع بالكتابة» وتصير «أستخدمها».</p>';
+  else{
+    const dots='<span class="dots" aria-hidden="true">'+[0,1,2].map(k=>'<i'+(k<r.c.length?' class="on"':'')+'></i>').join('')+'</span>';
+    if(s===2){
+      const did=r.c.indexOf(t)>-1;
+      h+='<p>للمعلّم: هل استخدمها من نفسه اليوم، في كلامه أو كتابته، بدون مساعدة؟</p>'+
+        '<p class="note">التأكيدات: <b class="num-ltr">'+r.c.length+' / '+CONFIRM_DAYS+'</b> أيام مختلفة'+dots+'</p>'+
+        '<div class="row">'+(did?'<button type="button" class="btn small" disabled>انحسب تأكيد اليوم</button><button type="button" class="btn small ghost" data-act="unconfirm">تراجع عن تأكيد اليوم</button>':
+          '<button type="button" class="btn small primary" data-act="confirm">المعلّم يأكّد: استخدمها اليوم</button>')+'</div>';
+    }else{
+      h+='<p class="note">المعلّم أكّد استخدامها في '+CONFIRM_DAYS+' أيام مختلفة'+dots+'</p>'+
+        (r.c.indexOf(t)>-1?'<div class="row"><button type="button" class="btn small ghost" data-act="unconfirm">تراجع عن تأكيد اليوم</button></div>':'');
+    }
+  }
+  return h+'</div>';
+}
+function openWord(id,focusAct){
+  const c=BY_ID[id];if(!c)return;sheetId=id;
+  const tp=TOPICS.filter(t=>t.id===c.t)[0],P=$('#sheet-panel');
+  P.style.setProperty('--bc',tp.color);
+  P.innerHTML='<div class="p-head"><div><span class="note">'+esc(tp.ar)+'</span></div><button type="button" class="x" data-act="close-sheet" aria-label="إغلاق">✕</button></div>'+
+    clusterHtml(c)+stateBox(c);
+  showOverlay('#sheet');
+  const b=focusAct&&$('[data-act="'+focusAct+'"]',P);if(b)b.focus({preventScroll:true});
+}
+
+/* ---------- overlays ---------- */
+const OPENER={};
+const visible=el=>!!(el&&el.isConnected&&el.getClientRects().length);
+function showOverlay(sel){
+  const ov=$(sel);
+  if(ov.hidden){const a=document.activeElement,d=a&&a!==document.body&&a.dataset?a.dataset:null;
+    OPENER[sel]=d?{el:a,key:d.act?'[data-act="'+d.act+'"]'+(d.id?'[data-id="'+d.id+'"]':''):''}:null;}
+  ov.hidden=false;document.documentElement.classList.add('lock');
+  const p=$('.panel',ov);p.scrollTop=0;const x=$('.x',p);if(x)x.focus({preventScroll:true});
+}
+function refocus(sel){
+  const o=OPENER[sel];OPENER[sel]=null;if(!o)return;
+  const el=visible(o.el)?o.el:o.key?$$(o.key).filter(visible)[0]:null;
+  if(el)try{el.focus({preventScroll:true});}catch(e){}
+}
+function hideOverlay(sel,keep){
+  $(sel).hidden=true;
+  if($('#sheet').hidden&&$('#drill').hidden&&$('#menu').hidden)document.documentElement.classList.remove('lock');
+  if(!keep)refocus(sel);
+}
+function trapTab(e){
+  const ov=['#menu','#drill','#sheet'].map(x=>$(x)).filter(x=>!x.hidden)[0];if(!ov)return;
+  const f=$$('button,textarea,input,select,a[href]',ov).filter(x=>!x.disabled&&visible(x));
+  if(!f.length){e.preventDefault();return;}
+  const first=f[0],last=f[f.length-1],a=document.activeElement;
+  if(!ov.contains(a)){e.preventDefault();(e.shiftKey?last:first).focus();}
+  else if(e.shiftKey&&a===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
+}
+
+/* ---------- settings: voice, speed, order of new words ---------- */
+function openMenu(msg,focusSel){
+  const list=voices(),order=voiceOrder(list),auto=voicePick(list,''),now=voicePick(list,S.voice.name);
+  let v='';
+  if(!canSpeak)v='<p class="note">هذا المتصفح ما يقدر يقرأ بصوت، فما فيه صوت تختاره.</p>';
+  else if(!order.length)v='<p class="note">ما لقيت صوت إنجليزي على الجهاز للحين. افتح الصفحة بعد شوي، أو أضف صوت إنجليزي من إعدادات «تحويل النص إلى كلام» في الجوال.</p>';
+  else{
+    let found=false,o='<option value="">تلقائي'+(list[auto.i]?' ('+esc(list[auto.i].name)+')':'')+'</option>';
+    order.forEach(x=>{const on=x.name===S.voice.name&&!found;if(on)found=true;o+='<option value="'+esc(x.name)+'"'+(on?' selected':'')+'>'+esc(x.name)+' · '+esc(x.lang.replace('_','-'))+'</option>';});
+    if(S.voice.name&&!found)o+='<option value="'+esc(S.voice.name)+'" selected>'+esc(S.voice.name)+' (مو موجود على هذا الجهاز، فالتلقائي يشتغل)</option>';
+    v='<div class="set-row"><label for="vs-voice">الصوت</label><select id="vs-voice" data-set="voice">'+o+'</select></div>'+
+      '<div class="set-row" style="margin-top:10px"><label for="vs-rate">السرعة</label><select id="vs-rate" data-set="rate">'+
+        RATES.map(r=>'<option value="'+r+'"'+(r===S.voice.rate?' selected':'')+'>'+(r===1?'عادية':r===.85?'أهدأ':'أهدأ بكثير')+'</option>').join('')+'</select></div>'+
+      '<div class="row" style="margin-top:10px"><button type="button" class="btn small" data-act="voice-test">▶ جرّب الصوت</button></div>'+
+      '<p class="note" style="margin-top:8px">الأصوات من جهازك. الأمريكي أول القائمة.'+(now.us?'':' ما فيه صوت أمريكي على هذا الجهاز، فيشتغل أقرب صوت إنجليزي.')+'</p>';
+  }
+  $('#menu-panel').innerHTML=
+    '<div class="p-head"><div><h2>الإعدادات</h2></div><button type="button" class="x" data-act="close-menu" aria-label="إغلاق">✕</button></div>'+
+    '<div class="box"><h4>صوت النطق (أمريكي)</h4>'+v+'<p class="note" id="vs-msg" role="status" style="margin-top:6px">'+esc(msg||'')+'</p></div>'+
+    '<div class="box"><h4>الكلمات الجديدة تبدأ من</h4><div class="set-row"><label for="vs-topic">الموضوع</label><select id="vs-topic" data-set="topic" style="direction:rtl">'+
+      '<option value="mix"'+(S.topic==='mix'?' selected':'')+'>كلمة من كل موضوع</option>'+TOPICS.map(t=>'<option value="'+t.id+'"'+(S.topic===t.id?' selected':'')+'>'+esc(t.ar)+'</option>').join('')+'</select></div>'+
+      '<p class="note" style="margin-top:8px">خمس كلمات جديدة في اليوم، مهما اخترت.</p></div>'+
+    '<div class="box"><h4>نسخة احتياطية</h4><p class="note">التقدّم محفوظ في هذا المتصفح فقط. للحفظ في ملف أو النقل لجهاز ثاني: افتح <a href="b1-training.html" style="color:var(--accent)">تدريب <bdi dir="ltr">B1</bdi></a> واضغط <bdi dir="ltr">Export progress</bdi>.</p></div>';
+  showOverlay('#menu');
+  const f=focusSel&&$(focusSel);if(f)try{f.focus({preventScroll:true});}catch(e){}
+}
+function setOption(k,val){
+  if(k==='voice')S.voice.name=String(val||'').slice(0,120);
+  else if(k==='rate'){const r=+val;if(RATES.indexOf(r)<0)return;S.voice.rate=r;}
+  else if(k==='topic'){if(val!=='mix'&&!TOPICS.some(t=>t.id===val))return;S.topic=val;}
+  else return;
+  save();renderHead();openMenu('','#vs-'+k);
+}
+
+/* ---------- sessions: today's lesson and the typed review ---------- */
+let D=null;
+function startLesson(){
+  const t=today(),ids=lessonIds(S,t,S.topic);if(!ids.length)return;
+  introduce(S,ids,t);save();
+  const q=[];
+  ids.forEach(id=>q.push({kind:'study',id:id}));
+  shuffle(ids).forEach(id=>q.push({kind:'mean',id:id}));
+  shuffle(ids).forEach(id=>q.push({kind:'type',id:id}));
+  D={title:'كلمات اليوم',mode:'lesson',queue:q,pos:0,ids:ids,first:0,firstOk:0,answered:false};
+  showOverlay('#drill');renderDrill();
+}
+function startReview(){
+  const ids=shuffle(dueIds(S,today())).slice(0,20);if(!ids.length)return;
+  D={title:'راجع بالكتابة',mode:'review',queue:ids.map(id=>({kind:'type',id:id})),pos:0,ids:ids,first:0,firstOk:0,answered:false};
+  showOverlay('#drill');renderDrill();
+}
+const cur=()=>D.queue[D.pos];
+function drillTop(){
+  const total=D.queue.length,done=Math.min(D.pos,total);
+  return '<div class="d-top"><span class="d-title">'+esc(D.title)+'</span><span class="d-count">'+Math.min(D.pos+1,total)+' / '+total+'</span>'+
+    '<button type="button" class="x" data-act="close-drill" aria-label="إنهاء">✕</button></div>'+
+    '<div class="d-bar"><i style="width:'+Math.round(done/total*100)+'%"></i></div>';
+}
+function renderDrill(){
+  const P=$('#drill-panel');
+  /* a typed question waits until the meaning is known */
+  while(D.pos<D.queue.length&&cur().kind==='type'&&stateOf(S,cur().id)<1)D.pos++;
+  if(D.pos>=D.queue.length){renderSummary();return;}
+  const it=cur(),c=BY_ID[it.id];D.answered=false;
+  let h=drillTop();
+  if(it.kind==='study'){
+    h+='<p class="kicker">كلمة جديدة. اسمعها واقرأ مثالها</p>'+clusterHtml(c)+
+      '<div class="row" id="d-actions"><button type="button" class="btn primary" data-act="next">فهمتها، التالي</button></div>';
+  }else if(it.kind==='mean'){
+    if(!it.order)it.order=shuffle([c.id].concat(distractors(c,Math.random)));
+    h+='<p class="kicker">وش معناها؟'+(it.again?' (محاولة ثانية)':'')+'</p>'+
+      '<div class="wc-head"><p class="wc-word">'+esc(c.w)+'</p>'+spk(c.w,'استمع للكلمة')+'</div>'+
+      '<div class="opts">'+it.order.map(id=>'<button type="button" class="opt" data-act="opt" data-o="'+id+'">'+esc(BY_ID[id].ar)+'</button>').join('')+'</div>'+
+      '<div id="fb"></div><div class="row" id="d-actions"></div>';
+  }else{
+    const r=S.items[c.id],x=exParts(c),sit=(r.r+r.w)%2===0;   /* a situation, then the meaning alone, in turn */
+    h+='<p class="kicker">اكتب الكلمة بالإنجليزي'+(it.again?' (محاولة ثانية)':'')+'</p>'+
+      (sit?'<p class="q">'+esc(x.a)+'<span class="gap"></span>'+esc(x.b)+'</p><p class="tr" style="font-size:17px">'+esc(c.ex_ar)+'</p>'
+          :'<p class="q-ar">'+esc(c.ar)+'</p><p class="pos" dir="ltr" style="text-align:left">'+esc(c.pos)+'</p>')+
+      '<p class="pattern" aria-label="أول حرف، وخانة لكل حرف باقي">'+esc(pattern(c.w))+'</p>'+
+      '<p class="note">أول حرف، وخانة لكل حرف باقي. عدد الحروف: <b class="num-ltr">'+c.w.replace(/ /g,'').length+'</b></p>'+
+      '<input id="ans" type="text" dir="ltr" lang="en" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="اكتب الكلمة بالإنجليزي">'+
+      '<p class="hint" id="hint"></p><div id="fb"></div>'+
+      '<div class="row" id="d-actions"><button type="button" class="btn primary" data-act="check">تحقق</button><button type="button" class="btn ghost" data-act="reveal">ما أعرف، ورّني</button></div>';
+  }
+  P.innerHTML=h;P.scrollTop=0;
+  const ans=$('#ans');if(ans&&window.matchMedia('(pointer: fine)').matches)ans.focus();
+}
+function afterAnswer(){const nb=$('[data-act="next"]',$('#drill-panel'));if(nb)nb.focus({preventScroll:true});$('#fb').scrollIntoView({block:'nearest'});}
+function wordLine(c){
+  const x=exParts(c);
+  return '<div class="wc-head"><p class="wc-word" style="font-size:24px">'+esc(c.w)+'</p>'+spk(c.w,'استمع للكلمة')+'</div><p class="tr" style="color:var(--ink)">'+esc(c.ar)+'</p>'+
+    '<div class="ex-line"><p class="sent now">'+esc(x.a)+'<mark>'+esc(x.w)+'</mark>'+esc(x.b)+'</p>'+spk(x.full,'استمع للمثال')+'</div><p class="tr">'+esc(c.ex_ar)+'</p>';
+}
+function requeue(it){
+  if(it.again)return;
+  const again=Object.assign({},it,{again:true,order:null});
+  if(it.kind==='mean'){let k=D.pos+1;while(k<D.queue.length&&D.queue[k].kind!=='type')k++;D.queue.splice(k,0,again);}
+  else D.queue.push(again);
+}
+function answerMeaning(id,btn){
+  if(!D||D.answered)return;
+  const it=cur(),c=BY_ID[it.id],ok=id===c.id;D.answered=true;
+  $$('.opt',$('#drill-panel')).forEach(b=>{b.disabled=true;if(b.dataset.o===c.id)b.classList.add('right');});
+  if(!ok)btn.classList.add('wrong');
+  if(ok){markKnown(S,c.id,today());save();}else requeue(it);
+  $('#fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'" role="status"><p class="fb-title">'+(ok?'صحيح':'مو صحيح')+'</p>'+wordLine(c)+'</div>';
+  $('#d-actions').innerHTML='<button type="button" class="btn primary" data-act="next">التالي</button>';
+  afterAnswer();
+}
+function typedFeedback(res,val,revealed){
+  const it=cur(),c=BY_ID[it.id],ok=res.ok;D.answered=true;
+  gradeTyped(S,c.id,ok,today());logAnswer(ok);save();
+  if(!it.again){D.first++;if(ok)D.firstOk++;}
+  if(!ok)requeue(it);
+  let h='<div class="fb '+(ok?'good':'bad')+'" role="status"><p class="fb-title">'+(ok?(res.kind==='slip'?'صحيح، بس انتبه للإملاء':'صحيح'):revealed?'هذي الكلمة':'مو صحيح')+'</p>';
+  if(res.kind==='slip')h+='<p class="spell">الكتابة الصحيحة: '+en(c.w)+'</p>';
+  if(res.kind==='family')h+='<p class="spell">قريبة: '+en(res.fam[0])+' من نفس العائلة ('+en(res.fam[1])+'). المطلوب هنا: '+en(c.w)+' ('+en(c.pos)+')</p>';
+  if((!ok&&!revealed)||res.kind==='slip')h+='<p class="fb-label">كتبت</p><p class="sent">'+esc(val)+'</p>';
+  h+=wordLine(c)+'</div>';
+  $('#fb').innerHTML=h;$('#ans').disabled=true;$('#hint').textContent='';
+  $('#d-actions').innerHTML='<button type="button" class="btn primary" data-act="next">التالي</button>';
+  afterAnswer();
+}
+function checkAnswer(){
+  if(!D||D.answered||cur().kind!=='type')return;
+  const val=$('#ans').value,res=checkTyped(val,BY_ID[cur().id]);
+  if(res.kind==='empty'){$('#hint').textContent='اكتب الكلمة أول، أو اضغط «ما أعرف، ورّني».';return;}
+  typedFeedback(res,val,false);
+}
+function nextItem(){if(!D)return;D.pos++;renderDrill();}
+function renderSummary(){
+  const t=today(),ids=D.ids,using=ids.filter(id=>stateOf(S,id)>=2).length,learn=ids.filter(id=>stateOf(S,id)===1).length,open=ids.filter(id=>{const r=S.items[id];return r&&r.s>=1&&r.d<=t;}).length;
+  let h='<div class="d-top"><span class="d-title">'+esc(D.title)+'</span><button type="button" class="x" data-act="close-drill" aria-label="إغلاق">✕</button></div>'+
+    '<p class="kicker">كتبتها صح من أول محاولة</p><p class="sum-score">'+D.firstOk+' / '+D.first+'</p>';
+  if(D.mode==='lesson'){
+    h+='<p class="verdict ok">'+(using?nWords(using)+' صارت «أستخدمها».':'عرفت معاني كلمات اليوم.')+'</p>'+
+      (learn?'<p class="kicker" style="font-weight:400">'+nWords(learn)+' باقية في «أتعلّمها». بترجع لك في «راجع بالكتابة».</p>':'')+
+      '<p class="kicker" style="font-weight:400">الحين استخدمها: اكتب جملة «جرّبها» لكل كلمة وأرسلها لمعلّمك. الكلمات الجديدة بكرة.</p>';
+  }else{
+    h+=(D.firstOk===D.first?'<p class="verdict ok">ولا غلطة.</p>':'<p class="verdict no">'+(open?nWords(open)+' باقية في مراجعة اليوم.':'اللي غلطت فيها بترجع لك بكرة.')+'</p>')+
+      '<p class="kicker" style="font-weight:400">الكلمات اللي كتبتها صح بترجع بعد أيام للتأكيد.</p>';
+  }
+  h+='<div class="row"><button type="button" class="btn primary" data-act="close-drill">رجوع للكلمات</button></div>';
+  $('#drill-panel').innerHTML=h;
+}
+function closeDrill(){D=null;hideOverlay('#drill',true);renderAll();refocus('#drill');}
+
+/* ---------- page ---------- */
+function renderAll(){renderHead();if(view==='list')renderList();else renderUp();}
+function setView(v){
+  view=v;$('#view-list').hidden=v!=='list';$('#view-up').hidden=v!=='up';$('#chips').hidden=v!=='list';
+  $$('[data-act="view"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  renderAll();
+}
+let armTimer=0;
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){hideOverlay('#sheet');return;}
+  if(e.target.id==='menu'){hideOverlay('#menu');return;}
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act;
+  if(act==='speak'){e.stopPropagation();speak(el.dataset.say);}
+  else if(act==='view')setView(el.dataset.v);
+  else if(act==='filter'){if(el.dataset.k==='t')fTopic=el.dataset.f;else fState=el.dataset.f;renderList();const b=$('[data-act="filter"][data-k="'+el.dataset.k+'"][data-f="'+el.dataset.f+'"]');if(b)b.focus({preventScroll:true});}
+  else if(act==='open-word')openWord(el.dataset.id);
+  else if(act==='close-sheet')hideOverlay('#sheet');
+  else if(act==='menu')openMenu();
+  else if(act==='close-menu')hideOverlay('#menu');
+  else if(act==='voice-test'){const m=$('#vs-msg');m.textContent='';speak('Hello. This is the voice for your new words. Take one tablet every morning.',()=>{m.textContent='الصوت ما اشتغل. شيّك على صوت الجوال، أو اختر صوت ثاني.';});}
+  else if(act==='lesson')startLesson();
+  else if(act==='review')startReview();
+  else if(act==='close-drill')closeDrill();
+  else if(act==='next')nextItem();
+  else if(act==='opt')answerMeaning(el.dataset.o,el);
+  else if(act==='check')checkAnswer();
+  else if(act==='reveal'){if(D&&!D.answered&&cur().kind==='type')typedFeedback({ok:false,kind:'wrong'},'',true);}
+  else if(act==='confirm'){
+    if(!sheetId)return;
+    if(el.dataset.armed){clearTimeout(armTimer);if(confirmFree(S,sheetId,today())){save();renderAll();}openWord(sheetId,'unconfirm');}
+    else{   /* the first press only arms the button; without a second press in 4 seconds it goes back */
+      el.dataset.armed='1';el.textContent='متأكد؟ اضغط مرة ثانية';
+      clearTimeout(armTimer);armTimer=setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent='المعلّم يأكّد: استخدمها اليوم';}},4000);
+    }
+  }
+  else if(act==='unconfirm'){if(sheetId&&unconfirm(S,sheetId,today())){save();renderAll();openWord(sheetId,'confirm');}}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.set)setOption(t.dataset.set,t.value);});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('#menu').hidden)hideOverlay('#menu');else if(!$('#sheet').hidden)hideOverlay('#sheet');else if(!$('#drill').hidden)closeDrill();return;}
+  if(e.key==='Tab'){trapTab(e);return;}
+  if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();checkAnswer();}
+});
+/* the page was hidden and comes back on another day: show the new day's numbers */
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(canSpeak)try{window.speechSynthesis.cancel();}catch(e){}}else if(!D)renderAll();});
+
+load();
+renderAll();
+})();
+</script>
+</body>
+</html>

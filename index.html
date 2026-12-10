@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Landing page only: two links. No scripts, no storage. */
-:root{color-scheme:light;--bg:#f7f6f2;--card:#ffffff;--ink:#1d1f22;--soft:#5d6168;--line:#e2ded5;--a:#2f6f8f;--b:#c8385a}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16171a;--card:#202226;--ink:#ecebe7;--soft:#a9adb3;--line:#33363b;--a:#7cc0e0;--b:#f0798f}}
+/* Landing page only: links to the study apps. No scripts, no storage. */
+:root{color-scheme:light;--bg:#f7f6f2;--card:#ffffff;--ink:#1d1f22;--soft:#5d6168;--line:#e2ded5;--a:#2f6f8f;--b:#c8385a;--c:#5b4bc4;--d:#2e7d4f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16171a;--card:#202226;--ink:#ecebe7;--soft:#a9adb3;--line:#33363b;--a:#7cc0e0;--b:#f0798f;--c:#a99cf5;--d:#7fd3a0}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
 main{width:100%;max-width:720px}
@@ -26,6 +26,10 @@ a.card b{font-size:24px;line-height:1.2}
 a.card span{color:var(--soft)}
 a.card i{margin-top:auto;font-style:normal;font-weight:600;color:var(--a)}
 a.card.b i{color:var(--b)}
+a.card.c{border-inline-start-color:var(--c)}
+a.card.c i{color:var(--c)}
+a.card.d{border-inline-start-color:var(--d)}
+a.card.d i{color:var(--d)}
 </style>
 </head>
 <body>
@@ -35,6 +39,7 @@ a.card.b i{color:var(--b)}
  <nav class="go" aria-label="التطبيقات">
   <a class="card" href="grammar-map.html"><b>خريطة القواعد</b><span>Grammar Map · قواعد A2 إلى B1</span><i>ادخل ←</i></a>
   <a class="card b" href="b1-training.html"><b>تدريب B1</b><span>B1 Training · قراءة، استماع، كلام، كتابة</span><i>ادخل ←</i></a>
+  <a class="card d" href="vocabulary.html"><b>المفردات</b><span>Vocabulary · خمس كلمات جديدة كل يوم، B1 إلى B2</span><i>ادخل ←</i></a>
  </nav>
 </main>
 </body>
