@@ -210,6 +210,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fb.good .fb-title{color:var(--ok)} .fb.bad .fb-title{color:var(--bad)}
 .fb .spell{margin:0;font-size:16px;font-weight:600;color:var(--due)}
 .fb-label{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.why{margin:0;font-size:16px;line-height:1.8}
 .sum-score{direction:ltr;unicode-bidi:isolate;text-align:right;font-family:var(--font-d);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin:0;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .verdict{margin:0;font-family:var(--font-d);font-size:19px;font-weight:600}
 .verdict.ok{color:var(--ok)} .verdict.no{color:var(--due)}
@@ -261,7 +262,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 <script type="application/json" id="vocab-data">
 {
-"note": "Vocabulary clusters. Every definition, example and task here was written for this site. Levels: CEFR-J Wordlist v1.5 (see tests/cefr-levels.json); est=true marks a phrase that is not in that list, so its level is an estimate. In ex the headword stands in {braces}, exactly as in w. Ids are what progress is saved under: never rename or reuse them.",
+"note": "Vocabulary clusters. Every definition, example and gap sentence here was written for this site. gap: two sentences with the answer in {braces} (the headword or a family word of the same cluster) and a short Arabic reason. Levels: CEFR-J Wordlist v1.5 (see tests/cefr-levels.json); est=true marks a phrase that is not in that list, so its level is an estimate. In ex the headword stands in {braces}, exactly as in w. Ids are what progress is saved under: never rename or reuse them.",
 "topics": [
  {"id":"hospital","ar":"المستشفى ورعاية المريض","en":"Hospital & patient care","color":"#22d3ee"},
  {"id":"work","ar":"العمل","en":"Work","color":"#a78bfa"},
@@ -269,109 +270,109 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
  {"id":"daily","ar":"الحياة اليومية والتواصل","en":"Daily life & communication","color":"#a3e635"}
 ],
 "clusters": [
- {"id":"h01","t":"hospital","w":"recover","pos":"verb","lv":"B1","fam":[["recovery","noun"]],"col":["recover from an operation","make a full recovery"],"ar":"يتعافى: ترجع له صحته بعد مرض أو عملية","ex":"The doctor says she will {recover} in about two weeks.","ex_ar":"يقول الطبيب إنها ستتعافى خلال أسبوعين تقريباً.","task":"اكتب جملة عن شخص تعافى من مرض أو عملية.","near":["h16"]},
- {"id":"h02","t":"hospital","w":"symptom","pos":"noun","lv":"B1","fam":[],"col":["a common symptom","show symptoms of flu"],"ar":"عَرَض: علامة تدل على المرض، مثل الحرارة أو الكحة","ex":"A high temperature is a common {symptom} of flu.","ex_ar":"ارتفاع الحرارة عَرَض شائع للإنفلونزا.","task":"اذكر عَرَضين لنزلة البرد في جملة واحدة."},
- {"id":"h03","t":"hospital","w":"prescription","pos":"noun","lv":"B1","fam":[["prescribe","verb"]],"col":["write a prescription","a prescription for antibiotics"],"ar":"وصفة طبية: ورقة يكتب فيها الطبيب الدواء","ex":"You cannot buy this medicine without a {prescription}.","ex_ar":"لا يمكنك شراء هذا الدواء بدون وصفة طبية.","task":"اكتب جملة: من كتب لك وصفة، ولأي دواء؟"},
- {"id":"h04","t":"hospital","w":"cure","pos":"noun","lv":"B1","fam":[["incurable","adjective"]],"col":["a cure for a disease","find a cure"],"ar":"علاج شافٍ يُنهي المرض تماماً","ex":"There is still no {cure} for the common cold.","ex_ar":"لا يوجد حتى الآن علاج شافٍ للزكام.","task":"اكتب جملة عن مرض لم يجدوا له علاجاً شافياً بعد."},
- {"id":"h05","t":"hospital","w":"injury","pos":"noun","lv":"B1","fam":[["injure","verb"],["injured","adjective"]],"col":["a serious injury","a knee injury"],"ar":"إصابة: ضرر في الجسم بسبب حادث أو سقوط","ex":"He could not play for a month because of a knee {injury}.","ex_ar":"لم يستطع اللعب شهراً بسبب إصابة في الركبة.","task":"صف إصابة حصلت لك أو لشخص تعرفه.","near":["h14","h24"]},
- {"id":"h06","t":"hospital","w":"infection","pos":"noun","lv":"B1","fam":[["infect","verb"],["infectious","adjective"]],"col":["an ear infection","prevent infection"],"ar":"عدوى أو التهاب: مرض تسببه جراثيم تدخل الجسم","ex":"Wash your hands to reduce the risk of {infection}.","ex_ar":"اغسل يديك لتقليل خطر العدوى.","task":"اكتب نصيحة للزوار تحميهم من العدوى.","not":["injection"]},
- {"id":"h07","t":"hospital","w":"conscious","pos":"adjective","lv":"B1","fam":[["unconscious","adjective"],["consciousness","noun"]],"col":["fully conscious","conscious after the operation"],"ar":"واعٍ: صاحٍ ويدرك ما حوله","ex":"The patient was {conscious} and able to answer questions.","ex_ar":"كان المريض واعياً وقادراً على الإجابة عن الأسئلة.","task":"اكتب جملة عن مريض بعد العملية: هل كان واعياً؟","not":["conscience"]},
- {"id":"h08","t":"hospital","w":"exhausted","pos":"adjective","lv":"B1","fam":[["exhausting","adjective"],["exhaustion","noun"]],"col":["completely exhausted","exhausted after a long shift"],"ar":"مُنهَك: متعب جداً وما بقي عنده طاقة","ex":"The nurses were {exhausted} after a twelve-hour shift.","ex_ar":"كانت الممرضات منهكات بعد مناوبة اثنتي عشرة ساعة.","task":"اكتب جملة: متى تشعر بالإنهاك؟"},
- {"id":"h09","t":"hospital","w":"allergic","pos":"adjective","lv":"B1","fam":[["allergy","noun"]],"col":["allergic to penicillin","an allergic reaction"],"ar":"عنده حساسية من شيء، مثل أكل أو دواء","ex":"Tell the nurse if you are {allergic} to any medicine.","ex_ar":"أخبر الممرضة إذا كانت عندك حساسية من أي دواء.","task":"اكتب جملة: هل عندك حساسية من شيء؟"},
- {"id":"h10","t":"hospital","w":"examine","pos":"verb","lv":"B1","fam":[["examination","noun"]],"col":["examine a patient","examine the results carefully"],"ar":"يفحص المريض أو الشيء بدقة","ex":"The doctor will {examine} your eye in a few minutes.","ex_ar":"سيفحص الطبيب عينك بعد دقائق.","task":"اكتب جملة عن آخر مرة فحصك فيها طبيب."},
- {"id":"h11","t":"hospital","w":"severe","pos":"adjective","lv":"B1","fam":[["severely","adverb"]],"col":["severe pain","a severe headache"],"ar":"شديد، حاد: ألم أو حالة سيئة جداً","ex":"He came to the emergency room with {severe} chest pain.","ex_ar":"جاء إلى الطوارئ وعنده ألم شديد في الصدر.","task":"اكتب جملة عن ألم شديد أو طقس شديد.","not":["sever","several"]},
- {"id":"h12","t":"hospital","w":"painful","pos":"adjective","lv":"B1","fam":[["pain","noun"],["painless","adjective"]],"col":["a painful injury","painful to walk"],"ar":"مؤلم: يسبب وجعاً","ex":"The injection was not {painful} at all.","ex_ar":"لم تكن الإبرة مؤلمة أبداً.","task":"اكتب جملة عن شيء كان مؤلماً لك.","near":["h19"]},
- {"id":"h13","t":"hospital","w":"bandage","pos":"noun","lv":"B1","fam":[],"col":["put on a bandage","change the bandage"],"ar":"ضماد: شاش يُلف على الجرح","ex":"The nurse put a clean {bandage} on his arm.","ex_ar":"وضعت الممرضة ضماداً نظيفاً على ذراعه.","task":"اكتب جملة: متى يحتاج الشخص إلى ضماد؟","not":["bondage"]},
- {"id":"h14","t":"hospital","w":"wound","pos":"noun","lv":"B1","fam":[["wounded","adjective"]],"col":["clean the wound","a deep wound"],"ar":"جرح في الجلد أو الجسم","ex":"Clean the {wound} with water before you cover it.","ex_ar":"نظّف الجرح بالماء قبل أن تغطيه.","task":"اكتب جملتين عن طريقة تنظيف الجرح.","not":["would","wind","wand"],"near":["h05","h24"]},
- {"id":"h15","t":"hospital","w":"swollen","pos":"adjective","lv":"B1","fam":[["swell","verb"],["swelling","noun"]],"col":["a swollen ankle","badly swollen"],"ar":"متورّم، منتفخ","ex":"Her ankle was {swollen} after she fell on the stairs.","ex_ar":"كان كاحلها متورماً بعد أن سقطت على الدرج.","task":"اكتب جملة عن جزء من الجسم تورّم بعد إصابة."},
- {"id":"h16","t":"hospital","w":"heal","pos":"verb","lv":"B1","fam":[["healing","noun"]],"col":["heal quickly","take time to heal"],"ar":"يلتئم ويُشفى: الجرح أو الكسر","ex":"A small cut will {heal} in a few days.","ex_ar":"الجرح الصغير يلتئم خلال أيام قليلة.","task":"اكتب جملة: كم يحتاج الكسر حتى يلتئم؟","near":["h01"]},
- {"id":"h17","t":"hospital","w":"bleed","pos":"verb","lv":"B1","fam":[["blood","noun"],["bleeding","noun"]],"col":["bleed heavily","stop the bleeding"],"ar":"ينزف: يخرج منه دم","ex":"Press here hard if the cut starts to {bleed} again.","ex_ar":"اضغط هنا بقوة إذا بدأ الجرح ينزف مرة ثانية.","task":"اكتب جملة: ماذا تفعل إذا نزف أنف طفل؟","not":["breed","blend","bled"]},
- {"id":"h18","t":"hospital","w":"suffer","pos":"verb","lv":"B1","fam":[["suffering","noun"]],"col":["suffer from asthma","suffer from back pain"],"ar":"يعاني من مرض أو ألم","ex":"Many office workers {suffer} from back pain.","ex_ar":"كثير من موظفي المكاتب يعانون من ألم الظهر.","task":"اكتب جملة عن مشكلة صحية يعاني منها كثير من الناس."},
- {"id":"h19","t":"hospital","w":"sore","pos":"adjective","lv":"B1","fam":[["soreness","noun"]],"col":["a sore throat","sore muscles"],"ar":"ملتهب ويوجع عند اللمس أو الحركة: حلق أو عضلة","ex":"I have a {sore} throat and I cannot swallow easily.","ex_ar":"عندي التهاب في الحلق ولا أستطيع البلع بسهولة.","task":"اكتب جملة عن آخر مرة كان حلقك يوجعك.","near":["h12"]},
- {"id":"h20","t":"hospital","w":"mild","pos":"adjective","lv":"B1","fam":[["mildly","adverb"]],"col":["a mild fever","mild symptoms"],"ar":"خفيف، غير شديد: مرض أو ألم أو طقس","ex":"It is only a {mild} infection, so you can go home.","ex_ar":"هي عدوى خفيفة فقط، فتستطيع الذهاب إلى البيت.","task":"اكتب جملة فيها مرض خفيف ومرض شديد."},
- {"id":"h21","t":"hospital","w":"appetite","pos":"noun","lv":"B1","fam":[],"col":["lose your appetite","a good appetite"],"ar":"شهية للأكل","ex":"He has no {appetite} and has not eaten since yesterday.","ex_ar":"ليست عنده شهية ولم يأكل منذ أمس.","task":"اكتب جملة: متى تفقد شهيتك؟"},
- {"id":"h22","t":"hospital","w":"dose","pos":"noun","lv":"B2","fam":[["dosage","noun"]],"col":["a high dose","take one dose every morning"],"ar":"جرعة: كمية الدواء في المرة الواحدة","ex":"Do not take more than one {dose} every six hours.","ex_ar":"لا تأخذ أكثر من جرعة واحدة كل ست ساعات.","task":"اكتب تعليمات دواء فيها الجرعة والوقت."},
- {"id":"h23","t":"hospital","w":"relieve","pos":"verb","lv":"B2","fam":[["relief","noun"],["relieved","adjective"]],"col":["relieve pain","relieve stress"],"ar":"يخفّف الألم أو الضغط","ex":"These tablets will {relieve} the pain for a few hours.","ex_ar":"هذه الحبوب ستخفف الألم لعدة ساعات.","task":"اكتب جملة عن شيء يخفف عنك التعب أو الضغط.","not":["relive","believe"]},
- {"id":"h24","t":"hospital","w":"bruise","pos":"noun","lv":"B2","fam":[["bruised","adjective"]],"col":["a big bruise","covered in bruises"],"ar":"كدمة: بقعة زرقاء على الجلد بعد ضربة","ex":"She has a dark {bruise} on her leg from the fall.","ex_ar":"عندها كدمة غامقة في ساقها بسبب السقوط.","task":"اكتب جملة: كيف حصلت لك كدمة؟","near":["h05","h14"]},
- {"id":"h25","t":"hospital","w":"side effect","pos":"noun phrase","lv":"B2","est":true,"fam":[],"col":["a common side effect","have no side effects"],"ar":"أثر جانبي للدواء","ex":"Feeling sleepy is a common {side effect} of this medicine.","ex_ar":"الشعور بالنعاس أثر جانبي شائع لهذا الدواء.","task":"اكتب جملة عن دواء له أثر جانبي."},
+ {"id":"h01","t":"hospital","w":"recover","pos":"verb","lv":"B1","fam":[["recovery","noun"]],"col":["recover from an operation","make a full recovery"],"ar":"يتعافى: ترجع له صحته بعد مرض أو عملية","ex":"The doctor says she will {recover} in about two weeks.","ex_ar":"يقول الطبيب إنها ستتعافى خلال أسبوعين تقريباً.","gap":[["It can take six weeks to {recover} from an operation like this.","بعد to يجي الفعل الأساسي: recover. ومعه from: recover from an operation."],["She made a full {recovery} after the operation.","بعد a full نحتاج اسم: recovery. والتركيب كامل: make a full recovery."]],"near":["h16"]},
+ {"id":"h02","t":"hospital","w":"symptom","pos":"noun","lv":"B1","fam":[],"col":["a common symptom","show symptoms of flu"],"ar":"عَرَض: علامة تدل على المرض، مثل الحرارة أو الكحة","ex":"A high temperature is a common {symptom} of flu.","ex_ar":"ارتفاع الحرارة عَرَض شائع للإنفلونزا.","gap":[["Tell the doctor about every {symptom} you feel, such as a cough or a fever.","symptom = عَرَض تحس به، مثل الكحة والحرارة. بعد every يجي اسم مفرد."],["A headache can be an early {symptom} of the flu.","an early symptom of…: علامة مبكرة على المرض. بعد an early نحتاج اسم مفرد."]]},
+ {"id":"h03","t":"hospital","w":"prescription","pos":"noun","lv":"B1","fam":[["prescribe","verb"]],"col":["write a prescription","a prescription for antibiotics"],"ar":"وصفة طبية: ورقة يكتب فيها الطبيب الدواء","ex":"You cannot buy this medicine without a {prescription}.","ex_ar":"لا يمكنك شراء هذا الدواء بدون وصفة طبية.","gap":[["The doctor wrote me a {prescription} for antibiotics.","write a prescription for…: يكتب وصفة لدواء. بعد a نحتاج الاسم."],["Only a doctor can {prescribe} this medicine.","بعد can يجي فعل: prescribe = يصف دواء. الاسم prescription هو الورقة."]]},
+ {"id":"h04","t":"hospital","w":"cure","pos":"noun","lv":"B1","fam":[["incurable","adjective"]],"col":["a cure for a disease","find a cure"],"ar":"علاج شافٍ يُنهي المرض تماماً","ex":"There is still no {cure} for the common cold.","ex_ar":"لا يوجد حتى الآن علاج شافٍ للزكام.","gap":[["Scientists are still trying to find a {cure} for this disease.","find a cure for…: يلاقون علاج شافي لمرض. بعد a نحتاج الاسم."],["Doctors cannot make this disease go away. It is {incurable}, but medicine can control it.","بعد is نحتاج صفة: incurable = ما له علاج شافي (in + cure + able)."]]},
+ {"id":"h05","t":"hospital","w":"injury","pos":"noun","lv":"B1","fam":[["injure","verb"],["injured","adjective"]],"col":["a serious injury","a knee injury"],"ar":"إصابة: ضرر في الجسم بسبب حادث أو سقوط","ex":"He could not play for a month because of a knee {injury}.","ex_ar":"لم يستطع اللعب شهراً بسبب إصابة في الركبة.","gap":[["He had a serious head {injury} after the car accident.","a serious injury: إصابة خطيرة. بعد الصفة نحتاج الاسم injury."],["Two workers were badly {injured} when the wall fell.","بعد were badly نحتاج الصفة: injured = مصاب. الاسم injury."]],"near":["h14","h24"]},
+ {"id":"h06","t":"hospital","w":"infection","pos":"noun","lv":"B1","fam":[["infect","verb"],["infectious","adjective"]],"col":["an ear infection","prevent infection"],"ar":"عدوى أو التهاب: مرض تسببه جراثيم تدخل الجسم","ex":"Wash your hands to reduce the risk of {infection}.","ex_ar":"اغسل يديك لتقليل خطر العدوى.","gap":[["The child has an ear {infection} and needs antibiotics.","an ear infection: التهاب في الأذن. بعد an ear نحتاج الاسم."],["The flu is very {infectious}, so stay at home for a few days.","بعد is very نحتاج صفة: infectious = مُعدٍ، ينتقل من شخص لشخص."]],"not":["injection"]},
+ {"id":"h07","t":"hospital","w":"conscious","pos":"adjective","lv":"B1","fam":[["unconscious","adjective"],["consciousness","noun"]],"col":["fully conscious","conscious after the operation"],"ar":"واعٍ: صاحٍ ويدرك ما حوله","ex":"The patient was {conscious} and able to answer questions.","ex_ar":"كان المريض واعياً وقادراً على الإجابة عن الأسئلة.","gap":[["He hit his head and was {unconscious} for two minutes.","فقد الوعي دقيقتين، فنحتاج عكس conscious: unconscious (un = غير)."],["She was fully {conscious} during the operation and could hear the doctors.","fully conscious: بكامل وعيها. كانت تسمع الأطباء، يعني واعية."]],"not":["conscience"]},
+ {"id":"h08","t":"hospital","w":"exhausted","pos":"adjective","lv":"B1","fam":[["exhausting","adjective"],["exhaustion","noun"]],"col":["completely exhausted","exhausted after a long shift"],"ar":"مُنهَك: متعب جداً وما بقي عنده طاقة","ex":"The nurses were {exhausted} after a twelve-hour shift.","ex_ar":"كانت الممرضات منهكات بعد مناوبة اثنتي عشرة ساعة.","gap":[["After walking around the hospital all day, I was completely {exhausted}.","completely exhausted: منهك تماماً. الشخص نفسه: exhausted بـ ed."],["It was an {exhausting} day with twenty patients.","اليوم هو اللي يتعّب، فالصفة بـ ing: exhausting. الشخص المتعَب: exhausted."]]},
+ {"id":"h09","t":"hospital","w":"allergic","pos":"adjective","lv":"B1","fam":[["allergy","noun"]],"col":["allergic to penicillin","an allergic reaction"],"ar":"عنده حساسية من شيء، مثل أكل أو دواء","ex":"Tell the nurse if you are {allergic} to any medicine.","ex_ar":"أخبر الممرضة إذا كانت عندك حساسية من أي دواء.","gap":[["She cannot take this medicine because she is {allergic} to penicillin.","allergic to…: عندها حساسية من. بعد is نحتاج الصفة."],["He has an {allergy} to nuts, so he always reads the label.","بعد has an نحتاج اسم: allergy = حساسية. الصفة allergic تجي بعد is."]]},
+ {"id":"h10","t":"hospital","w":"examine","pos":"verb","lv":"B1","fam":[["examination","noun"]],"col":["examine a patient","examine the results carefully"],"ar":"يفحص المريض أو الشيء بدقة","ex":"The doctor will {examine} your eye in a few minutes.","ex_ar":"سيفحص الطبيب عينك بعد دقائق.","gap":[["The specialist wants to {examine} the results carefully before she decides.","examine … carefully: يفحص بدقة. بعد wants to يجي الفعل الأساسي."],["After a full {examination}, the doctor said my heart was fine.","بعد a full نحتاج اسم: examination = فحص."]]},
+ {"id":"h11","t":"hospital","w":"severe","pos":"adjective","lv":"B1","fam":[["severely","adverb"]],"col":["severe pain","a severe headache"],"ar":"شديد، حاد: ألم أو حالة سيئة جداً","ex":"He came to the emergency room with {severe} chest pain.","ex_ar":"جاء إلى الطوارئ وعنده ألم شديد في الصدر.","gap":[["The shortage of nurses is so {severe} that two departments had to close.","severe = شديد وخطير. المشكلة كبيرة لدرجة إن قسمين قفّلوا."],["The driver was {severely} injured and spent two months in the hospital.","قبل injured نحتاج ظرف (adverb): severely = بشكل خطير."]],"not":["sever","several"]},
+ {"id":"h12","t":"hospital","w":"painful","pos":"adjective","lv":"B1","fam":[["pain","noun"],["painless","adjective"]],"col":["a painful injury","painful to walk"],"ar":"مؤلم: يسبب وجعاً","ex":"The injection was not {painful} at all.","ex_ar":"لم تكن الإبرة مؤلمة أبداً.","gap":[["Take one tablet if the {pain} comes back tonight.","بعد the نحتاج الاسم: pain = الألم. الصفة painful."],["Don't worry, the test is quick and completely {painless}.","ما يوجع أبداً: painless (less = بدون). عكسها painful."]],"near":["h19"]},
+ {"id":"h13","t":"hospital","w":"bandage","pos":"noun","lv":"B1","fam":[],"col":["put on a bandage","change the bandage"],"ar":"ضماد: شاش يُلف على الجرح","ex":"The nurse put a clean {bandage} on his arm.","ex_ar":"وضعت الممرضة ضماداً نظيفاً على ذراعه.","gap":[["The nurse will change the {bandage} on your hand every morning.","change the bandage: يغيّر الضماد اللي على الجرح."],["My ankle hurt, so the doctor wrapped it in a tight {bandage}.","يلف الكاحل بضماد: bandage. بعد a tight نحتاج الاسم."]],"not":["bondage"]},
+ {"id":"h14","t":"hospital","w":"wound","pos":"noun","lv":"B1","fam":[["wounded","adjective"]],"col":["clean the wound","a deep wound"],"ar":"جرح في الجلد أو الجسم","ex":"Clean the {wound} with water before you cover it.","ex_ar":"نظّف الجرح بالماء قبل أن تغطيه.","gap":[["The knife left a deep {wound} in his hand.","a deep wound: جرح عميق. بعد a deep نحتاج الاسم."],["The {wounded} man was bleeding badly, so they took him to the hospital by helicopter.","قبل man نحتاج صفة: wounded = مجروح، مصاب."]],"not":["would","wind","wand"],"near":["h05","h24"]},
+ {"id":"h15","t":"hospital","w":"swollen","pos":"adjective","lv":"B1","fam":[["swell","verb"],["swelling","noun"]],"col":["a swollen ankle","badly swollen"],"ar":"متورّم، منتفخ","ex":"Her ankle was {swollen} after she fell on the stairs.","ex_ar":"كان كاحلها متورماً بعد أن سقطت على الدرج.","gap":[["Your knee is twice its normal size. Put ice on it to reduce the {swelling}.","بعد the نحتاج اسم: swelling = التورّم. الصفة swollen."],["My fingers always {swell} up in hot weather, and my ring gets too tight.","بعد always نحتاج الفعل: swell = يتورّم، و swell up نفس المعنى."]]},
+ {"id":"h16","t":"hospital","w":"heal","pos":"verb","lv":"B1","fam":[["healing","noun"]],"col":["heal quickly","take time to heal"],"ar":"يلتئم ويُشفى: الجرح أو الكسر","ex":"A small cut will {heal} in a few days.","ex_ar":"الجرح الصغير يلتئم خلال أيام قليلة.","gap":[["A broken bone can take two months to {heal}.","take time to heal: ياخذ وقت عشان يلتئم. بعد to يجي الفعل."],["Rest is an important part of the {healing} process.","the healing process: عملية الشفاء والالتئام. healing هنا اسم من الفعل heal."]],"near":["h01"]},
+ {"id":"h17","t":"hospital","w":"bleed","pos":"verb","lv":"B1","fam":[["blood","noun"],["bleeding","noun"]],"col":["bleed heavily","stop the bleeding"],"ar":"ينزف: يخرج منه دم","ex":"Press here hard if the cut starts to {bleed} again.","ex_ar":"اضغط هنا بقوة إذا بدأ الجرح ينزف مرة ثانية.","gap":[["Press the cloth on the cut to stop the {bleeding}.","stop the bleeding: يوقف النزيف. بعد the نحتاج الاسم."],["The nurse took some {blood} for a test.","تحليل الدم: الاسم blood. والفعل bleed = ينزف."]],"not":["breed","blend","bled"]},
+ {"id":"h18","t":"hospital","w":"suffer","pos":"verb","lv":"B1","fam":[["suffering","noun"]],"col":["suffer from asthma","suffer from back pain"],"ar":"يعاني من مرض أو ألم","ex":"Many office workers {suffer} from back pain.","ex_ar":"كثير من موظفي المكاتب يعانون من ألم الظهر.","gap":[["Does your father {suffer} from high blood pressure?","suffer from…: يعاني من مرض. بعد Does … يجي الفعل الأساسي."],["The new medicine will end the {suffering} of thousands of patients.","بعد the نحتاج اسم: suffering = المعاناة."]]},
+ {"id":"h19","t":"hospital","w":"sore","pos":"adjective","lv":"B1","fam":[["soreness","noun"]],"col":["a sore throat","sore muscles"],"ar":"ملتهب ويوجع عند اللمس أو الحركة: حلق أو عضلة","ex":"I have a {sore} throat and I cannot swallow easily.","ex_ar":"عندي التهاب في الحلق ولا أستطيع البلع بسهولة.","gap":[["My legs were {sore} for two days after the long walk.","sore: العضلة توجع بعد المجهود، مثل sore muscles."],["There is no swelling, but you may feel some {soreness} in your arm after the injection.","بعد some نحتاج اسم: soreness = وجع خفيف في المكان."]],"near":["h12"]},
+ {"id":"h20","t":"hospital","w":"mild","pos":"adjective","lv":"B1","fam":[["mildly","adverb"]],"col":["a mild fever","mild symptoms"],"ar":"خفيف، غير شديد: مرض أو ألم أو طقس","ex":"It is only a {mild} infection, so you can go home.","ex_ar":"هي عدوى خفيفة فقط، فتستطيع الذهاب إلى البيت.","gap":[["Most patients have only {mild} symptoms and get better at home.","mild symptoms: أعراض خفيفة. عكسها severe."],["The baby had a {mild} fever, so we did not go to the hospital.","a mild fever: حرارة خفيفة، ما تحتاج مستشفى."]]},
+ {"id":"h21","t":"hospital","w":"appetite","pos":"noun","lv":"B1","fam":[],"col":["lose your appetite","a good appetite"],"ar":"شهية للأكل","ex":"He has no {appetite} and has not eaten since yesterday.","ex_ar":"ليست عنده شهية ولم يأكل منذ أمس.","gap":[["When I am sick, I always lose my {appetite}.","lose your appetite: تروح شهيتك للأكل."],["The children came back from the park with a good {appetite} and ate everything on their plates.","a good appetite: شهية قوية للأكل."]]},
+ {"id":"h22","t":"hospital","w":"dose","pos":"noun","lv":"B2","fam":[["dosage","noun"]],"col":["a high dose","take one dose every morning"],"ar":"جرعة: كمية الدواء في المرة الواحدة","ex":"Do not take more than one {dose} every six hours.","ex_ar":"لا تأخذ أكثر من جرعة واحدة كل ست ساعات.","gap":[["The doctor gave him a high {dose} of antibiotics.","a high dose: جرعة عالية. dose = كمية الدواء في المرة الواحدة."],["Take one {dose} of the medicine every morning: two tablets with water.","take one dose: تاخذ جرعة وحدة، وهنا الجرعة حبتين. بعد one نحتاج اسم مفرد."]]},
+ {"id":"h23","t":"hospital","w":"relieve","pos":"verb","lv":"B2","fam":[["relief","noun"],["relieved","adjective"]],"col":["relieve pain","relieve stress"],"ar":"يخفّف الألم أو الضغط","ex":"These tablets will {relieve} the pain for a few hours.","ex_ar":"هذه الحبوب ستخفف الألم لعدة ساعات.","gap":[["A hot bath can {relieve} sore muscles.","relieve = يخفّف الألم. بعد can يجي الفعل الأساسي."],["It was a great {relief} to hear that the operation went well.","بعد a great نحتاج اسم: relief = راحة بعد قلق."]],"not":["relive","believe"]},
+ {"id":"h24","t":"hospital","w":"bruise","pos":"noun","lv":"B2","fam":[["bruised","adjective"]],"col":["a big bruise","covered in bruises"],"ar":"كدمة: بقعة زرقاء على الجلد بعد ضربة","ex":"She has a dark {bruise} on her leg from the fall.","ex_ar":"عندها كدمة غامقة في ساقها بسبب السقوط.","gap":[["He fell off his bike and got a big {bruise} on his arm.","a big bruise: كدمة كبيرة. بعد a big نحتاج اسم مفرد."],["Her knee was badly {bruised}, but nothing was broken.","بعد was badly نحتاج الصفة: bruised = فيه كدمات."]],"near":["h05","h14"]},
+ {"id":"h25","t":"hospital","w":"side effect","pos":"noun phrase","lv":"B2","est":true,"fam":[],"col":["a common side effect","have no side effects"],"ar":"أثر جانبي للدواء","ex":"Feeling sleepy is a common {side effect} of this medicine.","ex_ar":"الشعور بالنعاس أثر جانبي شائع لهذا الدواء.","gap":[["A dry mouth is one possible {side effect} of these tablets.","side effect = أثر جانبي للدواء. كلمتين دايماً مع بعض."],["Ask the pharmacist about any {side effect} that worries you.","أي أثر جانبي يقلقك: side effect. بعد any هنا اسم مفرد."]]},
 
- {"id":"w01","t":"work","w":"promote","pos":"verb","lv":"B1","fam":[["promotion","noun"]],"col":["promote someone to manager","get a promotion"],"ar":"يرقّي موظفاً إلى منصب أعلى","ex":"The hospital will {promote} two nurses to team leader this year.","ex_ar":"سيرقّي المستشفى ممرضتين إلى قائدة فريق هذه السنة.","task":"اكتب جملة عن شخص يستحق الترقية ولماذا."},
- {"id":"w02","t":"work","w":"hire","pos":"verb","lv":"B1","fam":[],"col":["hire new people","hire someone for the job"],"ar":"يوظّف شخصاً جديداً","ex":"We need to {hire} three more people for the night shift.","ex_ar":"نحتاج أن نوظّف ثلاثة أشخاص آخرين للمناوبة الليلية.","task":"اكتب جملة: من ستوظّف لو كنت المدير؟"},
- {"id":"w03","t":"work","w":"responsible","pos":"adjective","lv":"B1","fam":[["responsibility","noun"]],"col":["responsible for the team","take responsibility"],"ar":"مسؤول عن شيء أو شخص: عليه أن يهتم به","ex":"Who is {responsible} for ordering the supplies?","ex_ar":"من المسؤول عن طلب المستلزمات؟","task":"اكتب جملة عن شيء أنت مسؤول عنه في العمل.","near":["w09","w25"]},
- {"id":"w04","t":"work","w":"qualified","pos":"adjective","lv":"B1","fam":[["qualification","noun"],["qualify","verb"]],"col":["a qualified nurse","highly qualified"],"ar":"مؤهَّل: عنده الشهادة والتدريب المطلوبان","ex":"She is fully {qualified} to teach first aid.","ex_ar":"هي مؤهلة تماماً لتدريس الإسعافات الأولية.","task":"اكتب جملة عن وظيفة أنت مؤهل لها.","near":["w16"]},
- {"id":"w05","t":"work","w":"attend","pos":"verb","lv":"B1","fam":[["attendance","noun"]],"col":["attend a meeting","attend a course"],"ar":"يحضر اجتماعاً أو دورة","ex":"All managers must {attend} the meeting on Sunday.","ex_ar":"يجب أن يحضر كل المدراء اجتماع يوم الأحد.","task":"اكتب جملة عن دورة أو اجتماع ستحضره قريباً."},
- {"id":"w06","t":"work","w":"arrange","pos":"verb","lv":"B1","fam":[["arrangement","noun"]],"col":["arrange a meeting","arrange to meet"],"ar":"يرتّب وينظّم موعداً أو اجتماعاً","ex":"Can you {arrange} a meeting with the supplier for next week?","ex_ar":"هل تستطيع ترتيب اجتماع مع المورّد الأسبوع القادم؟","task":"اكتب جملة عن شيء رتّبته هذا الأسبوع."},
- {"id":"w07","t":"work","w":"handle","pos":"verb","lv":"B1","fam":[],"col":["handle a problem","handle complaints"],"ar":"يتعامل مع مشكلة أو موقف ويتصرف فيه","ex":"She knows how to {handle} difficult customers.","ex_ar":"هي تعرف كيف تتعامل مع العملاء الصعبين.","task":"اكتب جملة عن موقف صعب تعاملت معه."},
- {"id":"w08","t":"work","w":"efficient","pos":"adjective","lv":"B1","fam":[["efficiency","noun"],["efficiently","adverb"]],"col":["an efficient system","an efficient way to work"],"ar":"عالي الكفاءة: ينجز العمل بدون تضييع وقت أو جهد","ex":"The new system is more {efficient} than the old one.","ex_ar":"النظام الجديد أكثر كفاءة من القديم.","task":"اكتب جملة عن طريقة أكثر كفاءة لعمل شيء."},
- {"id":"w09","t":"work","w":"reliable","pos":"adjective","lv":"B1","fam":[["rely","verb"],["reliably","adverb"]],"col":["a reliable colleague","reliable information"],"ar":"يُعتمد عليه، موثوق","ex":"We need a {reliable} person for this job.","ex_ar":"نحتاج شخصاً يُعتمد عليه لهذه الوظيفة.","task":"اكتب جملة عن زميل تعتمد عليه.","near":["w03"]},
- {"id":"w10","t":"work","w":"permanent","pos":"adjective","lv":"B1","fam":[["permanently","adverb"]],"col":["a permanent job","a permanent contract"],"ar":"دائم: مستمر بدون تاريخ نهاية","ex":"After six months he got a {permanent} job at the hospital.","ex_ar":"بعد ستة أشهر حصل على وظيفة دائمة في المستشفى.","task":"اكتب جملة فيها وظيفة دائمة ووظيفة مؤقتة."},
- {"id":"w11","t":"work","w":"temporary","pos":"adjective","lv":"B1","fam":[["temporarily","adverb"]],"col":["a temporary job","a temporary solution"],"ar":"مؤقت: لفترة قصيرة فقط","ex":"This is only a {temporary} solution until the new printer arrives.","ex_ar":"هذا حل مؤقت فقط إلى أن تصل الطابعة الجديدة.","task":"اكتب جملة عن حل مؤقت استخدمته."},
- {"id":"w12","t":"work","w":"negotiate","pos":"verb","lv":"B1","fam":[["negotiation","noun"]],"col":["negotiate a price","negotiate with the supplier"],"ar":"يتفاوض على سعر أو شروط","ex":"We should {negotiate} a better price before we sign.","ex_ar":"ينبغي أن نتفاوض على سعر أفضل قبل أن نوقّع.","task":"اكتب جملة عن شيء تفاوضت عليه."},
- {"id":"w13","t":"work","w":"career","pos":"noun","lv":"B1","fam":[],"col":["a career in nursing","start a career"],"ar":"مسيرة مهنية: مجال العمل الذي تبني فيه حياتك","ex":"She started her {career} as a nurse in a small clinic.","ex_ar":"بدأت مسيرتها المهنية ممرضة في عيادة صغيرة.","task":"اكتب جملة: كيف بدأت مسيرتك المهنية؟","not":["carer","carrier"]},
- {"id":"w14","t":"work","w":"duty","pos":"noun","lv":"B1","fam":[],"col":["on duty","off duty"],"ar":"واجب أو نوبة عمل: الوقت الذي تكون فيه على رأس العمل","ex":"Which doctor is on {duty} tonight?","ex_ar":"أي طبيب مناوب الليلة؟","task":"اكتب جملة: متى تكون على رأس العمل هذا الأسبوع؟"},
- {"id":"w15","t":"work","w":"requirement","pos":"noun","lv":"B1","fam":[["require","verb"]],"col":["meet the requirements","a basic requirement"],"ar":"شرط أو متطلَّب يجب توفره","ex":"Good English is a {requirement} for this job.","ex_ar":"اللغة الإنجليزية الجيدة شرط لهذه الوظيفة.","task":"اكتب جملة عن شرط في وظيفتك."},
- {"id":"w16","t":"work","w":"experienced","pos":"adjective","lv":"B1","fam":[["experience","noun"]],"col":["an experienced nurse","experienced in training"],"ar":"صاحب خبرة طويلة في عمله","ex":"We are looking for an {experienced} driver.","ex_ar":"نبحث عن سائق صاحب خبرة.","task":"اكتب جملة عن أكثر شخص خبرة في فريقك.","near":["w04"]},
- {"id":"w17","t":"work","w":"challenging","pos":"adjective","lv":"B1","fam":[["challenge","noun"]],"col":["a challenging job","a challenging year"],"ar":"صعب ويحتاج جهداً، لكنه ممتع ومفيد","ex":"It was a {challenging} project, but we learned a lot.","ex_ar":"كان مشروعاً صعباً، لكننا تعلمنا كثيراً.","task":"اكتب جملة عن أصعب مهمة عملتها هذه السنة."},
- {"id":"w18","t":"work","w":"absent","pos":"adjective","lv":"B1","fam":[["absence","noun"]],"col":["absent from work","absent without permission"],"ar":"غائب: غير موجود في العمل أو المدرسة","ex":"Two nurses are {absent} today because they are sick.","ex_ar":"ممرضتان غائبتان اليوم لأنهما مريضتان.","task":"اكتب جملة: ماذا تفعل إذا غاب زميلك؟"},
- {"id":"w19","t":"work","w":"vacancy","pos":"noun","lv":"B1","fam":[["vacant","adjective"]],"col":["a job vacancy","fill a vacancy"],"ar":"وظيفة شاغرة","ex":"There is a {vacancy} for a receptionist in our department.","ex_ar":"توجد وظيفة شاغرة لموظف استقبال في قسمنا.","task":"اكتب إعلاناً قصيراً من جملة واحدة عن وظيفة شاغرة."},
- {"id":"w20","t":"work","w":"propose","pos":"verb","lv":"B1","fam":[["proposal","noun"]],"col":["propose a plan","propose a new idea"],"ar":"يقترح خطة أو فكرة بشكل رسمي","ex":"I would like to {propose} a new plan for the weekend shifts.","ex_ar":"أود أن أقترح خطة جديدة لمناوبات نهاية الأسبوع.","task":"اكتب جملة تقترح فيها تغييراً في مكان عملك.","not":["purpose"]},
- {"id":"w21","t":"work","w":"postpone","pos":"verb","lv":"B2","fam":[],"col":["postpone a meeting","postpone it until next week"],"ar":"يؤجّل إلى وقت لاحق","ex":"We have to {postpone} the training until next month.","ex_ar":"يجب أن نؤجل التدريب إلى الشهر القادم.","task":"اكتب جملة عن شيء أجّلته ولماذا."},
- {"id":"w22","t":"work","w":"resign","pos":"verb","lv":"B2","fam":[["resignation","noun"]],"col":["resign from a job","decide to resign"],"ar":"يستقيل من وظيفته","ex":"He decided to {resign} after ten years in the same job.","ex_ar":"قرر أن يستقيل بعد عشر سنوات في الوظيفة نفسها.","task":"اكتب جملة: لماذا يستقيل الناس من وظائفهم؟","not":["resin","design","reign"]},
- {"id":"w23","t":"work","w":"supervise","pos":"verb","lv":"B2","fam":[["supervisor","noun"],["supervision","noun"]],"col":["supervise a team","supervise the work"],"ar":"يشرف على فريق أو عمل","ex":"Her job is to {supervise} the new nurses during their first month.","ex_ar":"وظيفتها أن تشرف على الممرضات الجديدات في شهرهن الأول.","task":"اكتب جملة: من يشرف على عملك؟"},
- {"id":"w24","t":"work","w":"overtime","pos":"noun","lv":"B2","fam":[],"col":["work overtime","overtime pay"],"ar":"وقت عمل إضافي بعد ساعات الدوام","ex":"Nurses get extra pay when they work {overtime}.","ex_ar":"تحصل الممرضات على أجر إضافي حين يعملن وقتاً إضافياً.","task":"اكتب جملة: هل تعمل وقتاً إضافياً؟ ومتى؟"},
- {"id":"w25","t":"work","w":"in charge of","pos":"phrase","lv":"B1","est":true,"fam":[],"col":["be in charge of a team","put someone in charge of the project"],"ar":"المسؤول عن إدارة قسم أو فريق: هو الذي يقوده","ex":"Dr. Salem is {in charge of} the emergency department.","ex_ar":"الدكتور سالم هو الذي يدير قسم الطوارئ.","task":"اكتب جملة: من يدير قسمك؟","near":["w03"]},
+ {"id":"w01","t":"work","w":"promote","pos":"verb","lv":"B1","fam":[["promotion","noun"]],"col":["promote someone to manager","get a promotion"],"ar":"يرقّي موظفاً إلى منصب أعلى","ex":"The hospital will {promote} two nurses to team leader this year.","ex_ar":"سيرقّي المستشفى ممرضتين إلى قائدة فريق هذه السنة.","gap":[["After five years of hard work, she finally got a {promotion}.","get a promotion: تاخذ ترقية. بعد a نحتاج الاسم."],["They did not {promote} her, so she looked for another job.","بعد did not يجي الفعل الأساسي: promote = يرقّي."]]},
+ {"id":"w02","t":"work","w":"hire","pos":"verb","lv":"B1","fam":[],"col":["hire new people","hire someone for the job"],"ar":"يوظّف شخصاً جديداً","ex":"We need to {hire} three more people for the night shift.","ex_ar":"نحتاج أن نوظّف ثلاثة أشخاص آخرين للمناوبة الليلية.","gap":[["The clinic is growing, so we put an ad online to {hire} two more receptionists.","hire = يوظّف شخص جديد. بعد to يجي الفعل الأساسي."],["They did not {hire} him for the job because he had no experience.","hire someone for the job: يوظّفه للوظيفة. بعد did not الفعل الأساسي."]]},
+ {"id":"w03","t":"work","w":"responsible","pos":"adjective","lv":"B1","fam":[["responsibility","noun"]],"col":["responsible for the team","take responsibility"],"ar":"مسؤول عن شيء أو شخص: عليه أن يهتم به","ex":"Who is {responsible} for ordering the supplies?","ex_ar":"من المسؤول عن طلب المستلزمات؟","gap":[["The head nurse is {responsible} for the night team.","responsible for…: مسؤول عن. بعد is نحتاج الصفة."],["He made the mistake, and he should take {responsibility} for it.","take responsibility for…: يتحمّل المسؤولية. بعد take نحتاج الاسم."]],"near":["w09","w25"]},
+ {"id":"w04","t":"work","w":"qualified","pos":"adjective","lv":"B1","fam":[["qualification","noun"],["qualify","verb"]],"col":["a qualified nurse","highly qualified"],"ar":"مؤهَّل: عنده الشهادة والتدريب المطلوبان","ex":"She is fully {qualified} to teach first aid.","ex_ar":"هي مؤهلة تماماً لتدريس الإسعافات الأولية.","gap":[["We only hire highly {qualified} engineers.","highly qualified: مؤهّل تأهيل عالي. قبل engineers نحتاج صفة."],["A nursing degree is the main {qualification} you need for this job.","بعد the main نحتاج اسم: qualification = مؤهّل أو شهادة."]],"near":["w16"]},
+ {"id":"w05","t":"work","w":"attend","pos":"verb","lv":"B1","fam":[["attendance","noun"]],"col":["attend a meeting","attend a course"],"ar":"يحضر اجتماعاً أو دورة","ex":"All managers must {attend} the meeting on Sunday.","ex_ar":"يجب أن يحضر كل المدراء اجتماع يوم الأحد.","gap":[["I cannot {attend} the course because I am on duty that week.","attend a course: يحضر دورة. بعد cannot يجي الفعل الأساسي."],["The manager checks {attendance} at every training session.","بعد checks نحتاج اسم: attendance = الحضور."]]},
+ {"id":"w06","t":"work","w":"arrange","pos":"verb","lv":"B1","fam":[["arrangement","noun"]],"col":["arrange a meeting","arrange to meet"],"ar":"يرتّب وينظّم موعداً أو اجتماعاً","ex":"Can you {arrange} a meeting with the supplier for next week?","ex_ar":"هل تستطيع ترتيب اجتماع مع المورّد الأسبوع القادم؟","gap":[["Let's {arrange} to meet at the office at nine.","arrange to meet: نرتّب موعد نلتقي فيه. بعد Let's الفعل الأساسي."],["We made an {arrangement} to share the night shifts.","make an arrangement: يسوّي ترتيب أو اتفاق. بعد an نحتاج الاسم."]]},
+ {"id":"w07","t":"work","w":"handle","pos":"verb","lv":"B1","fam":[],"col":["handle a problem","handle complaints"],"ar":"يتعامل مع مشكلة أو موقف ويتصرف فيه","ex":"She knows how to {handle} difficult customers.","ex_ar":"هي تعرف كيف تتعامل مع العملاء الصعبين.","gap":[["Who will {handle} complaints while the manager is away?","handle complaints: يتعامل مع الشكاوى. بعد will الفعل الأساسي."],["Don't worry, I can {handle} this problem myself.","handle a problem: يتصرف في المشكلة ويحلّها."]]},
+ {"id":"w08","t":"work","w":"efficient","pos":"adjective","lv":"B1","fam":[["efficiency","noun"],["efficiently","adverb"]],"col":["an efficient system","an efficient way to work"],"ar":"عالي الكفاءة: ينجز العمل بدون تضييع وقت أو جهد","ex":"The new system is more {efficient} than the old one.","ex_ar":"النظام الجديد أكثر كفاءة من القديم.","gap":[["This air conditioner is energy-{efficient}, so our electricity bill is lower.","energy-efficient: يشتغل بكهرباء أقل. efficient = ينجز بدون تضييع."],["The new system improved the team's {efficiency}: the same work in less time.","بعد the team's نحتاج اسم: efficiency = الكفاءة، نفس الشغل في وقت أقل."]]},
+ {"id":"w09","t":"work","w":"reliable","pos":"adjective","lv":"B1","fam":[["rely","verb"],["reliably","adverb"]],"col":["a reliable colleague","reliable information"],"ar":"يُعتمد عليه، موثوق","ex":"We need a {reliable} person for this job.","ex_ar":"نحتاج شخصاً يُعتمد عليه لهذه الوظيفة.","gap":[["You can always {rely} on Ahmed to finish his work on time.","rely on…: يعتمد على. بعد can always يجي الفعل."],["He is a {reliable} colleague. He always does what he promises.","a reliable colleague: زميل يُعتمد عليه. قبل الاسم نحتاج صفة."]],"near":["w03"]},
+ {"id":"w10","t":"work","w":"permanent","pos":"adjective","lv":"B1","fam":[["permanently","adverb"]],"col":["a permanent job","a permanent contract"],"ar":"دائم: مستمر بدون تاريخ نهاية","ex":"After six months he got a {permanent} job at the hospital.","ex_ar":"بعد ستة أشهر حصل على وظيفة دائمة في المستشفى.","gap":[["She signed a {permanent} contract, so she can stay in the job as long as she wants.","a permanent contract: عقد دائم، بدون تاريخ نهاية."],["The old office closed {permanently} last year.","نحتاج ظرف يوصف closed: permanently = بشكل دائم، للأبد."]]},
+ {"id":"w11","t":"work","w":"temporary","pos":"adjective","lv":"B1","fam":[["temporarily","adverb"]],"col":["a temporary job","a temporary solution"],"ar":"مؤقت: لفترة قصيرة فقط","ex":"This is only a {temporary} solution until the new printer arrives.","ex_ar":"هذا حل مؤقت فقط إلى أن تصل الطابعة الجديدة.","gap":[["He found a {temporary} job for the summer.","a temporary job: وظيفة مؤقتة لفترة قصيرة."],["The clinic is {temporarily} closed for cleaning.","قبل closed نحتاج ظرف: temporarily = مؤقتاً."]]},
+ {"id":"w12","t":"work","w":"negotiate","pos":"verb","lv":"B1","fam":[["negotiation","noun"]],"col":["negotiate a price","negotiate with the supplier"],"ar":"يتفاوض على سعر أو شروط","ex":"We should {negotiate} a better price before we sign.","ex_ar":"ينبغي أن نتفاوض على سعر أفضل قبل أن نوقّع.","gap":[["Our manager will {negotiate} with the supplier next week.","negotiate with…: يتفاوض مع. بعد will الفعل الأساسي."],["After a long {negotiation}, they agreed on the price.","بعد a long نحتاج اسم: negotiation = مفاوضات."]]},
+ {"id":"w13","t":"work","w":"career","pos":"noun","lv":"B1","fam":[],"col":["a career in nursing","start a career"],"ar":"مسيرة مهنية: مجال العمل الذي تبني فيه حياتك","ex":"She started her {career} as a nurse in a small clinic.","ex_ar":"بدأت مسيرتها المهنية ممرضة في عيادة صغيرة.","gap":[["After twenty years, he ended his {career} in nursing and opened a small shop.","a career in nursing: مسيرة مهنية في التمريض، سنين طويلة."],["Moving to the new hospital was a big step in her {career}.","خطوة كبيرة في مسيرتها المهنية: career. أما job فوظيفة وحدة."]],"not":["carer","carrier"]},
+ {"id":"w14","t":"work","w":"duty","pos":"noun","lv":"B1","fam":[],"col":["on duty","off duty"],"ar":"واجب أو نوبة عمل: الوقت الذي تكون فيه على رأس العمل","ex":"Which doctor is on {duty} tonight?","ex_ar":"أي طبيب مناوب الليلة؟","gap":[["I am off {duty} on Friday, so we can meet then.","off duty: خارج الدوام. عكسها on duty."],["Nurses must not use their phones when they are on {duty}.","on duty: على رأس العمل، في النوبة."]]},
+ {"id":"w15","t":"work","w":"requirement","pos":"noun","lv":"B1","fam":[["require","verb"]],"col":["meet the requirements","a basic requirement"],"ar":"شرط أو متطلَّب يجب توفره","ex":"Good English is a {requirement} for this job.","ex_ar":"اللغة الإنجليزية الجيدة شرط لهذه الوظيفة.","gap":[["Three years of experience is a basic {requirement} for the position.","a basic requirement: شرط أساسي. بعد a basic نحتاج اسم مفرد."],["Does this job {require} a university degree?","بعد Does … يجي الفعل الأساسي: require = يتطلّب."]]},
+ {"id":"w16","t":"work","w":"experienced","pos":"adjective","lv":"B1","fam":[["experience","noun"]],"col":["an experienced nurse","experienced in training"],"ar":"صاحب خبرة طويلة في عمله","ex":"We are looking for an {experienced} driver.","ex_ar":"نبحث عن سائق صاحب خبرة.","gap":[["She has ten years of {experience} in emergency care.","ten years of experience: عشر سنين خبرة. بعد of نحتاج الاسم."],["She has worked here for 15 years. We need an {experienced} nurse like her to train the new staff.","an experienced nurse: ممرضة عندها خبرة. قبل الاسم نحتاج صفة."]],"near":["w04"]},
+ {"id":"w17","t":"work","w":"challenging","pos":"adjective","lv":"B1","fam":[["challenge","noun"]],"col":["a challenging job","a challenging year"],"ar":"صعب ويحتاج جهداً، لكنه ممتع ومفيد","ex":"It was a {challenging} project, but we learned a lot.","ex_ar":"كان مشروعاً صعباً، لكننا تعلمنا كثيراً.","gap":[["Learning the new system in one week was a real {challenge}.","بعد a real نحتاج اسم: challenge = تحدّي."],["I like a {challenging} job that pushes me to learn new things every day.","a challenging job: وظيفة صعبة لكنها ممتعة. قبل job نحتاج صفة."]]},
+ {"id":"w18","t":"work","w":"absent","pos":"adjective","lv":"B1","fam":[["absence","noun"]],"col":["absent from work","absent without permission"],"ar":"غائب: غير موجود في العمل أو المدرسة","ex":"Two nurses are {absent} today because they are sick.","ex_ar":"ممرضتان غائبتان اليوم لأنهما مريضتان.","gap":[["He was {absent} from work for three days last week.","absent from work: غائب عن العمل. بعد was نحتاج صفة."],["You were not at work yesterday. Please explain the reason for your {absence}.","بعد your نحتاج اسم: absence = الغياب."]]},
+ {"id":"w19","t":"work","w":"vacancy","pos":"noun","lv":"B1","fam":[["vacant","adjective"]],"col":["a job vacancy","fill a vacancy"],"ar":"وظيفة شاغرة","ex":"There is a {vacancy} for a receptionist in our department.","ex_ar":"توجد وظيفة شاغرة لموظف استقبال في قسمنا.","gap":[["We need to fill the {vacancy} before the end of the month.","fill a vacancy: يوظّفون شخص في الوظيفة الشاغرة."],["The manager's position has been {vacant} since March.","بعد has been نحتاج صفة: vacant = شاغر، ما فيه أحد."]]},
+ {"id":"w20","t":"work","w":"propose","pos":"verb","lv":"B1","fam":[["proposal","noun"]],"col":["propose a plan","propose a new idea"],"ar":"يقترح خطة أو فكرة بشكل رسمي","ex":"I would like to {propose} a new plan for the weekend shifts.","ex_ar":"أود أن أقترح خطة جديدة لمناوبات نهاية الأسبوع.","gap":[["The team will vote on your {proposal} to change the weekend shifts.","بعد your نحتاج اسم: proposal = اقتراح رسمي."],["I {propose} that we meet again next week to finish the plan.","propose that…: أقترح إننا نسوي كذا. بعد I يجي الفعل."]],"not":["purpose"]},
+ {"id":"w21","t":"work","w":"postpone","pos":"verb","lv":"B2","fam":[],"col":["postpone a meeting","postpone it until next week"],"ar":"يؤجّل إلى وقت لاحق","ex":"We have to {postpone} the training until next month.","ex_ar":"يجب أن نؤجل التدريب إلى الشهر القادم.","gap":[["The manager is sick, so we will {postpone} the meeting until Thursday.","postpone … until: يؤجّل إلى وقت بعدين. بعد will الفعل الأساسي."],["Can we {postpone} the interview? The candidate's flight is late.","postpone = يؤجّل، والمقابلة تصير بعدين. أما cancel فيلغيها."]]},
+ {"id":"w22","t":"work","w":"resign","pos":"verb","lv":"B2","fam":[["resignation","noun"]],"col":["resign from a job","decide to resign"],"ar":"يستقيل من وظيفته","ex":"He decided to {resign} after ten years in the same job.","ex_ar":"قرر أن يستقيل بعد عشر سنوات في الوظيفة نفسها.","gap":[["She sent her letter of {resignation} to the manager this morning.","a letter of resignation: خطاب استقالة. بعد of نحتاج الاسم."],["She plans to {resign} from her job and look for a better one.","resign from…: تستقيل من. بعد plans to يجي الفعل الأساسي."]],"not":["resin","design","reign"]},
+ {"id":"w23","t":"work","w":"supervise","pos":"verb","lv":"B2","fam":[["supervisor","noun"],["supervision","noun"]],"col":["supervise a team","supervise the work"],"ar":"يشرف على فريق أو عمل","ex":"Her job is to {supervise} the new nurses during their first month.","ex_ar":"وظيفتها أن تشرف على الممرضات الجديدات في شهرهن الأول.","gap":[["If you have a problem at work, speak to your {supervisor} first, not the director.","نحتاج اسم شخص: supervisor = المشرف."],["New nurses work under {supervision} for the first month.","under supervision: تحت الإشراف. بعد under نحتاج الاسم."]]},
+ {"id":"w24","t":"work","w":"overtime","pos":"noun","lv":"B2","fam":[],"col":["work overtime","overtime pay"],"ar":"وقت عمل إضافي بعد ساعات الدوام","ex":"Nurses get extra pay when they work {overtime}.","ex_ar":"تحصل الممرضات على أجر إضافي حين يعملن وقتاً إضافياً.","gap":[["We are very busy, so everyone has to work {overtime} this week.","work overtime: يشتغل وقت إضافي بعد الدوام."],["The company gives {overtime} pay for work after six o'clock.","overtime pay: أجر الوقت الإضافي."]]},
+ {"id":"w25","t":"work","w":"in charge of","pos":"phrase","lv":"B1","est":true,"fam":[],"col":["be in charge of a team","put someone in charge of the project"],"ar":"المسؤول عن إدارة قسم أو فريق: هو الذي يقوده","ex":"Dr. Salem is {in charge of} the emergency department.","ex_ar":"الدكتور سالم هو الذي يدير قسم الطوارئ.","gap":[["The director put Sara {in charge of} the new project.","put someone in charge of…: يخلّيه المسؤول عن إدارة الشي."],["Who is {in charge of} the night shift this week?","be in charge of…: هو اللي يدير ويقود. ثلاث كلمات: in charge of."]],"near":["w03"]},
 
- {"id":"t01","t":"travel","w":"luggage","pos":"noun","lv":"B1","fam":[],"col":["hand luggage","collect your luggage"],"ar":"أمتعة السفر: الشنط التي تسافر بها","ex":"You can take one piece of hand {luggage} on the plane.","ex_ar":"تستطيع أن تأخذ قطعة واحدة من أمتعة اليد في الطائرة.","task":"اكتب جملة: كم شنطة تأخذ معك في السفر؟","near":["t24"]},
- {"id":"t02","t":"travel","w":"departure","pos":"noun","lv":"B1","fam":[["depart","verb"]],"col":["the departure time","the departure gate"],"ar":"مغادرة: وقت إقلاع الرحلة أو تحرك القطار","ex":"Please be at the gate thirty minutes before {departure}.","ex_ar":"الرجاء الحضور عند البوابة قبل المغادرة بثلاثين دقيقة.","task":"اكتب جملة فيها وقت المغادرة لرحلة قادمة."},
- {"id":"t03","t":"travel","w":"arrival","pos":"noun","lv":"B1","fam":[["arrive","verb"]],"col":["the arrival time","on arrival"],"ar":"وصول","ex":"A driver will meet you on {arrival} at the airport.","ex_ar":"سيستقبلك سائق عند وصولك إلى المطار.","task":"اكتب جملة فيها وقت الوصول."},
- {"id":"t04","t":"travel","w":"destination","pos":"noun","lv":"B1","fam":[],"col":["a popular destination","reach your destination"],"ar":"وجهة: المكان الذي تسافر إليه","ex":"Dubai is a popular {destination} for families.","ex_ar":"دبي وجهة مشهورة عند العائلات.","task":"اكتب جملة عن وجهة تحب أن تزورها.","not":["distinction"]},
- {"id":"t05","t":"travel","w":"reservation","pos":"noun","lv":"B1","fam":[["reserve","verb"]],"col":["make a reservation","a hotel reservation"],"ar":"حجز غرفة أو طاولة أو مقعد","ex":"I made a {reservation} for two nights at the hotel.","ex_ar":"عملت حجزاً لليلتين في الفندق.","task":"اكتب جملة تحجز فيها طاولة أو غرفة."},
- {"id":"t06","t":"travel","w":"customs","pos":"noun","lv":"B1","fam":[],"col":["go through customs","a customs officer"],"ar":"الجمارك في المطار أو عند الحدود","ex":"It took us an hour to go through {customs}.","ex_ar":"أخذنا ساعة حتى مررنا من الجمارك.","task":"اكتب جملة عن تجربتك في الجمارك.","not":["custom","customer"]},
- {"id":"t07","t":"travel","w":"currency","pos":"noun","lv":"B1","fam":[],"col":["foreign currency","the local currency"],"ar":"عملة بلد، مثل الريال والدولار واليورو","ex":"You can change {currency} at the airport or at a bank.","ex_ar":"تستطيع تغيير العملة في المطار أو في البنك.","task":"اكتب جملة: ما عملة البلد الذي تريد زيارته؟","not":["current"]},
- {"id":"t08","t":"travel","w":"souvenir","pos":"noun","lv":"B1","fam":[],"col":["buy a souvenir","a souvenir shop"],"ar":"تذكار تشتريه من مكان زرته","ex":"I bought a small {souvenir} for my mother in Istanbul.","ex_ar":"اشتريت تذكاراً صغيراً لأمي من إسطنبول.","task":"اكتب جملة عن تذكار اشتريته من سفرة."},
- {"id":"t09","t":"travel","w":"insurance","pos":"noun","lv":"B1","fam":[["insure","verb"]],"col":["travel insurance","health insurance"],"ar":"تأمين: سفر أو صحي أو سيارة","ex":"Do not travel abroad without travel {insurance}.","ex_ar":"لا تسافر إلى الخارج بدون تأمين سفر.","task":"اكتب جملة: لماذا تأمين السفر مهم؟","not":["assurance"]},
- {"id":"t10","t":"travel","w":"refund","pos":"noun","lv":"B1","fam":[["refundable","adjective"]],"col":["get a refund","a full refund"],"ar":"استرجاع المبلغ المدفوع","ex":"The airline gave us a full {refund} for the canceled flight.","ex_ar":"أعادت لنا شركة الطيران المبلغ كاملاً عن الرحلة الملغاة.","task":"اكتب جملة تطلب فيها استرجاع مبلغ."},
- {"id":"t11","t":"travel","w":"declare","pos":"verb","lv":"B1","fam":[["declaration","noun"]],"col":["declare goods at customs","nothing to declare"],"ar":"يصرّح عن أغراض أو مال في الجمارك","ex":"You must {declare} large amounts of cash when you enter the country.","ex_ar":"يجب أن تصرّح عن المبالغ النقدية الكبيرة عند دخولك البلد.","task":"اكتب جملة: ماذا يجب أن تصرّح عنه في المطار؟"},
- {"id":"t12","t":"travel","w":"border","pos":"noun","lv":"B1","fam":[],"col":["cross the border","the border between two countries"],"ar":"حدود بين بلدين","ex":"We had to show our passports at the {border}.","ex_ar":"كان علينا أن نُري جوازاتنا عند الحدود.","task":"اكتب جملة عن مرة عبرت فيها الحدود بالسيارة.","not":["boarder","broader","bored"]},
- {"id":"t13","t":"travel","w":"platform","pos":"noun","lv":"B1","fam":[],"col":["platform number four","wait on the platform"],"ar":"رصيف القطار في المحطة","ex":"The train to Riyadh leaves from {platform} two.","ex_ar":"قطار الرياض ينطلق من الرصيف رقم اثنين.","task":"اكتب جملة تسأل فيها عن رصيف قطارك."},
- {"id":"t14","t":"travel","w":"ferry","pos":"noun","lv":"B1","fam":[],"col":["take the ferry","a ferry crossing"],"ar":"عبّارة: سفينة تنقل الناس والسيارات مسافة قصيرة","ex":"We took the {ferry} to the island because it was cheaper.","ex_ar":"أخذنا العبّارة إلى الجزيرة لأنها كانت أرخص.","task":"اكتب جملة عن رحلة بحرية قصيرة.","not":["furry","fairy","fiery"]},
- {"id":"t15","t":"travel","w":"reception","pos":"noun","lv":"B1","fam":[["receptionist","noun"]],"col":["the hotel reception","ask at reception"],"ar":"الاستقبال في الفندق أو المبنى","ex":"Leave your key at {reception} when you go out.","ex_ar":"اترك مفتاحك عند الاستقبال حين تخرج.","task":"اكتب سؤالاً تسأله لموظف الاستقبال في الفندق."},
- {"id":"t16","t":"travel","w":"deposit","pos":"noun","lv":"B1","fam":[],"col":["pay a deposit","get your deposit back"],"ar":"عربون أو مبلغ تأمين يُدفع مقدماً","ex":"We paid a small {deposit} to book the apartment.","ex_ar":"دفعنا عربوناً صغيراً لحجز الشقة.","task":"اكتب جملة عن شيء دفعت له عربوناً."},
- {"id":"t17","t":"travel","w":"attraction","pos":"noun","lv":"B1","fam":[["attract","verb"],["attractive","adjective"]],"col":["a tourist attraction","the main attraction"],"ar":"مَعلَم أو مكان يجذب السياح","ex":"The old market is the main tourist {attraction} in the city.","ex_ar":"السوق القديم هو أهم مَعلَم سياحي في المدينة.","task":"اكتب جملة عن أشهر مَعلَم سياحي في مدينتك."},
- {"id":"t18","t":"travel","w":"forecast","pos":"noun","lv":"B1","fam":[],"col":["the weather forecast","check the forecast"],"ar":"توقعات الطقس","ex":"Check the weather {forecast} before you drive to the mountains.","ex_ar":"تحقق من توقعات الطقس قبل أن تقود إلى الجبال.","task":"اكتب جملة عن توقعات الطقس لنهاية هذا الأسبوع."},
- {"id":"t19","t":"travel","w":"reasonable","pos":"adjective","lv":"B1","fam":[["reasonably","adverb"]],"col":["a reasonable price","reasonable prices"],"ar":"معقول: مناسب وغير غالٍ","ex":"The hotel was clean and the price was {reasonable}.","ex_ar":"كان الفندق نظيفاً والسعر معقولاً.","task":"اكتب جملة عن مطعم أسعاره معقولة."},
- {"id":"t20","t":"travel","w":"spectacular","pos":"adjective","lv":"B1","fam":[],"col":["a spectacular view","spectacular scenery"],"ar":"مذهل، رائع جداً: منظر أو عرض","ex":"The view from the top of the mountain was {spectacular}.","ex_ar":"كان المنظر من قمة الجبل مذهلاً.","task":"اكتب جملة عن أجمل منظر رأيته."},
- {"id":"t21","t":"travel","w":"accommodation","pos":"noun","lv":"B2","fam":[["accommodate","verb"]],"col":["book accommodation","cheap accommodation"],"ar":"سكن: مكان الإقامة في السفر","ex":"The price includes flights and {accommodation} for five nights.","ex_ar":"السعر يشمل الطيران والسكن لخمس ليالٍ.","task":"اكتب جملة عن السكن في آخر سفرة لك."},
- {"id":"t22","t":"travel","w":"valid","pos":"adjective","lv":"B2","fam":[["invalid","adjective"]],"col":["a valid passport","valid for six months"],"ar":"ساري المفعول: صالح للاستخدام","ex":"Your passport must be {valid} for at least six months.","ex_ar":"يجب أن يكون جوازك ساري المفعول ستة أشهر على الأقل.","task":"اكتب جملة: إلى متى جوازك ساري المفعول؟","not":["valet","value"]},
- {"id":"t23","t":"travel","w":"route","pos":"noun","lv":"B2","fam":[],"col":["the shortest route","take a different route"],"ar":"مسار الرحلة من مكان إلى مكان","ex":"The app showed us the fastest {route} to the hotel.","ex_ar":"أرانا التطبيق أسرع مسار إلى الفندق.","task":"اكتب جملة عن المسار الذي تسلكه إلى عملك.","not":["router","rout","root","rote"]},
- {"id":"t24","t":"travel","w":"belongings","pos":"noun","lv":"B2","fam":[["belong","verb"]],"col":["personal belongings","pack your belongings"],"ar":"أغراضك الشخصية التي معك","ex":"Please take all your {belongings} with you when you leave the plane.","ex_ar":"الرجاء أخذ كل أغراضك الشخصية معك عند مغادرة الطائرة.","task":"اكتب جملة عن أغراض لا تسافر بدونها.","near":["t01"]},
- {"id":"t25","t":"travel","w":"check in","pos":"phrasal verb","lv":"B1","est":true,"fam":[["check-in","noun"]],"col":["check in online","check in at the hotel"],"ar":"يسجّل دخوله في الفندق أو يسجّل لرحلته في المطار","ex":"You can {check in} online the day before your flight.","ex_ar":"تستطيع أن تسجّل لرحلتك عبر الإنترنت قبلها بيوم.","task":"اكتب جملة: متى تسجّل لرحلتك عادةً؟"},
+ {"id":"t01","t":"travel","w":"luggage","pos":"noun","lv":"B1","fam":[],"col":["hand luggage","collect your luggage"],"ar":"أمتعة السفر: الشنط التي تسافر بها","ex":"You can take one piece of hand {luggage} on the plane.","ex_ar":"تستطيع أن تأخذ قطعة واحدة من أمتعة اليد في الطائرة.","gap":[["After we landed, we waited an hour to pick up our {luggage}.","pick up your luggage: تستلم شنطك بعد الرحلة."],["You must pay extra if your {luggage} is over twenty kilos.","luggage = شنط السفر كلها. اسم ما يُجمع: ما نقول luggages."]],"near":["t24"]},
+ {"id":"t02","t":"travel","w":"departure","pos":"noun","lv":"B1","fam":[["depart","verb"]],"col":["the departure time","the departure gate"],"ar":"مغادرة: وقت إقلاع الرحلة أو تحرك القطار","ex":"Please be at the gate thirty minutes before {departure}.","ex_ar":"الرجاء الحضور عند البوابة قبل المغادرة بثلاثين دقيقة.","gap":[["Check the {departure} time on the screen before you go to the gate.","the departure time: وقت المغادرة. قبل time نحتاج الاسم."],["The train will {depart} from platform three at 9:15.","بعد will نحتاج الفعل: depart = يغادر."]]},
+ {"id":"t03","t":"travel","w":"arrival","pos":"noun","lv":"B1","fam":[["arrive","verb"]],"col":["the arrival time","on arrival"],"ar":"وصول","ex":"A driver will meet you on {arrival} at the airport.","ex_ar":"سيستقبلك سائق عند وصولك إلى المطار.","gap":[["Please call me when you {arrive} at the hotel.","بعد you نحتاج الفعل: arrive at = يوصل إلى."],["The screen shows the {arrival} time of every flight.","the arrival time: وقت الوصول. قبل time نحتاج الاسم."]]},
+ {"id":"t04","t":"travel","w":"destination","pos":"noun","lv":"B1","fam":[],"col":["a popular destination","reach your destination"],"ar":"وجهة: المكان الذي تسافر إليه","ex":"Dubai is a popular {destination} for families.","ex_ar":"دبي وجهة مشهورة عند العائلات.","gap":[["We reached our {destination} late at night after ten hours on the road.","reach your destination: توصل لوجهتك، المكان اللي رايح له."],["Write your name and your final {destination} on the bag.","final destination: الوجهة الأخيرة في رحلتك."]],"not":["distinction"]},
+ {"id":"t05","t":"travel","w":"reservation","pos":"noun","lv":"B1","fam":[["reserve","verb"]],"col":["make a reservation","a hotel reservation"],"ar":"حجز غرفة أو طاولة أو مقعد","ex":"I made a {reservation} for two nights at the hotel.","ex_ar":"عملت حجزاً لليلتين في الفندق.","gap":[["The restaurant is full every Friday, so call early to {reserve} a table.","بعد to نحتاج الفعل: reserve = يحجز."],["I have a hotel {reservation} under the name Omar.","a hotel reservation: حجز فندق. بعد a hotel نحتاج الاسم."]]},
+ {"id":"t06","t":"travel","w":"customs","pos":"noun","lv":"B1","fam":[],"col":["go through customs","a customs officer"],"ar":"الجمارك في المطار أو عند الحدود","ex":"It took us an hour to go through {customs}.","ex_ar":"أخذنا ساعة حتى مررنا من الجمارك.","gap":[["A {customs} officer opened my bag and checked everything.","a customs officer: موظف الجمارك. الكلمة دايماً بـ s."],["We had nothing to declare, so we passed through {customs} quickly.","customs = الجمارك في المطار، دايماً بـ s."]],"not":["custom","customer"]},
+ {"id":"t07","t":"travel","w":"currency","pos":"noun","lv":"B1","fam":[],"col":["foreign currency","the local currency"],"ar":"عملة بلد، مثل الريال والدولار واليورو","ex":"You can change {currency} at the airport or at a bank.","ex_ar":"تستطيع تغيير العملة في المطار أو في البنك.","gap":[["The riyal is the local {currency} in Saudi Arabia.","the local currency: عملة البلد."],["Many shops near the border accept foreign {currency}.","foreign currency: عملة أجنبية."]],"not":["current"]},
+ {"id":"t08","t":"travel","w":"souvenir","pos":"noun","lv":"B1","fam":[],"col":["buy a souvenir","a souvenir shop"],"ar":"تذكار تشتريه من مكان زرته","ex":"I bought a small {souvenir} for my mother in Istanbul.","ex_ar":"اشتريت تذكاراً صغيراً لأمي من إسطنبول.","gap":[["Tourists buy small gifts at the {souvenir} shop next to the museum.","a souvenir shop: محل تذكارات."],["This cup is a {souvenir} from our trip to Turkey.","souvenir = تذكار من مكان زرته."]]},
+ {"id":"t09","t":"travel","w":"insurance","pos":"noun","lv":"B1","fam":[["insure","verb"]],"col":["travel insurance","health insurance"],"ar":"تأمين: سفر أو صحي أو سيارة","ex":"Do not travel abroad without travel {insurance}.","ex_ar":"لا تسافر إلى الخارج بدون تأمين سفر.","gap":[["The company gives health {insurance} to all its workers.","health insurance: تأمين صحي."],["You should {insure} your camera before the trip.","بعد should نحتاج الفعل: insure = يأمّن على شي."]],"not":["assurance"]},
+ {"id":"t10","t":"travel","w":"refund","pos":"noun","lv":"B1","fam":[["refundable","adjective"]],"col":["get a refund","a full refund"],"ar":"استرجاع المبلغ المدفوع","ex":"The airline gave us a full {refund} for the canceled flight.","ex_ar":"أعادت لنا شركة الطيران المبلغ كاملاً عن الرحلة الملغاة.","gap":[["The shoes were too small, so I took them back and got a {refund}.","get a refund: ترجع لك فلوسك. بعد a نحتاج الاسم."],["This ticket is not {refundable}: if you cancel, you will not get your money back.","بعد is not نحتاج صفة: refundable = ممكن تسترجع ثمنه."]]},
+ {"id":"t11","t":"travel","w":"declare","pos":"verb","lv":"B1","fam":[["declaration","noun"]],"col":["declare goods at customs","nothing to declare"],"ar":"يصرّح عن أغراض أو مال في الجمارك","ex":"You must {declare} large amounts of cash when you enter the country.","ex_ar":"يجب أن تصرّح عن المبالغ النقدية الكبيرة عند دخولك البلد.","gap":[["I had nothing to {declare}, so I walked straight through customs.","nothing to declare: ما معي شي أصرّح عنه في الجمارك."],["Fill out the customs {declaration} before the plane lands.","بعد the customs نحتاج اسم: declaration = نموذج التصريح."]]},
+ {"id":"t12","t":"travel","w":"border","pos":"noun","lv":"B1","fam":[],"col":["cross the border","the border between two countries"],"ar":"حدود بين بلدين","ex":"We had to show our passports at the {border}.","ex_ar":"كان علينا أن نُري جوازاتنا عند الحدود.","gap":[["The truck was stopped at the {border} because the driver had no visa.","the border: الحدود بين بلدين، وتحتاج تأشيرة عشان تعبرها."],["The river is the {border} between the two countries.","the border between…: الحدود بين بلدين."]],"not":["boarder","broader","bored"]},
+ {"id":"t13","t":"travel","w":"platform","pos":"noun","lv":"B1","fam":[],"col":["platform number four","wait on the platform"],"ar":"رصيف القطار في المحطة","ex":"The train to Riyadh leaves from {platform} two.","ex_ar":"قطار الرياض ينطلق من الرصيف رقم اثنين.","gap":[["Please wait on the {platform} until the train stops.","wait on the platform: تنتظر على رصيف القطار."],["Which {platform} does the train to Jeddah leave from?","platform = رصيف القطار في المحطة، وله رقم."]]},
+ {"id":"t14","t":"travel","w":"ferry","pos":"noun","lv":"B1","fam":[],"col":["take the ferry","a ferry crossing"],"ar":"عبّارة: سفينة تنقل الناس والسيارات مسافة قصيرة","ex":"We took the {ferry} to the island because it was cheaper.","ex_ar":"أخذنا العبّارة إلى الجزيرة لأنها كانت أرخص.","gap":[["The {ferry} crossing to the island takes two hours, and you can take your car on board.","a ferry crossing: رحلة العبّارة من جهة لجهة."],["There is no bridge, so cars go to the island by {ferry}.","by ferry: بالعبّارة، سفينة تنقل الناس والسيارات."]],"not":["furry","fairy","fiery"]},
+ {"id":"t15","t":"travel","w":"reception","pos":"noun","lv":"B1","fam":[["receptionist","noun"]],"col":["the hotel reception","ask at reception"],"ar":"الاستقبال في الفندق أو المبنى","ex":"Leave your key at {reception} when you go out.","ex_ar":"اترك مفتاحك عند الاستقبال حين تخرج.","gap":[["If you need more towels, call {reception} from your room.","reception = الاستقبال في الفندق. تتصل عليه من غرفتك."],["The {receptionist} gave us the key to room 204.","نحتاج اسم شخص: receptionist = موظف الاستقبال."]]},
+ {"id":"t16","t":"travel","w":"deposit","pos":"noun","lv":"B1","fam":[],"col":["pay a deposit","get your deposit back"],"ar":"عربون أو مبلغ تأمين يُدفع مقدماً","ex":"We paid a small {deposit} to book the apartment.","ex_ar":"دفعنا عربوناً صغيراً لحجز الشقة.","gap":[["If you leave the room clean, you will get your {deposit} back.","get your deposit back: يرجع لك مبلغ التأمين."],["You need to pay a {deposit} of 500 riyals when you rent the car.","pay a deposit: تدفع عربون أو تأمين مقدماً."]]},
+ {"id":"t17","t":"travel","w":"attraction","pos":"noun","lv":"B1","fam":[["attract","verb"],["attractive","adjective"]],"col":["a tourist attraction","the main attraction"],"ar":"مَعلَم أو مكان يجذب السياح","ex":"The old market is the main tourist {attraction} in the city.","ex_ar":"السوق القديم هو أهم مَعلَم سياحي في المدينة.","gap":[["The festival will {attract} thousands of visitors this year.","بعد will نحتاج الفعل: attract = يجذب."],["The old town is very {attractive}, with small streets and white houses.","بعد is very نحتاج صفة: attractive = جذّاب وحلو."]]},
+ {"id":"t18","t":"travel","w":"forecast","pos":"noun","lv":"B1","fam":[],"col":["the weather forecast","check the forecast"],"ar":"توقعات الطقس","ex":"Check the weather {forecast} before you drive to the mountains.","ex_ar":"تحقق من توقعات الطقس قبل أن تقود إلى الجبال.","gap":[["The {forecast} says it will rain all weekend.","forecast = توقعات الطقس."],["According to the weather {forecast}, tomorrow will be very hot.","the weather forecast: نشرة توقعات الطقس."]]},
+ {"id":"t19","t":"travel","w":"reasonable","pos":"adjective","lv":"B1","fam":[["reasonably","adverb"]],"col":["a reasonable price","reasonable prices"],"ar":"معقول: مناسب وغير غالٍ","ex":"The hotel was clean and the price was {reasonable}.","ex_ar":"كان الفندق نظيفاً والسعر معقولاً.","gap":[["We found a nice restaurant with {reasonable} prices near the hotel.","reasonable prices: أسعار معقولة، مو غالية."],["The hotel is clean and {reasonably} priced.","reasonably priced: سعره معقول. قبل priced نحتاج ظرف."]]},
+ {"id":"t20","t":"travel","w":"spectacular","pos":"adjective","lv":"B1","fam":[],"col":["a spectacular view","spectacular scenery"],"ar":"مذهل، رائع جداً: منظر أو عرض","ex":"The view from the top of the mountain was {spectacular}.","ex_ar":"كان المنظر من قمة الجبل مذهلاً.","gap":[["Our room had a {spectacular} view of the sea.","a spectacular view: إطلالة مذهلة."],["The road goes through {spectacular} mountain scenery.","spectacular scenery: مناظر طبيعية مذهلة."]]},
+ {"id":"t21","t":"travel","w":"accommodation","pos":"noun","lv":"B2","fam":[["accommodate","verb"]],"col":["book accommodation","cheap accommodation"],"ar":"سكن: مكان الإقامة في السفر","ex":"The price includes flights and {accommodation} for five nights.","ex_ar":"السعر يشمل الطيران والسكن لخمس ليالٍ.","gap":[["It is hard to find cheap {accommodation} in the city center.","cheap accommodation: سكن رخيص. بعد cheap نحتاج الاسم."],["The hotel can {accommodate} up to 300 guests.","بعد can نحتاج الفعل: accommodate = يستوعب ويسكّن."]]},
+ {"id":"t22","t":"travel","w":"valid","pos":"adjective","lv":"B2","fam":[["invalid","adjective"]],"col":["a valid passport","valid for six months"],"ar":"ساري المفعول: صالح للاستخدام","ex":"Your passport must be {valid} for at least six months.","ex_ar":"يجب أن يكون جوازك ساري المفعول ستة أشهر على الأقل.","gap":[["This ticket is {valid} for one month from today.","valid for…: ساري لمدة. بعد is نحتاج الصفة."],["The machine said my ticket was {invalid}, so I had to buy a new one.","التذكرة غير صالحة: invalid (in = غير). عكسها valid."]],"not":["valet","value"]},
+ {"id":"t23","t":"travel","w":"route","pos":"noun","lv":"B2","fam":[],"col":["the shortest route","take a different route"],"ar":"مسار الرحلة من مكان إلى مكان","ex":"The app showed us the fastest {route} to the hotel.","ex_ar":"أرانا التطبيق أسرع مسار إلى الفندق.","gap":[["The main road was closed, so we took a different {route}.","take a different route: تاخذ مسار ثاني."],["This is the shortest {route} from the airport to the city center.","the shortest route: أقصر مسار بين مكانين."]],"not":["router","rout","root","rote"]},
+ {"id":"t24","t":"travel","w":"belongings","pos":"noun","lv":"B2","fam":[["belong","verb"]],"col":["personal belongings","pack your belongings"],"ar":"أغراضك الشخصية التي معك","ex":"Please take all your {belongings} with you when you leave the plane.","ex_ar":"الرجاء أخذ كل أغراضك الشخصية معك عند مغادرة الطائرة.","gap":[["Does this bag {belong} to you?","belong to…: يخص فلان. بعد Does … يجي الفعل الأساسي."],["Do not leave your personal {belongings} in the car.","personal belongings: أغراضك الشخصية. دايماً بـ s."]],"near":["t01"]},
+ {"id":"t25","t":"travel","w":"check in","pos":"phrasal verb","lv":"B1","est":true,"fam":[["check-in","noun"]],"col":["check in online","check in at the hotel"],"ar":"يسجّل دخوله في الفندق أو يسجّل لرحلته في المطار","ex":"You can {check in} online the day before your flight.","ex_ar":"تستطيع أن تسجّل لرحلتك عبر الإنترنت قبلها بيوم.","gap":[["Guests can {check in} at the hotel after two o'clock.","check in at the hotel: تسجّل دخولك في الفندق. بعد can يجي الفعل."],["Have your passport ready when you {check in} for your flight.","check in for a flight: تسجّل لرحلتك في المطار."]]},
 
- {"id":"d01","t":"daily","w":"apology","pos":"noun","lv":"B1","fam":[["apologize","verb"]],"col":["make an apology","accept an apology"],"ar":"اعتذار","ex":"I think you should send her an {apology}.","ex_ar":"أظن أنه ينبغي أن ترسل لها اعتذاراً.","task":"اكتب اعتذاراً قصيراً لزميل تأخرت عليه."},
- {"id":"d02","t":"daily","w":"mention","pos":"verb","lv":"B1","fam":[],"col":["mention a problem","forget to mention"],"ar":"يذكر شيئاً باختصار في كلامه","ex":"Did she {mention} the meeting when you spoke to her?","ex_ar":"هل ذكرت الاجتماع حين كلّمتها؟","task":"اكتب جملة عن شيء نسيت أن تذكره لمديرك."},
- {"id":"d03","t":"daily","w":"persuade","pos":"verb","lv":"B1","fam":[["persuasive","adjective"]],"col":["persuade someone to stay","try to persuade"],"ar":"يُقنع شخصاً أن يفعل شيئاً","ex":"I tried to {persuade} my brother to see a doctor.","ex_ar":"حاولت أن أقنع أخي بأن يراجع طبيباً.","task":"اكتب جملة عن شخص أقنعته أن يفعل شيئاً.","near":["d04"]},
- {"id":"d04","t":"daily","w":"convince","pos":"verb","lv":"B1","fam":[["convinced","adjective"],["convincing","adjective"]],"col":["convince someone that it is true","hard to convince"],"ar":"يجعل شخصاً يصدّق أن شيئاً صحيح","ex":"The results did not {convince} the manager that the plan was working.","ex_ar":"لم تقنع النتائجُ المديرَ بأن الخطة ناجحة.","task":"اكتب جملة عن رأي أقنعك به صديق.","near":["d03"]},
- {"id":"d05","t":"daily","w":"interrupt","pos":"verb","lv":"B1","fam":[["interruption","noun"]],"col":["interrupt a meeting","sorry to interrupt"],"ar":"يقاطع كلام شخص أو عمله","ex":"Sorry to {interrupt}, but there is a call for you.","ex_ar":"عذراً على المقاطعة، لكن هناك اتصال لك.","task":"اكتب جملة مهذبة تقاطع بها اجتماعاً."},
- {"id":"d06","t":"daily","w":"ignore","pos":"verb","lv":"B1","fam":[],"col":["ignore a message","ignore the problem"],"ar":"يتجاهل: لا يهتم ولا يرد","ex":"Do not {ignore} the pain if it comes back.","ex_ar":"لا تتجاهل الألم إذا رجع.","task":"اكتب جملة عن رسالة تجاهلتها ولماذا."},
- {"id":"d07","t":"daily","w":"respond","pos":"verb","lv":"B1","fam":[["response","noun"]],"col":["respond to an email","respond quickly"],"ar":"يرد على رسالة أو طلب","ex":"We try to {respond} to every message within one day.","ex_ar":"نحاول أن نرد على كل رسالة خلال يوم واحد.","task":"اكتب جملة: كم تأخذ حتى ترد على رسائل العمل؟"},
- {"id":"d08","t":"daily","w":"insist","pos":"verb","lv":"B1","fam":[],"col":["insist on paying","insist that he stays"],"ar":"يُصرّ على شيء ولا يقبل غيره","ex":"My parents always {insist} on paying for dinner.","ex_ar":"والداي يصرّان دائماً على دفع ثمن العشاء.","task":"اكتب جملة عن شيء تصرّ عليه دائماً.","not":["assist","resist","inside"]},
- {"id":"d09","t":"daily","w":"deny","pos":"verb","lv":"B1","fam":[["denial","noun"]],"col":["deny a mistake","deny that it happened"],"ar":"ينكر: يقول إن الشيء غير صحيح","ex":"He cannot {deny} that he was late again.","ex_ar":"لا يستطيع أن ينكر أنه تأخر مرة أخرى.","task":"اكتب جملة عن شخص أنكر شيئاً فعله."},
- {"id":"d10","t":"daily","w":"forgive","pos":"verb","lv":"B1","fam":[["forgiveness","noun"]],"col":["forgive someone for a mistake","forgive and forget"],"ar":"يسامح","ex":"Please {forgive} me for forgetting your birthday.","ex_ar":"سامحني أرجوك على نسياني عيد ميلادك.","task":"اكتب جملة تطلب فيها السماح من صديق."},
- {"id":"d11","t":"daily","w":"embarrassed","pos":"adjective","lv":"B1","fam":[["embarrassing","adjective"],["embarrass","verb"]],"col":["feel embarrassed","embarrassed about a mistake"],"ar":"محرَج: يشعر بالإحراج","ex":"I felt {embarrassed} when I forgot his name.","ex_ar":"شعرت بالإحراج حين نسيت اسمه.","task":"اكتب جملة عن موقف شعرت فيه بالإحراج."},
- {"id":"d12","t":"daily","w":"annoyed","pos":"adjective","lv":"B1","fam":[["annoy","verb"],["annoying","adjective"]],"col":["annoyed with someone","get annoyed"],"ar":"متضايق ومنزعج قليلاً من شخص أو شيء","ex":"She was {annoyed} because nobody answered her email.","ex_ar":"كانت متضايقة لأن أحداً لم يرد على إيميلها.","task":"اكتب جملة عن شيء يضايقك في الطريق أو العمل.","near":["d18"]},
- {"id":"d13","t":"daily","w":"misunderstanding","pos":"noun","lv":"B1","fam":[["misunderstand","verb"]],"col":["a small misunderstanding","clear up a misunderstanding"],"ar":"سوء فهم","ex":"It was just a {misunderstanding} about the time of the meeting.","ex_ar":"كان مجرد سوء فهم حول وقت الاجتماع.","task":"اكتب جملة عن سوء فهم حصل بينك وبين شخص."},
- {"id":"d14","t":"daily","w":"patience","pos":"noun","lv":"B1","fam":[["patient","adjective"],["impatient","adjective"]],"col":["lose your patience","have patience with children"],"ar":"صبر","ex":"Teaching children needs a lot of {patience}.","ex_ar":"تعليم الأطفال يحتاج إلى صبر كثير.","task":"اكتب جملة عن موقف يحتاج إلى صبر.","not":["patients"]},
- {"id":"d15","t":"daily","w":"honest","pos":"adjective","lv":"B1","fam":[["honesty","noun"],["honestly","adverb"]],"col":["to be honest","an honest answer"],"ar":"صادق وصريح","ex":"To be {honest}, I did not like the food.","ex_ar":"بصراحة، لم يعجبني الأكل.","task":"اكتب جملة تبدأ بـ To be honest."},
- {"id":"d16","t":"daily","w":"generous","pos":"adjective","lv":"B1","fam":[["generosity","noun"]],"col":["a generous person","generous with his time"],"ar":"كريم","ex":"Our neighbors are very {generous} and often bring us food.","ex_ar":"جيراننا كرماء جداً ويحضرون لنا الطعام كثيراً.","task":"اكتب جملة عن أكرم شخص تعرفه."},
- {"id":"d17","t":"daily","w":"curious","pos":"adjective","lv":"B1","fam":[["curiosity","noun"]],"col":["curious about something","a curious child"],"ar":"فضولي: يحب أن يعرف","ex":"Children are always {curious} about how things work.","ex_ar":"الأطفال فضوليون دائماً ويريدون أن يعرفوا كيف تعمل الأشياء.","task":"اكتب جملة عن شيء عندك فضول أن تعرفه.","not":["furious","curios"]},
- {"id":"d18","t":"daily","w":"frustrated","pos":"adjective","lv":"B1","fam":[["frustrating","adjective"],["frustration","noun"]],"col":["feel frustrated","frustrated with the slow system"],"ar":"محبَط لأنه لا يستطيع أن يفعل ما يريد","ex":"He gets {frustrated} when the internet is slow.","ex_ar":"يشعر بالإحباط حين يكون الإنترنت بطيئاً.","task":"اكتب جملة عن شيء يجعلك محبطاً.","near":["d12"]},
- {"id":"d19","t":"daily","w":"occasion","pos":"noun","lv":"B1","fam":[["occasionally","adverb"],["occasional","adjective"]],"col":["a special occasion","on one occasion"],"ar":"مناسبة خاصة أو رسمية","ex":"We only use these plates on a special {occasion}.","ex_ar":"نستخدم هذه الصحون في المناسبات الخاصة فقط.","task":"اكتب جملة عن آخر مناسبة خاصة حضرتها."},
- {"id":"d20","t":"daily","w":"afford","pos":"verb","lv":"B1","fam":[["affordable","adjective"]],"col":["can afford a car","cannot afford to wait"],"ar":"يقدر على ثمن شيء: عنده مال يكفي","ex":"We cannot {afford} a new car this year.","ex_ar":"لا نقدر على شراء سيارة جديدة هذه السنة.","task":"اكتب جملة عن شيء تريده ولا تقدر على ثمنه الآن.","not":["effort"]},
- {"id":"d21","t":"daily","w":"eventually","pos":"adverb","lv":"B1","fam":[["eventual","adjective"]],"col":["eventually arrive","eventually find a solution"],"ar":"في النهاية: بعد وقت طويل أو محاولات","ex":"We got lost twice, but {eventually} we found the hotel.","ex_ar":"ضعنا مرتين، لكننا وجدنا الفندق في النهاية.","task":"اكتب جملة عن شيء نجحت فيه في النهاية بعد محاولات."},
- {"id":"d22","t":"daily","w":"sensible","pos":"adjective","lv":"B2","fam":[["sensibly","adverb"]],"col":["a sensible decision","a sensible idea"],"ar":"عاقل ومنطقي في قراراته. ليست بمعنى «حسّاس»","ex":"It was a {sensible} decision to leave early before the traffic.","ex_ar":"كان قراراً عاقلاً أن نخرج مبكرين قبل الزحمة.","task":"اكتب جملة عن قرار عاقل أخذته.","not":["sensitive"]},
- {"id":"d23","t":"daily","w":"clarify","pos":"verb","lv":"B2","fam":[["clarification","noun"]],"col":["clarify a point","clarify what you mean"],"ar":"يوضّح شيئاً غير مفهوم","ex":"Could you {clarify} the last point, please?","ex_ar":"هل يمكن أن توضّح النقطة الأخيرة من فضلك؟","task":"اكتب سؤالاً مهذباً تطلب فيه توضيح شيء.","not":["clarity"]},
- {"id":"d24","t":"daily","w":"look forward to","pos":"phrase","lv":"B1","est":true,"fam":[],"col":["look forward to the weekend","look forward to seeing you"],"ar":"يتطلع إلى شيء قادم وينتظره بسرور","ex":"I {look forward to} seeing you at the wedding.","ex_ar":"أتطلع إلى رؤيتك في الزواج.","task":"اكتب جملة عن شيء تنتظره بشوق هذا الشهر. بعد to يأتي الفعل بـ ‎-ing."},
- {"id":"d25","t":"daily","w":"run out of","pos":"phrasal verb","lv":"B1","est":true,"fam":[],"col":["run out of time","run out of gas"],"ar":"ينفد ما عنده من شيء ولا يبقى منه","ex":"We always {run out of} milk on Fridays.","ex_ar":"ينفد عندنا الحليب دائماً يوم الجمعة.","task":"اكتب جملة عن شيء نفد عندك هذا الأسبوع."}
+ {"id":"d01","t":"daily","w":"apology","pos":"noun","lv":"B1","fam":[["apologize","verb"]],"col":["make an apology","accept an apology"],"ar":"اعتذار","ex":"I think you should send her an {apology}.","ex_ar":"أظن أنه ينبغي أن ترسل لها اعتذاراً.","gap":[["I was wrong, and I want to {apologize} for what I said.","بعد want to نحتاج الفعل: apologize = يعتذر."],["Please accept my {apology} for the late reply.","accept an apology: يقبل الاعتذار. بعد my نحتاج الاسم."]]},
+ {"id":"d02","t":"daily","w":"mention","pos":"verb","lv":"B1","fam":[],"col":["mention a problem","forget to mention"],"ar":"يذكر شيئاً باختصار في كلامه","ex":"Did she {mention} the meeting when you spoke to her?","ex_ar":"هل ذكرت الاجتماع حين كلّمتها؟","gap":[["I forgot to {mention} that the shop closes early on Fridays.","forget to mention: نسيت أذكر. بعد to يجي الفعل."],["Please do not {mention} the party to Sara. It is a surprise.","mention = يذكر الشي في كلامه باختصار."]]},
+ {"id":"d03","t":"daily","w":"persuade","pos":"verb","lv":"B1","fam":[["persuasive","adjective"]],"col":["persuade someone to stay","try to persuade"],"ar":"يُقنع شخصاً أن يفعل شيئاً","ex":"I tried to {persuade} my brother to see a doctor.","ex_ar":"حاولت أن أقنع أخي بأن يراجع طبيباً.","gap":[["We gave her many good reasons, but nobody could {persuade} her to change her mind.","persuade someone to…: يقنعه يسوي شي. بعد could الفعل الأساسي."],["She is a very {persuasive} speaker: she can easily make people change their minds.","قبل speaker نحتاج صفة: persuasive = مُقنع."]],"near":["d04"]},
+ {"id":"d04","t":"daily","w":"convince","pos":"verb","lv":"B1","fam":[["convinced","adjective"],["convincing","adjective"]],"col":["convince someone that it is true","hard to convince"],"ar":"يجعل شخصاً يصدّق أن شيئاً صحيح","ex":"The results did not {convince} the manager that the plan was working.","ex_ar":"لم تقنع النتائجُ المديرَ بأن الخطة ناجحة.","gap":[["My father is hard to {convince}. He wants to see proof.","hard to convince: صعب تقنعه. بعد to يجي الفعل."],["His story was not very {convincing}, so nobody believed him.","القصة نفسها مُقنعة أو لا: convincing بـ ing. الشخص المقتنع: convinced."]],"near":["d03"]},
+ {"id":"d05","t":"daily","w":"interrupt","pos":"verb","lv":"B1","fam":[["interruption","noun"]],"col":["interrupt a meeting","sorry to interrupt"],"ar":"يقاطع كلام شخص أو عمله","ex":"Sorry to {interrupt}, but there is a call for you.","ex_ar":"عذراً على المقاطعة، لكن هناك اتصال لك.","gap":[["Please do not {interrupt} me while I am speaking.","بعد do not نحتاج الفعل الأساسي: interrupt = يقاطع."],["I worked for three hours without any {interruption}.","بعد without any نحتاج اسم: interruption = مقاطعة."]]},
+ {"id":"d06","t":"daily","w":"ignore","pos":"verb","lv":"B1","fam":[],"col":["ignore a message","ignore the problem"],"ar":"يتجاهل: لا يهتم ولا يرد","ex":"Do not {ignore} the pain if it comes back.","ex_ar":"لا تتجاهل الألم إذا رجع.","gap":[["I sent him three messages, but he chose to {ignore} them.","ignore a message: يتجاهل الرسالة وما يرد."],["We cannot {ignore} the problem any longer. We have to fix it.","ignore the problem: يتجاهل المشكلة."]]},
+ {"id":"d07","t":"daily","w":"respond","pos":"verb","lv":"B1","fam":[["response","noun"]],"col":["respond to an email","respond quickly"],"ar":"يرد على رسالة أو طلب","ex":"We try to {respond} to every message within one day.","ex_ar":"نحاول أن نرد على كل رسالة خلال يوم واحد.","gap":[["I wrote to the company last week, but I am still waiting for a {response}.","بعد a نحتاج اسم: response = رد."],["She did not {respond} to my email, so I called her.","respond to…: يرد على. بعد did not الفعل الأساسي."]]},
+ {"id":"d08","t":"daily","w":"insist","pos":"verb","lv":"B1","fam":[],"col":["insist on paying","insist that he stays"],"ar":"يُصرّ على شيء ولا يقبل غيره","ex":"My parents always {insist} on paying for dinner.","ex_ar":"والداي يصرّان دائماً على دفع ثمن العشاء.","gap":[["If you {insist}, I will stay for one more cup of tea.","insist = يُصرّ. إذا أصرّيت، بأجلس."],["I {insist} that you stay with us tonight. It is too late to drive.","insist that…: أُصرّ إنك تسوي كذا."]],"not":["assist","resist","inside"]},
+ {"id":"d09","t":"daily","w":"deny","pos":"verb","lv":"B1","fam":[["denial","noun"]],"col":["deny a mistake","deny that it happened"],"ar":"ينكر: يقول إن الشيء غير صحيح","ex":"He cannot {deny} that he was late again.","ex_ar":"لا يستطيع أن ينكر أنه تأخر مرة أخرى.","gap":[["Did he admit the mistake or {deny} it?","deny عكس admit: ينكر. بعد Did he … يجي الفعل الأساسي."],["Nobody believed his {denial}, because three people saw him there.","بعد his نحتاج اسم: denial = إنكار."]]},
+ {"id":"d10","t":"daily","w":"forgive","pos":"verb","lv":"B1","fam":[["forgiveness","noun"]],"col":["forgive someone for a mistake","forgive and forget"],"ar":"يسامح","ex":"Please {forgive} me for forgetting your birthday.","ex_ar":"سامحني أرجوك على نسياني عيد ميلادك.","gap":[["It was a small mistake. Let's {forgive} and forget.","forgive and forget: نسامح وننسى. بعد Let's الفعل الأساسي."],["He asked his mother for {forgiveness} after the argument.","ask for forgiveness: يطلب السماح. بعد for نحتاج الاسم."]]},
+ {"id":"d11","t":"daily","w":"embarrassed","pos":"adjective","lv":"B1","fam":[["embarrassing","adjective"],["embarrass","verb"]],"col":["feel embarrassed","embarrassed about a mistake"],"ar":"محرَج: يشعر بالإحراج","ex":"I felt {embarrassed} when I forgot his name.","ex_ar":"شعرت بالإحراج حين نسيت اسمه.","gap":[["It was so {embarrassing} when my phone rang during the meeting.","الموقف نفسه محرِج: embarrassing بـ ing. الشخص: embarrassed."],["Please do not {embarrass} me in front of my friends.","بعد do not نحتاج الفعل: embarrass = يحرج."]]},
+ {"id":"d12","t":"daily","w":"annoyed","pos":"adjective","lv":"B1","fam":[["annoy","verb"],["annoying","adjective"]],"col":["annoyed with someone","get annoyed"],"ar":"متضايق ومنزعج قليلاً من شخص أو شيء","ex":"She was {annoyed} because nobody answered her email.","ex_ar":"كانت متضايقة لأن أحداً لم يرد على إيميلها.","gap":[["That noise is really {annoying}. Can you turn it off?","الصوت نفسه مزعج: annoying بـ ing. الشخص المتضايق: annoyed."],["My brother gets {annoyed} when I use his car without asking.","get annoyed: يتضايق. الشخص نفسه: annoyed بـ ed."]],"near":["d18"]},
+ {"id":"d13","t":"daily","w":"misunderstanding","pos":"noun","lv":"B1","fam":[["misunderstand","verb"]],"col":["a small misunderstanding","clear up a misunderstanding"],"ar":"سوء فهم","ex":"It was just a {misunderstanding} about the time of the meeting.","ex_ar":"كان مجرد سوء فهم حول وقت الاجتماع.","gap":[["Let's talk and clear up this {misunderstanding}.","clear up a misunderstanding: نوضّح سوء الفهم وننهيه."],["Please do not {misunderstand} me. I am not angry with you.","بعد do not نحتاج الفعل: misunderstand = يفهم غلط."]]},
+ {"id":"d14","t":"daily","w":"patience","pos":"noun","lv":"B1","fam":[["patient","adjective"],["impatient","adjective"]],"col":["lose your patience","have patience with children"],"ar":"صبر","ex":"Teaching children needs a lot of {patience}.","ex_ar":"تعليم الأطفال يحتاج إلى صبر كثير.","gap":[["The bus was an hour late, and people started to lose their {patience}.","lose your patience: يفقد صبره. بعد their نحتاج الاسم."],["Be {patient}. The doctor will see you in ten minutes.","بعد Be نحتاج صفة: patient = صبور. الاسم patience."]],"not":["patients"]},
+ {"id":"d15","t":"daily","w":"honest","pos":"adjective","lv":"B1","fam":[["honesty","noun"],["honestly","adverb"]],"col":["to be honest","an honest answer"],"ar":"صادق وصريح","ex":"To be {honest}, I did not like the food.","ex_ar":"بصراحة، لم يعجبني الأكل.","gap":[["I asked a simple question, and I want an {honest} answer.","an honest answer: جواب صادق."],["Thank you for your {honesty}. Not everyone tells the truth.","بعد your نحتاج اسم: honesty = الصدق والصراحة."]]},
+ {"id":"d16","t":"daily","w":"generous","pos":"adjective","lv":"B1","fam":[["generosity","noun"]],"col":["a generous person","generous with his time"],"ar":"كريم","ex":"Our neighbors are very {generous} and often bring us food.","ex_ar":"جيراننا كرماء جداً ويحضرون لنا الطعام كثيراً.","gap":[["He is very {generous} with his time and always helps new workers.","generous with…: كريم بوقته أو ماله."],["We will never forget the {generosity} of the people in that village.","بعد the نحتاج اسم: generosity = الكرم."]]},
+ {"id":"d17","t":"daily","w":"curious","pos":"adjective","lv":"B1","fam":[["curiosity","noun"]],"col":["curious about something","a curious child"],"ar":"فضولي: يحب أن يعرف","ex":"Children are always {curious} about how things work.","ex_ar":"الأطفال فضوليون دائماً ويريدون أن يعرفوا كيف تعمل الأشياء.","gap":[["I am {curious} about your new job. What do you do there?","curious about…: عنده فضول يعرف عن الشي."],["I opened the box out of {curiosity}.","out of curiosity: من باب الفضول. بعد of نحتاج الاسم."]],"not":["furious","curios"]},
+ {"id":"d18","t":"daily","w":"frustrated","pos":"adjective","lv":"B1","fam":[["frustrating","adjective"],["frustration","noun"]],"col":["feel frustrated","frustrated with the slow system"],"ar":"محبَط لأنه لا يستطيع أن يفعل ما يريد","ex":"He gets {frustrated} when the internet is slow.","ex_ar":"يشعر بالإحباط حين يكون الإنترنت بطيئاً.","gap":[["It is {frustrating} when you study hard and still fail the test.","الموقف نفسه يحبط: frustrating بـ ing. الشخص: frustrated."],["She felt {frustrated} with the slow system and asked for a new computer.","feel frustrated with…: محبَطة من. الشخص: frustrated بـ ed."]],"near":["d12"]},
+ {"id":"d19","t":"daily","w":"occasion","pos":"noun","lv":"B1","fam":[["occasionally","adverb"],["occasional","adjective"]],"col":["a special occasion","on one occasion"],"ar":"مناسبة خاصة أو رسمية","ex":"We only use these plates on a special {occasion}.","ex_ar":"نستخدم هذه الصحون في المناسبات الخاصة فقط.","gap":[["I do not eat fast food often, but I {occasionally} have a burger.","قبل الفعل نحتاج ظرف: occasionally = أحياناً، مو دايماً."],["On one {occasion}, the plane was six hours late.","on one occasion: في مرة من المرات."]]},
+ {"id":"d20","t":"daily","w":"afford","pos":"verb","lv":"B1","fam":[["affordable","adjective"]],"col":["can afford a car","cannot afford to wait"],"ar":"يقدر على ثمن شيء: عنده مال يكفي","ex":"We cannot {afford} a new car this year.","ex_ar":"لا نقدر على شراء سيارة جديدة هذه السنة.","gap":[["The apartments in this area are nice and {affordable}, so young families can pay the rent.","نحتاج صفة: affordable = سعره مقدور عليه."],["The patient is very sick. We cannot {afford} to wait.","cannot afford to wait: ما نقدر نتحمّل الانتظار."]],"not":["effort"]},
+ {"id":"d21","t":"daily","w":"eventually","pos":"adverb","lv":"B1","fam":[["eventual","adjective"]],"col":["eventually arrive","eventually find a solution"],"ar":"في النهاية: بعد وقت طويل أو محاولات","ex":"We got lost twice, but {eventually} we found the hotel.","ex_ar":"ضعنا مرتين، لكننا وجدنا الفندق في النهاية.","gap":[["The bus was very late, but it {eventually} arrived.","eventually = في النهاية، بعد انتظار طويل."],["It took three meetings, but we {eventually} found a solution.","eventually find a solution: نلاقي حل في النهاية بعد محاولات."]]},
+ {"id":"d22","t":"daily","w":"sensible","pos":"adjective","lv":"B2","fam":[["sensibly","adverb"]],"col":["a sensible decision","a sensible idea"],"ar":"عاقل ومنطقي في قراراته. ليست بمعنى «حسّاس»","ex":"It was a {sensible} decision to leave early before the traffic.","ex_ar":"كان قراراً عاقلاً أن نخرج مبكرين قبل الزحمة.","gap":[["Taking an umbrella is a {sensible} idea. It may rain later.","a sensible idea: فكرة عاقلة ومنطقية. أما sensitive فمعناها حسّاس."],["He always spends his money {sensibly} and never buys things he does not need.","نحتاج ظرف يوصف الفعل spends: sensibly = بعقل."]],"not":["sensitive"]},
+ {"id":"d23","t":"daily","w":"clarify","pos":"verb","lv":"B2","fam":[["clarification","noun"]],"col":["clarify a point","clarify what you mean"],"ar":"يوضّح شيئاً غير مفهوم","ex":"Could you {clarify} the last point, please?","ex_ar":"هل يمكن أن توضّح النقطة الأخيرة من فضلك؟","gap":[["I did not understand. Can you {clarify} what you mean?","clarify what you mean: توضّح قصدك. بعد Can you يجي الفعل."],["I asked the teacher for {clarification} about the homework instructions.","ask for clarification: يطلب توضيح. بعد for نحتاج الاسم."]],"not":["clarity"]},
+ {"id":"d24","t":"daily","w":"look forward to","pos":"phrase","lv":"B1","est":true,"fam":[],"col":["look forward to the weekend","look forward to seeing you"],"ar":"يتطلع إلى شيء قادم وينتظره بسرور","ex":"I {look forward to} seeing you at the wedding.","ex_ar":"أتطلع إلى رؤيتك في الزواج.","gap":[["After a busy week, we all {look forward to} the weekend.","look forward to + اسم: نتطلع له وننتظره بفرح."],["The children {look forward to} visiting their grandmother every summer.","look forward to + فعل بـ ing: visiting، مو visit."]]},
+ {"id":"d25","t":"daily","w":"run out of","pos":"phrasal verb","lv":"B1","est":true,"fam":[],"col":["run out of time","run out of gas"],"ar":"ينفد ما عنده من شيء ولا يبقى منه","ex":"We always {run out of} milk on Fridays.","ex_ar":"ينفد عندنا الحليب دائماً يوم الجمعة.","gap":[["Hurry up, or we will {run out of} time.","run out of time: يخلص الوقت. بعد will يجي الفعل الأساسي."],["Fill the tank now. We do not want to {run out of} gas on the highway.","run out of gas: يخلص البنزين."]]}
 ],
 "upgrades": [],
 "upgrade_examples": [
@@ -392,7 +393,8 @@ const DATA=JSON.parse(document.getElementById('vocab-data').textContent);
 /* check:start — pure logic (no DOM). tests/vocab-check.mjs runs this block as it is. */
 const KEY='omar_vocab_v1';       /* the only key this page reads or writes */
 const DAILY_NEW=5;               /* new clusters a day */
-const CONFIRM_DAYS=3;            /* teacher confirms free use on this many different days */
+const MASTER_DAYS=3;             /* a cluster is Acquired after right answers on this many different days */
+const REVIEW_MAX=10;             /* clusters in one typed review (three exercises each) */
 const IV=[0,1,3,7,21];           /* days until the next typed review, by step */
 const ST_AR=['جديدة','أتعلّمها','أستخدمها','مكتسبة'];
 const ST_EN=['New','Learning','Using','Acquired'];
@@ -421,15 +423,16 @@ function osa(a,b){
 /* every headword and family word in the data: none of them may pass as a spelling slip of another word */
 const KNOWN={};
 WORDS.forEach(c=>{[c.w].concat((c.fam||[]).map(f=>f[0])).forEach(x=>{const k=normAns(x);(KNOWN[k]=KNOWN[k]||[]).push(c.id);});});
-/* Typed answer against one cluster.
+/* Typed answer against one word of a cluster: ans is the headword, or the word of a gap sentence.
    exact: the word. slip: one letter added, missing, changed or swapped in a word of 5 letters or more, same first letter,
-   and not another word we know (family word, another headword, a listed look-alike). Anything else is wrong.
-   Returns {ok, kind:'exact'|'slip'|'family'|'other'|'wrong'|'empty', fam?} */
-function checkTyped(val,c){
-  const a=normAns(c.w),x=coreAns(val,c.w);
+   and not another word we know (a word of the same cluster, another headword, a listed look-alike). Anything else is wrong.
+   strict (gap sentences, where the form of the word is part of the question): a missing or extra final s, d or e is never a slip.
+   Returns {ok, kind:'exact'|'slip'|'family'|'other'|'wrong'|'empty', fam?}  (family: another word of the same cluster) */
+function checkWord(val,c,ans,strict){
+  const a=normAns(ans),x=coreAns(val,ans);
   if(!x)return {ok:false,kind:'empty'};
   if(x===a)return {ok:true,kind:'exact'};
-  const fam=(c.fam||[]).filter(f=>normAns(f[0])===x)[0];
+  const fam=[[c.w,c.pos]].concat(c.fam||[]).filter(f=>normAns(f[0])===x)[0];
   if(fam)return {ok:false,kind:'family',fam:fam};
   if((c.not||[]).some(n=>normAns(n)===x)||KNOWN[x])return {ok:false,kind:'other'};
   if(x.replace(/ /g,'')===a.replace(/ /g,''))return {ok:true,kind:'slip'};   /* "checkin" for "check in" */
@@ -438,11 +441,18 @@ function checkTyped(val,c){
     const diff=[];for(let i=0;i<ta.length;i++)if(ta[i]!==tx[i])diff.push(i);
     if(diff.length===1){
       const A=ta[diff[0]],X=tx[diff[0]];
-      if(A.length>=5&&/^[a-z']+$/.test(X)&&X[0]===A[0]&&osa(X,A)===1)return {ok:true,kind:'slip'};
+      const ending=(X.indexOf(A)===0&&/^[sde]$/.test(X.slice(A.length)))||(A.indexOf(X)===0&&/^[sde]$/.test(A.slice(X.length)));
+      if(A.length>=5&&/^[a-z']+$/.test(X)&&X[0]===A[0]&&osa(X,A)===1&&!(strict&&ending))return {ok:true,kind:'slip'};
     }
   }
   return {ok:false,kind:'wrong'};
 }
+/* the headword typed from its Arabic meaning */
+function checkTyped(val,c){return checkWord(val,c,c.w,false);}
+/* The exercises of a cluster that the page checks itself. 0: the headword from its Arabic meaning. 1 and 2: its two gap sentences. */
+function gapParts(c,k){const g=c.gap[k-1],m=/^(.*)\{([^}]*)\}(.*)$/.exec(g[0])||['',g[0],'',''];return {a:m[1],w:m[2],b:m[3],full:m[1]+m[2]+m[3],why:g[1]};}
+function exAnswer(c,k){return k?gapParts(c,k).w:c.w;}
+function checkEx(val,c,k){return checkWord(val,c,exAnswer(c,k),k>0);}
 /* the letters hint under a typed question: first letter, then one mark for every other letter */
 function pattern(w){
   return String(w).split(' ').map((p,i)=>(i?'_':p[0])+Array(p.length).join(' _')).join('   ');
@@ -450,20 +460,23 @@ function pattern(w){
 /* the example with the headword taken out, and the headword marked */
 function exParts(c){const m=/^(.*)\{([^}]*)\}(.*)$/.exec(c.ex)||['',c.ex,'',''];return {a:m[1],w:m[2],b:m[3],full:m[1]+m[2]+m[3]};}
 
-/* ---- stored state: {v:1, items:{<id>:{s,n,b,d,r,w,c[,x]}}, voice:{name,rate}, topic, log:{<day>:[answers,right]}, updatedAt}
+/* ---- stored state: {v:1, items:{<id>:{s,n,b,d,r,w,c[,p][,x]}}, voice:{name,rate}, topic, log:{<day>:[answers,right]}, updatedAt}
    s: 0 shown but meaning not known yet, 1 Learning, 2 Using, 3 Acquired · n: day it was first shown · b: review step 0..4
-   d: day of the next typed review · r, w: right and wrong typed answers · c: days the teacher confirmed free use
-   x: 1 = last typed answer wrong, 2 = wrong today and typed right after seeing the answer (comes back tomorrow) */
+   d: day of the next typed review · r, w: right and wrong typed answers
+   c: the days that count for Acquired (all three exercises right at the first try; in older saves: days the teacher confirmed)
+   p: [day, right, wrongFirst] = the round of that day. Bit k of right: exercise k was answered right. Bit k of wrongFirst: its first answer was wrong.
+   x: written by the first version of the page (last answer wrong); read, never written, dropped when a round is finished */
 const RATES=[0.75,0.85,1];
 function blankState(){return {v:1,items:{},voice:{name:'',rate:1},topic:'mix',log:{},updatedAt:0};}
 const isDay=x=>typeof x==='number'&&isFinite(x)&&x>=0&&Math.floor(x)===x;
 function cleanItem(r){
   if(!r||typeof r!=='object'||Array.isArray(r))return null;
   if([0,1,2,3].indexOf(r.s)<0||!isDay(r.n)||!isDay(r.d)||!isDay(r.r)||!isDay(r.w)||[0,1,2,3,4].indexOf(r.b)<0)return null;
-  const c=Array.isArray(r.c)?r.c.filter(isDay).filter((d,i,a)=>a.indexOf(d)===i).sort((p,q)=>p-q).slice(0,CONFIRM_DAYS):[];
+  const c=Array.isArray(r.c)?r.c.filter(isDay).filter((d,i,a)=>a.indexOf(d)===i).sort((p,q)=>p-q).slice(0,MASTER_DAYS):[];
   const o={s:r.s,n:r.n,b:r.b,d:r.d,r:r.r,w:r.w,c:c};
   if(r.x===1||r.x===2)o.x=r.x;
-  if(o.s===3&&c.length<CONFIRM_DAYS)o.s=2;   /* Acquired only with the three confirmed days */
+  if(Array.isArray(r.p)&&r.p.length===3&&isDay(r.p[0])&&[r.p[1],r.p[2]].every(m=>isDay(m)&&m<8))o.p=[r.p[0],r.p[1],r.p[2]];
+  if(o.s===3&&c.length<MASTER_DAYS)o.s=2;   /* Acquired only with the three days */
   return o;
 }
 /* anything that is not a valid entry is left out; nothing is invented */
@@ -512,33 +525,52 @@ function lessonIds(S,t,topic){
 function introduce(S,ids,t){ids.forEach(id=>{if(BY_ID[id]&&!S.items[id])S.items[id]={s:0,n:t,b:0,d:t,r:0,w:0,c:[]};});}
 /* meaning question answered right: Learning. The typed review is due at once. */
 function markKnown(S,id,t){const r=S.items[id];if(r&&r.s<1){r.s=1;r.d=t;}return r;}
-/* typed answer. Right at the first try of the day: one step up, and Learning becomes Using.
-   Right only after the answer was shown today: no step, it comes back tomorrow. Wrong: one step down, once a day, due today. */
-function gradeTyped(S,id,ok,t){
-  const r=S.items[id];if(!r||r.s<1)return null;
-  const slipToday=(r.x===1&&r.d===t)||(r.x===2&&r.d===t+1);
-  if(ok){
-    r.r++;
-    if(r.x===1&&r.d===t){r.x=2;r.d=t+1;}
-    else if(r.d<=t){r.b=Math.min(r.b+1,4);r.d=t+IV[r.b];delete r.x;if(r.s<2)r.s=2;}
-  }else{
-    r.w++;
-    if(!slipToday)r.b=Math.max(r.b-1,0);
-    r.x=1;r.d=t;
+/* One answer to exercise k (0 meaning, 1 and 2 gap sentences) of a cluster on day t.
+   The three exercises of a day are one round. Round finished with every first answer right: the day counts
+   (c), one step up, Learning becomes Using, and with MASTER_DAYS days the cluster is Acquired.
+   A first answer wrong: one step down (once a day), an Acquired cluster goes back to Using and loses its last day,
+   and when the round is finished the cluster comes back tomorrow; the day does not count. */
+function gradeEx(S,id,k,ok,t){
+  const r=S.items[id];if(!r||r.s<1||[0,1,2].indexOf(k)<0)return null;
+  if(!r.p||r.p[0]!==t)r.p=[t,0,0];
+  const bit=1<<k,first=!(r.p[1]&bit)&&!(r.p[2]&bit),over=r.p[1]===7;
+  if(ok)r.r++;else r.w++;
+  if(over)return r;                      /* today's round is finished: more practice changes nothing */
+  if(!ok){
+    if(first){
+      if(!r.p[2]){r.b=Math.max(r.b-1,0);if(r.s===3){r.s=2;r.c.pop();}}
+      r.p[2]|=bit;
+    }
+    if(r.d>t)r.d=t;
+    return r;
+  }
+  r.p[1]|=bit;
+  if(r.p[1]===7){
+    delete r.x;
+    if(r.p[2])r.d=t+1;
+    else{
+      r.b=Math.min(r.b+1,4);r.d=t+IV[r.b];
+      if(r.c.indexOf(t)<0&&r.c.length<MASTER_DAYS)r.c.push(t);
+      r.s=r.c.length>=MASTER_DAYS?3:2;
+    }
   }
   return r;
 }
-/* the teacher confirms that the word was used freely today. Only a word in Using can be confirmed, once a day. */
-function confirmFree(S,id,t){
-  const r=S.items[id];if(!r||r.s!==2||r.c.indexOf(t)>-1)return false;
-  r.c.push(t);if(r.c.length>=CONFIRM_DAYS)r.s=3;
-  return true;
-}
-/* takes back today's confirmation (a wrong tap) */
-function unconfirm(S,id,t){
-  const r=S.items[id];if(!r)return false;const k=r.c.indexOf(t);if(k<0)return false;
-  r.c.splice(k,1);if(r.s===3)r.s=2;
-  return true;
+/* the exercises of today's round that are not answered right yet */
+function exLeft(S,id,t){const r=S.items[id],done=r&&r.p&&r.p[0]===t?r.p[1]:0;return [0,1,2].filter(k=>!(done&(1<<k)));}
+/* The typed questions of a session, as [{id,k}].
+   Lesson: the meaning of every new word first, then the first gap sentences, then the second ones.
+   Review: what is left of today's round of every word, one exercise of each word at a time, in a mixed order. */
+function typedQueue(S,ids,t,lesson,rnd){
+  const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const rows=ids.map(id=>({id:id,ks:lesson?exLeft(S,id,t):mix(exLeft(S,id,t))})),out=[];
+  for(let i=0;i<3;i++){
+    const pass=[];
+    mix(rows).forEach(r=>{const k=lesson?(r.ks.indexOf(i)>-1?i:undefined):r.ks[i];if(k!==undefined)pass.push({id:r.id,k:k});});
+    if(pass.length>1&&out.length&&out[out.length-1].id===pass[0].id)pass.push(pass.shift());   /* never the same word twice in a row */
+    pass.forEach(x=>out.push(x));
+  }
+  return out;
 }
 const dueIds=(S,t)=>WORDS.filter(c=>{const r=S.items[c.id];return r&&r.s>=1&&r.d<=t;}).map(c=>c.id);
 function counts(S){const n=[0,0,0,0];WORDS.forEach(c=>{n[stateOf(S,c.id)]++;});return n;}
@@ -589,6 +621,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
 const en=(s,cls)=>'<bdi class="en'+(cls?' '+cls:'')+'" dir="ltr">'+esc(s)+'</bdi>';
+/* Arabic text with English words inside: every English run is kept left-to-right */
+function mixAr(s){
+  const re=/[A-Za-z][A-Za-z0-9'’ .…+=-]*[A-Za-z0-9…]|[A-Za-z]/g;let h='',last=0,m;
+  while((m=re.exec(s))){h+=esc(s.slice(last,m.index))+'<bdi class="en" dir="ltr">'+esc(m[0])+'</bdi>';last=m.index+m[0].length;}
+  return h+esc(s.slice(last));
+}
+const nDays=n=>n===1?'يوم':n===2?'يومين':'<b class="num-ltr">'+n+'</b> '+(n>=3&&n<=10?'أيام':'يوم');
 /* number + noun: 1 كلمة، 2 كلمتين، 3-10 كلمات، 11+ كلمة */
 function nWords(n){return n===1?'كلمة واحدة':n===2?'كلمتين':'<b class="num-ltr">'+n+'</b> '+(n>=3&&n<=10?'كلمات':'كلمة');}
 const ICON={spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>'};
@@ -660,7 +699,7 @@ function actionsHtml(){
   const t=today(),lesson=lessonIds(S,t,S.topic),due=dueIds(S,t).length,done=shownOn(S,t).length;
   let h='';
   if(lesson.length)h+='<button type="button" class="btn primary" data-act="lesson">'+(done&&lesson.some(id=>S.items[id])?'كمّل كلمات اليوم':'كلمات اليوم')+' <span class="num-ltr">('+lesson.length+')</span></button>';
-  if(due)h+='<button type="button" class="btn'+(lesson.length?'':' primary')+'" data-act="review">راجع بالكتابة <span class="num-ltr">('+Math.min(due,20)+')</span></button>';
+  if(due)h+='<button type="button" class="btn'+(lesson.length?'':' primary')+'" data-act="review">راجع بالكتابة <span class="num-ltr">('+Math.min(due,REVIEW_MAX)+')</span></button>';
   if(!h)h='<button type="button" class="btn" disabled>خلصت اليوم. الكلمات الجديدة بكرة</button>';
   return h;
 }
@@ -688,7 +727,7 @@ function chipsHtml(){
 }
 function stChip(S_,id){
   const s=stateOf(S_,id),r=S_.items[id];
-  return '<span class="st-chip s'+s+'">'+ST_AR[s]+(s===2&&r.c.length?' <span class="num-ltr">'+r.c.length+'/'+CONFIRM_DAYS+'</span>':'')+'</span>';
+  return '<span class="st-chip s'+s+'">'+ST_AR[s]+(s===2&&r.c.length?' <span class="num-ltr">'+r.c.length+'/'+MASTER_DAYS+'</span>':'')+'</span>';
 }
 function renderList(){
   $('#chips').innerHTML=chipsHtml();
@@ -709,7 +748,7 @@ function renderList(){
     h+='</div></section>';
   });
   if(!shown)h='<div class="empty">ما فيه كلمات بهذي التصفية.</div>';
-  h+='<p class="legend">جديدة ← أتعلّمها (عرفت معناها) ← أستخدمها (كتبتها صح بمساعدة الصفحة) ← مكتسبة (المعلّم أكّد إنك استخدمتها من نفسك في '+CONFIRM_DAYS+' أيام مختلفة).</p>';
+  h+='<p class="legend">جديدة ← أتعلّمها (عرفت معناها) ← أستخدمها (جاوبت تمارينها الثلاثة صح من أول مرة في يوم) ← مكتسبة (صح في '+MASTER_DAYS+' أيام مختلفة).</p>';
   $('#view-list').innerHTML=h;
 }
 
@@ -717,7 +756,7 @@ function renderList(){
 function markHtml(s){return esc(s).replace(/\{([^}]*)\}/g,'<mark>$1</mark>');}
 function renderUp(){
   const real=DATA.upgrades||[],demo=!real.length,list=demo?(DATA.upgrade_examples||[]):real;
-  let h='<h2>طوّر جملتي</h2><p class="sub">جملتك البسيطة، ونفس الجملة بكلمة من مستوى <bdi dir="ltr">B1</bdi> أو <bdi dir="ltr">B2</bdi>. اقرأ الثانية بصوت عالي وجرّبها في كلامك.</p>';
+  let h='<h2>طوّر جملتي</h2><p class="sub">جملتك البسيطة، ونفس الجملة بكلمة من مستوى <bdi dir="ltr">B1</bdi> أو <bdi dir="ltr">B2</bdi>. اقرأ الثانية بصوت عالي.</p>';
   if(demo)h+='<div class="empty" id="up-demo">هذي أمثلة للتجربة فقط. لما يضيف المعلّم جملك الحقيقية، تطلع هنا بدالها.</div>';
   list.forEach(u=>{
     const c=BY_ID[u.word],plain=String(u.better).replace(/[{}]/g,'');
@@ -736,8 +775,7 @@ function clusterHtml(c){
     '<div class="box key"><h4>المعنى</h4><p class="wc-ar">'+esc(c.ar)+'</p></div>'+
     ((c.fam||[]).length?'<div class="box"><h4>عائلة الكلمة</h4><div class="fam"><span>'+esc(c.w)+'<i>'+esc(c.pos)+'</i></span>'+c.fam.map(f=>'<span>'+esc(f[0])+'<i>'+esc(f[1])+'</i></span>').join('')+'</div></div>':'')+
     '<div class="box"><h4>تجي مع</h4><ul class="col">'+c.col.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul></div>'+
-    '<div class="box"><h4>مثال</h4><div class="ex-line"><p class="sent now">'+esc(x.a)+'<mark>'+esc(x.w)+'</mark>'+esc(x.b)+'</p>'+spk(x.full,'استمع للمثال')+'</div><p class="tr">'+esc(c.ex_ar)+'</p></div>'+
-    '<div class="box"><h4>جرّبها</h4><p>'+esc(c.task)+'</p></div>';
+    '<div class="box"><h4>مثال</h4><div class="ex-line"><p class="sent now">'+esc(x.a)+'<mark>'+esc(x.w)+'</mark>'+esc(x.b)+'</p>'+spk(x.full,'استمع للمثال')+'</div><p class="tr">'+esc(c.ex_ar)+'</p></div>';
 }
 let sheetId=null;
 function stateBox(c){
@@ -746,19 +784,12 @@ function stateBox(c){
     '<div class="steps" aria-hidden="true">'+[1,2,3].map(k=>'<i'+(s>=k?' class="on"':'')+'></i>').join('')+'</div>';
   if(!r)h+='<p class="note">بتجيك في «كلمات اليوم». خمس كلمات جديدة كل يوم.</p>';
   else if(s===0)h+='<p class="note">شفتها، وباقي سؤال المعنى في «كلمات اليوم».</p>';
-  else if(s===1)h+='<p class="note">عرفت معناها. اكتبها صح في «راجع بالكتابة» وتصير «أستخدمها».</p>';
   else{
     const dots='<span class="dots" aria-hidden="true">'+[0,1,2].map(k=>'<i'+(k<r.c.length?' class="on"':'')+'></i>').join('')+'</span>';
-    if(s===2){
-      const did=r.c.indexOf(t)>-1;
-      h+='<p>للمعلّم: هل استخدمها من نفسه اليوم، في كلامه أو كتابته، بدون مساعدة؟</p>'+
-        '<p class="note">التأكيدات: <b class="num-ltr">'+r.c.length+' / '+CONFIRM_DAYS+'</b> أيام مختلفة'+dots+'</p>'+
-        '<div class="row">'+(did?'<button type="button" class="btn small" disabled>انحسب تأكيد اليوم</button><button type="button" class="btn small ghost" data-act="unconfirm">تراجع عن تأكيد اليوم</button>':
-          '<button type="button" class="btn small primary" data-act="confirm">المعلّم يأكّد: استخدمها اليوم</button>')+'</div>';
-    }else{
-      h+='<p class="note">المعلّم أكّد استخدامها في '+CONFIRM_DAYS+' أيام مختلفة'+dots+'</p>'+
-        (r.c.indexOf(t)>-1?'<div class="row"><button type="button" class="btn small ghost" data-act="unconfirm">تراجع عن تأكيد اليوم</button></div>':'');
-    }
+    const left=r.d<=t?exLeft(S,c.id,t).length:0;
+    h+='<p class="note">أيام صحيحة: <b class="num-ltr">'+r.c.length+' / '+MASTER_DAYS+'</b>'+dots+'</p>'+
+      '<p class="note">'+(s===3?'جاوبت تمارينها صح في '+MASTER_DAYS+' أيام مختلفة.':'اليوم ينحسب لما تجاوب تمارينها الثلاثة صح من أول مرة: المعنى، وجملتين ناقصتين.')+'</p>'+
+      '<p class="note" id="st-next">'+(r.d<=t?'عليها اليوم في «راجع بالكتابة»: '+(left===1?'تمرين واحد':left===2?'تمرينين':'ثلاثة تمارين')+'.':'ترجع لك للمراجعة بعد '+nDays(r.d-t)+'.')+'</p>';
   }
   return h+'</div>';
 }
@@ -857,13 +888,13 @@ function startLesson(){
   const q=[];
   ids.forEach(id=>q.push({kind:'study',id:id}));
   shuffle(ids).forEach(id=>q.push({kind:'mean',id:id}));
-  shuffle(ids).forEach(id=>q.push({kind:'type',id:id}));
+  typedQueue(S,ids,t,true,Math.random).forEach(x=>q.push({kind:'type',id:x.id,k:x.k}));
   D={title:'كلمات اليوم',mode:'lesson',queue:q,pos:0,ids:ids,first:0,firstOk:0,answered:false};
   showOverlay('#drill');renderDrill();
 }
 function startReview(){
-  const ids=shuffle(dueIds(S,today())).slice(0,20);if(!ids.length)return;
-  D={title:'راجع بالكتابة',mode:'review',queue:ids.map(id=>({kind:'type',id:id})),pos:0,ids:ids,first:0,firstOk:0,answered:false};
+  const t=today(),ids=shuffle(dueIds(S,t)).slice(0,REVIEW_MAX);if(!ids.length)return;
+  D={title:'راجع بالكتابة',mode:'review',queue:typedQueue(S,ids,t,false,Math.random).map(x=>({kind:'type',id:x.id,k:x.k})),pos:0,ids:ids,first:0,firstOk:0,answered:false};
   showOverlay('#drill');renderDrill();
 }
 const cur=()=>D.queue[D.pos];
@@ -890,13 +921,13 @@ function renderDrill(){
       '<div class="opts">'+it.order.map(id=>'<button type="button" class="opt" data-act="opt" data-o="'+id+'">'+esc(BY_ID[id].ar)+'</button>').join('')+'</div>'+
       '<div id="fb"></div><div class="row" id="d-actions"></div>';
   }else{
-    const r=S.items[c.id],x=exParts(c),sit=(r.r+r.w)%2===0;   /* a situation, then the meaning alone, in turn */
-    h+='<p class="kicker">اكتب الكلمة بالإنجليزي'+(it.again?' (محاولة ثانية)':'')+'</p>'+
-      (sit?'<p class="q">'+esc(x.a)+'<span class="gap"></span>'+esc(x.b)+'</p><p class="tr" style="font-size:17px">'+esc(c.ex_ar)+'</p>'
-          :'<p class="q-ar">'+esc(c.ar)+'</p><p class="pos" dir="ltr" style="text-align:left">'+esc(c.pos)+'</p>')+
-      '<p class="pattern" aria-label="أول حرف، وخانة لكل حرف باقي">'+esc(pattern(c.w))+'</p>'+
-      '<p class="note">أول حرف، وخانة لكل حرف باقي. عدد الحروف: <b class="num-ltr">'+c.w.replace(/ /g,'').length+'</b></p>'+
-      '<input id="ans" type="text" dir="ltr" lang="en" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="اكتب الكلمة بالإنجليزي">'+
+    const g=it.k?gapParts(c,it.k):null,w=exAnswer(c,it.k);
+    h+='<p class="kicker">'+(g?'كمّل الجملة بالكلمة الناقصة':'اكتب الكلمة بالإنجليزي')+(it.again?' (محاولة ثانية)':'')+'</p>'+
+      (g?'<p class="q">'+esc(g.a)+'<span class="gap"></span>'+esc(g.b)+'</p>'
+        :'<p class="q-ar">'+esc(c.ar)+'</p><p class="pos" dir="ltr" style="text-align:left">'+esc(c.pos)+'</p>')+
+      '<p class="pattern" aria-label="أول حرف، وخانة لكل حرف باقي">'+esc(pattern(w))+'</p>'+
+      '<p class="note">أول حرف، وخانة لكل حرف باقي. عدد الحروف: <b class="num-ltr">'+w.replace(/ /g,'').length+'</b></p>'+
+      '<input id="ans" type="text" dir="ltr" lang="en" inputmode="text" enterkeyhint="done" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="'+(g?'اكتب الكلمة الناقصة بالإنجليزي':'اكتب الكلمة بالإنجليزي')+'">'+
       '<p class="hint" id="hint"></p><div id="fb"></div>'+
       '<div class="row" id="d-actions"><button type="button" class="btn primary" data-act="check">تحقق</button><button type="button" class="btn ghost" data-act="reveal">ما أعرف، ورّني</button></div>';
   }
@@ -926,38 +957,46 @@ function answerMeaning(id,btn){
   afterAnswer();
 }
 function typedFeedback(res,val,revealed){
-  const it=cur(),c=BY_ID[it.id],ok=res.ok;D.answered=true;
-  gradeTyped(S,c.id,ok,today());logAnswer(ok);save();
+  const it=cur(),c=BY_ID[it.id],ok=res.ok,ans=exAnswer(c,it.k);D.answered=true;
+  gradeEx(S,c.id,it.k,ok,today());logAnswer(ok);save();
   if(!it.again){D.first++;if(ok)D.firstOk++;}
   if(!ok)requeue(it);
-  let h='<div class="fb '+(ok?'good':'bad')+'" role="status"><p class="fb-title">'+(ok?(res.kind==='slip'?'صحيح، بس انتبه للإملاء':'صحيح'):revealed?'هذي الكلمة':'مو صحيح')+'</p>';
-  if(res.kind==='slip')h+='<p class="spell">الكتابة الصحيحة: '+en(c.w)+'</p>';
-  if(res.kind==='family')h+='<p class="spell">قريبة: '+en(res.fam[0])+' من نفس العائلة ('+en(res.fam[1])+'). المطلوب هنا: '+en(c.w)+' ('+en(c.pos)+')</p>';
+  let h='<div class="fb '+(ok?'good':'bad')+'" role="status"><p class="fb-title">'+(ok?(res.kind==='slip'?'صحيح، بس انتبه للإملاء':'صحيح'):revealed?(it.k?'هذا الجواب':'هذي الكلمة'):'مو صحيح')+'</p>';
+  if(res.kind==='slip')h+='<p class="spell">الكتابة الصحيحة: '+en(ans)+'</p>';
+  if(res.kind==='family')h+='<p class="spell">قريبة: '+en(res.fam[0])+' من نفس العائلة ('+en(res.fam[1])+'). المطلوب هنا: '+en(ans)+(it.k?'':' ('+en(c.pos)+')')+'</p>';
   if((!ok&&!revealed)||res.kind==='slip')h+='<p class="fb-label">كتبت</p><p class="sent">'+esc(val)+'</p>';
-  h+=wordLine(c)+'</div>';
+  if(it.k){
+    /* a gap sentence: the answer in its sentence, and when it was wrong the short reason */
+    const g=gapParts(c,it.k);
+    h+='<p class="fb-label">الجواب</p><div class="ex-line"><p class="sent now">'+esc(g.a)+'<mark>'+esc(g.w)+'</mark>'+esc(g.b)+'</p>'+spk(g.full,'استمع للجملة')+'</div>';
+    if(!ok)h+='<p class="fb-label">ليش؟</p><p class="why">'+mixAr(g.why)+'</p>';
+    h+='<p class="tr">'+en(c.w)+' · '+esc(c.ar)+'</p>';
+  }else h+=wordLine(c);
+  h+='</div>';
   $('#fb').innerHTML=h;$('#ans').disabled=true;$('#hint').textContent='';
   $('#d-actions').innerHTML='<button type="button" class="btn primary" data-act="next">التالي</button>';
   afterAnswer();
 }
 function checkAnswer(){
   if(!D||D.answered||cur().kind!=='type')return;
-  const val=$('#ans').value,res=checkTyped(val,BY_ID[cur().id]);
+  const val=$('#ans').value,res=checkEx(val,BY_ID[cur().id],cur().k);
   if(res.kind==='empty'){$('#hint').textContent='اكتب الكلمة أول، أو اضغط «ما أعرف، ورّني».';return;}
   typedFeedback(res,val,false);
 }
 function nextItem(){if(!D)return;D.pos++;renderDrill();}
 function renderSummary(){
-  const t=today(),ids=D.ids,using=ids.filter(id=>stateOf(S,id)>=2).length,learn=ids.filter(id=>stateOf(S,id)===1).length,open=ids.filter(id=>{const r=S.items[id];return r&&r.s>=1&&r.d<=t;}).length;
+  const t=today(),ids=D.ids,R=id=>S.items[id]||{s:0,c:[],d:t};
+  const counted=ids.filter(id=>R(id).c.indexOf(t)>-1).length,acq=ids.filter(id=>R(id).s===3&&R(id).c.indexOf(t)>-1).length;
+  const open=ids.filter(id=>R(id).s>=1&&R(id).d<=t).length,back=ids.filter(id=>R(id).s>=1&&R(id).d===t+1&&R(id).c.indexOf(t)<0).length;
+  const noMean=ids.filter(id=>R(id).s<1).length;
   let h='<div class="d-top"><span class="d-title">'+esc(D.title)+'</span><button type="button" class="x" data-act="close-drill" aria-label="إغلاق">✕</button></div>'+
     '<p class="kicker">كتبتها صح من أول محاولة</p><p class="sum-score">'+D.firstOk+' / '+D.first+'</p>';
-  if(D.mode==='lesson'){
-    h+='<p class="verdict ok">'+(using?nWords(using)+' صارت «أستخدمها».':'عرفت معاني كلمات اليوم.')+'</p>'+
-      (learn?'<p class="kicker" style="font-weight:400">'+nWords(learn)+' باقية في «أتعلّمها». بترجع لك في «راجع بالكتابة».</p>':'')+
-      '<p class="kicker" style="font-weight:400">الحين استخدمها: اكتب جملة «جرّبها» لكل كلمة وأرسلها لمعلّمك. الكلمات الجديدة بكرة.</p>';
-  }else{
-    h+=(D.firstOk===D.first?'<p class="verdict ok">ولا غلطة.</p>':'<p class="verdict no">'+(open?nWords(open)+' باقية في مراجعة اليوم.':'اللي غلطت فيها بترجع لك بكرة.')+'</p>')+
-      '<p class="kicker" style="font-weight:400">الكلمات اللي كتبتها صح بترجع بعد أيام للتأكيد.</p>';
-  }
+  h+=counted?'<p class="verdict ok" id="sum-counted">'+nWords(counted)+': انحسب لها اليوم يوم صحيح.</p>':'<p class="verdict no" id="sum-counted">ما انحسب اليوم لأي كلمة.</p>';
+  if(acq)h+='<p class="verdict ok" id="sum-acq">'+nWords(acq)+' صارت «مكتسبة».</p>';
+  if(back)h+='<p class="kicker" style="font-weight:400" id="sum-back">'+nWords(back)+' فيها غلطة، فترجع لك بكرة.</p>';
+  if(open)h+='<p class="kicker" style="font-weight:400" id="sum-open">'+nWords(open)+' باقي لها تمارين اليوم في «راجع بالكتابة».</p>';
+  if(noMean)h+='<p class="kicker" style="font-weight:400">'+nWords(noMean)+' باقي لها سؤال المعنى في «كلمات اليوم».</p>';
+  h+='<p class="kicker" style="font-weight:400">اليوم ينحسب للكلمة لما تجاوب تمارينها الثلاثة صح من أول مرة. '+MASTER_DAYS+' أيام مختلفة وتصير «مكتسبة».'+(D.mode==='lesson'?' الكلمات الجديدة بكرة.':'')+'</p>';
   h+='<div class="row"><button type="button" class="btn primary" data-act="close-drill">رجوع للكلمات</button></div>';
   $('#drill-panel').innerHTML=h;
 }
@@ -970,7 +1009,6 @@ function setView(v){
   $$('[data-act="view"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
   renderAll();
 }
-let armTimer=0;
 document.addEventListener('click',e=>{
   if(e.target.id==='sheet'){hideOverlay('#sheet');return;}
   if(e.target.id==='menu'){hideOverlay('#menu');return;}
@@ -991,15 +1029,6 @@ document.addEventListener('click',e=>{
   else if(act==='opt')answerMeaning(el.dataset.o,el);
   else if(act==='check')checkAnswer();
   else if(act==='reveal'){if(D&&!D.answered&&cur().kind==='type')typedFeedback({ok:false,kind:'wrong'},'',true);}
-  else if(act==='confirm'){
-    if(!sheetId)return;
-    if(el.dataset.armed){clearTimeout(armTimer);if(confirmFree(S,sheetId,today())){save();renderAll();}openWord(sheetId,'unconfirm');}
-    else{   /* the first press only arms the button; without a second press in 4 seconds it goes back */
-      el.dataset.armed='1';el.textContent='متأكد؟ اضغط مرة ثانية';
-      clearTimeout(armTimer);armTimer=setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.textContent='المعلّم يأكّد: استخدمها اليوم';}},4000);
-    }
-  }
-  else if(act==='unconfirm'){if(sheetId&&unconfirm(S,sheetId,today())){save();renderAll();openWord(sheetId,'confirm');}}
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.set)setOption(t.dataset.set,t.value);});
 document.addEventListener('keydown',e=>{

@@ -31,9 +31,9 @@ const blocks = script.split('/* check:start').slice(1).map(b => {
   return '/* check:start' + b.slice(0, j);
 });
 if (blocks.length !== 1) { console.error(`expected 1 check block, found ${blocks.length}`); process.exit(1); }
-const NAMES = 'KEY,DAILY_NEW,CONFIRM_DAYS,IV,normAns,coreAns,osa,checkTyped,pattern,exParts,blankState,cleanState,wholeState,stateOf,newOrder,shownOn,pickNew,lessonIds,introduce,markKnown,gradeTyped,confirmFree,unconfirm,dueIds,counts,distractors,voiceOrder,voicePick,voiceRank,speakPlan,RATES';
+const NAMES = 'KEY,DAILY_NEW,MASTER_DAYS,REVIEW_MAX,IV,normAns,coreAns,osa,checkWord,checkTyped,checkEx,gapParts,exAnswer,pattern,exParts,blankState,cleanState,wholeState,stateOf,newOrder,shownOn,pickNew,lessonIds,introduce,markKnown,gradeEx,exLeft,typedQueue,dueIds,counts,distractors,voiceOrder,voicePick,voiceRank,speakPlan,RATES';
 const app = new Function('DATA', `'use strict';${blocks[0]}\nreturn {${NAMES}};`)(DATA);
-const { KEY, DAILY_NEW, CONFIRM_DAYS, checkTyped, pattern, exParts, blankState, cleanState, wholeState, stateOf, newOrder, shownOn, pickNew, lessonIds, introduce, markKnown, gradeTyped, confirmFree, unconfirm, dueIds, counts, distractors, voiceOrder, voicePick, speakPlan } = app;
+const { KEY, DAILY_NEW, MASTER_DAYS, REVIEW_MAX, checkTyped, checkEx, gapParts, exAnswer, pattern, exParts, blankState, cleanState, wholeState, stateOf, newOrder, shownOn, pickNew, lessonIds, introduce, markKnown, gradeEx, exLeft, typedQueue, dueIds, counts, distractors, voiceOrder, voicePick, speakPlan } = app;
 
 const TOPICS = DATA.topics, W = DATA.clusters;
 const byId = Object.fromEntries(W.map(c => [c.id, c]));
@@ -66,7 +66,7 @@ for (const c of W) {
   if (hasLat(c.ar) || hasLat(c.ex_ar)) fail('shape', `${R}: the Arabic meaning and translation are shown as the question, so they must not hold English`);
   if (!str(c.ex) || hasAr(c.ex)) fail('shape', `${R}: example missing`);
   if (!str(c.ex_ar) || !hasAr(c.ex_ar)) fail('shape', `${R}: Arabic translation of the example missing`);
-  if (!str(c.task) || !hasAr(c.task)) fail('shape', `${R}: task missing`);
+  if ('task' in c) fail('shape', `${R}: the page must not ask for a free sentence (task)`);
   // the example holds the headword once, in braces, exactly as it is typed in practice
   const marks = c.ex.match(/\{[^}]*\}/g) || [];
   if (marks.length !== 1 || marks[0] !== `{${c.w}}`) fail('shape', `${R}: the example must hold {${c.w}} once`);
@@ -82,6 +82,45 @@ for (const c of W) {
   if (AVOID.includes(c.w)) fail('shape', `${R}: a word the owner already uses`);
 }
 section('cluster shape (100 clusters, 25 a topic, all fields)', W.length);
+
+// ---- 1b. gap sentences: two a cluster, the answer is a word of the cluster, a short Arabic reason ----
+let ng = 0, famAnswers = 0;
+{
+  const seen = new Set(W.map(c => exParts(c).full.toLowerCase()));
+  for (const c of W) {
+    const R = `${c.id} "${c.w}"`, forms = [c.w, ...c.fam.map(f => f[0])];
+    if (!Array.isArray(c.gap) || c.gap.length !== 2) { fail('gap', `${R}: needs exactly 2 gap sentences`); continue; }
+    c.gap.forEach((g, i) => {
+      ng++;
+      const G = `${R} gap ${i + 1}`;
+      if (!Array.isArray(g) || g.length !== 2 || !str(g[0]) || !str(g[1])) { fail('gap', `${G}: must be [sentence, why]`); return; }
+      const marks = g[0].match(/\{[^}]*\}/g) || [], x = gapParts(c, i + 1);
+      if (marks.length !== 1) { fail('gap', `${G}: the sentence must hold one {answer}`); return; }
+      if (!forms.includes(x.w)) fail('gap', `${G}: the answer "${x.w}" is not the headword or a family word of the cluster`);
+      if (x.w.includes('-')) fail('gap', `${G}: an answer with a hyphen cannot be shown in the letters hint`);
+      if (x.w !== c.w) famAnswers++;
+      if (exAnswer(c, i + 1) !== x.w || exAnswer(c, 0) !== c.w) fail('gap', `${G}: exAnswer is wrong`);
+      if (hasAr(g[0]) || /[{}]/.test(x.full) || !/^[A-Z]/.test(x.full) || !/[.?!]$/.test(x.full) || /^\{/.test(g[0])) fail('gap', `${G}: does not read as a sentence, or starts with the gap: "${x.full}"`);
+      if (x.full.length > 95) fail('gap', `${G}: too long for a phone (${x.full.length} letters)`);
+      // no word of the cluster is shown outside the gap
+      for (const f of forms) if (new RegExp(`\\b${f.replace(/[- ]/g, '[- ]')}\\b`, 'i').test(x.a + ' | ' + x.b)) fail('gap', `${G}: "${f}" is shown outside the gap`);
+      // new sentences: not the example, not each other, not another cluster's
+      const key = x.full.toLowerCase();
+      if (seen.has(key)) fail('gap', `${G}: this sentence is used somewhere else`);
+      seen.add(key);
+      // the reason: Arabic, short, and it names the answer
+      if (!hasAr(g[1]) || g[1].length > 110) fail('gap', `${G}: the reason must be short Arabic (${g[1].length} letters)`);
+      if (!g[1].toLowerCase().includes(x.w.toLowerCase())) fail('gap', `${G}: the reason does not name the answer "${x.w}"`);
+      // the letters hint: first letter, one mark for every other letter
+      const p = pattern(x.w);
+      if (p[0] !== x.w[0] || p.replace(/ /g, '').length !== x.w.replace(/ /g, '').length) fail('gap', `${G}: letters hint is wrong: "${p}"`);
+    });
+    if (c.gap.length === 2 && c.gap[0][0] === c.gap[1][0]) fail('gap', `${R}: the two gap sentences are the same`);
+  }
+  if (/جرّبها|اكتب جملة|أرسلها لمعلّمك/.test(html)) fail('gap', 'the page still asks for a free sentence'); ng++;
+  if (/data-act="confirm"|المعلّم يأكّد/.test(html)) fail('gap', 'the page still has the teacher\'s confirm button'); ng++;
+}
+section(`gap sentences (2 a cluster; ${famAnswers} ask for a family word)`, ng);
 
 // ---- 2. levels against the public list ----------------------------------------------------
 let nl = 0;
@@ -129,7 +168,38 @@ for (const [id, typed, ok, kind] of typedCases) {
   const r = T(id, typed);
   if (r.ok !== ok || r.kind !== kind) fail('typed', `${id} "${byId[id].w}" typed "${typed}": got ${r.ok}/${r.kind}, want ${ok}/${kind}`);
 }
-let nt = typedCases.length;
+// gap sentences: the word of the sentence, and its form matters (a missing or extra final s, d or e is not a slip)
+const gapCases = [
+  // [cluster, exercise, typed, ok, kind]
+  ['h01', 2, 'recovery', true, 'exact'], ['h01', 2, ' Recovery. ', true, 'exact'], ['h01', 2, 'a recovery', true, 'exact'], ['h01', 2, 'recover', false, 'family'], ['h01', 2, 'recovry', true, 'slip'], ['h01', 2, 'recoverys', false, 'wrong'],
+  ['h01', 1, 'recover', true, 'exact'], ['h01', 1, 'recovery', false, 'family'], ['h01', 1, 'recovers', false, 'wrong'], ['h01', 1, 'recovered', false, 'wrong'], ['h01', 1, 'recovr', true, 'slip'], ['h01', 1, 'heal', false, 'other'], ['h01', 1, '', false, 'empty'],
+  ['h04', 2, 'incurable', true, 'exact'], ['h04', 2, 'cure', false, 'family'], ['h04', 2, 'incurible', true, 'slip'],
+  ['h24', 1, 'bruise', true, 'exact'], ['h24', 1, 'bruises', false, 'wrong'], ['h24', 1, 'bruised', false, 'family'], ['h24', 2, 'bruised', true, 'exact'], ['h24', 2, 'bruise', false, 'family'],
+  ['w05', 1, 'attend', true, 'exact'], ['w05', 1, 'attends', false, 'wrong'], ['w05', 1, 'attand', true, 'slip'], ['w05', 2, 'attendance', true, 'exact'], ['w05', 2, 'attendence', true, 'slip'],
+  ['t24', 2, 'belongings', true, 'exact'], ['t24', 2, 'belonging', false, 'wrong'], ['t24', 1, 'belong', true, 'exact'], ['t24', 1, 'belongs', false, 'wrong'],
+  ['d14', 2, 'patient', true, 'exact'], ['d14', 2, 'patience', false, 'family'], ['d14', 2, 'patients', false, 'other'], ['d14', 1, 'patience', true, 'exact'],
+  ['d24', 2, 'look forward to', true, 'exact'], ['d24', 2, 'looks forward to', false, 'wrong'], ['d25', 1, 'run out of', true, 'exact'], ['d25', 1, 'ran out of', false, 'wrong'],
+  ['t25', 1, 'check in', true, 'exact'], ['t25', 1, 'checkin', true, 'slip'], ['w25', 1, 'in charge of', true, 'exact'], ['h25', 1, 'side effects', false, 'wrong'],
+];
+for (const [id, k, typed, ok, kind] of gapCases) {
+  const r = checkEx(typed, byId[id], k);
+  if (r.ok !== ok || r.kind !== kind) fail('typed', `${id} gap ${k} "${exAnswer(byId[id], k)}" typed "${typed}": got ${r.ok}/${r.kind}, want ${ok}/${kind}`);
+}
+let nt = typedCases.length + gapCases.length;
+for (const c of W) for (const k of [1, 2]) {
+  nt++;
+  const ans = exAnswer(c, k), norm = s => s.toLowerCase().replace(/-/g, ' ');
+  if (!checkEx(ans, c, k).ok || !checkEx(ans.toUpperCase(), c, k).ok) fail('typed', `${c.id} gap ${k} "${ans}": its own answer is rejected`);
+  if (checkEx(c.w, c, 0).kind !== 'exact') fail('typed', `${c.id}: exercise 0 is not the headword`);
+  for (const o of W) for (const form of [o.w, ...o.fam.map(f => f[0])]) {
+    const same = norm(form) === norm(ans), r = checkEx(form, c, k);
+    if (r.ok !== same) fail('typed', `${c.id} gap ${k} "${ans}": "${form}" (${o.id}) is ${same ? 'rejected' : 'accepted'}`);
+    if (o.id === c.id && !same && r.kind !== 'family') fail('typed', `${c.id} gap ${k} "${ans}": "${form}" of the same cluster is not recognised (${r.kind})`);
+  }
+  for (const n of c.not || []) if (checkEx(n, c, k).ok) fail('typed', `${c.id} gap ${k} "${ans}": the look-alike "${n}" is accepted`);
+  // a missing or extra final s or d is never accepted in a gap sentence
+  for (const v of [ans + 's', ans + 'd']) if (checkEx(v, c, k).ok) fail('typed', `${c.id} gap ${k} "${ans}": "${v}" is accepted`);
+}
 for (const c of W) {
   nt++;
   if (!T(c.id, c.w).ok || !T(c.id, c.w.toUpperCase()).ok) fail('typed', `${c.id} "${c.w}": its own answer is rejected`);
@@ -180,42 +250,80 @@ let n4 = 0;
 }
 section('five new clusters a day', n4);
 
-// ---- 5. states: New -> Learning -> Using -> Acquired ------------------------------------------
+// ---- 5. states: New -> Learning -> Using -> Acquired (right on three different days) ----------
 let n5 = 0;
 {
   const S = blankState(), id = 'h01';
+  const round = (S, id, day, answers = [true, true, true]) => answers.forEach((ok, k) => gradeEx(S, id, k, ok, day));
   eq('state', stateOf(S, id), 0, 'unseen is New'); n5++;
-  eq('state', gradeTyped(S, id, true, D0), null, 'a word that was never shown cannot be graded'); n5++;
-  eq('state', confirmFree(S, id, D0), false, 'a new word cannot be confirmed'); n5++;
+  eq('state', gradeEx(S, id, 0, true, D0), null, 'a word that was never shown cannot be graded'); n5++;
   introduce(S, [id], D0);
-  eq('state', [stateOf(S, id), gradeTyped(S, id, true, D0)], [0, null], 'shown, meaning not known: still New, no typed grade'); n5++;
+  eq('state', [stateOf(S, id), gradeEx(S, id, 1, true, D0)], [0, null], 'shown, meaning not known: still New, no typed grade'); n5++;
   markKnown(S, id, D0);
-  eq('state', [stateOf(S, id), dueIds(S, D0)], [1, [id]], 'meaning known: Learning, typed review due'); n5++;
-  eq('state', confirmFree(S, id, D0), false, 'Learning cannot be confirmed by the teacher'); n5++;
-  gradeTyped(S, id, true, D0);
-  eq('state', S.items[id], { s: 2, n: D0, b: 1, d: D0 + 1, r: 1, w: 0, c: [] }, 'typed right: Using, back tomorrow'); n5++;
-  // the teacher: three different days
-  eq('state', [confirmFree(S, id, D0), confirmFree(S, id, D0), stateOf(S, id), S.items[id].c], [true, false, 2, [D0]], 'one confirmation a day'); n5++;
-  eq('state', [confirmFree(S, id, D0 + 2), stateOf(S, id)], [true, 2], 'two days: still Using'); n5++;
-  eq('state', [unconfirm(S, id, D0 + 2), S.items[id].c, unconfirm(S, id, D0 + 2)], [true, [D0], false], 'a confirmation can be taken back on its day'); n5++;
-  confirmFree(S, id, D0 + 2);
-  eq('state', [confirmFree(S, id, D0 + 5), stateOf(S, id), CONFIRM_DAYS], [true, 3, 3], 'three different days: Acquired'); n5++;
-  eq('state', [unconfirm(S, id, D0 + 5), stateOf(S, id)], [true, 2], 'taking the third back makes it Using again'); n5++;
-  confirmFree(S, id, D0 + 5);
-  eq('state', [confirmFree(S, id, D0 + 6), counts(S)], [false, [99, 0, 0, 1]], 'an acquired word takes no more confirmations'); n5++;
+  eq('state', [stateOf(S, id), dueIds(S, D0), exLeft(S, id, D0)], [1, [id], [0, 1, 2]], 'meaning known: Learning, three exercises due'); n5++;
+  eq('state', gradeEx(S, id, 3, true, D0), null, 'there are three exercises, not four'); n5++;
+  // day 1
+  gradeEx(S, id, 0, true, D0);
+  eq('state', [S.items[id], exLeft(S, id, D0)], [{ s: 1, n: D0, b: 0, d: D0, r: 1, w: 0, c: [], p: [D0, 1, 0] }, [1, 2]], 'one exercise right: the round is not finished, the day does not count yet'); n5++;
+  gradeEx(S, id, 1, true, D0); gradeEx(S, id, 2, true, D0);
+  eq('state', S.items[id], { s: 2, n: D0, b: 1, d: D0 + 1, r: 3, w: 0, c: [D0], p: [D0, 7, 0] }, 'all three right at the first try: Using, day 1 counts, back tomorrow'); n5++;
+  gradeEx(S, id, 1, true, D0); gradeEx(S, id, 2, false, D0);
+  eq('state', S.items[id], { s: 2, n: D0, b: 1, d: D0 + 1, r: 4, w: 1, c: [D0], p: [D0, 7, 0] }, 'more answers on a finished day change nothing but the totals'); n5++;
+  eq('state', dueIds(S, D0), [], 'nothing more is due today'); n5++;
+  // day 2 and day 3
+  round(S, id, D0 + 1);
+  eq('state', [stateOf(S, id), S.items[id].c, S.items[id].b, S.items[id].d], [2, [D0, D0 + 1], 2, D0 + 4], 'two days: still Using'); n5++;
+  round(S, id, D0 + 4);
+  eq('state', [stateOf(S, id), S.items[id].c, S.items[id].b, S.items[id].d, MASTER_DAYS], [3, [D0, D0 + 1, D0 + 4], 3, D0 + 11, 3], 'right on three different days: Acquired'); n5++;
+  eq('state', counts(S), [99, 0, 0, 1], 'counts'); n5++;
+  round(S, id, D0 + 11);
+  eq('state', [stateOf(S, id), S.items[id].c, S.items[id].d], [3, [D0, D0 + 1, D0 + 4], D0 + 32], 'an acquired word keeps coming back, further apart'); n5++;
+  // an acquired word answered wrong
+  gradeEx(S, id, 1, false, D0 + 32);
+  eq('state', [stateOf(S, id), S.items[id].c, S.items[id].b, S.items[id].d], [2, [D0, D0 + 1], 3, D0 + 32], 'acquired, then wrong: back to Using, the last day is taken away'); n5++;
+  gradeEx(S, id, 1, true, D0 + 32); gradeEx(S, id, 0, true, D0 + 32); gradeEx(S, id, 2, true, D0 + 32);
+  eq('state', [stateOf(S, id), S.items[id].c, S.items[id].d, S.items[id].p], [2, [D0, D0 + 1], D0 + 33, [D0 + 32, 7, 2]], 'the day of a wrong first answer does not count; back tomorrow'); n5++;
+  round(S, id, D0 + 33);
+  eq('state', [stateOf(S, id), S.items[id].c], [3, [D0, D0 + 1, D0 + 33]], 'one more right day: Acquired again'); n5++;
 
-  // typed review steps
-  const card = (r, steps) => { const S3 = blankState(); S3.items.x01 = { s: 1, n: D0, b: 0, d: D0, r: 0, w: 0, c: [], ...r }; steps.forEach(([ok, day]) => gradeTyped(S3, 'x01', ok, day)); n5++; return S3.items.x01; };
-  eq('state', card({}, [[false, D0]]), { s: 1, n: D0, b: 0, d: D0, r: 0, w: 1, c: [], x: 1 }, 'typed wrong: stays Learning, due today');
-  eq('state', card({}, [[false, D0], [true, D0]]), { s: 1, n: D0, b: 0, d: D0 + 1, r: 1, w: 1, c: [], x: 2 }, 'right only after seeing the answer: not Using yet, back tomorrow');
-  eq('state', card({}, [[false, D0], [true, D0], [true, D0 + 1]]), { s: 2, n: D0, b: 1, d: D0 + 2, r: 2, w: 1, c: [] }, 'right the next day: Using');
-  eq('state', card({ s: 2, b: 3, d: D0 }, [[false, D0]]).b, 2, 'wrong: one step down');
-  eq('state', card({ s: 2, b: 3, d: D0 }, [[false, D0], [false, D0]]).b, 2, 'two slips on one day cost one step');
-  eq('state', card({ s: 2, b: 3, d: D0 }, [[false, D0]]).s, 2, 'a wrong answer does not take Using away');
-  eq('state', card({ s: 2, b: 1, d: D0 + 1 }, [[true, D0]]).b, 1, 'right before the due day does not move the step');
-  eq('state', card({ s: 2, b: 4, d: D0 }, [[true, D0]]), { s: 2, n: D0, b: 4, d: D0 + 21, r: 1, w: 0, c: [] }, 'top step: back in 21 days');
+  const card = (r, steps) => { const S3 = blankState(); S3.items.x01 = { s: 1, n: D0, b: 0, d: D0, r: 0, w: 0, c: [], ...r }; steps.forEach(([k, ok, day]) => gradeEx(S3, 'x01', k, ok, day)); n5++; return S3.items.x01; };
+  eq('state', card({}, [[0, false, D0]]), { s: 1, n: D0, b: 0, d: D0, r: 0, w: 1, c: [], p: [D0, 0, 1] }, 'wrong: stays Learning, due today');
+  eq('state', card({}, [[0, false, D0], [0, true, D0], [1, true, D0], [2, true, D0]]), { s: 1, n: D0, b: 0, d: D0 + 1, r: 3, w: 1, c: [], p: [D0, 7, 1] }, 'right only after seeing the answer: not Using, no day, back tomorrow');
+  eq('state', card({}, [[0, false, D0], [0, true, D0], [1, true, D0], [2, true, D0], [0, true, D0 + 1], [1, true, D0 + 1], [2, true, D0 + 1]]), { s: 2, n: D0, b: 1, d: D0 + 2, r: 6, w: 1, c: [D0 + 1], p: [D0 + 1, 7, 0] }, 'all right the next day: Using, that day counts');
+  eq('state', card({}, [[0, true, D0], [1, true, D0], [2, false, D0]]), { s: 1, n: D0, b: 0, d: D0, r: 2, w: 1, c: [], p: [D0, 3, 4] }, 'two right, the third wrong: the round stays open today');
+  eq('state', card({}, [[0, true, D0], [1, true, D0 + 1], [2, true, D0 + 1]]).c, [], 'the three exercises must be right on the same day');
+  eq('state', card({}, [[0, true, D0], [1, true, D0 + 1], [2, true, D0 + 1]]).p, [D0 + 1, 6, 0], 'a new day starts a new round');
+  eq('state', card({ s: 2, b: 3 }, [[0, false, D0]]).b, 2, 'wrong: one step down');
+  eq('state', card({ s: 2, b: 3 }, [[0, false, D0], [1, false, D0], [0, false, D0]]).b, 2, 'three wrong answers on one day cost one step');
+  eq('state', card({ s: 2, b: 3, c: [D0 - 5] }, [[0, false, D0]]), { s: 2, n: D0, b: 2, d: D0, r: 0, w: 1, c: [D0 - 5], p: [D0, 0, 1] }, 'a wrong answer does not take Using or its days away');
+  eq('state', card({ s: 2, b: 4, c: [D0 - 9] }, [[0, true, D0], [1, true, D0], [2, true, D0]]), { s: 2, n: D0, b: 4, d: D0 + 21, r: 3, w: 0, c: [D0 - 9, D0], p: [D0, 7, 0] }, 'top step: back in 21 days');
+  eq('state', card({ s: 2, b: 1, c: [D0] , p: [D0, 7, 0], d: D0 + 1 }, [[0, true, D0], [1, true, D0], [2, true, D0]]).c, [D0], 'a day counts once');
+  // older saves: the teacher's confirmed days still count, and the old "last answer wrong" mark goes when a round is finished
+  eq('state', card({ s: 2, b: 1, c: [D0 - 3, D0 - 1], x: 1 }, [[0, true, D0], [1, true, D0], [2, true, D0]]), { s: 3, n: D0, b: 2, d: D0 + 3, r: 3, w: 0, c: [D0 - 3, D0 - 1, D0], p: [D0, 7, 0] }, 'an older save with two confirmed days: one right day makes it Acquired');
+
+  // the order of the typed questions
+  const seed = n => () => (n = (n * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const SQ = blankState(), five = ['h01', 'w01', 't01', 'd01', 'h02'];
+  introduce(SQ, five, D0);
+  for (let s = 1; s <= 20; s++) {
+    const q = typedQueue(SQ, five, D0, true, seed(s));
+    if (q.length !== 15 || q.slice(0, 5).some(x => x.k !== 0) || q.slice(5, 10).some(x => x.k !== 1) || q.slice(10).some(x => x.k !== 2)) fail('state', 'lesson: the meanings first, then the first gap sentences, then the second ones ' + JSON.stringify(q));
+    if (five.some(id => q.filter(x => x.id === id).map(x => x.k).join() !== '0,1,2')) fail('state', 'lesson: every word gets its three exercises once');
+    n5++;
+  }
+  five.forEach(id => markKnown(SQ, id, D0));
+  gradeEx(SQ, 'h01', 0, true, D0); gradeEx(SQ, 'h01', 2, true, D0); round(SQ, 'w01', D0);
+  for (let s = 1; s <= 40; s++) {
+    const ids = dueIds(SQ, D0), q = typedQueue(SQ, ids, D0, false, seed(s));
+    if (ids.includes('w01')) fail('state', 'a finished word is still due');
+    if (q.length !== 10 || q.filter(x => x.id === 'h01').map(x => x.k).join() !== '1') fail('state', 'review: only what is left of today\'s round ' + JSON.stringify(q));
+    if (ids.some(id => id !== 'h01' && q.filter(x => x.id === id).map(x => x.k).sort().join() !== '0,1,2')) fail('state', 'review: every due word gets its three exercises once');
+    if (q.some((x, i) => i && q[i - 1].id === x.id)) fail('state', 'review: the same word twice in a row ' + JSON.stringify(q));
+    n5++;
+  }
+  eq('state', REVIEW_MAX, 10, 'ten clusters in one review'); n5++;
 }
-section('states (Learning, Using, teacher confirms three days)', n5);
+section('states (Learning, Using, Acquired after right answers on three different days)', n5);
 
 // ---- 6. stored state: own key, nothing invented, a damaged value is left out -----------------
 let n6 = 0;
@@ -226,7 +334,7 @@ let n6 = 0;
   for (const other of ['grammar_map_v2', 'omar_b1_', 'omar_b2_grammar_v1']) if (html.includes(other)) fail('storage', `the page mentions another app's key: ${other}`); n6++;
   if (/localStorage\.(clear|key)\b|sessionStorage|indexedDB|document\.cookie/.test(script)) fail('storage', 'the page touches storage beyond its own key'); n6++;
   if (/<script[^>]+src=|\bfetch\(|XMLHttpRequest|import\(/.test(html)) fail('storage', 'the page loads code or data from outside'); n6++;
-  const good = { v: 1, items: { h01: { s: 2, n: D0, b: 2, d: D0 + 3, r: 2, w: 1, c: [D0, D0 + 1] }, w05: { s: 1, n: D0, b: 0, d: D0, r: 0, w: 2, c: [], x: 1 } }, voice: { name: 'Samantha', rate: 0.85 }, topic: 'work', log: { [D0]: [3, 2] }, updatedAt: 5 };
+  const good = { v: 1, items: { h01: { s: 2, n: D0, b: 2, d: D0 + 3, r: 2, w: 1, c: [D0, D0 + 1], p: [D0 + 1, 7, 0] }, w05: { s: 1, n: D0, b: 0, d: D0, r: 0, w: 2, c: [], x: 1 } }, voice: { name: 'Samantha', rate: 0.85 }, topic: 'work', log: { [D0]: [3, 2] }, updatedAt: 5 };
   eq('storage', cleanState(JSON.parse(JSON.stringify(good))), good, 'a whole state is kept as it is'); n6++;
   eq('storage', wholeState(good), true, 'whole state'); n6++;
   eq('storage', cleanState(null), blankState(), 'nothing stored'); n6++;
@@ -236,6 +344,25 @@ let n6 = 0;
   eq('storage', Object.keys(c.items), ['h01', 'h04', 'h05'], 'damaged entries are left out'); n6++;
   eq('storage', [c.items.h04.s, c.items.h05.c, c.voice, c.topic, c.log], [2, [D0, D0 + 1], { name: '', rate: 1 }, 'mix', {}], 'Acquired needs three days; settings fall back'); n6++;
   eq('storage', [wholeState(messy), wholeState({ v: 1 }), wholeState('x'), wholeState({ v: 1, items: {} })], [false, false, false, true], 'wholeState'); n6++;
+  // a save of the first version (no round, teacher days) is read as it is; a damaged round is left out, the entry stays
+  const old = { v: 1, items: { h01: { s: 2, n: D0, b: 1, d: D0 + 1, r: 1, w: 0, c: [D0] }, h02: { s: 3, n: D0, b: 2, d: D0 + 3, r: 2, w: 1, c: [D0, D0 + 1, D0 + 2], x: 2 } }, voice: { name: '', rate: 1 }, topic: 'mix', log: {}, updatedAt: 1 };
+  eq('storage', [cleanState(JSON.parse(JSON.stringify(old))), wholeState(old)], [old, true], 'a save of the first version is kept as it is'); n6++;
+  for (const p of [[D0, 9, 0], [D0, 1], 'x', [D0, 1, -1], [1.5, 1, 0]]) {
+    const r = cleanState({ v: 1, items: { h01: { ...old.items.h01, p } } }).items.h01;
+    if (!r || 'p' in r || r.s !== 2) fail('storage', `a damaged round ${JSON.stringify(p)} must be left out and the entry kept`); n6++;
+  }
+  // the site's backup (b1-training.html) accepts what this page saves now, with the round of the day in it
+  const b1 = readFileSync(fileURLToPath(new URL('../b1-training.html', import.meta.url)), 'utf8'), mk = b1.match(/\/\*B1-MARK-START[\s\S]*?\*\/([\s\S]*?)\/\*B1-MARK-END\*\//);
+  if (!mk) fail('storage', 'b1-training.html: the marked block of pure functions was not found');
+  else {
+    const bk = new Function(mk[1] + '\nreturn {bkAppOk:bkAppOk};')(), SB = blankState();
+    introduce(SB, ['h01', 'w01'], D0); markKnown(SB, 'h01', D0); markKnown(SB, 'w01', D0);
+    [0, 1, 2].forEach(k => gradeEx(SB, 'h01', k, true, D0)); gradeEx(SB, 'w01', 1, false, D0);
+    const saved = JSON.stringify(SB);
+    if (!/"p":\[20000,7,0\]/.test(saved) || !bk.bkAppOk('omar_vocab_v1', saved)) fail('storage', 'the backup refuses a state saved by this page: ' + saved);
+    eq('storage', [cleanState(JSON.parse(saved)), wholeState(JSON.parse(saved))], [SB, true], 'what the page saves is read back whole');
+  }
+  n6 += 2;
 }
 section('stored state and key isolation', n6);
 

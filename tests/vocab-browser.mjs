@@ -91,7 +91,7 @@ const noOverflow = async (page, where) => {
   const panel = await page.evaluate(() => { const p = [...document.querySelectorAll('.overlay:not([hidden]) .panel')].pop(); return p ? { w: p.scrollWidth, v: p.clientWidth } : null; });
   if (panel) ok(panel.w <= panel.v + 1, `${where}: the open panel scrolls sideways (${panel.w} > ${panel.v})`);
 };
-const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: join(SHOTS, name + '.png') }); };
+const shot = async (page, name) => { if (SHOTS) { await page.waitForTimeout(400); await page.screenshot({ path: join(SHOTS, name + '.png') }); } };   // after the panel's fade-in
 const tap = (page, sel) => page.locator(sel).first().click();
 const visible = sel => `${sel}:visible`;
 // what the engine was asked to say, read after a stop-and-wait (150 ms) can have passed
@@ -99,10 +99,15 @@ const spoken = async (page, wait = 300) => { if (wait) await page.waitForTimeout
 const lastSpoken = async page => (await spoken(page)).pop();
 const curWord = page => page.evaluate(() => document.querySelector('#drill-panel .wc-word')?.textContent || '');
 
-// Works through a session: reads every study card, answers meanings and typed questions with `typed(cluster, n)`.
-async function runSession(page, { meaning = () => true, typed = c => c.w } = {}) {
-  const seen = { study: [], mean: [], type: [] };
-  for (let guard = 0; guard < 200; guard++) {
+// the answer of exercise k of a cluster: 0 = the headword (from its Arabic meaning), 1 and 2 = the word of a gap sentence
+const ansOf = (c, k) => k ? c.gap[k - 1][0].match(/\{([^}]*)\}/)[1] : c.w;
+const gapQ = (c, k) => c.gap[k - 1][0].replace(/\{[^}]*\}/, '');
+const seen2 = { w05: 0 };
+// Works through a session: reads every study card, answers meanings and typed questions with `typed(cluster, n, k)`
+// (n = how often this exercise was asked before; null = "show me"). onFb(c, k, n, text) gets the feedback of every typed answer.
+async function runSession(page, { meaning = () => true, typed = (c, n, k) => ansOf(c, k), onFb = null } = {}) {
+  const seen = { study: [], mean: [], type: [], ex: [] };
+  for (let guard = 0; guard < 300; guard++) {
     if (await page.locator('#drill-panel .sum-score').count()) break;
     if (await page.locator('#drill-panel [data-act="opt"]').count()) {
       const w = await curWord(page), c = DATA.clusters.find(x => x.w === w);
@@ -114,26 +119,41 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
       ok(await page.locator(`#drill-panel .fb.${right ? 'good' : 'bad'}`).count() === 1, `meaning feedback for ${c.w}`);
       await tap(page, '#drill-panel [data-act="next"]');
     } else if (await page.locator('#ans').count()) {
-      // which word is asked: the hint gives the first letter and the length; the gap or the meaning identifies it
-      const info = await page.evaluate(() => ({ q: document.querySelector('#drill-panel .q')?.textContent || '', ar: document.querySelector('#drill-panel .q-ar')?.textContent || '', pat: document.querySelector('#drill-panel .pattern').childNodes[0].textContent }));
-      const c = DATA.clusters.find(x => info.ar ? x.ar === info.ar : x.ex.replace(/\{[^}]*\}/, '') === info.q);
-      ok(!!c, `typed question could be matched to a cluster (${JSON.stringify(info)})`);
-      ok(!new RegExp(`\\b${c.w}\\b`, 'i').test(info.q + ' ' + info.ar), `typed question for ${c.w} does not show the answer`);
-      eq(info.pat[0], c.w[0], `letters hint of ${c.w} starts with its first letter`);
-      const n = seen.type.filter(x => x === c.id).length; seen.type.push(c.id);
-      if (seen.type.length === 1) { await noOverflow(page, 'typed question'); await shot(page, 'vocab-typed-' + (info.ar ? 'meaning' : 'situation')); }
-      const val = typed(c, n);
+      // which word is asked: the Arabic meaning (exercise 0) or a gap sentence (exercise 1 or 2) identifies it
+      const info = await page.evaluate(() => ({ q: document.querySelector('#drill-panel .q')?.textContent || '', ar: document.querySelector('#drill-panel .q-ar')?.textContent || '', pat: document.querySelector('#drill-panel .pattern').childNodes[0].textContent, all: document.querySelector('#drill-panel').innerText }));
+      let c = null, k = 0;
+      if (info.ar) c = DATA.clusters.find(x => x.ar === info.ar);
+      else for (const x of DATA.clusters) for (const j of [1, 2]) if (gapQ(x, j) === info.q) { c = x; k = j; }
+      ok(!!c, `typed question could be matched to a cluster (${JSON.stringify(info.q || info.ar)})`);
+      const ans = ansOf(c, k);
+      ok(!new RegExp(`\\b${ans}\\b`, 'i').test(info.q + ' ' + info.ar), `typed question for ${ans} does not show the answer`);
+      ok(k === 0 || !info.all.includes(c.ar), `gap question for ${ans} does not show the Arabic meaning`);
+      eq([info.pat[0], info.pat.replace(/ /g, '').length], [ans[0], ans.replace(/ /g, '').length], `letters hint of ${ans}: first letter and number of letters`);
+      const n = seen.ex.filter(x => x === c.id + ':' + k).length; seen.type.push(c.id); seen.ex.push(c.id + ':' + k);
+      const kind = k ? 'gap' : 'meaning';
+      if (!seen['shot-' + kind]) { seen['shot-' + kind] = 1; await noOverflow(page, 'typed question (' + kind + ')'); await shot(page, 'vocab-typed-' + kind); }
+      const val = typed(c, n, k);
       if (val === null) await tap(page, '#drill-panel [data-act="reveal"]');
       else { await page.fill('#ans', val); await page.keyboard.press('Enter'); }
       await page.waitForSelector('#drill-panel .fb');
-      if (seen.type.length === 1) await shot(page, 'vocab-feedback');
-      await noOverflow(page, `typed feedback ${c.w}`);
+      const bad = await page.locator('#drill-panel .fb.bad').count();
+      if (k && bad && !seen['shot-why']) { seen['shot-why'] = 1; await shot(page, 'vocab-gap-why'); }
+      if (!bad && !seen['shot-fb']) { seen['shot-fb'] = 1; await shot(page, 'vocab-feedback'); }
+      if (onFb) onFb(c, k, n, await page.locator('#fb').innerText());
+      // a gap sentence: the answer is shown in its sentence; the Arabic reason only after a wrong answer
+      if (k) {
+        eq(await page.locator('#fb .sent.now mark').allInnerTexts(), [ans], `gap feedback of ${ans} marks the answer in its sentence`);
+        eq(await page.locator('#fb .why').count(), bad ? 1 : 0, `gap feedback of ${ans}: the reason is shown only when the answer was wrong`);
+        if (bad) ok((await page.locator('#fb .why').innerText()).replace(/\s+/g, ' ').trim() === c.gap[k - 1][1].replace(/\s+/g, ' ').trim() && await page.locator('#fb .why bdi[dir="ltr"]').count() > 0, `gap feedback of ${ans}: the Arabic reason, with its English words kept left-to-right`);
+      }
+      await noOverflow(page, `typed feedback ${ans}`);
       await tap(page, '#drill-panel [data-act="next"]');
     } else {
       const w = await curWord(page), c = DATA.clusters.find(x => x.w === w);
       seen.study.push(c.id);
       const txt = await page.locator('#drill-panel').innerText();
-      for (const part of [c.ar, c.ex_ar, c.task, c.col[0], ...c.fam.map(f => f[0])]) ok(txt.includes(part), `study card of ${c.w} shows "${part}"`);
+      for (const part of [c.ar, c.ex_ar, c.col[0], ...c.fam.map(f => f[0])]) ok(txt.includes(part), `study card of ${c.w} shows "${part}"`);
+      ok(!/جرّبها|اكتب جملة/.test(txt) && !c.gap.some(g => txt.includes(g[0].replace(/[{}]/g, ''))), `study card of ${c.w}: no free-sentence task, and the gap sentences are not shown before they are asked`);
       if (seen.study.length === 1) { await noOverflow(page, 'study card'); await shot(page, 'vocab-study'); }
       await tap(page, '#drill-panel [data-act="next"]');
     }
@@ -158,8 +178,9 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   // a cluster card: every part of the cluster, American audio
   await tap(page, '.w-row[data-id="h01"]');
   const c = byId.h01, txt = await page.locator('#sheet-panel').innerText();
-  for (const part of [c.w, c.pos, c.lv, c.ar, 'recovery', ...c.col, c.ex.replace(/[{}]/g, ''), c.ex_ar, c.task]) ok(txt.includes(part), `word card shows "${part}"`);
-  eq(await page.locator('#sheet-panel [data-act="confirm"]').count(), 0, 'no teacher button on a new word');
+  for (const part of [c.w, c.pos, c.lv, c.ar, 'recovery', ...c.col, c.ex.replace(/[{}]/g, ''), c.ex_ar]) ok(txt.includes(part), `word card shows "${part}"`);
+  ok(!/جرّبها|اكتب جملة/.test(txt) && !/جرّبها|أرسلها لمعلّمك/.test(await page.content()), 'the page does not ask for a free sentence');
+  eq(await page.locator('[data-act="confirm"], [data-act="unconfirm"]').count(), 0, 'no teacher button');
   await noOverflow(page, 'word card');
   await shot(page, 'vocab-card');
   await tap(page, '#sheet-panel .wc-head [data-act="speak"]');
@@ -173,17 +194,23 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   ok(await page.locator('#sheet').isHidden(), 'Escape closes the card');
   eq(await keys(page), Object.keys(other).sort(), 'looking at a card writes nothing');
 
-  // ---------- 2. today's lesson: 5 words, study -> meaning -> typed ----------
+  // ---------- 2. today's lesson: 5 words, study -> meaning -> typed meaning -> two gap sentences each ----------
   await tap(page, visible('[data-act="lesson"]'));
   const seen = await runSession(page);
-  eq(seen.study, ['h01', 'w01', 't01', 'd01', 'h02'], 'the lesson studies the first five, one from each topic in turn');
-  eq([[...seen.mean].sort(), [...seen.type].sort()], [[...seen.study].sort(), [...seen.study].sort()], 'each word gets one meaning question and one typed question');
-  eq(await page.locator('#drill-panel .sum-score').innerText(), '5 / 5', 'summary: five typed right at the first try');
+  const five = ['h01', 'w01', 't01', 'd01', 'h02'];
+  eq(seen.study, five, 'the lesson studies the first five, one from each topic in turn');
+  eq([...seen.mean].sort(), [...five].sort(), 'each word gets one meaning question');
+  eq([...seen.ex].sort(), five.flatMap(id => [0, 1, 2].map(k => id + ':' + k)).sort(), 'each word gets its three typed exercises: the meaning and two gap sentences');
+  eq(seen.ex.map(x => x.split(':')[1]).join(''), '000001111122222', 'the meanings first, then the first gap sentences, then the second ones');
+  eq(await page.locator('#drill-panel .sum-score').innerText(), '15 / 15', 'summary: fifteen typed right at the first try');
+  ok(/انحسب لها اليوم يوم صحيح/.test(await page.locator('#sum-counted').innerText()) && !/معلّم|جرّبها/.test(await page.locator('#drill-panel').innerText()), 'summary: the day counts for the five words; nothing is sent to a teacher');
+  await noOverflow(page, 'summary');
   await shot(page, 'vocab-summary');
   await tap(page, '#drill-panel [data-act="close-drill"]');
+  const T0 = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
   let S = await state(page);
-  eq(Object.keys(S.items).sort(), [...seen.study].sort(), 'five words are stored');
-  ok(Object.values(S.items).every(r => r.s === 2 && r.b === 1 && r.r === 1 && r.w === 0 && r.c.length === 0), 'all five are Using after a right typed answer');
+  eq(Object.keys(S.items).sort(), [...five].sort(), 'five words are stored');
+  ok(Object.values(S.items).every(r => r.s === 2 && r.b === 1 && r.r === 3 && r.w === 0 && JSON.stringify(r.c) === JSON.stringify([T0]) && JSON.stringify(r.p) === JSON.stringify([T0, 7, 0]) && r.d === T0 + 1), 'all five are Using with one right day, and come back tomorrow ' + JSON.stringify(S.items.h01));
   eq(await page.locator('#stats .stat b').allInnerTexts(), ['0 / 100', '5', '0', '95'], 'header counts after the lesson');
   ok(/5 \/ 5/.test(await page.locator('#today').innerText()), 'today counter is 5 / 5');
   eq(await page.locator('[data-act="lesson"]').count(), 0, 'no sixth new word today');
@@ -192,19 +219,15 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   const after = await page.evaluate(ks => Object.fromEntries(ks.map(k => [k, localStorage.getItem(k)])), Object.keys(other));
   eq(after, other, 'the other apps\' saved data is unchanged');
 
-  // ---------- 3. the teacher confirms free use ----------
+  // ---------- 3. the word card counts the right days; no teacher button ----------
   await tap(page, '.w-row[data-id="h01"]');
-  eq(await page.locator('#sheet-panel [data-act="confirm"]').count(), 1, 'a Using word has the teacher button');
-  await tap(page, '#sheet-panel [data-act="confirm"]');
-  eq((await state(page)).items.h01.c, [], 'the first press only arms the button');
-  await tap(page, '#sheet-panel [data-act="confirm"]');
-  S = await state(page);
-  eq([S.items.h01.c.length, S.items.h01.s], [1, 2], 'second press: one confirmed day, still Using');
-  eq(await page.locator('#sheet-panel [data-act="confirm"]').count(), 0, 'one confirmation a day');
+  const box = (await page.locator('#sheet-panel .state-box').innerText()).replace(/\s+/g, ' ');
+  ok(/أيام صحيحة: 1 \/ 3/.test(box) && /بعد يوم/.test(box), 'the card shows 1 / 3 right days and when the word comes back: ' + box);
+  eq(await page.locator('#sheet-panel .dots i.on').count(), 1, 'one day is marked');
+  eq(await page.locator('#sheet-panel [data-act="confirm"], #sheet-panel [data-act="unconfirm"]').count(), 0, 'no teacher button on a Using word');
   ok((await page.locator('.w-row[data-id="h01"] .st-chip').innerText()).includes('1/3'), 'the list shows 1/3');
-  await shot(page, 'vocab-confirm');
-  await tap(page, '#sheet-panel [data-act="unconfirm"]');
-  eq((await state(page)).items.h01.c, [], 'today\'s confirmation can be taken back');
+  await noOverflow(page, 'word card with days');
+  await shot(page, 'vocab-days');
   await page.keyboard.press('Escape');
 
   // ---------- 4. upgrade my sentence ----------
@@ -230,57 +253,100 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   await ctx.close();
 }
 
-// ---------- 6. the next days: wrong answers, slips, family words, review, Acquired ----------
+// ---------- 6. the next days: wrong answers, slips, family words, review, Acquired on the third right day ----------
 {
   const T = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+  // a save of the first version of the page: no round, and two days that the teacher confirmed for h01
   const start = { v: 1, items: {
     h01: { s: 2, n: T, b: 1, d: T + 1, r: 1, w: 0, c: [T, T + 1] }, w01: { s: 2, n: T, b: 1, d: T + 1, r: 1, w: 0, c: [] }, t01: { s: 2, n: T, b: 1, d: T + 1, r: 1, w: 0, c: [] },
-    d01: { s: 1, n: T, b: 0, d: T, r: 0, w: 0, c: [] }, h02: { s: 0, n: T, b: 0, d: T, r: 0, w: 0, c: [] } }, voice: { name: '', rate: 1 }, topic: 'mix', log: {}, updatedAt: 1 };
+    d01: { s: 1, n: T, b: 0, d: T, r: 0, w: 0, c: [], x: 1 }, h02: { s: 0, n: T, b: 0, d: T, r: 0, w: 0, c: [] } }, voice: { name: '', rate: 1 }, topic: 'mix', log: {}, updatedAt: 1 };
   const { ctx, page } = await open({ width: 360, height: 740, days: 2, storage: { [KEY]: JSON.stringify(start) } });
   await noOverflow(page, 'first screen (360)');
-  eq(await page.locator('#stats .stat b').allInnerTexts(), ['0 / 100', '3', '1', '96'], 'stored progress is shown');
+  eq(await page.locator('#stats .stat b').allInnerTexts(), ['0 / 100', '3', '1', '96'], 'stored progress of the first version is shown');
+  eq(await state(page), start, 'and opening the page does not rewrite it');
   ok(/\(6\)/.test(await page.locator(visible('[data-act="lesson"]')).innerText()), 'lesson: the open word and five new');
   ok(/\(4\)/.test(await page.locator(visible('[data-act="review"]')).innerText()), 'review: four words due');
-
-  // third confirmed day -> Acquired
   await tap(page, '.w-row[data-id="h01"]');
-  await tap(page, '#sheet-panel [data-act="confirm"]'); await tap(page, '#sheet-panel [data-act="confirm"]');
-  let S = await state(page);
-  eq([S.items.h01.s, S.items.h01.c], [3, [T, T + 1, T + 2]], 'three different days: Acquired');
-  eq(await page.locator('#stats .stat b').first().innerText(), '1 / 100', 'header shows one acquired word');
+  ok(/أيام صحيحة: 2 \/ 3/.test((await page.locator('#sheet-panel .state-box').innerText()).replace(/\s+/g, ' ')) && /ثلاثة تمارين/.test(await page.locator('#st-next').innerText()), 'the older days still count: 2 / 3, three exercises due today');
   await page.keyboard.press('Escape');
 
-  // review by typing: a slip, a family word, "show me", a wrong word
+  // review: h01 all right (with a spelling slip), w01 a family word, t01 "show me", d01 a wrong word
   await tap(page, visible('[data-act="review"]'));
-  const typed = (c, n) => n > 0 ? c.w : c.id === 'h01' ? 'recovr' : c.id === 'w01' ? 'promotion' : c.id === 't01' ? null : 'sorry';
+  const typed = (c, n, k) => n > 0 ? ansOf(c, k)
+    : c.id === 'h01' && k === 0 ? 'recovr'
+    : c.id === 'w01' && k === 0 ? 'promotion'
+    : c.id === 't01' && k === 1 ? null
+    : c.id === 'd01' && k === 2 ? 'sorry' : ansOf(c, k);
   const fb = {};
-  page.on('domcontentloaded', () => {});
-  const grab = async () => { const w = await page.evaluate(() => document.querySelector('#fb .wc-word')?.textContent || ''); if (w && !fb[w]) fb[w] = await page.locator('#fb').innerText(); };
-  const obs = setInterval(() => grab().catch(() => {}), 30);
-  const seen = await runSession(page, { typed });
-  clearInterval(obs);
-  eq(seen.type.length, 7, 'three missed words come back once in the same session');
-  ok(/recover/.test(fb.recover || '') && /recovr/.test(fb.recover || ''), 'a slip shows what was typed and the right spelling');
-  ok(/promotion/.test(fb.promote || '') && /noun/.test(fb.promote || ''), 'a family word is named as family');
-  eq(await page.locator('#drill-panel .sum-score').innerText(), '1 / 4', 'summary counts first tries only');
+  const seen = await runSession(page, { typed, onFb: (c, k, n, text) => { fb[c.id + ':' + k + ':' + n] = text; } });
+  eq(seen.type.length, 15, 'four words, three exercises each, and the three missed ones come back once');
+  ok(!seen.ex.some((x, i) => i && seen.ex[i - 1].split(':')[0] === x.split(':')[0] && i < 12), 'the same word is not asked twice in a row');
+  ok(/recovr/.test(fb['h01:0:0']) && /recover/.test(fb['h01:0:0']) && /انتبه للإملاء/.test(fb['h01:0:0']), 'a slip shows what was typed and the right spelling');
+  ok(/promotion/.test(fb['w01:0:0']) && /noun/.test(fb['w01:0:0']) && /مو صحيح/.test(fb['w01:0:0']), 'a family word is named as family');
+  ok(/هذا الجواب/.test(fb['t01:1:0']) && fb['t01:1:0'].includes('luggage') && /ليش؟/.test(fb['t01:1:0']), '"show me" on a gap sentence shows the answer and the reason');
+  ok(/مو صحيح/.test(fb['d01:2:0']) && /sorry/.test(fb['d01:2:0']) && fb['d01:2:0'].includes('apology') && /ليش؟/.test(fb['d01:2:0']), 'a wrong word: what was typed, the right answer and the reason');
+  ok(/^صحيح/.test(fb['d01:2:1'].trim()) && !/ليش؟/.test(fb['d01:2:1']), 'typed right at the second try: no reason shown');
+  eq(await page.locator('#drill-panel .sum-score').innerText(), '9 / 12', 'summary counts first tries only');
+  const sum = (await page.locator('#drill-panel').innerText()).replace(/\s+/g, ' ');
+  ok(/كلمة واحدة: انحسب لها اليوم يوم صحيح/.test(sum) && /كلمة واحدة صارت «مكتسبة»/.test(sum) && /فيها غلطة، فترجع لك بكرة/.test(sum), 'summary: one word counted and acquired, three come back tomorrow: ' + sum);
+  await noOverflow(page, 'review summary (360)');
+  await shot(page, 'vocab-review-summary');
   await tap(page, '#drill-panel [data-act="close-drill"]');
-  S = await state(page);
-  eq([S.items.h01.b, S.items.h01.d, S.items.h01.s], [2, T + 5, 3], 'the slip counts as right: one step up');
-  eq([S.items.w01.b, S.items.w01.d, S.items.w01.x, S.items.w01.s], [0, T + 3, 2, 2], 'family word: wrong, typed right after the answer, back tomorrow');
-  eq([S.items.t01.w, S.items.t01.x], [1, 2], '"show me" counts as wrong');
-  eq([S.items.d01.s, S.items.d01.x, S.items.d01.d], [1, 2, T + 3], 'a Learning word typed right only after the answer stays Learning');
-  eq(S.log[T + 2], [7, 4], 'the day log counts typed answers');
+  let S = await state(page);
+  eq([S.items.h01.s, S.items.h01.c, S.items.h01.b, S.items.h01.d], [3, [T, T + 1, T + 2], 2, T + 5], 'h01: the third right day makes it Acquired; the slip counts as right');
+  eq(await page.locator('#stats .stat b').first().innerText(), '1 / 100', 'header shows one acquired word');
+  eq([S.items.w01.b, S.items.w01.d, S.items.w01.s, S.items.w01.c, S.items.w01.p], [0, T + 3, 2, [], [T + 2, 7, 1]], 'family word: wrong, the day does not count, back tomorrow');
+  eq([S.items.t01.w, S.items.t01.c, S.items.t01.p], [1, [], [T + 2, 7, 2]], '"show me" counts as wrong');
+  eq([S.items.d01.s, S.items.d01.d, S.items.d01.p, 'x' in S.items.d01], [1, T + 3, [T + 2, 7, 4], false], 'a Learning word with a wrong first answer stays Learning; the old mark is gone');
+  eq(S.log[T + 2], [15, 12], 'the day log counts typed answers');
+  eq(await page.locator('[data-act="review"]').count(), 0, 'nothing more to review today');
+  await tap(page, '.w-row[data-id="h01"]');
+  ok(/جاوبت تمارينها صح في 3 أيام مختلفة/.test((await page.locator('#sheet-panel .state-box').innerText()).replace(/\s+/g, ' ')), 'the card of an acquired word says why');
+  await shot(page, 'vocab-acquired');
+  await page.keyboard.press('Escape');
 
   // lesson with a wrong meaning: the word stays New and comes back tomorrow
   await tap(page, visible('[data-act="lesson"]'));
   const les = await runSession(page, { meaning: c => c.id !== 'h02' });
   eq(les.study, ['h02', 'w02', 't02', 'd02', 'h03', 'w03'], 'the open word first, then five new');
   eq(les.mean.filter(x => x === 'h02').length, 2, 'a wrong meaning is asked once more');
-  ok(!les.type.includes('h02'), 'no typed question before the meaning is known');
+  ok(!les.type.includes('h02') && les.type.length === 15, 'no typed question before the meaning is known');
   await tap(page, '#drill-panel [data-act="close-drill"]');
   S = await state(page);
-  eq([S.items.h02.s, S.items.w02.s], [0, 2], 'h02 is still New, the others are Using');
+  eq([S.items.h02.s, S.items.w02.s, S.items.w02.c], [0, 2, [T + 2]], 'h02 is still New, the others are Using with one right day');
   ok(/\(1\)/.test(await page.locator(visible('[data-act="lesson"]')).innerText()), 'the open word is the only lesson left today');
+  await ctx.close();
+}
+
+// ---------- 6b. a round that is left half done goes on from where it stopped, on the same day ----------
+{
+  const T = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+  const start = { v: 1, items: { d01: { s: 1, n: T, b: 0, d: T, r: 0, w: 0, c: [] }, w05: { s: 3, n: T - 30, b: 3, d: T, r: 9, w: 0, c: [T - 30, T - 29, T - 26] } }, voice: { name: '', rate: 1 }, topic: 'mix', log: {}, updatedAt: 1 };
+  const { ctx, page } = await open({ storage: { [KEY]: JSON.stringify(start) } });
+  eq(await page.locator('#stats .stat b').allInnerTexts(), ['1 / 100', '0', '1', '98'], 'one acquired word, one Learning');
+  await tap(page, visible('[data-act="review"]'));
+  ok(/1 \/ 6/.test(await page.locator('#drill-panel .d-count').innerText()), 'two words due: six questions');
+  // answer two questions right, then leave
+  for (let i = 0; i < 2; i++) {
+    const info = await page.evaluate(() => ({ q: document.querySelector('#drill-panel .q')?.textContent || '', ar: document.querySelector('#drill-panel .q-ar')?.textContent || '' }));
+    let ans = '';
+    for (const x of DATA.clusters) { if (info.ar && x.ar === info.ar) ans = x.w; for (const j of [1, 2]) if (!info.ar && gapQ(x, j) === info.q) ans = ansOf(x, j); }
+    await page.fill('#ans', ans); await page.keyboard.press('Enter'); await tap(page, '#drill-panel [data-act="next"]');
+  }
+  await tap(page, '#drill-panel [data-act="close-drill"]');
+  let S = await state(page);
+  const bits = n => [0, 1, 2].filter(k => n & (1 << k)).length;
+  eq([bits((S.items.d01.p || [0, 0])[1]) + bits((S.items.w05.p || [0, 0])[1]), S.items.d01.c, S.items.w05.c.length], [2, [], 3], 'two answers are remembered; no day is counted yet');
+  ok(/\(2\)/.test(await page.locator(visible('[data-act="review"]')).innerText()), 'both words are still in today\'s review');
+  await tap(page, visible('[data-act="review"]'));
+  ok(/1 \/ 4/.test(await page.locator('#drill-panel .d-count').innerText()), 'the review goes on with the four questions that are left');
+  // an acquired word answered wrong: back to Using
+  const seen = await runSession(page, { typed: (c, n, k) => c.id === 'w05' && n === 0 && seen2.w05++ === 0 ? 'xxxx' : ansOf(c, k) });
+  await tap(page, '#drill-panel [data-act="close-drill"]');
+  S = await state(page);
+  eq([S.items.d01.s, S.items.d01.c, S.items.d01.d], [2, [T], T + 1], 'd01: the three answers of the day were right: Using, the day counts');
+  eq([S.items.w05.s, S.items.w05.c, S.items.w05.b, S.items.w05.d], [2, [T - 30, T - 29], 2, T + 1], 'w05: acquired, then a wrong answer: Using again, one day taken away, back tomorrow');
+  eq(await page.locator('#stats .stat b').allInnerTexts(), ['0 / 100', '2', '0', '98'], 'the header follows');
   await ctx.close();
 }
 
