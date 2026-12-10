@@ -133,7 +133,8 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
       const w = await curWord(page), c = DATA.clusters.find(x => x.w === w);
       seen.study.push(c.id);
       const txt = await page.locator('#drill-panel').innerText();
-      for (const part of [c.ar, c.ex_ar, c.task, c.col[0], ...c.fam.map(f => f[0])]) ok(txt.includes(part), `study card of ${c.w} shows "${part}"`);
+      for (const part of [c.ar, c.ex_ar, c.col[0], ...c.fam.map(f => f[0])]) ok(txt.includes(part), `study card of ${c.w} shows "${part}"`);
+      ok(!(await page.locator('#drill-panel .mysent').count()) && !txt.includes(c.task), `study card of ${c.w}: no writing box in the lesson`);
       if (seen.study.length === 1) { await noOverflow(page, 'study card'); await shot(page, 'vocab-study'); }
       await tap(page, '#drill-panel [data-act="next"]');
     }
@@ -160,6 +161,7 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   const c = byId.h01, txt = await page.locator('#sheet-panel').innerText();
   for (const part of [c.w, c.pos, c.lv, c.ar, 'recovery', ...c.col, c.ex.replace(/[{}]/g, ''), c.ex_ar, c.task]) ok(txt.includes(part), `word card shows "${part}"`);
   eq(await page.locator('#sheet-panel [data-act="confirm"]').count(), 0, 'no teacher button on a new word');
+  eq(await page.locator('#sheet-panel .mysent textarea').count(), 1, 'the word card has the writing box');
   await noOverflow(page, 'word card');
   await shot(page, 'vocab-card');
   await tap(page, '#sheet-panel .wc-head [data-act="speak"]');
@@ -206,6 +208,26 @@ async function runSession(page, { meaning = () => true, typed = c => c.w } = {})
   await tap(page, '#sheet-panel [data-act="unconfirm"]');
   eq((await state(page)).items.h01.c, [], 'today\'s confirmation can be taken back');
   await page.keyboard.press('Escape');
+
+  // ---------- 3b. my own sentence on the word card: a family word and an irregular form are accepted ----------
+  const msSave = async t => { await page.fill('#sheet-panel .ms-in', t); await tap(page, '#sheet-panel [data-act="ms-save"]'); };
+  await tap(page, '.w-row[data-id="h01"]');
+  await msSave('I recovered fast.');
+  ok(/5 كلمات/.test(await page.locator('#sheet-panel .ms-res').innerText()), 'a sentence under five words is refused with the reason');
+  await msSave('I like to eat rice every day.');
+  ok(/تحتوي الكلمة/.test(await page.locator('#sheet-panel .ms-res').innerText()) && !(await state(page)).sentences, 'a sentence without the word is refused and not saved');
+  await msSave('My father made a full recovery after his operation.');
+  eq(await page.locator('#sheet-panel .ms-list li').count(), 1, 'a sentence with a family word (recovery for recover) is saved and listed on the card');
+  await noOverflow(page, 'word card with a sentence');
+  await shot(page, 'vocab-my-sentence');
+  await page.keyboard.press('Escape');
+  await tap(page, '.w-row[data-id="d01"]');
+  await msSave('He apologized to me for being late.');
+  eq(await page.locator('#sheet-panel .ms-list li').count(), 1, 'a sentence with the family verb (apologized for apology) is saved');
+  await page.keyboard.press('Escape');
+  S = await state(page);
+  eq([Object.keys(S.sentences).sort(), S.sentences.h01[0].s, S.items.h01.s, S.items.h01.c], [['d01', 'h01'], 'My father made a full recovery after his operation.', 2, []], 'the sentences are stored; no confirmed day is given');
+  ok(/2 جملة/.test(await page.locator('#view-list').innerText()) && await page.locator('[data-act="copy-sent"]').count() === 1, 'the list counts my sentences and offers to copy them');
 
   // ---------- 4. upgrade my sentence ----------
   await tap(page, '[data-act="view"][data-v="up"]');

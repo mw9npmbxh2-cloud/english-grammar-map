@@ -31,9 +31,9 @@ const blocks = script.split('/* check:start').slice(1).map(b => {
   return '/* check:start' + b.slice(0, j);
 });
 if (blocks.length !== 1) { console.error(`expected 1 check block, found ${blocks.length}`); process.exit(1); }
-const NAMES = 'KEY,DAILY_NEW,CONFIRM_DAYS,IV,normAns,coreAns,osa,checkTyped,pattern,exParts,blankState,cleanState,wholeState,stateOf,newOrder,shownOn,pickNew,lessonIds,introduce,markKnown,gradeTyped,confirmFree,unconfirm,dueIds,counts,distractors,voiceOrder,voicePick,voiceRank,speakPlan,RATES';
+const NAMES = 'KEY,DAILY_NEW,CONFIRM_DAYS,IV,normAns,coreAns,osa,checkTyped,pattern,exParts,blankState,cleanState,wholeState,stateOf,newOrder,shownOn,pickNew,lessonIds,introduce,markKnown,gradeTyped,confirmFree,unconfirm,dueIds,counts,distractors,voiceOrder,voicePick,voiceRank,speakPlan,RATES,sentenceKeys,sentenceCheck,addSentence';
 const app = new Function('DATA', `'use strict';${blocks[0]}\nreturn {${NAMES}};`)(DATA);
-const { KEY, DAILY_NEW, CONFIRM_DAYS, checkTyped, pattern, exParts, blankState, cleanState, wholeState, stateOf, newOrder, shownOn, pickNew, lessonIds, introduce, markKnown, gradeTyped, confirmFree, unconfirm, dueIds, counts, distractors, voiceOrder, voicePick, speakPlan } = app;
+const { KEY, DAILY_NEW, CONFIRM_DAYS, checkTyped, pattern, exParts, blankState, cleanState, wholeState, stateOf, newOrder, shownOn, pickNew, lessonIds, introduce, markKnown, gradeTyped, confirmFree, unconfirm, dueIds, counts, distractors, voiceOrder, voicePick, speakPlan, sentenceKeys, sentenceCheck, addSentence } = app;
 
 const TOPICS = DATA.topics, W = DATA.clusters;
 const byId = Object.fromEntries(W.map(c => [c.id, c]));
@@ -238,6 +238,46 @@ let n6 = 0;
   eq('storage', [wholeState(messy), wholeState({ v: 1 }), wholeState('x'), wholeState({ v: 1, items: {} })], [false, false, false, true], 'wholeState'); n6++;
 }
 section('stored state and key isolation', n6);
+
+// ---- 6b. my own sentence: five words and the word, a family word of the card or a form of one ----
+let n6b = 0;
+{
+  const D0 = 20000, by = Object.fromEntries(W.map(c => [c.id, c]));
+  const no = (t, id, why) => { if (sentenceCheck(t, by[id]) === null) fail('sentence', `${id}: "${t}" must be refused (${why})`); n6b++; };
+  const yes = (t, id) => { const m = sentenceCheck(t, by[id]); if (m !== null) fail('sentence', `${id}: "${t}" must be accepted, got: ${m}`); n6b++; };
+  no('I recovered fast.', 'h01', 'fewer than 5 words'); no('I like to eat rice every day.', 'h01', 'the word is not in it');
+  no('', 'h01', 'empty'); no('recover', 'h01', 'one word'); no('The doctor gave me some good advice.', 'h03', 'no word of the cluster');
+  yes('He recovered quickly after the operation.', 'h01'); yes('She made a full recovery last month.', 'h01'); yes('I am RECOVERING from a bad cold.', 'h01');
+  // a family word of the card counts
+  yes('Only a doctor can prescribe this medicine.', 'h03'); yes('He was unconscious for two minutes yesterday.', 'h07'); yes('You can always rely on my brother.', 'w09');
+  yes('Does this job require a university degree?', 'w15'); yes('The train will depart from platform three.', 't02'); yes('Does this black bag belong to you?', 't24');
+  // words in -y and -e change their spelling before an ending
+  yes('He denied everything in front of us.', 'd09'); yes('She relied on her brother for help.', 'w09'); yes('He has many duties at the hospital.', 'w14');
+  yes('They are hiring ten new nurses now.', 'w02'); yes('Doctors are curing more patients every year.', 'h04');
+  // irregular forms of the verbs in the list
+  yes('His nose bled for ten long minutes.', 'h17'); yes('She forgave him after a long time.', 'd10'); yes('We ran out of milk this morning.', 'd25');
+  yes('I think you misunderstood my last message.', 'd13'); yes('I am looking forward to the weekend.', 'd24'); yes('Who is in charge of this department?', 'w25');
+  // the example of every cluster is accepted, and so is every regular form of every verb on a card
+  for (const c of W) {
+    const t = c.ex.replace(/[{}]/g, ''); if (t.split(/\s+/).length >= 5) yes(t, c.id);
+    for (const [w, pos] of [[c.w, c.pos], ...c.fam]) {
+      if (pos !== 'verb' || /\s/.test(w)) continue;
+      const e = /e$/.test(w), y = /[^aeiou]y$/.test(w), b = w.slice(0, -1);
+      for (const f of [y ? b + 'ies' : w + 's', y ? b + 'ied' : e ? w + 'd' : w + 'ed', e ? b + 'ing' : w + 'ing']) yes(`one two three four ${f}`, c.id);
+    }
+    if (!sentenceKeys(c).length) fail('sentence', `${c.id}: no word to look for`); n6b++;
+  }
+  // saving is as before: only after the meaning is known; Learning becomes Using; never Acquired
+  const S = blankState(); introduce(S, ['h03'], D0);
+  if (addSentence(S, 'h03', 'Only a doctor can prescribe this medicine.', D0) === null || S.sentences) fail('sentence', 'a sentence is not saved before the meaning is known'); n6b++;
+  markKnown(S, 'h03', D0);
+  if (addSentence(S, 'h03', 'The doctor gave me some good advice.', D0) === null || S.sentences) fail('sentence', 'a refused sentence is not saved'); n6b++;
+  eq('sentence', [addSentence(S, 'h03', ' Only a doctor can prescribe this medicine. ', D0), S.items.h03.s, S.items.h03.c, S.sentences], [null, 2, [], { h03: [{ t: D0, s: 'Only a doctor can prescribe this medicine.' }] }], 'a sentence with a family word is saved with its day; Learning becomes Using'); n6b++;
+  eq('sentence', [cleanState(JSON.parse(JSON.stringify(S))), wholeState(S)], [S, true], 'a state with sentences is read back whole'); n6b++;
+  // the box is drawn only where the card asks for it: the word card, not the study step of a lesson
+  if (!/clusterHtml\(c,true\)\+stateBox\(c\)/.test(html) || !/اسمعها واقرأ مثالها<\/p>'\+clusterHtml\(c\)\+/.test(html)) fail('sentence', 'the writing box must be on the word card only'); n6b++;
+}
+section('my own sentence (the word, a family word or a form of one)', n6b);
 
 // ---- 7. meaning questions: three wrong meanings, never a near-synonym ------------------------
 let n7 = 0;
