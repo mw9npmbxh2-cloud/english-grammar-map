@@ -214,6 +214,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .verdict{margin:0;font-family:var(--font-d);font-size:19px;font-weight:600}
 .verdict.ok{color:var(--ok)} .verdict.no{color:var(--due)}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+.gap-q{font-size:17px;line-height:1.9;margin:6px 0 10px}
+.gap-in{font:inherit;width:9em;max-width:60%;margin:0 6px;padding:4px 8px;border:1px solid var(--line,#cbd5e1);border-radius:8px;background:#fff;color:inherit}
+.gap-res{min-height:1.5em;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -737,7 +740,8 @@ function clusterHtml(c){
     ((c.fam||[]).length?'<div class="box"><h4>عائلة الكلمة</h4><div class="fam"><span>'+esc(c.w)+'<i>'+esc(c.pos)+'</i></span>'+c.fam.map(f=>'<span>'+esc(f[0])+'<i>'+esc(f[1])+'</i></span>').join('')+'</div></div>':'')+
     '<div class="box"><h4>تجي مع</h4><ul class="col">'+c.col.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul></div>'+
     '<div class="box"><h4>مثال</h4><div class="ex-line"><p class="sent now">'+esc(x.a)+'<mark>'+esc(x.w)+'</mark>'+esc(x.b)+'</p>'+spk(x.full,'استمع للمثال')+'</div><p class="tr">'+esc(c.ex_ar)+'</p></div>'+
-    '<div class="box"><h4>جرّبها</h4><p>'+esc(c.task)+'</p></div>';
+    '<div class="box gap"><h4>أكمل الفراغ</h4><p class="gap-q" dir="ltr">'+esc(x.a)+'<input class="gap-in" type="text" aria-label="اكتب الكلمة الناقصة" autocomplete="off" autocapitalize="none" spellcheck="false">'+esc(x.b)+'</p>'+
+    '<div class="row"><button type="button" class="btn small" data-act="gap-check" data-id="'+c.id+'">تحقّق</button><button type="button" class="btn small ghost" data-act="gap-show" data-id="'+c.id+'">ورّني</button></div><p class="gap-res" aria-live="polite"></p><p class="note">بعدين اكتب جملتك أنت: '+esc(c.task)+'</p></div>';
 }
 let sheetId=null;
 function stateBox(c){
@@ -953,7 +957,7 @@ function renderSummary(){
   if(D.mode==='lesson'){
     h+='<p class="verdict ok">'+(using?nWords(using)+' صارت «أستخدمها».':'عرفت معاني كلمات اليوم.')+'</p>'+
       (learn?'<p class="kicker" style="font-weight:400">'+nWords(learn)+' باقية في «أتعلّمها». بترجع لك في «راجع بالكتابة».</p>':'')+
-      '<p class="kicker" style="font-weight:400">الحين استخدمها: اكتب جملة «جرّبها» لكل كلمة وأرسلها لمعلّمك. الكلمات الجديدة بكرة.</p>';
+      '<p class="kicker" style="font-weight:400">الحين استخدمها: أكمل تمرين الفراغ في كل كلمة، وبعدين اكتب جملتك بنفسك وأرسلها لمعلّمك. الكلمات الجديدة بكرة.</p>';
   }else{
     h+=(D.firstOk===D.first?'<p class="verdict ok">ولا غلطة.</p>':'<p class="verdict no">'+(open?nWords(open)+' باقية في مراجعة اليوم.':'اللي غلطت فيها بترجع لك بكرة.')+'</p>')+
       '<p class="kicker" style="font-weight:400">الكلمات اللي كتبتها صح بترجع بعد أيام للتأكيد.</p>';
@@ -980,6 +984,12 @@ document.addEventListener('click',e=>{
   else if(act==='view')setView(el.dataset.v);
   else if(act==='filter'){if(el.dataset.k==='t')fTopic=el.dataset.f;else fState=el.dataset.f;renderList();const b=$('[data-act="filter"][data-k="'+el.dataset.k+'"][data-f="'+el.dataset.f+'"]');if(b)b.focus({preventScroll:true});}
   else if(act==='open-word')openWord(el.dataset.id);
+  else if(act==='gap-check'||act==='gap-show'){const box=el.closest('.gap'),c=BY_ID[el.dataset.id],inp=box&&box.querySelector('.gap-in'),res=box&&box.querySelector('.gap-res');if(!c||!inp||!res)return;
+    if(act==='gap-show'){res.innerHTML='الكلمة: <b dir="ltr">'+esc(c.w)+'</b>';return;}
+    const v=inp.value.trim().toLowerCase().replace(/[.!?,]+$/,'').replace(/\s+/g,' ');
+    if(!v){res.textContent='اكتب الكلمة أول.';return;}
+    if(v===c.w.toLowerCase())res.innerHTML='<b>صح!</b> الكلمة: <b dir="ltr">'+esc(c.w)+'</b>';
+    else res.textContent='لا، جرّب مرة ثانية. أو اضغط «ورّني».';}
   else if(act==='close-sheet')hideOverlay('#sheet');
   else if(act==='menu')openMenu();
   else if(act==='close-menu')hideOverlay('#menu');
