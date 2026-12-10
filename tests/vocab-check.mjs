@@ -63,6 +63,7 @@ for (const c of W) {
   if ((c.fam || []).some(f => f[0].toLowerCase() === c.w.toLowerCase())) fail('shape', `${R}: the headword is listed in its own family`);
   if (!Array.isArray(c.col) || c.col.length < 1 || c.col.length > 2 || c.col.some(k => !str(k) || hasAr(k))) fail('shape', `${R}: needs 1 or 2 collocations in English`);
   if (!str(c.ar) || !hasAr(c.ar)) fail('shape', `${R}: Arabic meaning missing`);
+  if (hasLat(c.ar) || hasLat(c.ex_ar)) fail('shape', `${R}: the Arabic meaning and translation are shown as the question, so they must not hold English`);
   if (!str(c.ex) || hasAr(c.ex)) fail('shape', `${R}: example missing`);
   if (!str(c.ex_ar) || !hasAr(c.ex_ar)) fail('shape', `${R}: Arabic translation of the example missing`);
   if (!str(c.task) || !hasAr(c.task)) fail('shape', `${R}: task missing`);
