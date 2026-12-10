@@ -551,18 +551,27 @@ function unconfirm(S,id,t){
   return true;
 }
 /* my own sentence: it must have the word (or a form of it: recover / recovered / recovery) and at least 5 words.
-   A valid one makes Learning into Using (never Acquired: that needs three free days, confirmed by the teacher). */
+   A valid one makes Learning into Using (never Acquired: that needs three free days, confirmed by the teacher).
+   A form counts for the headword and for every family word on the card (prescribe for prescription), with the
+   spelling changes of words in -y and -e (deny / denied, hire / hiring) and the irregular forms of the list's verbs. */
+const IRREG={bleed:['bled'],forgive:['forgave'],misunderstand:['misunderstood'],run:['ran']};
+function sentenceKeys(c){const out=[];[c.w].concat((c.fam||[]).map(f=>f[0])).forEach(w=>{const k=wordKey(w);if(k&&out.indexOf(k)<0)out.push(k);});return out;}
+function hasForm(words,key){
+  const pre=[key.slice(0,Math.max(4,key.length-2))];
+  if(/y$/.test(key))pre.push(key.slice(0,-1)+'ie');
+  if(/e$/.test(key))pre.push(key.slice(0,-1)+'ing');
+  return words.some(x=>pre.some(f=>x.indexOf(f)===0)||(IRREG[key]||[]).indexOf(x)>=0);
+}
 function wordKey(w){const t=normAns(w).split(' ').filter(x=>x&&['to','a','an','the'].indexOf(x)<0);return t.sort((p,q)=>q.length-p.length)[0]||'';}
-function sentenceCheck(text,w){
-  const words=normAns(text).split(' ').filter(Boolean),key=wordKey(w);
+function sentenceCheck(text,c){
+  const words=normAns(text).split(' ').filter(Boolean),keys=sentenceKeys(c);
   if(words.length<5)return 'الجملة لازم تكون 5 كلمات على الأقل.';
-  const stem=key.slice(0,Math.max(4,key.length-2));
-  if(!key||!words.some(x=>x.indexOf(stem)===0))return 'الجملة لازم تحتوي الكلمة أو أحد أشكالها.';
+  if(!keys.some(k=>hasForm(words,k)))return 'الجملة لازم تحتوي الكلمة أو أحد أشكالها.';
   return null;
 }
 function addSentence(S,id,text,t){
   const r=S.items[id];if(!r||r.s<1)return 'تعلّم معناها أولاً في «كلمات اليوم».';
-  const msg=sentenceCheck(text,BY_ID[id].w);if(msg)return msg;
+  const msg=sentenceCheck(text,BY_ID[id]);if(msg)return msg;
   const L=(S.sentences||(S.sentences={}))[id]||((S.sentences[id]=[]));
   L.push({t:t,s:String(text).trim().slice(0,400)});if(L.length>50)L.splice(0,L.length-50);
   if(r.s===1)r.s=2;
@@ -763,7 +772,7 @@ function renderUp(){
 }
 
 /* ---------- cluster card ---------- */
-function clusterHtml(c){
+function clusterHtml(c,write){
   const x=exParts(c);
   return '<div><div class="wc-head"><p class="wc-word">'+esc(c.w)+'</p>'+spk(c.w,'استمع للكلمة')+'</div>'+
       '<div class="wc-tags" dir="ltr"><span class="pos">'+esc(c.pos)+'</span><span class="lv">'+esc(c.lv)+(c.est?' ≈':'')+'</span></div></div>'+
@@ -771,12 +780,12 @@ function clusterHtml(c){
     ((c.fam||[]).length?'<div class="box"><h4>عائلة الكلمة</h4><div class="fam"><span>'+esc(c.w)+'<i>'+esc(c.pos)+'</i></span>'+c.fam.map(f=>'<span>'+esc(f[0])+'<i>'+esc(f[1])+'</i></span>').join('')+'</div></div>':'')+
     '<div class="box"><h4>تجي مع</h4><ul class="col">'+c.col.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul></div>'+
     '<div class="box"><h4>مثال</h4><div class="ex-line"><p class="sent now">'+esc(x.a)+'<mark>'+esc(x.w)+'</mark>'+esc(x.b)+'</p>'+spk(x.full,'استمع للمثال')+'</div><p class="tr">'+esc(c.ex_ar)+'</p></div>'+
-    '<div class="box mysent"><h4>جرّبها</h4><p>'+esc(c.task)+'</p>'+
+    (!write?'':'<div class="box mysent"><h4>جرّبها</h4><p>'+esc(c.task)+'</p>'+
     '<label class="note" for="ms-'+c.id+'">اكتب جملتك أنت فيها الكلمة أو أحد أشكالها، 5 كلمات على الأقل.</label>'+
     '<textarea class="ms-in" id="ms-'+c.id+'" rows="2" dir="ltr" spellcheck="true"></textarea>'+
     '<div class="row"><button type="button" class="btn small primary" data-act="ms-save" data-id="'+c.id+'">احفظ الجملة</button></div><p class="ms-res" aria-live="polite"></p>'+
     (((S.sentences||{})[c.id]||[]).length?'<ul class="ms-list">'+S.sentences[c.id].map(x=>'<li dir="ltr">'+esc(x.s)+' <span class="note">'+esc(dayDate(x.t))+'</span></li>').join('')+'</ul>':'')+
-    '</div>';
+    '</div>');
 }
 let sheetId=null;
 function stateBox(c){
@@ -806,7 +815,7 @@ function openWord(id,focusAct){
   const tp=TOPICS.filter(t=>t.id===c.t)[0],P=$('#sheet-panel');
   P.style.setProperty('--bc',tp.color);
   P.innerHTML='<div class="p-head"><div><span class="note">'+esc(tp.ar)+'</span></div><button type="button" class="x" data-act="close-sheet" aria-label="إغلاق">✕</button></div>'+
-    clusterHtml(c)+stateBox(c);
+    clusterHtml(c,true)+stateBox(c);
   showOverlay('#sheet');
   const b=focusAct&&$('[data-act="'+focusAct+'"]',P);if(b)b.focus({preventScroll:true});
 }
