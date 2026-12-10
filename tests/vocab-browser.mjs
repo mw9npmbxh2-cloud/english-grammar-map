@@ -153,7 +153,7 @@ async function runSession(page, { meaning = () => true, typed = (c, n, k) => ans
       seen.study.push(c.id);
       const txt = await page.locator('#drill-panel').innerText();
       for (const part of [c.ar, c.ex_ar, c.col[0], ...c.fam.map(f => f[0])]) ok(txt.includes(part), `study card of ${c.w} shows "${part}"`);
-      ok(!/جرّبها|اكتب جملة/.test(txt) && !c.gap.some(g => txt.includes(g[0].replace(/[{}]/g, ''))), `study card of ${c.w}: no free-sentence task, and the gap sentences are not shown before they are asked`);
+      ok(!(await page.locator('#drill-panel .mysent').count()) && !c.gap.some(g => txt.includes(g[0].replace(/[{}]/g, ''))), `study card of ${c.w}: no writing box in the lesson, and the gap sentences are not shown before they are asked`);
       if (seen.study.length === 1) { await noOverflow(page, 'study card'); await shot(page, 'vocab-study'); }
       await tap(page, '#drill-panel [data-act="next"]');
     }
@@ -179,7 +179,11 @@ async function runSession(page, { meaning = () => true, typed = (c, n, k) => ans
   await tap(page, '.w-row[data-id="h01"]');
   const c = byId.h01, txt = await page.locator('#sheet-panel').innerText();
   for (const part of [c.w, c.pos, c.lv, c.ar, 'recovery', ...c.col, c.ex.replace(/[{}]/g, ''), c.ex_ar]) ok(txt.includes(part), `word card shows "${part}"`);
-  ok(!/جرّبها|اكتب جملة/.test(txt) && !/جرّبها|أرسلها لمعلّمك/.test(await page.content()), 'the page does not ask for a free sentence');
+  // the writing box of the card: a sentence is not saved before the meaning is known
+  ok(txt.includes(c.task) && await page.locator('#sheet-panel .mysent textarea').count() === 1, 'word card has the writing box with its prompt');
+  await page.fill('#sheet-panel .ms-in', 'He recovered quickly after the operation.');
+  await tap(page, '#sheet-panel [data-act="ms-save"]');
+  ok(/تعلّم معناها أولاً/.test(await page.locator('#sheet-panel .ms-res').innerText()) && await page.evaluate(k => localStorage.getItem(k), KEY) === null, 'a sentence for a word that is not learned yet is not saved, and the page says why');
   eq(await page.locator('[data-act="confirm"], [data-act="unconfirm"]').count(), 0, 'no teacher button');
   await noOverflow(page, 'word card');
   await shot(page, 'vocab-card');
@@ -203,7 +207,7 @@ async function runSession(page, { meaning = () => true, typed = (c, n, k) => ans
   eq([...seen.ex].sort(), five.flatMap(id => [0, 1, 2].map(k => id + ':' + k)).sort(), 'each word gets its three typed exercises: the meaning and two gap sentences');
   eq(seen.ex.map(x => x.split(':')[1]).join(''), '000001111122222', 'the meanings first, then the first gap sentences, then the second ones');
   eq(await page.locator('#drill-panel .sum-score').innerText(), '15 / 15', 'summary: fifteen typed right at the first try');
-  ok(/انحسب لها اليوم يوم صحيح/.test(await page.locator('#sum-counted').innerText()) && !/معلّم|جرّبها/.test(await page.locator('#drill-panel').innerText()), 'summary: the day counts for the five words; nothing is sent to a teacher');
+  ok(/انحسب لها اليوم يوم صحيح/.test(await page.locator('#sum-counted').innerText()) && await page.locator('#sum-write').count() === 1, 'summary: the day counts for the five words; the own sentence is the next step');
   await noOverflow(page, 'summary');
   await shot(page, 'vocab-summary');
   await tap(page, '#drill-panel [data-act="close-drill"]');
@@ -228,7 +232,29 @@ async function runSession(page, { meaning = () => true, typed = (c, n, k) => ans
   ok((await page.locator('.w-row[data-id="h01"] .st-chip').innerText()).includes('1/3'), 'the list shows 1/3');
   await noOverflow(page, 'word card with days');
   await shot(page, 'vocab-days');
+
+  // ---------- 3b. my own sentence: saved with its day, copied for the teacher, never a right day ----------
+  const msSave = async t => { await page.fill('#sheet-panel .ms-in', t); await tap(page, '#sheet-panel [data-act="ms-save"]'); };
+  await msSave('I recovered fast.');
+  ok(/5 كلمات/.test(await page.locator('#sheet-panel .ms-res').innerText()), 'a sentence under five words is refused with the reason');
+  await msSave('I like to eat rice every day.');
+  ok(/تحتوي الكلمة/.test(await page.locator('#sheet-panel .ms-res').innerText()) && !(await state(page)).sentences, 'a sentence without the word is refused and not saved');
+  await msSave('My father made a full recovery after his operation.');
+  eq(await page.locator('#sheet-panel .ms-list li').count(), 1, 'a valid sentence (with a family word) is saved and listed on the card');
+  ok((await page.locator('#sheet-panel .ms-list li').innerText()).includes('My father made a full recovery after his operation.'), 'the card shows the saved sentence');
+  S = await state(page);
+  eq([S.sentences, S.items.h01.s, S.items.h01.c, S.items.h01.p], [{ h01: [{ t: T0, s: 'My father made a full recovery after his operation.' }] }, 2, [T0], [T0, 7, 0]], 'the sentence is stored with its day; the right days are not touched');
+  await noOverflow(page, 'word card with a sentence');
+  await shot(page, 'vocab-my-sentence');
   await page.keyboard.press('Escape');
+  await page.evaluate(() => { window.__copied = null; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__copied = t; return Promise.resolve(); } } }); });
+  await tap(page, '[data-act="copy-sent"]');
+  await page.waitForFunction(() => window.__copied !== null);
+  eq(await page.evaluate(() => window.__copied), 'recover | My father made a full recovery after his operation. | ' + new Date(T0 * 864e5).toISOString().slice(0, 10), 'copy all: word | sentence | date');
+  ok(/اننسخت/.test(await page.locator('#copy-msg').innerText()), 'the page says the sentences were copied');
+  await page.reload(); await page.waitForSelector('.w-row');
+  eq((await state(page)).sentences.h01.length, 1, 'the sentence is still there after a reload');
+  ok(/1 جملة/.test(await page.locator('#view-list').innerText()), 'the list counts my sentences');
 
   // ---------- 4. upgrade my sentence ----------
   await tap(page, '[data-act="view"][data-v="up"]');
