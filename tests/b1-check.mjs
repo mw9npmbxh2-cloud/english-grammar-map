@@ -329,7 +329,7 @@ else {
 // (The others are in tests/b1-browser.mjs.)
 // ---------------------------------------------------------------------------
 if (mk) {
-  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec,backupKeys:backupKeys,backupMake:backupMake,backupRead:backupRead,backupSummary:backupSummary,FT_PLAN:FT_PLAN,FT_LABEL:FT_LABEL,ftMax:ftMax,ftEstimate:ftEstimate,ftFormula:ftFormula,ftClean:ftClean,ftWhole:ftWhole,voiceClean:voiceClean,voiceOrder:voiceOrder,voicePick:voicePick,VOICE_RATES:VOICE_RATES,BK_FIXED:BK_FIXED};')();
+  const pure = new Function(mk[1] + '\nreturn {sentences:sentences,arHtml:arHtml,writeChecks:writeChecks,words:words,cleanRec:cleanRec,backupKeys:backupKeys,backupMake:backupMake,backupRead:backupRead,backupSummary:backupSummary,FT_PLAN:FT_PLAN,FT_LABEL:FT_LABEL,ftMax:ftMax,ftEstimate:ftEstimate,ftFormula:ftFormula,ftClean:ftClean,ftWhole:ftWhole,voiceClean:voiceClean,voiceOrder:voiceOrder,voicePick:voicePick,VOICE_RATES:VOICE_RATES,BK_FIXED:BK_FIXED,BK_APPS:BK_APPS,bkAppOk:bkAppOk};')();
   // 5. Long recordings are spoken sentence by sentence: no utterance may be long enough to be cut off.
   const lines = [];
   const addScript = (s, w) => { if (typeof s === 'string') lines.push([w, s]); else (s || []).forEach(l => lines.push([w, l[1]])); };
@@ -367,7 +367,7 @@ if (mk) {
   {
     const drafts = ['omar_b1_w_w1-b', 'omar_b1_s_s2-a', 'omar_b1_s_s2-a', 'grammar_map_v2', 'omar_b1_backup_v1', 'omar_b1_w1', 'other', 'omar_b1_x_1', '__proto__'];
     const allow = pure.backupKeys(drafts);
-    if (allow.join() !== 'omar_b1_trainer_v1,omar_b1_fulltest_v1,omar_b1_w1,omar_b1_w2,omar_b1_w_w1-b,omar_b1_s_s2-a') bad('backup', 'allowlist is wrong: ' + allow.join());
+    if (allow.join() !== 'omar_b1_trainer_v1,omar_b1_fulltest_v1,omar_b1_w1,omar_b1_w2,omar_b1_w_w1-b,omar_b1_s_s2-a,omar_b2_grammar_v1,omar_vocab_v1') bad('backup', 'allowlist is wrong: ' + allow.join());
     const rec = JSON.stringify({ v: 2, sets: { 'r4-a': { first: { score: 4, max: 5, at: 1 } }, 'w1-a': { done: 3 } } });
     const stored = { omar_b1_trainer_v1: rec, omar_b1_w1: 'Hi Ms Noura,\n', 'omar_b1_s_s2-a': '', grammar_map_v2: '{"secret":1}', omar_b1_backup_v1: '{}' };
     const made = pure.backupMake(allow, k => (k in stored ? stored[k] : null), Date.UTC(2026, 11, 6, 12));
@@ -385,6 +385,36 @@ if (mk) {
       [file({ omar_b1_trainer_v1: rec, omar_b1_fulltest_v1: '[]' }), 'damaged full test record'], [file({ omar_b1_w1: 'x'.repeat(200001) }), 'text too long'], ['x'.repeat(3000001), 'file too big']];
     for (const [t, what] of refuse) { const r = pure.backupRead(t, allow); if (r.ok || typeof r.error !== 'string' || !r.error) bad('backup', 'an invalid file is accepted: ' + what); }
     if (pure.backupSummary({ omar_b1_trainer_v1: rec, omar_b1_w1: 'a', omar_b1_w2: ' ', 'omar_b1_s_s2-a': 'b' }) !== 'practice record (2 sets), 1 writing draft, 1 speaking note') bad('backup', 'summary is wrong: ' + pure.backupSummary({ omar_b1_trainer_v1: rec, omar_b1_w1: 'a', omar_b1_w2: ' ', 'omar_b1_s_s2-a': 'b' }));
+  }
+  // Progress backup, the other study apps: B2 Grammar and Vocabulary travel in the same file, each under its own key.
+  {
+    const allow = pure.backupKeys([]);
+    if (pure.BK_APPS.join() !== 'omar_b2_grammar_v1,omar_vocab_v1') bad('backup', 'the other apps on the allowlist are wrong: ' + pure.BK_APPS.join());
+    const b2 = JSON.stringify({ items: { t1k: { b: 1, d: 20000, r: 1, w: 0 }, t1f0: { b: 0, d: 20000, r: 0, w: 2, x: 1 }, t28q1: { b: 4, d: 20021, r: 5, w: 0 } }, sound: true, updatedAt: 5, log: { 20000: [3, 2] }, theme: null, voice: 'gb' });
+    const voc = JSON.stringify({ v: 1, items: { h01: { s: 2, n: 20000, b: 1, d: 20001, r: 1, w: 0, c: [20000] }, d25: { s: 0, n: 20000, b: 0, d: 20000, r: 0, w: 0, c: [] } }, voice: { name: '', rate: 1 }, topic: 'mix', log: {}, updatedAt: 5 });
+    const rec = JSON.stringify({ v: 2, sets: { 'r4-a': { first: { score: 4, max: 5, at: 1 } } } });
+    const stored = { omar_b1_trainer_v1: rec, omar_b2_grammar_v1: b2, omar_vocab_v1: voc, grammar_map_v2: '{"items":{}}' };
+    const made = pure.backupMake(allow, k => (k in stored ? stored[k] : null), Date.UTC(2026, 11, 10, 12));
+    if (Object.keys(made.keys).join() !== 'omar_b1_trainer_v1,omar_b2_grammar_v1,omar_vocab_v1') bad('backup', 'export with the other apps holds the wrong keys: ' + Object.keys(made.keys).join());
+    if (made.keys.omar_b2_grammar_v1 !== b2 || made.keys.omar_vocab_v1 !== voc) bad('backup', 'the other apps\' values must be exported unchanged');
+    const back = pure.backupRead(JSON.stringify(made), allow);
+    if (!back.ok || JSON.stringify(back.keys) !== JSON.stringify(made.keys) || back.skipped.length) bad('backup', 'a file with the other apps is not read back exactly');
+    if (pure.backupSummary(made.keys) !== 'practice record (1 set), B2 grammar (3 cards), vocabulary (2 words)') bad('backup', 'summary with the other apps is wrong: ' + pure.backupSummary(made.keys));
+    const file = keys => JSON.stringify({ app: 'b1-practice', format: 1, exportedAt: 'x', keys });
+    // a backup made before these apps existed is still read, and names neither key (so their data on the device is left alone)
+    const old = pure.backupRead(file({ omar_b1_trainer_v1: rec, omar_b1_w1: 'Hi' }), allow);
+    if (!old.ok || Object.keys(old.keys).join() !== 'omar_b1_trainer_v1,omar_b1_w1') bad('backup', 'an older backup must still be read: ' + JSON.stringify(old));
+    // only one of the apps in the file
+    const one = pure.backupRead(file({ omar_vocab_v1: voc }), allow);
+    if (!one.ok || Object.keys(one.keys).join() !== 'omar_vocab_v1') bad('backup', 'a file with only the vocabulary progress must be read');
+    const refuse = [[{ omar_b2_grammar_v1: 'x' }, 'B2 not JSON'], [{ omar_b2_grammar_v1: '{"sound":true}' }, 'B2 without items'], [{ omar_b2_grammar_v1: '{"items":[]}' }, 'B2 items is a list'],
+      [{ omar_b2_grammar_v1: '{"items":{"t1k":{"b":9,"d":1,"r":0,"w":0}}}' }, 'B2 impossible step'], [{ omar_b2_grammar_v1: '{"items":{"evil":{"b":1,"d":1,"r":0,"w":0}}}' }, 'B2 unknown card id'], [{ omar_b2_grammar_v1: '{"items":{"t1k":"x"}}' }, 'B2 card is text'],
+      [{ omar_vocab_v1: '{"items":{}}' }, 'vocabulary without version'], [{ omar_vocab_v1: '{"v":1,"items":{"h01":{"s":7,"n":1,"b":0,"d":1,"r":0,"w":0,"c":[]}}}' }, 'vocabulary impossible state'],
+      [{ omar_vocab_v1: '{"v":1,"items":{"h01":{"s":1,"n":1,"b":0,"d":1,"r":0,"w":0}}}' }, 'vocabulary card without its days'], [{ omar_b1_trainer_v1: rec, omar_vocab_v1: 'null' }, 'good record with damaged vocabulary'],
+      [{ omar_vocab_v1: JSON.stringify({ v: 1, items: {}, pad: 'x'.repeat(200001) }) }, 'vocabulary too long']];
+    for (const [keys, what] of refuse) { const r = pure.backupRead(file(keys), allow); if (r.ok || !/Nothing was imported/.test(r.error || '')) bad('backup', 'a damaged file is accepted: ' + what); }
+    if (!pure.bkAppOk('omar_b2_grammar_v1', '{"items":{}}') || !pure.bkAppOk('omar_vocab_v1', '{"v":1,"items":{}}') || pure.bkAppOk('grammar_map_v2', '{"items":{}}')) bad('backup', 'bkAppOk accepts or refuses the wrong value');
+    if (/grammar_map/.test(JSON.stringify(made))) bad('backup', 'the Grammar Map key must never be exported');
   }
   // 6c. Full test: the blueprint, the estimate and the stored state.
   {

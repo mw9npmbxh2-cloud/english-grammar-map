@@ -4,11 +4,27 @@ A personal English study site for one user. Static files, no build step, served 
 
 | File | What it is | Browser storage |
 |---|---|---|
-| `index.html` | Landing page with two links. No scripts. | none |
+| `index.html` | Landing page with a link to each app. No scripts. | none |
 | `grammar-map.html` | Grammar Map (A2–B1 grammar). Moved from `index.html` unchanged. | `grammar_map_v2` |
+| `b2-grammar.html` | B2 Grammar Map: 28 rules for B2 First in 4 groups, on the Grammar Map's engine. | `omar_b2_grammar_v1` |
 | `b1-training.html` | B1 practice: an exam-style simulator in the B1 Preliminary format (not an official test). | the `omar_b1_*` keys listed below |
+| `vocabulary.html` | Vocabulary: 100 word clusters (B1, some B2), five new a day, typed practice, American audio. | `omar_vocab_v1` |
 
-All three files share one origin, so the browser keeps the Grammar Map progress after the move. Never rename the storage keys.
+All files share one origin, so the browser keeps the Grammar Map progress after the move. Never rename the storage keys. Each page reads and writes only its own key.
+
+## B2 Grammar Map
+
+`b2-grammar.html` is the Grammar Map's engine and look with its own content and its own storage key. It was derived from `grammar-map.html` once; from now on the two files are edited separately, and `grammar-map.html` is not changed by it.
+
+- **Content** (in the page, `BRANCHES`, `TOPICS`, `WHY`): 28 rules in 4 groups: Exam Gaps (7), Core B2 Grammar (11), Accuracy (6), Score Boosters 165+ (4). For every rule the titles, the formula lines with their labels (`f`, `fl`), the key tip (`key`), the first wrong/right example (`fx[0]`) and its Arabic "why" (`WHY[id][0]`) are the owner's draft, word for word; `tests/b2-draft.json` holds that draft and the check compares it. The Arabic explanation (`ex`), six more correction sentences and two quiz questions per rule were written for this site.
+- Rule ids (1–28) and the position of a sentence inside `fx` / `qz` are what progress is saved under (`t<id>k`, `t<id>f<i>`, `t<id>q<i>`): add new sentences at the end, do not reorder or reuse.
+- **An acceptable sentence is not a mistake** (the teacher's rule). The "wrong" side of a correction must be clearly wrong, not a form that is fine in everyday English ("Neither of the answers are…", "as if she is…"). Where the page teaches the formal form, the everyday form is listed as an accepted answer. `tests/b2-check.mjs` keeps a list of sentences that must never be shown as mistakes.
+- A correction sentence can list several accepted answers (`[wrong, [answer shown first, other accepted answers…]]`). A quiz question has three options, the first is the right one.
+- **Mastery:** a card counts after it was answered right on 3 different days (`MASTER_B=3`; the days are day 1, the next day, then 3 days later), without help: "show me" counts as a wrong answer. A rule is mastered when 85% of its cards are there and none was wrong in its last review. There is no button that marks a rule as mastered.
+- **"أعرفها، اختبرني"** (5 questions, all right at the first try): a pass counts as day 1 of the 3 only. Every card of the rule goes to step 1 and comes back the next day and again 3 days later; only then is the rule mastered. The test is offered while the rule still has cards that were never answered.
+- Differences from the Grammar Map besides the content: no A2 / B1 filter, formula lines carry the draft's labels, the voice starts as American (it can be changed in Settings), and there is no cloud copy: progress is on the device, with the page's own backup text in Settings and the site's Export / Import file.
+
+Stored under `omar_b2_grammar_v1`: `{items:{<cardId>:{b,d,r,w[,x]}}, sound, updatedAt, log, theme, voice}`, the same shape as the Grammar Map's record.
 
 ## B1 practice content
 
@@ -67,17 +83,46 @@ The page reads the scripts aloud with the browser's own speech engine (no audio 
 
 **Progress backup** (home screen): “Export progress” saves a JSON file with the keys above from an explicit allowlist (everything except `omar_b1_backup_v1`). “Import progress” checks the file, shows what it holds and asks before it replaces anything; “Cancel” and invalid files change nothing. The page never reads or writes the Grammar Map's storage key.
 
+The same file also carries the progress of the other study apps, each under its own key and copied unchanged: `omar_b2_grammar_v1` (B2 Grammar) and `omar_vocab_v1` (Vocabulary). They are on the allowlist (`BK_APPS`), are checked for shape before an import, and a damaged value stops the whole import. A backup made before these apps existed is still read; it names neither key, so their progress on the device stays as it is. `grammar_map_v2` is never exported or imported.
+
+## Vocabulary
+
+Everything the learner reads is in one JSON block in `vocabulary.html` (`<script type="application/json" id="vocab-data">`).
+
+- `clusters`: 100 entries, 25 for each topic (`hospital`, `work`, `travel`, `daily`). One entry is a cluster: `w` the word or phrase, `pos`, `lv` (B1 or B2), `fam` the word family as `[word, part of speech]`, `col` one or two collocations, `ar` the Arabic meaning in context, `ex` an example with the headword in `{braces}` exactly as in `w`, `ex_ar` its translation, `task` a short task to use the word.
+- `not` lists look-alike words that must never pass as a spelling slip (`would` for `wound`). `near` lists clusters with almost the same meaning: they are never offered as wrong meanings of each other.
+- Ids (`h01`, `w07`, …) are what progress is saved under: do not rename or reuse them. A new cluster gets a new id.
+- Levels were checked against the open CEFR-J Wordlist 1.5; the levels used are kept in `tests/cefr-levels.json` and the check compares them. A phrase is not in that list: it carries `"est": true`, the page shows `≈` after its level, and the level is an estimate. All meanings, examples and tasks were written for this site.
+- `upgrades` is the list for "Upgrade my sentence": `{"simple": his sentence, "better": the same sentence with the stronger word in {braces}, "word": cluster id}`. It is empty until the teacher adds real sentences; while it is empty the page shows the five `upgrade_examples`, labelled as examples.
+
+How it works:
+
+- **Five new clusters a day**, never more. The lesson: read and hear each cluster, then a meaning question for each, then type each word. Words whose meaning question was missed stay in the next day's lesson and do not count as new again. The order is one word from each topic in turn, or one topic first (Settings).
+- **States:** New → Learning (meaning question right) → Using (typed right at the first try of a day, with the page's help: the gapped example or the meaning, the first letter and the number of letters) → Acquired (the teacher presses "confirm" on three different days after free use; until then the page shows Using with 1/3, 2/3). A confirmation can be taken back on the same day.
+- **Typed answers:** the word itself, or one letter added, missing, changed or swapped in a word of five letters or more with the right first letter. The right spelling is always shown. A family word (`recovery` for `recover`), another word of the list or a listed look-alike is wrong.
+- **Review:** a typed word comes back after 1, 3, 7 and 21 days. A wrong answer moves it one step down and brings it back the same day; typing it right only after the answer was shown does not count as a step.
+- **Audio:** the device's own voices (no audio files). Only English voices are listed, American English first, Google voices first; "Automatic" takes the first. If the device has no American voice the nearest English voice is used and Settings says so.
+
+Stored under `omar_vocab_v1`: `{v:1, items:{<id>:{s,n,b,d,r,w,c[,x]}}, voice:{name,rate}, topic, log, updatedAt}` (`s` state 0–3, `n` day first shown, `b` review step, `d` next review day, `r`/`w` right and wrong typed answers, `c` the days the teacher confirmed).
+
 ## Checks
 
 Run before pushing:
 
 ```
 node tests/check.mjs        # Grammar Map content and answer checker
+node tests/b2-check.mjs     # B2 Grammar: 28 rules against the owner's draft, answer lists, 3-day mastery, test-out = day 1, storage key
 node tests/b1-check.mjs     # B1 practice: every key, evidence phrase, sets rule, full-test blueprint and estimate, marking, backup format
 node tests/b1-browser.mjs   # B1 practice in headless Chromium (needs Playwright; a test tool, not a dependency of the site)
+node tests/vocab-check.mjs  # Vocabulary: every cluster, levels against the CEFR-J snapshot, typed-answer rules, states, storage key
+node tests/vocab-browser.mjs # Vocabulary in headless Chromium at phone width (needs Playwright)
+node tests/b2-browser.mjs   # B2 Grammar in headless Chromium at phone width (needs Playwright)
+node tests/backup-browser.mjs # Export on one device, Import on another: B2 Grammar and Vocabulary progress travel in the file
 ```
 
 `tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,voice,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.
+
+The same checks run in GitHub Actions on every pull request and on `main` (`.github/workflows/checks.yml`). The workflow only tests; it deploys nothing.
 
 Passing checks do not prove that an answer key is right, and a headless browser is not a phone: the teacher reviews the keys, and real voices, file download and import are checked by hand on the device.
 

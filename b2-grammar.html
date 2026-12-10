@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>خريطة قواعد B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: a night route map. On phones and foldables the rules are glowing stations on one winding road, grouped under branch banners; from 920px it opens into a two-sided mind map. */
+  --bg:#f1f4fa; --solid:#ffffff; --surface:rgba(255,255,255,.88); --sunken:#e8edf6; --ink:#0f172a; --muted:#55627a;
+  --line:rgba(15,23,42,.12); --track:rgba(15,23,42,.11);
+  --a1:#0284c7; --a2:#4f46e5; --a3:#9333ea; --accent:#0369a1; --accent-ink:#ffffff;
+  --grad:linear-gradient(135deg,#0284c7 0%,#4f46e5 55%,#9333ea 100%);
+  --ok:#047857; --bad:#be123c; --due:#b45309;
+  --ok-bg:rgba(5,150,105,.12); --bad-bg:rgba(225,29,72,.10); --due-bg:rgba(217,119,6,.14);
+  --glow1:rgba(14,165,233,.16); --glow2:rgba(147,51,234,.12); --dot:rgba(15,23,42,.07);
+  --scrim:rgba(15,23,42,.5); --on-bc:#0b1220;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+  --font-d:"Readex Pro","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-b:"IBM Plex Sans Arabic","Readex Pro","Segoe UI",Tahoma,sans-serif;
+  --font-en:"IBM Plex Sans","Readex Pro","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#060a13; --solid:#101929; --surface:rgba(16,25,41,.82); --sunken:rgba(5,9,18,.62); --ink:#eef3fa; --muted:#96a3b8;
+    --line:rgba(148,163,184,.18); --track:rgba(148,163,184,.17);
+    --a1:#38bdf8; --a2:#818cf8; --a3:#c084fc; --accent:#7dd3fc; --accent-ink:#04121f;
+    --grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 55%,#c084fc 100%);
+    --ok:#34d399; --bad:#fb7185; --due:#fbbf24;
+    --ok-bg:rgba(52,211,153,.13); --bad-bg:rgba(251,113,133,.13); --due-bg:rgba(251,191,36,.13);
+    --glow1:rgba(56,189,248,.17); --glow2:rgba(192,132,252,.15); --dot:rgba(148,163,184,.13);
+    --scrim:rgba(2,6,14,.74); --on-bc:#06101d;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#060a13; --solid:#101929; --surface:rgba(16,25,41,.82); --sunken:rgba(5,9,18,.62); --ink:#eef3fa; --muted:#96a3b8;
+  --line:rgba(148,163,184,.18); --track:rgba(148,163,184,.17);
+  --a1:#38bdf8; --a2:#818cf8; --a3:#c084fc; --accent:#7dd3fc; --accent-ink:#04121f;
+  --grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 55%,#c084fc 100%);
+  --ok:#34d399; --bad:#fb7185; --due:#fbbf24;
+  --ok-bg:rgba(52,211,153,.13); --bad-bg:rgba(251,113,133,.13); --due-bg:rgba(251,191,36,.13);
+  --glow1:rgba(56,189,248,.17); --glow2:rgba(192,132,252,.15); --dot:rgba(148,163,184,.13);
+  --scrim:rgba(2,6,14,.74); --on-bc:#06101d;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.en{font-family:var(--font-en);unicode-bidi:isolate}
+bdi.en{font-weight:500}
+.num-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(70% 45% at 92% -6%,var(--glow1),transparent 70%),
+  radial-gradient(62% 46% at -8% 104%,var(--glow2),transparent 70%),
+  radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 0) 0 0/28px 28px}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:14px 14px 116px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:20px 18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.16;pointer-events:none;-webkit-mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 62%);mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 62%)}
+.hero>*{position:relative}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lvl{display:inline-block;font-family:var(--font-d);font-weight:600;font-size:14px;letter-spacing:.02em;padding:3px 12px;border-radius:999px;background:var(--grad);color:var(--accent-ink)}
+.brand h1{margin:8px 0 4px;font-family:var(--font-d);font-size:28px;font-weight:700;line-height:1.25;text-wrap:balance}
+.brand p{margin:0;color:var(--muted);font-size:15px;max-width:46ch}
+.hero-tools{display:flex;gap:8px;flex:0 0 auto}
+.icon-btn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--sunken);display:grid;place-items:center;color:var(--ink);transition:transform .12s ease,background-color .15s ease}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:22px;height:22px}
+.hero-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.bigring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--a1),var(--a3) calc(var(--p)*1%),var(--track) 0);box-shadow:0 0 34px -8px var(--a2)}
+.bigring>button{width:88px;height:88px;border-radius:50%;border:0;background:var(--solid);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.bigring b{font-family:var(--font-d);font-size:26px;font-weight:700}
+.bigring span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{border-radius:16px;padding:9px 12px;background:var(--sunken);border:1px solid var(--line);min-width:0}
+.stat b{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;font-family:var(--font-d);font-size:22px;line-height:1.25;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.stat.s-ok b{color:var(--ok)} .stat.s-due b{color:var(--due)} .stat.s-bad b{color:var(--bad)} .stat.s-fire b{color:var(--accent)}
+.actions{display:none;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--solid);border-radius:16px;padding:12px 20px;font-family:var(--font-d);font-weight:600;font-size:17px;min-height:54px;transition:transform .12s ease,box-shadow .15s ease,filter .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--grad);border:0;color:var(--accent-ink);box-shadow:0 12px 28px -12px var(--a2)}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:var(--bad);color:var(--bad)}
+.btn.small{min-height:44px;padding:8px 16px;font-size:15px;border-radius:13px}
+.btn:disabled{opacity:.5;cursor:default}
+@media (hover:hover){.btn:hover{filter:brightness(1.06)}}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:10px;padding:12px 14px 16px;background:var(--surface);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.dock .btn{flex:1 1 0;min-width:0;max-width:340px;white-space:nowrap;padding-inline:12px}
+.dock .btn.primary{flex:1.6 1 0;max-width:460px}
+
+/* toolbar */
+.bar{display:flex;flex-direction:column;gap:12px;padding:18px 0 8px}
+.seg{display:flex;background:var(--sunken);border:1px solid var(--line);border-radius:16px;padding:4px}
+.seg button{flex:1 1 0;border:0;background:transparent;border-radius:12px;padding:9px 18px;font-family:var(--font-d);font-weight:600;font-size:16px;color:var(--muted);min-height:46px;transition:background-color .15s ease,color .15s ease}
+.seg button[aria-pressed="true"]{background:var(--solid);color:var(--ink);box-shadow:var(--shadow)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 240px;min-width:0;border:1px solid var(--line);background:var(--solid);border-radius:16px;padding:11px 16px;font-size:16px;min-height:50px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0;max-width:100%;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip-btn{flex:0 0 auto;border:1px solid var(--line);background:var(--solid);border-radius:999px;padding:8px 18px;font-family:var(--font-d);font-size:15px;font-weight:500;color:var(--muted);min-height:44px;transition:background-color .15s ease,color .15s ease}
+.chip-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip-btn.alt{border-style:dashed;color:var(--accent)}
+
+/* route map (phones and foldables) */
+.map{position:relative;display:flex;flex-direction:column;gap:6px;max-width:620px;margin:10px auto 0;padding:4px 0 12px}
+.wires{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.root,.finish,.bnode,.leaf{position:relative;z-index:1}
+.root,.finish{align-self:center;font-family:var(--font-d);font-weight:600;font-size:15px;padding:7px 20px;border-radius:999px;background:var(--solid);border:1px solid var(--line);box-shadow:var(--shadow)}
+.finish{margin-top:26px;background:var(--grad);color:var(--accent-ink);border:0}
+.root{margin-bottom:22px}
+.root .r-desk{display:none}
+.side{display:flex;flex-direction:column;gap:6px}
+.branch{display:flex;flex-direction:column;gap:0;margin-bottom:30px}
+.bnode{display:flex;align-items:center;gap:14px;width:100%;text-align:right;padding:14px 16px;border-radius:22px;background:var(--surface);border:1.5px solid var(--bc);box-shadow:0 16px 36px -22px var(--bc),var(--shadow);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .12s ease}
+.bnode:active{transform:scale(.985)}
+.bnode .num{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--bc);color:var(--on-bc);font-family:var(--font-d);font-weight:700;font-size:20px;display:grid;place-items:center;box-shadow:0 0 22px -4px var(--bc)}
+.bnode .b-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bnode .b-ar{font-family:var(--font-d);font-size:19px;font-weight:600;line-height:1.4}
+.bnode .b-en{font-size:14px;color:var(--muted);line-height:1.35}
+.bnode .b-bar{display:block;height:6px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:7px}
+.bnode .b-bar i{display:block;height:100%;border-radius:3px;background:var(--bc)}
+.bnode .b-count{flex:0 0 auto;direction:ltr;unicode-bidi:isolate;font-family:var(--font-d);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--sunken);border:1px solid var(--line);border-radius:999px;padding:3px 13px}
+.bnode .chev{flex:0 0 auto;width:11px;height:11px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 5px;transition:transform .2s ease}
+.branch.collapsed .bnode .chev{transform:rotate(135deg);margin-bottom:0}
+.leaves{display:flex;flex-direction:column;padding:28px 6px 0}
+.branch.collapsed .leaves{display:none}
+.leaf{display:flex;align-items:center;gap:18px;width:100%;min-height:118px;padding:16px 0;background:none;border:0;text-align:right;transition:transform .12s ease}
+.leaf.flip{flex-direction:row-reverse;text-align:left}
+.leaf:active{transform:scale(.985)}
+.station{position:relative;flex:0 0 80px;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:var(--solid);box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.station .ring{position:absolute;inset:0;width:100%;height:100%}
+.ring .trk{fill:none;stroke:var(--track);stroke-width:6}
+.ring .prg{fill:none;stroke:var(--bc);stroke-width:6;stroke-linecap:round}
+.st-num{position:relative;font-family:var(--font-d);font-weight:600;font-size:23px;color:var(--muted);font-variant-numeric:tabular-nums}
+.station .chk{position:relative;width:34px;height:34px;color:var(--on-bc)}
+.st-learning .station,.st-due .station{box-shadow:0 0 0 1px var(--line),0 0 30px -6px var(--bc)}
+.st-learning .st-num,.st-due .st-num{color:var(--ink)}
+.st-mastered .station{background:var(--bc);box-shadow:0 0 34px -4px var(--bc)}
+.st-mastered .ring{display:none}
+@keyframes pulse{0%{transform:scale(.94);opacity:.9}70%{transform:scale(1.12);opacity:0}100%{opacity:0}}
+.leaf.has-due .station::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2.5px solid var(--due);animation:pulse 2s ease-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+.flag{position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--grad);color:var(--accent-ink);font-family:var(--font-d);font-weight:600;font-size:13px;line-height:1.5;padding:2px 12px;border-radius:999px;box-shadow:0 8px 18px -8px var(--a2);animation:bob 1.8s ease-in-out infinite;z-index:2}
+.leaf.next .station{box-shadow:0 0 0 3px var(--a1),0 0 34px -4px var(--a2)}
+.leaf.next .st-num{color:var(--ink)}
+.leaf-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.flip .leaf-txt{align-items:flex-end}
+.leaf-txt .en{font-family:var(--font-en);font-weight:600;font-size:19px;line-height:1.3;overflow-wrap:anywhere;text-align:right}
+.flip .leaf-txt .en{text-align:left}
+.leaf-txt .ar{font-size:15px;color:var(--muted);line-height:1.45}
+.tags{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.lv{font-family:var(--font-en);font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:7px;padding:1px 7px;color:var(--muted);unicode-bidi:isolate}
+.st-chip{font-family:var(--font-d);font-size:13px;font-weight:500;border-radius:999px;padding:1px 10px;background:var(--sunken);color:var(--muted)}
+.st-chip.ok{background:var(--ok-bg);color:var(--ok)}
+.st-chip.due{background:var(--due-bg);color:var(--due)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:22px;color:var(--muted);font-size:15px;text-align:center}
+
+/* mind map (wide screens) */
+@media (min-width:920px){
+  .wrap{padding:24px 24px 36px}
+  .hero{padding:26px 28px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:20px 32px}
+  .hero-top{flex:1 1 380px}
+  .brand h1{font-size:36px}
+  .hero-main{flex:0 0 auto}
+  .stats{grid-template-columns:repeat(4,128px)}
+  .actions{display:flex;flex:1 1 100%}
+  .actions .btn{min-width:210px}
+  .dock{display:none}
+  .bar{flex-direction:row;align-items:center;justify-content:space-between;padding-top:22px}
+  .seg{display:inline-flex} .seg button{flex:0 0 auto}
+  .map{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:56px;align-items:center;max-width:none;margin-top:18px}
+  .side{gap:26px}
+  .side-a{grid-column:1;grid-row:1} .root{grid-column:2;grid-row:1} .side-b{grid-column:3;grid-row:1}
+  .finish{display:none}
+  .root{margin:0;width:208px;min-height:208px;border-radius:50%;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:var(--solid);border:0;box-shadow:0 0 0 2px var(--a2),0 0 60px -10px var(--a2)}
+  .root .r-phone{display:none}
+  .root .r-desk{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .root .r-title{font-size:18px}
+  .root .r-level{font-family:var(--font-d);font-size:22px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .root .r-count{font-size:14px;font-weight:400;color:var(--muted)}
+  .branch{flex-direction:row;align-items:center;gap:40px;margin:0}
+  .side-a .branch{flex-direction:row-reverse}
+  .bnode{flex:0 0 164px;width:auto;flex-direction:column;text-align:center;gap:6px;padding:16px 12px}
+  .bnode .b-txt{flex:0 0 auto;align-items:center;width:100%}
+  .bnode .b-ar{font-size:17px}
+  .bnode .b-bar{width:100%}
+  .bnode .chev{display:none}
+  .leaves{flex:1 1 0;min-width:0;gap:10px;padding:0}
+  .side-a .leaves{align-items:flex-end}
+  .leaf,.leaf.flip{flex-direction:row;text-align:right;min-height:70px;max-width:400px;gap:12px;padding:9px 12px;background:var(--solid);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+  .side-a .leaf,.side-a .leaf.flip{flex-direction:row-reverse}
+  .flip .leaf-txt{align-items:flex-start}
+  .flip .leaf-txt .en{text-align:right}
+  .station{flex:0 0 50px;width:50px;height:50px}
+  .st-num{font-size:16px}
+  .station .chk{width:24px;height:24px}
+  .flag{top:-16px;font-size:12px}
+  .leaf-txt .en{font-size:16px}
+  .leaf-txt .ar{font-size:13.5px}
+  .tags{margin-top:2px}
+  .leaf:hover{border-color:var(--bc);transform:translateY(-1px)}
+}
+.foot a{text-decoration:underline}
+.foot{margin-top:26px;padding:16px 4px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+
+/* progress view */
+.err{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:8px auto 0}
+.err h2{font-family:var(--font-d);font-size:20px;margin:14px 0 0}
+.err p.sub{margin:0;color:var(--muted);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:ltr}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.day i{width:100%;max-width:46px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--font-d);font-weight:600;font-size:15px;background:var(--sunken);border:1px solid var(--line);color:var(--muted)}
+.day.on i{background:var(--grad);border:0;color:var(--accent-ink)}
+.day.today{color:var(--ink);font-weight:600}
+.weekline{margin:12px 0 0;font-size:15px}
+.err-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) 40px;gap:12px;align-items:center;width:100%;text-align:right;background:var(--solid);border:1px solid var(--line);border-radius:16px;padding:10px 14px;min-height:58px}
+.err-row .nm{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.err-row .track{height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.err-row .track i{display:block;height:100%;background:var(--bad);border-radius:5px}
+.err-row .n{font-family:var(--font-d);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+.act-item{background:var(--solid);border:1px solid var(--line);border-inline-start:5px solid var(--bad);border-radius:16px;padding:10px 14px}
+.act-item .act-k{margin:0;font-size:17px;line-height:1.5}
+.act-item .meta{font-size:13px;color:var(--muted);margin:2px 0 0}
+
+/* sheets */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.overlay{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .18s ease;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.panel{position:relative;background:var(--solid);color:var(--ink);width:100%;max-width:720px;max-height:94%;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 16px 30px;display:flex;flex-direction:column;gap:16px;animation:slideUp .24s ease;border:1px solid var(--line);border-bottom:0}
+.panel.tinted{border-top:4px solid var(--bc)}
+.drill .panel{height:100%;max-height:100%;border-radius:0;border:0}
+@media (min-width:720px){
+  .overlay{align-items:center;padding:24px}
+  .panel{border-radius:28px;max-height:100%;padding:26px;border-bottom:1px solid var(--line)}
+  .drill .panel{height:auto;min-height:480px;border-radius:28px;border:1px solid var(--line)}
+}
+.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.p-head h2{margin:4px 0 2px;font-family:var(--font-en);font-weight:600;font-size:27px;line-height:1.25}
+.p-head .p-ar{font-family:var(--font-d);font-size:17px;color:var(--muted)}
+.p-head .p-sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.x{flex:0 0 auto;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--sunken);font-size:19px;line-height:1}
+.box{background:var(--sunken);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.box h4{margin:0 0 8px;font-family:var(--font-d);font-size:14px;font-weight:600;color:var(--muted)}
+.box p{margin:0;font-size:16.5px}
+.sig{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.sig-l{font-size:13px;color:var(--muted)}
+.sig-w{font-size:14px;font-weight:500;padding:2px 11px;border-radius:999px;background:var(--solid);border:1px solid var(--line)}
+.formula{display:flex;flex-direction:column;gap:8px}
+.f-row{display:flex;gap:10px;align-items:flex-start;direction:ltr;background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.f-row code{flex:1 1 0;min-width:0;white-space:pre-wrap;font-family:var(--font-mono);font-size:14.5px;line-height:1.6;text-align:left;overflow-wrap:anywhere}
+.f-tag{flex:0 0 auto;direction:rtl;font-family:var(--font-d);font-size:12.5px;font-weight:600;border-radius:8px;padding:2px 9px;margin-top:1px}
+.f-tag.f0{background:var(--ok-bg);color:var(--ok)} .f-tag.f1{background:var(--bad-bg);color:var(--bad)} .f-tag.f2{background:var(--due-bg);color:var(--due)}
+.key{background:var(--due-bg);border-color:transparent;border-inline-start:5px solid var(--due)}
+.pair{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pair:first-of-type{padding-top:0} .pair:last-child{border-bottom:0;padding-bottom:0}
+.sent{font-family:var(--font-en);direction:ltr;text-align:left;margin:0;font-size:17.5px;line-height:1.5;overflow-wrap:anywhere}
+.sent.was{color:var(--bad)} .sent.now{color:var(--ok)}
+.sent .mk{display:inline-block;width:1.4em;font-weight:600}
+.sent del{text-decoration:line-through;background:var(--bad-bg);border-radius:5px;padding:0 4px}
+.sent ins{text-decoration:none;font-weight:600;background:var(--ok-bg);border-radius:5px;padding:0 4px}
+.tr{margin:2px 0 0;font-size:15.5px;color:var(--muted)}
+.why{margin:4px 0 0;font-size:16px;line-height:1.6}
+.why b{font-family:var(--font-d);font-weight:600;color:var(--accent);margin-inline-end:8px}
+.spk{display:inline-grid;place-items:center;vertical-align:middle;width:34px;height:34px;margin-inline-start:6px;border-radius:50%;border:1px solid var(--line);background:var(--solid);color:var(--accent)}
+.spk svg{width:18px;height:18px}
+.meter{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.meter .track{flex:1;height:10px;background:var(--track);border-radius:5px;overflow:hidden}
+.meter .track i{display:block;height:100%;background:var(--grad);border-radius:5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 150px}
+.note{margin:0;font-size:14px;color:var(--muted)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.backup{width:100%;min-height:110px;font-family:var(--font-mono);font-size:13px;direction:ltr;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--sunken);resize:vertical}
+
+/* drill */
+.d-top{display:flex;align-items:center;gap:12px}
+.d-top .d-title{font-family:var(--font-d);font-weight:600;font-size:18px;flex:1;min-width:0}
+.d-top .d-count{direction:ltr;unicode-bidi:isolate;font-family:var(--font-d);font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.d-bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.d-bar i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .25s}
+.kicker{margin:0;font-family:var(--font-d);font-size:15.5px;font-weight:500;color:var(--muted)}
+.badline{font-family:var(--font-en);direction:ltr;text-align:left;font-size:21px;line-height:1.5;margin:0;padding:16px 18px;background:var(--bad-bg);border-left:5px solid var(--bad);border-radius:16px;overflow-wrap:anywhere}
+.q{font-family:var(--font-en);direction:ltr;text-align:left;font-size:21px;line-height:1.5;margin:0;overflow-wrap:anywhere}
+#ans{width:100%;font-family:var(--font-en);font-size:20px;line-height:1.5;direction:ltr;text-align:left;border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--sunken);resize:vertical;min-height:108px}
+#ans:focus{border-color:var(--a1);outline:none;box-shadow:0 0 0 4px var(--glow1)}
+.hint{margin:0;font-size:14.5px;color:var(--due);min-height:1.6em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{font-family:var(--font-en);direction:ltr;text-align:left;font-size:19px;border:2px solid var(--line);background:var(--sunken);border-radius:16px;padding:14px 18px;min-height:60px;overflow-wrap:anywhere;transition:transform .12s ease,border-color .15s ease}
+.opt:active{transform:scale(.985)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fb{border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;animation:slideUp .2s ease}
+.fb.good{background:var(--ok-bg)} .fb.bad{background:var(--bad-bg)}
+.fb-title{margin:0;font-family:var(--font-d);font-weight:700;font-size:19px}
+.fb.good .fb-title{color:var(--ok)} .fb.bad .fb-title{color:var(--bad)}
+.fb.aside{background:var(--sunken)} .fb.aside .fb-title{color:var(--muted)}
+.fb .spell{margin:0;font-size:16px;font-weight:600;color:var(--due)}
+.fb-label{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.fb .sent{color:var(--ink)} .fb .sent.was{color:var(--bad)} .fb .sent.now{color:var(--ok)}
+.rule{margin:8px 0 0;font-size:15.5px;border-top:1px solid var(--line);padding-top:10px}
+.rule b{display:block;text-align:right;font-family:var(--font-en)}
+.kcard{background:var(--sunken);border:1px solid var(--line);border-radius:22px;padding:34px 16px;text-align:center}
+.kcard .k-en{font-family:var(--font-en);font-size:27px;font-weight:600;margin:0;line-height:1.3}
+.kcard .k-ar{margin:6px 0 0;color:var(--muted);font-family:var(--font-d);font-size:17px}
+.kstack{display:flex;flex-direction:column;gap:10px}
+.sum-score{direction:ltr;unicode-bidi:isolate;text-align:right;font-family:var(--font-d);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin:0;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.verdict{margin:0;font-family:var(--font-d);font-size:19px;font-weight:600}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--due)}
+.miss{display:flex;flex-direction:column;gap:8px}
+.miss .btn{text-align:right}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <span class="lvl" dir="ltr">B2 First</span>
+        <h1>خريطة قواعد <bdi dir="ltr">B2</bdi></h1>
+        <p>افهم القاعدة، صحّح الخطأ بيدك، وخلّها ترجع لك لين تثبت.</p>
+      </div>
+      <div class="hero-tools">
+        <button type="button" class="icon-btn" data-act="theme" id="btn-theme" aria-label="تبديل الوضع الليلي والنهاري"></button>
+        <button type="button" class="icon-btn" data-act="menu" aria-label="الإعدادات والنسخ الاحتياطي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10M20 18h0"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg></button>
+      </div>
+    </div>
+    <div class="hero-main" id="hero-main"></div>
+    <div class="actions" id="actions"></div>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="طريقة العرض">
+      <button type="button" data-act="view" data-v="map" aria-pressed="true">الخريطة</button>
+      <button type="button" data-act="view" data-v="err" aria-pressed="false">تقدّمي وأخطائي</button>
+    </div>
+    <div class="tools" id="map-tools">
+      <input class="search" id="search" type="search" placeholder="ابحث: Causative, despite, wish, passive…" autocomplete="off" aria-label="ابحث عن قاعدة">
+      <div class="chips" role="group" aria-label="تصفية">
+        <button type="button" class="chip-btn" data-act="filter" data-f="all" aria-pressed="true">الكل</button>
+        <button type="button" class="chip-btn" data-act="filter" data-f="due" aria-pressed="false">للمراجعة</button>
+        <button type="button" class="chip-btn" data-act="filter" data-f="mastered" aria-pressed="false">متقن</button>
+        <button type="button" class="chip-btn alt" data-act="fold-all" id="btn-fold">طي الكل</button>
+        <button type="button" class="chip-btn alt" data-act="diag" id="btn-diag" hidden>تشخيص سريع</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="view-map" aria-label="الخريطة">
+      <div class="map" id="map">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <div class="root" id="root"></div>
+        <div class="side side-a" id="side-a"></div>
+        <div class="side side-b" id="side-b"></div>
+        <div class="finish" id="finish">الوصول: <span class="en" dir="ltr">B2</span></div>
+      </div>
+    </section>
+    <section id="view-err" class="err" aria-label="تقدّمي وأخطائي" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <span>التقدّم محفوظ على هذا الجهاز. النسخة الاحتياطية في الإعدادات هنا، أو من صفحة <a href="b1-training.html" style="color:var(--accent)">تدريب <bdi dir="ltr">B1</bdi></a> بزر <bdi dir="ltr">Export progress</bdi>.</span>
+    <span>تدريب على قواعد مستوى <bdi dir="ltr">B2</bdi>: 28 قاعدة في 4 مجموعات. القواعد وأمثلتها من مسودة صاحب الموقع، والتمارين الإضافية مكتوبة لهذا الموقع ولم يراجعها المعلّم بعد.</span>
+    <span>القاعدة تنحسب متقنة لما تجاوب بطاقاتها صح في 3 أيام مختلفة، بدون ما تشوف الحل. والنجاح في «أعرفها، اختبرني» ينحسب اليوم الأول منها فقط.</span>
+    <span>بعض ما يُحسب خطأ هنا مقبول في الكلام الأمريكي اليومي.</span>
+    <span><a href="index.html" style="color:var(--accent)">‹ كل التطبيقات</a> · الإصدار <bdi dir="ltr">v1.0</bdi></span>
+  </footer>
+</div>
+
+<div class="dock" id="dock"></div>
+<div class="overlay" id="sheet" hidden><div class="panel tinted" id="sheet-panel" role="dialog" aria-modal="true" aria-label="تفاصيل القاعدة"></div></div>
+<div class="overlay drill" id="drill" hidden><div class="panel" id="drill-panel" role="dialog" aria-modal="true" aria-label="تدريب"></div></div>
+<div class="overlay" id="menu" hidden><div class="panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="الإعدادات"></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- المحتوى: 4 مجموعات، 28 قاعدة لمستوى B2 First ----------
+   العناوين والصيغ والمفتاح (key) وأول جملة في fx مع تعليلها من مسودة صاحب الموقع كما كتبها.
+   الشرح (ex) وباقي جمل التصحيح وأسئلة الاختيار مكتوبة لهذا الموقع. */
+const BRANCHES=[
+ {id:1,ar:"ثغرات الاختبار",en:"Exam Gaps",color:"#f472b6"},
+ {id:2,ar:"لبّ قواعد B2 الأساسية",en:"Core B2 Grammar",color:"#7c8cff"},
+ {id:3,ar:"الدقة وتصفير الأخطاء المتحجّرة",en:"Accuracy",color:"#fbbf24"},
+ {id:4,ar:"قواعد تثبيت 165 وأعلى",en:"Score Boosters 165+",color:"#34d399"}
+];
+
+/* fx = [الجملة الخطأ, التصحيح أو قائمة تصحيحات مقبولة] · qz = [السؤال, [الصحيح, خطأ, خطأ], السبب]
+   f = سطور الصيغة · fl = عنوان كل سطر ولونه: p قاعدة، w انتبه، n ممنوع */
+const TOPICS=[
+/* ===== 1 · Exam Gaps ===== */
+{id:1,b:1,lv:"B2",ar:"ميكانيكية نوع الكلمة",en:"Word Formation",
+ f:["your / the / a + Noun","grow / become / more + Adjective","un- / in- / im- / dis- / il- / ir-"],
+ fl:[["اسم","p"],["صفة","p"],["نفي","n"]],
+ ex:"في أسئلة تكوين الكلمة، مكان الفراغ يحدد نوع الكلمة: اسم أو صفة أو ظرف أو فعل. انظر للكلمة قبل الفراغ وبعده، ثم اسأل: هل المعنى مثبت أم منفي؟",
+ key:"تحديد هل الفراغ يحتاج اسم أم صفة أم ظرف أم فعل من الكلمة قبله وبعده (your + اسم، grow/become + صفة، more + صفة) + بادئات النفي (un-, in-, im-, dis-, il-, ir-).",
+ fx:[["She grew very patience after the trip.","She grew very patient after the trip."],
+     ["Thank you for your patient during the delay.","Thank you for your patience during the delay."],
+     ["The staff became more confidence after the training course.","The staff became more confident after the training course."],
+     ["It is unpossible to finish the report by noon.",["It is impossible to finish the report by noon.","It is not possible to finish the report by noon."]],
+     ["He drives very careful in bad weather.","He drives very carefully in bad weather."],
+     ["The hospital apologized for the inconvenient.","The hospital apologized for the inconvenience."],
+     ["It is unlegal to drive without insurance.","It is illegal to drive without insurance."]],
+ qz:[["The nurse spoke so ______ that the child stopped crying.",["calmly","calm","calmness"],"نحتاج ظرفاً يصف الفعل spoke: calmly."],
+     ["Missing the flight was a big ______ for the whole team.",["disappointment","disappointed","disappointing"],"بعد a big نحتاج اسماً: disappointment."]]},
+{id:2,b:1,lv:"B2",ar:"روابط التناقض (جملة ضد اسم)",en:"Contrast Linkers",
+ f:["Although / Even though / Whereas + S + V","Despite / In spite of + Noun / V-ing / the fact that"],
+ fl:[["جملة","p"],["اسم","w"]],
+ ex:"روابط التناقض تجمع فكرتين عكس بعض. الفرق بينها في ما يأتي بعدها: جملة كاملة (فاعل + فعل) أو اسم.",
+ key:"Although / Even though / Whereas + جملة كاملة ضد Despite / In spite of + اسم / V-ing / the fact that.",
+ fx:[["Despite it was raining, we went out.",["Despite the rain, we went out.","In spite of the rain, we went out.","Despite the fact that it was raining, we went out.","In spite of the fact that it was raining, we went out.","Although it was raining, we went out.","Even though it was raining, we went out.","Though it was raining, we went out.","Despite it raining, we went out."]],
+     ["Although the heavy traffic, we arrived at the airport on time.",["Despite the heavy traffic, we arrived at the airport on time.","In spite of the heavy traffic, we arrived at the airport on time.","Although the traffic was heavy, we arrived at the airport on time.","Even though the traffic was heavy, we arrived at the airport on time."]],
+     ["In spite of she was tired, the nurse stayed with the patient.",["Although she was tired, the nurse stayed with the patient.","Even though she was tired, the nurse stayed with the patient.","Though she was tired, the nurse stayed with the patient.","In spite of being tired, the nurse stayed with the patient.","Despite being tired, the nurse stayed with the patient.","In spite of the fact that she was tired, the nurse stayed with the patient.","Despite the fact that she was tired, the nurse stayed with the patient."]],
+     ["Despite of the high price, the hotel was full.",["Despite the high price, the hotel was full.","In spite of the high price, the hotel was full."]],
+     ["He got the job in spite his lack of experience.",["He got the job in spite of his lack of experience.","He got the job despite his lack of experience."]],
+     ["Even though working long hours, she never complains.",["Despite working long hours, she never complains.","In spite of working long hours, she never complains.","Even though she works long hours, she never complains.","Although she works long hours, she never complains.","Though she works long hours, she never complains.","Although working long hours, she never complains.","Though working long hours, she never complains.","Even though she is working long hours, she never complains."]],
+     ["Some people enjoy city life, despite others prefer the countryside.",["Some people enjoy city life, whereas others prefer the countryside.","Some people enjoy city life, while others prefer the countryside.","Some people enjoy city life, but others prefer the countryside.","Some people enjoy city life, although others prefer the countryside.","Some people enjoy city life, though others prefer the countryside."]]],
+ qz:[["______ the bad weather, the ferry left on time.",["Despite","Although","Even though"],"بعد الفراغ اسم (the bad weather) وليس جملة، فنستخدم Despite."],
+     ["______ he had studied hard, he did not pass the driving test.",["Although","Despite","In spite of"],"بعد الفراغ جملة كاملة (he had studied)، فنستخدم Although."]]},
+{id:3,b:1,lv:"B2",ar:"روابط السبب والنتيجة (جملة ضد اسم)",en:"Reason & Result Linkers",
+ f:["Because / Since / As + S + V","Due to / Owing to / Because of + Noun / V-ing"],
+ fl:[["جملة","p"],["اسم","w"]],
+ ex:"روابط السبب تشرح لماذا حصل الشيء. بعضها يتبعه جملة كاملة، وبعضها يتبعه اسم أو V-ing فقط.",
+ key:"Because / Since / As + جملة كاملة ضد Due to / Owing to / Because of + اسم / V-ing.",
+ fx:[["The flight was delayed because of it snowed.",["The flight was delayed due to the heavy snow.","The flight was delayed because of the heavy snow.","The flight was delayed owing to the heavy snow.","The flight was delayed because of the snow.","The flight was delayed due to the snow.","The flight was delayed owing to the snow.","The flight was delayed because it snowed.","The flight was delayed since it snowed.","The flight was delayed as it snowed.","The flight was delayed because of snow.","The flight was delayed due to snow."]],
+     ["The clinic closed early because a power outage.",["The clinic closed early because of a power outage.","The clinic closed early due to a power outage.","The clinic closed early owing to a power outage.","The clinic closed early because there was a power outage."]],
+     ["Due to the road was closed, we took a different route.",["Because the road was closed, we took a different route.","Since the road was closed, we took a different route.","As the road was closed, we took a different route.","Due to the fact that the road was closed, we took a different route.","Due to the road being closed, we took a different route."]],
+     ["The meeting was canceled because of the manager was sick.",["The meeting was canceled because the manager was sick.","The meeting was canceled since the manager was sick.","The meeting was canceled as the manager was sick.","The meeting was canceled because of the manager's illness.","The meeting was canceled due to the manager's illness.","The meeting was canceled owing to the manager's illness."]],
+     ["She was late owing to she missed the bus.",["She was late because she missed the bus.","She was late since she missed the bus.","She was late as she missed the bus.","She was late owing to missing the bus.","She was late because of missing the bus.","She was late due to missing the bus."]],
+     ["Since the bad weather, the school trip was postponed.",["Because of the bad weather, the school trip was postponed.","Due to the bad weather, the school trip was postponed.","Owing to the bad weather, the school trip was postponed.","Since the weather was bad, the school trip was postponed.","Because the weather was bad, the school trip was postponed.","As the weather was bad, the school trip was postponed."]],
+     ["Many rivers are polluted due to factories dump waste into them.",["Many rivers are polluted because factories dump waste into them.","Many rivers are polluted since factories dump waste into them.","Many rivers are polluted as factories dump waste into them.","Many rivers are polluted due to factories dumping waste into them.","Many rivers are polluted because of factories dumping waste into them.","Many rivers are polluted owing to factories dumping waste into them."]]],
+ qz:[["The operation was postponed ______ a shortage of nurses.",["due to","because","since"],"بعد الفراغ اسم (a shortage)، فنستخدم due to."],
+     ["______ the elevator was out of order, we had to carry the luggage upstairs.",["As","Due to","Because of"],"بعد الفراغ جملة كاملة (the elevator was)، فنستخدم As."]]},
+{id:4,b:1,lv:"B2",ar:"السببية",en:"Causative (have / get)",
+ f:["Subject + have / get + Object + V3","NO \"was / were\" before have/get"],
+ fl:[["صيغة","p"],["فخ","n"]],
+ ex:"نستخدم السببية عندما يقوم شخص آخر بالعمل لنا: نحن نطلب أو ندفع، وغيرنا ينفّذ.",
+ key:"have / get + الشيء + V3 (had his brakes repaired) — بدون إدخال was قبلها.",
+ fx:[["He was had his brakes repaired yesterday.",["He had his brakes repaired yesterday.","He got his brakes repaired yesterday."]],
+     ["She had her car wash before the trip.",["She had her car washed before the trip.","She got her car washed before the trip."]],
+     ["We had painted the office last month by a local company.",["We had the office painted last month by a local company.","We got the office painted last month by a local company.","We had the office painted by a local company last month.","We got the office painted by a local company last month."]],
+     ["I need to get my passport to renew before the summer.",["I need to get my passport renewed before the summer.","I need to have my passport renewed before the summer."]],
+     ["The hospital is having new equipment install this week.",["The hospital is having new equipment installed this week.","The hospital is getting new equipment installed this week."]],
+     ["He has his blood pressure checking every month.",["He has his blood pressure checked every month.","He gets his blood pressure checked every month."]],
+     ["Did you have your eyes were tested last year?",["Did you have your eyes tested last year?","Did you get your eyes tested last year?"]]],
+ qz:[["My phone screen was broken, so I ______ at the shop near my house.",["had it repaired","had it repair","was had it repaired"],"السببية: had + الشيء (it) + V3 (repaired)."],
+     ["We are going to ______ before the guests arrive.",["get the carpets cleaned","get cleaned the carpets","get the carpets to clean"],"الترتيب: get + الشيء + V3."]]},
+{id:5,b:1,lv:"B2",ar:"المبني للمجهول التقريري",en:"Reporting Passive",
+ f:["S + is believed / said / thought + to be","S + is believed / said / thought + to have been + V3"],
+ fl:[["مضارع","p"],["ماضي","w"]],
+ ex:"صيغة رسمية لنقل ما يقوله أو يظنه الناس بدون ذكر من قاله. شائعة في الأخبار والتقارير.",
+ key:"is believed / said / thought + to be (مضارع) أو to have been + V3 (ماضي) — بديل الترجمة الحرفية (is believed that...).",
+ fx:[["He is believed that he lives in London.",["He is believed to live in London.","It is believed that he lives in London."]],
+     ["The new drug is said that it reduces pain quickly.",["The new drug is said to reduce pain quickly.","It is said that the new drug reduces pain quickly."]],
+     ["The company is expected announce its results tomorrow.","The company is expected to announce its results tomorrow."],
+     ["The thief is thought to escape through the back door last night.","The thief is thought to have escaped through the back door last night."],
+     ["The manager is known to being very strict about lateness.",["The manager is known to be very strict about lateness.","The manager is known for being very strict about lateness."]],
+     ["The old bridge is believed to be built over 200 years ago.","The old bridge is believed to have been built over 200 years ago."],
+     ["Electric cars are say to be better for the environment.","Electric cars are said to be better for the environment."]],
+ qz:[["The minister is reported ______ the hospital yesterday.",["to have visited","to visit","that he visited"],"الحدث في الماضي (yesterday): to have + V3."],
+     ["Online courses ______ to be cheaper than traditional ones.",["are thought","think","are thinking"],"مبني للمجهول: be + V3 ثم to be."]]},
+{id:6,b:1,lv:"B2",ar:"ضمائر الوصل المتقدمة",en:"Advanced Relative Clauses",
+ f:["..., many of whom + V","..., most of which + V","NO \"that\" after comma (,) or preposition"],
+ fl:[["عاقل","p"],["غير عاقل","p"],["ممنوع","n"]],
+ ex:"جمل الوصل غير المحدِّدة تضيف معلومة زائدة بعد فاصلة. ومع الكميات نقول: many of whom، most of which، both of which.",
+ key:"many of whom (للعاقل) وmost of which (لغير العاقل) + قاعدة صارمة: that ممنوعة بعد الفاصلة أو حرف الجر.",
+ fx:[["I met ten students, many of that passed.","I met ten students, many of whom passed."],
+     ["We interviewed six candidates, two of who had hospital experience.","We interviewed six candidates, two of whom had hospital experience."],
+     ["The hotel has 50 rooms, most of that have a sea view.","The hotel has 50 rooms, most of which have a sea view."],
+     ["My manager, that joined the hospital last year, is very supportive.","My manager, who joined the hospital last year, is very supportive."],
+     ["This is the colleague with that I share an office.",["This is the colleague with whom I share an office.","This is the colleague who I share an office with.","This is the colleague whom I share an office with.","This is the colleague that I share an office with.","This is the colleague I share an office with."]],
+     ["The city has two airports, both of whom are very busy.","The city has two airports, both of which are very busy."],
+     ["The new system, that was installed in May, saves a lot of time.","The new system, which was installed in May, saves a lot of time."]],
+ qz:[["The tour group included twenty visitors, several of ______ had never traveled abroad.",["whom","who","which"],"بعد حرف الجر of وللعاقل: whom."],
+     ["She gave me two reports, neither of ______ was complete.",["which","that","whom"],"reports غير عاقل، وبعد of لا نستخدم that: which."]]},
+{id:7,b:1,lv:"B2",ar:"تحويلات الدرجة والكمية",en:"too / enough / so / such",
+ f:["too + adj + to  ↔  not + opposite adj + enough to","so + adj + that  vs  such + (a/an) + adj + noun + that"],
+ fl:[["تحويل","p"],["فرق","w"]],
+ ex:"too تعني أكثر من اللازم، و enough تعني ما يكفي. و so / such للتوكيد مع نتيجة بعد that.",
+ key:"too + صفة + to ↔ not + عكس الصفة + enough to (too heavy = not light enough) + so + صفة + that ضد such + (a/an) + صفة + اسم + that.",
+ fx:[["The box is not enough light to carry.","The box is not light enough to carry."],
+     ["The coffee was too hot to drink it.","The coffee was too hot to drink."],
+     ["It was so a long flight that we slept most of the way.",["It was such a long flight that we slept most of the way.","It was so long a flight that we slept most of the way."]],
+     ["The waiting room was such crowded that we stood outside.","The waiting room was so crowded that we stood outside."],
+     ["We don't have enough of time to visit the museum.","We don't have enough time to visit the museum."],
+     ["He is too young for driving a car.","He is too young to drive a car."],
+     ["She spoke too quietly that nobody could hear her.","She spoke so quietly that nobody could hear her."]],
+ qz:[["The suitcase was ______ heavy for her to lift.",["too","enough","such"],"too + صفة + to: أثقل من أن تُرفع."],
+     ["It was ______ interesting lecture that nobody left early.",["such an","so","so an"],"قبل (an + صفة + اسم) نستخدم such."]]},
+
+/* ===== 2 · Core B2 Grammar ===== */
+{id:8,b:2,lv:"B2",ar:"المصدر ضد -ing (تغيّر المعنى)",en:"Gerund vs Infinitive",
+ f:["stop / remember / forget / try / regret + to V1","stop / remember / forget / try / regret + V-ing"],
+ fl:[["هدف/واجب","p"],["ذكرى/عادة","w"]],
+ ex:"بعض الأفعال يأتي بعدها to + V1 أو V-ing، والمعنى يتغير: to V1 لشيء تفعله بعد ذلك (هدف أو واجب)، و V-ing لشيء حصل قبل (ذكرى) أو لعادة.",
+ key:"أفعال يتغير معناها تمامًا حسب اللي بعدها: stop / remember / forget / try / regret + (to V1 ضد V-ing).",
+ fx:[["He stopped to smoke last year for his health.","He stopped smoking last year for his health."],
+     ["Please remember locking the door when you leave tonight.","Please remember to lock the door when you leave tonight."],
+     ["I clearly remember to meet her at a conference in 2019.","I clearly remember meeting her at a conference in 2019."],
+     ["I forgot sending the email, so the client never received it.","I forgot to send the email, so the client never received it."],
+     ["We regret informing you that your flight has been canceled.","We regret to inform you that your flight has been canceled."],
+     ["I regret to tell him my password; now he reads all my messages.",["I regret telling him my password; now he reads all my messages.","I regret having told him my password; now he reads all my messages."]],
+     ["We stopped buying some water on the way to the airport.","We stopped to buy some water on the way to the airport."]],
+ qz:[["I can't open this file. - Try ______ it with a different program.",["opening","to opening","open"],"try + V-ing: جرّب طريقة أخرى لترى هل تنفع."],
+     ["She forgot ______ her medicine this morning, so she felt dizzy all day.",["to take","taking","take"],"forget + to V1: نسيت أن تفعل الشيء، فلم يحصل."]]},
+{id:9,b:2,lv:"B2",ar:"أفعال + حرف جر + -ing",en:"Verb + Preposition + V-ing",
+ f:["prevent sb from / insist on / apologize for + V-ing","look forward to + V-ing (NOT V1)"],
+ fl:[["قاعدة","p"],["فخ to","w"]],
+ ex:"بعض الأفعال ترتبط بحرف جر ثابت. والفعل بعد أي حرف جر يكون دائماً V-ing.",
+ key:"prevent sb from + V-ing، insist on، apologize for، accuse sb of، succeed in، look forward to + V-ing.",
+ fx:[["I look forward to hear from you soon.","I look forward to hearing from you soon."],
+     ["The heavy rain prevented us to leave the hotel.",["The heavy rain prevented us from leaving the hotel.","The heavy rain prevented us leaving the hotel."]],
+     ["She apologized for be late to the meeting.","She apologized for being late to the meeting."],
+     ["He insisted to pay for the whole meal.","He insisted on paying for the whole meal."],
+     ["The team succeeded to reduce waiting times.","The team succeeded in reducing waiting times."],
+     ["They accused him for stealing the money.","They accused him of stealing the money."],
+     ["Thank you for help me with the report.","Thank you for helping me with the report."]],
+ qz:[["The new door system prevents visitors ______ the building without a card.",["from entering","to enter","from enter"],"بعد prevent + شخص يأتي from ثم V-ing."],
+     ["We are really looking forward ______ you next month.",["to seeing","to see","seeing"],"look forward to + V-ing، و to هنا حرف جر."]]},
+{id:10,b:2,lv:"B2",ar:"الشرطيات المختلطة",en:"Mixed Conditionals",
+ f:["If + had + V3, would + V1 (now)","If + V2 (state), would have + V3"],
+ fl:[["ماضي→حاضر","p"],["حاضر→ماضي","w"]],
+ ex:"نخلط بين النوع الثاني والثالث عندما يختلف زمن الشرط عن زمن النتيجة: شرط في الماضي ونتيجة في الحاضر، أو حالة دائمة ونتيجة في الماضي.",
+ key:"شرط ماضي نتيجته في الحاضر (If I had studied medicine, I would be a doctor now) أو العكس.",
+ fx:[["If I had studied medicine, I would have been a doctor now.","If I had studied medicine, I would be a doctor now."],
+     ["If she had taken the earlier train, she would have been here now.","If she had taken the earlier train, she would be here now."],
+     ["If I didn't miss my flight yesterday, I would be in Dubai now.","If I hadn't missed my flight yesterday, I would be in Dubai now."],
+     ["If he were more careful, he wouldn't lose his passport last week.",["If he were more careful, he wouldn't have lost his passport last week.","If he was more careful, he wouldn't have lost his passport last week."]],
+     ["If I have saved more money last year, I could afford the trip now.","If I had saved more money last year, I could afford the trip now."],
+     ["If I spoke French, I would apply for that job in Paris last month.","If I spoke French, I would have applied for that job in Paris last month."],
+     ["If the hospital had hired more nurses, the staff will not be so tired now.","If the hospital had hired more nurses, the staff would not be so tired now."]],
+ qz:[["If you had listened to the doctor, you ______ much better now.",["would feel","would have felt","will feel"],"النتيجة في الحاضر (now): would + V1."],
+     ["If I ______ afraid of flying, I would have gone to London with them last year.",["weren't","am not","wouldn't be"],"حالة دائمة غير حقيقية: If + V2 (weren't)، ونتيجتها في الماضي."]]},
+{id:11,b:2,lv:"B2",ar:"التمني والندم والتفضيل الكامل",en:"wish / high time / would rather",
+ f:["wish + V2  /  It's high time + S + V2","wish + would + V1  /  would rather + sb + V2"],
+ fl:[["حاضر","p"],["تذمر/تفضيل","w"]],
+ ex:"للتمني والندم والتفضيل نرجع بالفعل زمناً للخلف: الماضي البسيط لمعنى الحاضر، و had + V3 للندم على الماضي.",
+ key:"wish + V2 (للحاضر)، wish + would (للتذمر)، It's high time + V2، would rather + V2 (عندما يتغير الفاعل).",
+ fx:[["It's high time you go to bed.","It's high time you went to bed."],
+     ["I wish I have more free time these days.","I wish I had more free time these days."],
+     ["I wish you will stop interrupting me.","I wish you would stop interrupting me."],
+     ["I would rather you don't smoke in the car.","I would rather you didn't smoke in the car."],
+     ["It's high time the government does something about pollution.","It's high time the government did something about pollution."],
+     ["I wish I can speak English as fluently as you.","I wish I could speak English as fluently as you."],
+     ["I wish I studied harder when I was in school.","I wish I had studied harder when I was in school."]],
+ qz:[["It's high time we ______ a decision about the new system.",["made","making","will make"],"بعد It's high time نستخدم الماضي البسيط: made."],
+     ["I'd rather you ______ anyone about this until Monday.",["didn't tell","not to tell","won't tell"],"would rather + شخص آخر + V2: didn't tell."]]},
+{id:12,b:2,lv:"B2",ar:"أفعال الاستنتاج والنقد في الماضي",en:"Past Modals of Deduction",
+ f:["must / might / could / can't / should + have + V3","needn't have V3 (done) vs didn't need to V1 (not done)"],
+ fl:[["استنتاج","p"],["فرق","w"]],
+ ex:"للاستنتاج عن الماضي أو لنقد شيء حصل فيه: فعل ناقص + have + V3. must have للتأكد، might / could have للاحتمال، can't have للاستحالة، should have للنقد.",
+ key:"المجموعة الكاملة: must / might / could / can't / should + have + V3 + الفرق بين needn't have V3 (فعلته بلا داعي) وdidn't need to V1 (لم أفعله).",
+ fx:[["You shouldn't told him the secret.","You shouldn't have told him the secret."],
+     ["He must missed the bus; he is never late.","He must have missed the bus; he is never late."],
+     ["They could have went by train, but they chose to drive.","They could have gone by train, but they chose to drive."],
+     ["I might left my phone in the taxi.","I might have left my phone in the taxi."],
+     ["You should have call me; I was at home all evening.","You should have called me; I was at home all evening."],
+     ["She can't finish the report yesterday; she only got the data this morning.",["She can't have finished the report yesterday; she only got the data this morning.","She couldn't have finished the report yesterday; she only got the data this morning."]],
+     ["You shouldn't have to shout at the customer yesterday.","You shouldn't have shouted at the customer yesterday."]],
+ qz:[["The road is wet. It ______ during the night.",["must have rained","must rain","should have rained"],"استنتاج مؤكد عن الماضي: must have + V3."],
+     ["It was a holiday, so I ______ early. I stayed in bed until ten.",["didn't need to get up","needn't have got up","shouldn't have got up"],"لم يكن لازماً ولم أفعله: didn't need to. أما needn't have فمعناها أني فعلته بلا داعٍ."]]},
+{id:13,b:2,lv:"B2",ar:"أزمنة المستقبل المتقدمة",en:"Advanced Future Tenses",
+ f:["will be + V-ing (at 8 pm tomorrow)","will have + V3 (by next Friday)"],
+ fl:[["مستمر","p"],["تام","w"]],
+ ex:"Future Continuous لحدث سيكون مستمراً في وقت محدد في المستقبل. و Future Perfect لحدث سيكتمل قبل وقت محدد في المستقبل.",
+ key:"Future Continuous (will be working) لحدث مستمر وقت محدد + Future Perfect (will have finished) لحدث يكتمل قبل وقت محدد.",
+ fx:[["By next month, I will finish the course.","By next month, I will have finished the course."],
+     ["This time tomorrow, I will lie on the beach.","This time tomorrow, I will be lying on the beach."],
+     ["By the time you arrive, we will already finish dinner.",["By the time you arrive, we will already have finished dinner.","By the time you arrive, we will have already finished dinner."]],
+     ["By 2030, the company will be opened ten new branches.","By 2030, the company will have opened ten new branches."],
+     ["At ten o'clock tomorrow, I will be sit in the exam room.","At ten o'clock tomorrow, I will be sitting in the exam room."],
+     ["By the end of this year, she will has worked here for a decade.",["By the end of this year, she will have worked here for a decade.","By the end of this year, she will have been working here for a decade."]],
+     ["By Friday, the technicians will have install the new scanner.","By Friday, the technicians will have installed the new scanner."]],
+ qz:[["At 3 p.m. tomorrow, I ______ over the Atlantic on my way to New York.",["will be flying","will be fly","will have fly"],"حدث مستمر في وقت محدد في المستقبل: will be + V-ing."],
+     ["By next June, I ______ at this hospital for ten years.",["will have worked","will work","am working"],"By + وقت مستقبلي مع مدة (for ten years): will have + V3."]]},
+{id:14,b:2,lv:"B2",ar:"أزمنة السرد",en:"Narrative Tenses",
+ f:["had + V3 (completed before another past action)","had been + V-ing (duration before past point)"],
+ fl:[["اكتمال","p"],["مدة","w"]],
+ ex:"في سرد القصة نستخدم Past Perfect للحدث الأسبق، و Past Perfect Continuous عندما نركز على مدة استمرت قبل حدث آخر في الماضي.",
+ key:"الفرق بين Past Perfect (حدث انتهى قبل آخر) وPast Perfect Continuous (had been waiting — تركيز على المدة).",
+ fx:[["We waited for an hour when the bus finally arrived.",["We had been waiting for an hour when the bus finally arrived.","We had waited for an hour when the bus finally arrived."]],
+     ["When we got to the station, the train already left.","When we got to the station, the train had already left."],
+     ["She was tired because she has been working all night.",["She was tired because she had been working all night.","She was tired because she had worked all night."]],
+     ["I didn't recognize him because he grew a beard.","I didn't recognize him because he had grown a beard."],
+     ["The ground was wet because it had been rain all morning.","The ground was wet because it had been raining all morning."],
+     ["By the time the ambulance arrived, the man has stopped breathing.","By the time the ambulance arrived, the man had stopped breathing."],
+     ["He had been knowing her for years before they got married.",["He had known her for years before they got married.","He knew her for years before they got married."]]],
+ qz:[["His eyes were red because he ______ at a screen for hours.",["had been staring","has been staring","was stared"],"مدة استمرت قبل لحظة في الماضي: had been + V-ing."],
+     ["When I opened my bag, I realized that I ______ my wallet at the hotel.",["had left","have left","was leaving"],"الحدث الأسبق في الماضي: had + V3."]]},
+{id:15,b:2,lv:"B2",ar:"الكلام المنقول وأفعال التقرير",en:"Reporting Verbs",
+ f:["deny / admit / suggest + V-ing","warn / advise / remind + sb + (not) to V1","promise / refuse + to V1"],
+ fl:[["+ V-ing","p"],["+ sb + to","w"],["+ to V1","p"]],
+ ex:"عند نقل الكلام نختار فعلاً يلخص المعنى (نصح، رفض، أنكر، اقترح). ولكل فعل تركيب ثابت بعده.",
+ key:"deny / admit / suggest + V-ing، warn / advise / remind + sb + (not) to، promise / refuse + to V1.",
+ fx:[["She suggested me to take the train.",["She suggested taking the train.","She suggested that I take the train.","She suggested I take the train.","She suggested that I should take the train.","She suggested I should take the train.","She suggested that I took the train."]],
+     ["He denied to take the money from the drawer.",["He denied taking the money from the drawer.","He denied having taken the money from the drawer."]],
+     ["The doctor advised me rest for a few days.","The doctor advised me to rest for a few days."],
+     ["She refused helping us with the project.","She refused to help us with the project."],
+     ["My manager reminded me sending the report before Friday.","My manager reminded me to send the report before Friday."],
+     ["The guide warned us don't touch the animals.","The guide warned us not to touch the animals."],
+     ["They promised finishing the work by Monday.","They promised to finish the work by Monday."]],
+ qz:[["The receptionist suggested ______ a taxi instead of waiting for the bus.",["taking","to take","us to take"],"بعد suggest يأتي V-ing، بدون مفعول وبدون to."],
+     ["The pilot warned the passengers ______ their seats during the storm.",["not to leave","to not leaving","don't leave"],"بعد warn + شخص يأتي not to + V1."]]},
+{id:16,b:2,lv:"B2",ar:"المقارنات الدقيقة والمُعدِّلات",en:"Comparative Modifiers",
+ f:["far / much / slightly + comparative","The + comp..., the + comp..."],
+ fl:[["مُعدِّل","p"],["مزدوج","w"]],
+ ex:"للتدقيق في المقارنة نضع قبل صيغة المقارنة كلمة تبيّن حجم الفرق: فرق كبير (far / much / a lot) أو صغير (slightly / a bit).",
+ key:"far / much / slightly + مقارنة، nowhere near as... as، والتركيب المزدوج (The more you practice, the faster you improve).",
+ fx:[["This exam is very harder than the last one.",["This exam is much harder than the last one.","This exam is far harder than the last one.","This exam is a lot harder than the last one.","This exam is harder than the last one."]],
+     ["The more you practice, the more fast you improve.","The more you practice, the faster you improve."],
+     ["Flying is very more expensive than taking the train.",["Flying is much more expensive than taking the train.","Flying is far more expensive than taking the train.","Flying is a lot more expensive than taking the train.","Flying is more expensive than taking the train."]],
+     ["This hotel is nowhere near as comfortable than the last one.","This hotel is nowhere near as comfortable as the last one."],
+     ["More you read, more you learn.","The more you read, the more you learn."],
+     ["My new office is slightly more large than my old one.","My new office is slightly larger than my old one."],
+     ["The second test was far easy than the first.","The second test was far easier than the first."]],
+ qz:[["The earlier we leave, ______ we will arrive.",["the sooner","sooner","the soonest"],"التركيب المزدوج: The + مقارنة، the + مقارنة."],
+     ["Trains in this country are ______ more punctual than buses.",["far","very","too"],"قبل صيغة المقارنة نستخدم far أو much، وليس very."]]},
+{id:17,b:2,lv:"B2",ar:"جمل اسم الفاعل والمفعول",en:"Participle Clauses",
+ f:["Having + V3, Subject + V...","V3 + ..., Subject + V..."],
+ fl:[["معلوم","p"],["مجهول","w"]],
+ ex:"نختصر جملتين فاعلهما واحد: V-ing إذا كان الفاعل هو من يقوم بالفعل، و V3 إذا وقع عليه الفعل، و Having + V3 لحدث اكتمل قبل الثاني.",
+ key:"اختصار الجمل المركبة في الكتابة: Having finished the report, he left / Built in 1920, the bridge still stands.",
+ fx:[["Building in 1920, the bridge still stands.","Built in 1920, the bridge still stands."],
+     ["Writing in simple English, the brochure is easy to understand.","Written in simple English, the brochure is easy to understand."],
+     ["Having finish the meeting, the manager returned to his office.","Having finished the meeting, the manager returned to his office."],
+     ["Not known the way, we asked a police officer.","Not knowing the way, we asked a police officer."],
+     ["Locating near the airport, the hotel is popular with business travelers.","Located near the airport, the hotel is popular with business travelers."],
+     ["Having been lost his passport, he went to the embassy.","Having lost his passport, he went to the embassy."],
+     ["Feel tired after the long shift, the nurse went straight to bed.","Feeling tired after the long shift, the nurse went straight to bed."]],
+ qz:[["______ by a famous architect, the museum attracts thousands of visitors.",["Designed","Designing","Having designed"],"المتحف صُمِّم (وقع عليه الفعل)، فنبدأ بـ V3."],
+     ["______ all her emails, she turned off the computer and left.",["Having answered","Answered","Being answered"],"هي التي أجابت، والحدث اكتمل قبل الثاني: Having + V3."]]},
+{id:18,b:2,lv:"B2",ar:"أفعال العادات الكاملة",en:"Past Habits (used to / would)",
+ f:["used to + V1  |  would + V1 (actions only)","get used to + V-ing / Noun"],
+ fl:[["عادة/حالة","p"],["تعود","w"]],
+ ex:"used to لعادة أو حالة في الماضي انتهت. would لعادة متكررة في الماضي فقط. و be / get used to معناها التعوّد، ويتبعها V-ing أو اسم.",
+ key:"التمييز الدقيق بين used to (حالة أو عادة ماضية)، would (عادة متكررة ماضية بدون أفعال حالة)، وget used to + V-ing (عملية التعود).",
+ fx:[["I would live in Riyadh when I was young.",["I used to live in Riyadh when I was young.","I lived in Riyadh when I was young."]],
+     ["I use to work night shifts, but now I work days.","I used to work night shifts, but now I work days."],
+     ["My father was used to take us fishing every weekend when we were kids.",["My father used to take us fishing every weekend when we were kids.","My father would take us fishing every weekend when we were kids."]],
+     ["She is used to work under pressure, so busy days don't bother her.","She is used to working under pressure, so busy days don't bother her."],
+     ["It took me months to get used to drive on the left.","It took me months to get used to driving on the left."],
+     ["When I was a child, I would have a small bicycle.",["When I was a child, I used to have a small bicycle.","When I was a child, I had a small bicycle."]],
+     ["We used to going to the beach every summer.",["We used to go to the beach every summer.","We would go to the beach every summer."]]],
+ qz:[["My grandfather ______ a small shop in the old market.",["used to own","would own","was used to own"],"own فعل حالة، فلا يأتي مع would: used to own."],
+     ["After a year in London, she finally ______ the cold weather.",["got used to","used to","was use to"],"get used to + اسم: تعوّدت على الشيء."]]},
+
+/* ===== 3 · Accuracy ===== */
+{id:19,b:3,lv:"B2",ar:"تطابق الفاعل والفعل و-s الغائب",en:"Subject-Verb Agreement",
+ f:["everyone / each / neither of / the number of + Singular V","a number of + Plural V"],
+ fl:[["مفرد","p"],["جمع","w"]],
+ ex:"الفعل يتبع الفاعل الحقيقي (رأس العبارة)، وليس أقرب اسم له. وبعض الكلمات مفردة دائماً حتى لو كان معناها جمعاً.",
+ key:"ضبط -s مع الفاعل الطويل، ومع (everyone / each / neither of / the number of = مفرد) ضد (a number of = جمع).",
+ fx:[["The number of students are increasing.","The number of students is increasing."],
+     ["Everyone in the department have received the new schedule.","Everyone in the department has received the new schedule."],
+     ["Each of the rooms have a private bathroom.","Each of the rooms has a private bathroom."],
+     ["A number of patients has complained about the noise.","A number of patients have complained about the noise."],
+     ["The results of the blood test is ready.","The results of the blood test are ready."],
+     ["The list of new employees are on the manager's desk.","The list of new employees is on the manager's desk."],
+     ["One of my colleagues speak three languages.","One of my colleagues speaks three languages."]],
+ qz:[["The quality of the new uniforms ______ much better than before.",["is","are","were"],"الفاعل الحقيقي The quality مفرد: is."],
+     ["A number of flights ______ canceled because of the storm yesterday.",["were","was","is"],"A number of = عدة، فالفعل جمع: were."]]},
+{id:20,b:3,lv:"B2",ar:"أدوات التعريف والتنكير المتقدمة",en:"Advanced Articles (the / Ø)",
+ f:["Ø Health is important / Ø Cars are expensive","the environment / the elderly / the rich"],
+ fl:[["حذف Ø","n"],["إلزام the","p"]],
+ ex:"عند الكلام عن شيء بشكل عام (مفهوم مجرد أو جمع غير محدد) لا نضع the. ونضعها مع الشيء المحدد أو الوحيد، ومع صفة تدل على فئة من الناس.",
+ key:"متى تحذف the تمامًا (المفاهيم العامة والجمع غير المحدد: Health is important) ومتى تلزمك (the environment, the elderly).",
+ fx:[["The health is more important than the money.","Health is more important than money."],
+     ["The life in a big city can be very stressful.","Life in a big city can be very stressful."],
+     ["We must all do more to protect environment.",["We must all do more to protect the environment.","We must all do more to protect our environment."]],
+     ["This charity provides free meals for elderly.",["This charity provides free meals for the elderly.","This charity provides free meals for elderly people."]],
+     ["She thinks that the patience is the most important quality for a nurse.","She thinks that patience is the most important quality for a nurse."],
+     ["The doctors earn more than the teachers in most countries.","Doctors earn more than teachers in most countries."],
+     ["The unemployment has risen sharply since last year.","Unemployment has risen sharply since last year."]],
+ qz:[["______ is becoming a serious problem in many big cities.",["Air pollution","The air pollution","An air pollution"],"مفهوم عام غير معدود: بدون the وبدون an."],
+     ["The new law is designed to help ______.",["the unemployed","unemployed","an unemployed"],"the + صفة = فئة من الناس: the unemployed."]]},
+{id:21,b:3,lv:"B2",ar:"الأسماء غير المعدودة المضللة",en:"Uncountable Nouns",
+ f:["advice, information, luggage, research, progress, equipment, furniture","a piece of advice / some information"],
+ fl:[["ممنوع a / s","n"],["البديل","p"]],
+ ex:"بعض الأسماء غير معدودة في الإنجليزية وإن كانت تُجمع في العربية: لا تأخذ a / an ولا s، وفعلها مفرد.",
+ key:"كلمات تُجمع بالعربي لكنها مفرد غير معدود بالإنجليزي (ممنوع a أو s): advice, information, luggage, research, progress, equipment, furniture.",
+ fx:[["He gave me a very useful advice.",["He gave me some very useful advice.","He gave me very useful advice.","He gave me a very useful piece of advice."]],
+     ["Could you give me some informations about the visa?","Could you give me some information about the visa?"],
+     ["We bought new furnitures for the waiting room.","We bought new furniture for the waiting room."],
+     ["How many luggage are you taking on the flight?",["How much luggage are you taking on the flight?","How many pieces of luggage are you taking on the flight?"]],
+     ["She has made a great progress in English this year.","She has made great progress in English this year."],
+     ["The lab needs new equipments for blood tests.","The lab needs new equipment for blood tests."],
+     ["Recent researches show that sleep improves memory.","Recent research shows that sleep improves memory."]],
+ qz:[["Let me give you ______ before your interview.",["a piece of advice","an advice","some advices"],"advice غير معدودة: a piece of advice."],
+     ["There ______ about the new parking rules on the website.",["isn't much information","aren't many informations","isn't many information"],"information غير معدودة: فعل مفرد مع much."]]},
+{id:22,b:3,lv:"B2",ar:"صفات -ed ضد -ing والصفات القوية",en:"-ed / -ing & Extreme Adjectives",
+ f:["-ed (feeling)  vs  -ing (cause)","absolutely / completely + exhausted / freezing (NOT very)"],
+ fl:[["شعور/مصدر","p"],["صفات قوية","w"]],
+ ex:"صفة ‎-ed تصف شعور الشخص، وصفة ‎-ing تصف الشيء الذي سبّب الشعور. والصفات القوية (exhausted، freezing، delicious) معناها أصلاً «جداً».",
+ key:"interested/interesting + عدم استخدام very مع الصفات القوية (absolutely exhausted بدل very exhausted).",
+ fx:[["After the exam, I was very exhausted.",["After the exam, I was absolutely exhausted.","After the exam, I was completely exhausted.","After the exam, I was totally exhausted.","After the exam, I was utterly exhausted.","After the exam, I was really exhausted.","After the exam, I was exhausted."]],
+     ["I was really boring during the long meeting.","I was really bored during the long meeting."],
+     ["The news about the delay was very disappointed.","The news about the delay was very disappointing."],
+     ["It was very freezing in the waiting room.",["It was absolutely freezing in the waiting room.","It was really freezing in the waiting room.","It was freezing in the waiting room.","It was completely freezing in the waiting room.","It was totally freezing in the waiting room."]],
+     ["The instructions were so confused that nobody could follow them.","The instructions were so confusing that nobody could follow them."],
+     ["The view from the mountain was very amazing.",["The view from the mountain was absolutely amazing.","The view from the mountain was really amazing.","The view from the mountain was truly amazing.","The view from the mountain was amazing.","The view from the mountain was totally amazing.","The view from the mountain was completely amazing."]],
+     ["She felt embarrassing when she forgot the client's name.","She felt embarrassed when she forgot the client's name."]],
+ qz:[["The trip was so ______ that I slept for ten hours afterward.",["tiring","tired","tire"],"الرحلة هي سبب التعب، فصفتها ‎-ing: tiring."],
+     ["The food at the new restaurant was ______ delicious.",["absolutely","very","a bit"],"delicious صفة قوية، فتأتي معها absolutely وليس very."]]},
+{id:23,b:3,lv:"B2",ar:"المحددات والكميات الدقيقة",en:"Quantifiers & Correlatives",
+ f:["a few / a little (some)  vs  few / little (not enough)","neither... nor  /  either... or"],
+ fl:[["إيجابي/سلبي","p"],["روابط","w"]],
+ ex:"a few و a little تعنيان «بعض» بمعنى إيجابي. و few و little بدون a تعنيان «قليل جداً، لا يكفي». few للمعدود و little لغير المعدود.",
+ key:"الفرق بين few (سلبي/غير كافٍ) وa few (إيجابي/بعض)، ومثلها little / a little + neither... nor / either... or.",
+ fx:[["I have few friends here, so I am happy.","I have a few friends here, so I am happy."],
+     ["There is a little hope of finding a seat, so don't bother going.","There is little hope of finding a seat, so don't bother going."],
+     ["We have little time before the flight, so let's have a coffee.","We have a little time before the flight, so let's have a coffee."],
+     ["Neither the manager or his assistant was in the office.","Neither the manager nor his assistant was in the office."],
+     ["You can either pay by card nor in cash.",["You can either pay by card or in cash.","You can pay either by card or in cash."]],
+     ["A few people came to the lecture, so the organizers were disappointed.",["Few people came to the lecture, so the organizers were disappointed.","Very few people came to the lecture, so the organizers were disappointed.","Only a few people came to the lecture, so the organizers were disappointed."]],
+     ["I have very few experience in sales.","I have very little experience in sales."]],
+ qz:[["She speaks ______ Spanish, so she can order food and ask for directions.",["a little","little","a few"],"المعنى إيجابي (تعرف ما يكفي) واللغة غير معدودة: a little."],
+     ["______ the bus nor the train goes to the airport after midnight.",["Neither","Either","Both"],"مع nor نستخدم Neither."]]},
+{id:24,b:3,lv:"B2",ar:"بدائل if الشرطية",en:"Conditionals Alternatives",
+ f:["unless (= if not)  |  provided that / as long as","in case + present/past (precaution, NOT condition)"],
+ fl:[["شرط","p"],["تحسبًا","w"]],
+ ex:"كلمات تقوم مقام if بمعنى أدق: unless للاستثناء، provided that و as long as للشرط، و in case للاحتياط من شيء قد يحصل.",
+ key:"unless (= if not)، provided that / as long as (بشرط أن)، in case (تحسبًا لـ — يختلف عن if).",
+ fx:[["You won't pass unless you don't study.",["You won't pass unless you study.","You won't pass if you don't study."]],
+     ["Take an umbrella in case it will rain later.","Take an umbrella in case it rains later."],
+     ["You can borrow my car as long you drive carefully.",["You can borrow my car as long as you drive carefully.","You can borrow my car so long as you drive carefully."]],
+     ["Unless you don't hurry, we will miss the train.",["Unless you hurry, we will miss the train.","If you don't hurry, we will miss the train."]],
+     ["You can't enter the lab provided you wear a mask.",["You can't enter the lab unless you wear a mask.","You can enter the lab provided you wear a mask.","You can't enter the lab if you don't wear a mask."]],
+     ["Unless the weather will improve, the trip will be canceled.","Unless the weather improves, the trip will be canceled."],
+     ["Keep your receipt in the case you need to return the item.","Keep your receipt in case you need to return the item."]],
+ qz:[["I'll give you my number ______ you need to contact me.",["in case","unless","as long"],"احتياط من شيء قد يحصل: in case."],
+     ["You won't get a refund ______ you have the receipt.",["unless","in case","provided that"],"unless = إلا إذا: لا استرجاع إلا مع الإيصال."]]},
+
+/* ===== 4 · Score Boosters 165+ ===== */
+{id:25,b:4,lv:"B2+",ar:"الجمل الانقسامية للتوكيد",en:"Cleft Sentences",
+ f:["What + S + V + is / was + ...","It is / was + [focus] + that / who + ..."],
+ fl:[["What","p"],["It","p"]],
+ ex:"نقسم الجملة إلى جزأين لنؤكد على معلومة واحدة: What ... is ... أو It is / was ... that ...",
+ key:"What matters most is... / It was the delay that caused...",
+ fx:[["What matters most it is regular practice.","What matters most is regular practice."],
+     ["It was the manager which approved my leave.",["It was the manager who approved my leave.","It was the manager that approved my leave."]],
+     ["What I need it is a long vacation.","What I need is a long vacation."],
+     ["It is the noise what bothers me most.",["It is the noise that bothers me most.","It is the noise which bothers me most."]],
+     ["What surprised me were the price of the tickets.","What surprised me was the price of the tickets."],
+     ["It was in 2015 which I started working here.",["It was in 2015 that I started working here.","It was in 2015 when I started working here."]],
+     ["What does she want is a quiet place to study.","What she wants is a quiet place to study."]],
+ qz:[["______ I like about this job is the flexible hours.",["What","That","It"],"الجملة الانقسامية تبدأ بـ What + فاعل + فعل، ثم is."],
+     ["It was the delay at customs ______ made us miss our connection.",["that","what","who"],"It was + الشيء المؤكَّد + that."]]},
+{id:26,b:4,lv:"B2+",ar:"القلب النحوي المبسط",en:"Inversion",
+ f:["Not only + aux + S + V, but ... also ...","Rarely / Never / Seldom + aux + S + V"],
+ fl:[["قلب","p"],["توكيد","w"]],
+ ex:"في الأسلوب الرسمي، إذا بدأت الجملة بكلمة نفي أو تقييد (Never، Rarely، Seldom، Not only) يأتي الفعل المساعد قبل الفاعل، مثل السؤال.",
+ key:"Not only did he..., but he also... / Rarely have I seen...",
+ fx:[["Not only he passed the test, but he also got top marks.",["Not only did he pass the test, but he also got top marks.","He not only passed the test, but he also got top marks."]],
+     ["Never I have seen such a crowded airport.",["Never have I seen such a crowded airport.","I have never seen such a crowded airport."]],
+     ["Rarely she takes a day off.",["Rarely does she take a day off.","She rarely takes a day off."]],
+     ["Not only the hotel was expensive, but it was also dirty.",["Not only was the hotel expensive, but it was also dirty.","The hotel was not only expensive, but it was also dirty."]],
+     ["Seldom we receive complaints about this service.",["Seldom do we receive complaints about this service.","We seldom receive complaints about this service."]],
+     ["Never before the hospital had treated so many patients in one day.",["Never before had the hospital treated so many patients in one day.","The hospital had never before treated so many patients in one day."]],
+     ["Not only does she speaks Arabic, but she also speaks French.","Not only does she speak Arabic, but she also speaks French."]],
+ qz:[["Rarely ______ such a helpful receptionist.",["have I met","I have met","I met"],"بعد Rarely في أول الجملة: فعل مساعد + فاعل."],
+     ["Not only ______ late, but he also forgot the documents.",["did he arrive","he arrived","he did arrive"],"بعد Not only نقلب مثل السؤال: did he arrive."]]},
+{id:27,b:4,lv:"B2+",ar:"المبني للمجهول المستمر والناقص",en:"Continuous & Modal Passive",
+ f:["is / was + being + V3","must be + V3  /  should have been + V3"],
+ fl:[["مستمر","p"],["ناقص","w"]],
+ ex:"المبني للمجهول في المستمر ومع الأفعال الناقصة: المهم هو الشيء الذي وقع عليه الفعل، لا من قام به.",
+ key:"is being repaired / must be submitted / should have been checked.",
+ fx:[["The report must submitted by Friday.","The report must be submitted by Friday."],
+     ["The road is repairing at the moment, so we are taking another route.","The road is being repaired at the moment, so we are taking another route."],
+     ["The patient should have checked before the operation.","The patient should have been checked before the operation."],
+     ["Cell phones must be switch off during the exam.","Cell phones must be switched off during the exam."],
+     ["My car was still been serviced when I called the garage.","My car was still being serviced when I called the garage."],
+     ["The results will be send to you by email.","The results will be sent to you by email."],
+     ["The new wing is still be built, so parking is limited.","The new wing is still being built, so parking is limited."]],
+ qz:[["Sorry about the noise; the elevator ______ right now.",["is being repaired","is repairing","is been repaired"],"مبني للمجهول مستمر: is being + V3."],
+     ["The form ______ before the closing date, but nobody remembered.",["should have been sent","should have sent","should be sending"],"نقد في الماضي + مبني للمجهول: should have been + V3."]]},
+{id:28,b:4,lv:"B2+",ar:"التعبيرات الافتراضية",en:"Unreal Past Expressions",
+ f:["as if / as though + S + V2","Suppose / Imagine + S + V2"],
+ fl:[["افتراض","p"],["تخيّل","p"]],
+ ex:"بعد as if / as though و Suppose / Imagine نستخدم الماضي لموقف غير حقيقي أو متخيَّل، والمعنى حاضر أو مستقبل.",
+ key:"as if / as though + V2 (لغير الحقيقي) + Suppose / Imagine + V2.",
+ fx:[["He talks as if he knows everything (he doesn't).",["He talks as if he knew everything.","He talks as if he knew everything (he doesn't).","He talks as though he knew everything.","He talks as though he knew everything (he doesn't)."]],
+     ["She acts as if she would be the manager, but she only started last week.",["She acts as if she were the manager, but she only started last week.","She acts as if she was the manager, but she only started last week.","She acts as if she is the manager, but she only started last week."]],
+     ["Suppose you would win the lottery, what would you do?",["Suppose you won the lottery, what would you do?","Suppose you win the lottery, what would you do?"]],
+     ["Imagine you could to travel anywhere for free. Where would you go?",["Imagine you could travel anywhere for free. Where would you go?","Imagine you can travel anywhere for free. Where would you go?"]],
+     ["He spends money as though he having millions, but he is always in debt.",["He spends money as though he had millions, but he is always in debt.","He spends money as though he has millions, but he is always in debt."]],
+     ["My colleague treats me as if I be a child.",["My colleague treats me as if I were a child.","My colleague treats me as if I was a child.","My colleague treats me as if I am a child."]],
+     ["Imagine we didn't had the internet. How would we work?",["Imagine we didn't have the internet. How would we work?","Imagine we don't have the internet. How would we work?"]]],
+ qz:[["He looked at me as if I ______ from another planet.",["came","come","will come"],"موقف غير حقيقي بعد as if: الماضي البسيط."],
+     ["Suppose your boss ______ you a job abroad, would you accept it?",["offered","would offer","will offer"],"Suppose + V2 لموقف متخيَّل، والنتيجة بـ would."]]}
+];
+
+/* ---------- تعليل كل جملة (بنفس ترتيب fx). الأول في كل قاعدة من مسودة صاحب الموقع ---------- */
+const WHY={
+1:["بعد الفعل grow أو become نحتاج صفة (patient) وليس اسماً (patience).",
+   "بعد your نحتاج اسماً: patience. أما patient فصفة.",
+   "بعد became more نحتاج صفة: confident. أما confidence فاسم.",
+   "نفي possible يكون بالبادئة im- (قبل حرف p): impossible.",
+   "الكلمة تصف الفعل drives، فنحتاج ظرفاً: carefully.",
+   "بعد the نحتاج اسماً: inconvenience. أما inconvenient فصفة.",
+   "نفي legal يكون بالبادئة il- (قبل حرف l): illegal."],
+2:["Despite لا يتبعها جملة كاملة مباشرة؛ إما اسم/V-ing أو نضيف the fact that.",
+   "بعد Although جملة كاملة. وهنا اسم فقط (the heavy traffic)، فنستخدم Despite أو In spite of.",
+   "بعد In spite of اسم أو V-ing. ومع جملة كاملة (she was tired) نستخدم Although.",
+   "Despite بدون of. أما of فتأتي مع In spite of.",
+   "التركيب الكامل هو in spite of، بثلاث كلمات.",
+   "بعد Even though جملة كاملة. ومع V-ing نستخدم Despite أو In spite of (أو Although / Though).",
+   "بعد despite اسم، وهنا جملة كاملة (others prefer). للمقابلة بين جملتين نستخدم whereas أو while."],
+3:["Due to و Because of يتبعها اسم أو V-ing فقط، وليس فاعل + فعل.",
+   "بعد because جملة كاملة. ومع اسم (a power outage) نستخدم because of أو due to.",
+   "بعد Due to اسم. ومع جملة كاملة (the road was closed) نستخدم Because أو Since أو As.",
+   "بعد because of اسم. وهنا جملة كاملة (the manager was sick)، فنحذف of.",
+   "بعد owing to اسم أو V-ing. ومع جملة كاملة (she missed) نستخدم because.",
+   "Since بمعنى السبب تحتاج جملة كاملة. ومع اسم (the bad weather) نستخدم Because of أو Due to.",
+   "بعد due to اسم أو V-ing. ومع جملة كاملة (factories dump) نستخدم because."],
+4:["في السببية نستخدم had + الشيء + التصريف الثالث مباشرة بدون إدخال was.",
+   "بعد الشيء (her car) يأتي التصريف الثالث: washed.",
+   "الترتيب: had + الشيء + V3. أما had painted فمعناها أننا دهنّاه بأنفسنا.",
+   "بعد الشيء (my passport) يأتي V3 مباشرة: renewed، بدون to.",
+   "بعد الشيء (new equipment) يأتي V3: installed.",
+   "ضغط الدم يُقاس له (يقع عليه الفعل)، فنستخدم V3: checked.",
+   "السببية بدون were: have + your eyes + tested."],
+5:["عند البدء بالفاعل الشخصي (He) نستخدم المصدر to + V1 أو to have been + V3 بدل that.",
+   "بدأنا بالفاعل (The new drug)، فبعد is said يأتي to + V1 وليس that.",
+   "بعد is expected يأتي to + V1: to announce.",
+   "الحدث في الماضي (last night)، فنستخدم to have + V3: to have escaped.",
+   "بعد to يأتي الفعل بأصله: to be، وليس being.",
+   "البناء حصل في الماضي والجسر وقع عليه الفعل: to have been built.",
+   "المبني للمجهول = be + V3: are said."],
+6:["بعد حرف الجر of أو الفاصلة يُمنع استخدام that؛ نستخدم whom للعاقل وwhich لغير العاقل.",
+   "بعد حرف الجر of نستخدم whom للعاقل، وليس who.",
+   "بعد of لا نستخدم that. والغرف غير عاقل: which.",
+   "بعد الفاصلة لا نستخدم that. وللعاقل: who.",
+   "بعد حرف الجر with لا نستخدم that: with whom.",
+   "المطارات غير عاقل، فنستخدم which وليس whom.",
+   "بعد الفاصلة لا نستخدم that. ولغير العاقل: which."],
+7:["كلمة enough تأتي دائماً بعد الصفة (light enough) وليس قبلها.",
+   "في too + صفة + to لا نكرر المفعول (it) في آخر الجملة.",
+   "قبل (a + صفة + اسم) نستخدم such وليس so.",
+   "قبل صفة لوحدها (crowded) نستخدم so وليس such.",
+   "enough تأتي قبل الاسم مباشرة: enough time، بدون of.",
+   "بعد too + صفة يأتي to + V1: too young to drive.",
+   "مع that (نتيجة) نستخدم so. أما too فيأتي بعدها to + V1."],
+8:["stop + V-ing تعني الإقلاع عن العادة، بينما stop + to V1 تعني التوقف من أجل فعل شيء.",
+   "remember + to V1 لشيء عليك أن تفعله لاحقاً.",
+   "remember + V-ing لذكرى من الماضي (in 2019).",
+   "forget + to V1: نسيت أن أفعل الشيء، فلم يحصل.",
+   "regret + to V1 عند إعلان خبر سيئ الآن.",
+   "regret + V-ing للندم على شيء حصل في الماضي.",
+   "توقفنا من أجل الشراء: stop + to V1."],
+9:["في look forward to تُعد to حرف جر، لذلك يتبعها فعل مضاف له ing.",
+   "prevent + شخص + from + V-ing.",
+   "بعد حرف الجر for يأتي V-ing: being.",
+   "insist on + V-ing، وليس to + V1.",
+   "succeed in + V-ing، وليس to + V1.",
+   "accuse + شخص + of + V-ing، وليس for.",
+   "بعد حرف الجر for يأتي V-ing: helping."],
+10:["وجود now يدل على أن النتيجة في الحاضر، لذا نستخدم would + V1.",
+   "النتيجة في الحاضر (now): would be، وليس would have been.",
+   "الشرط في الماضي (yesterday): If + had + V3.",
+   "النتيجة في الماضي (last week): would have + V3.",
+   "الشرط في الماضي (last year): had saved، وليس have saved.",
+   "النتيجة في الماضي (last month): would have applied.",
+   "في الشرط غير الحقيقي النتيجة بـ would وليس will."],
+11:["بعد It's high time نستخدم الماضي البسيط (V2) رغم أن المعنى للحاضر.",
+   "wish عن الحاضر: الماضي البسيط (had).",
+   "للتذمر من تصرف شخص آخر: wish + would.",
+   "would rather + شخص آخر + V2: didn't smoke.",
+   "بعد It's high time: الماضي البسيط (did).",
+   "بعد wish تتحول can إلى could.",
+   "الندم على الماضي (when I was in school): wish + had + V3."],
+12:["النقد والاستنتاج في الماضي يتطلبان دائماً have + V3 بعد الفعل الناقص.",
+   "استنتاج عن الماضي: must + have + V3.",
+   "بعد have يأتي التصريف الثالث: gone، وليس went.",
+   "احتمال في الماضي: might + have + V3.",
+   "بعد should have يأتي التصريف الثالث: called.",
+   "استحالة في الماضي (yesterday): can't + have + V3.",
+   "نقد لشيء حصل في الماضي: shouldn't have + V3، بدون to."],
+13:["وجود By + وقت مستقبلي يشير لاكتمال الحدث قبل ذلك الوقت (Future Perfect).",
+   "حدث مستمر في وقت محدد (This time tomorrow): will be + V-ing.",
+   "By the time مع already: الحدث يكتمل قبل وصولك، will have + V3.",
+   "By 2030: الحدث يكتمل قبل ذلك الوقت، will have + V3.",
+   "صيغة Future Continuous هي will be + V-ing: sitting.",
+   "بعد will يأتي الفعل بأصله: have، وليس has.",
+   "بعد will have يأتي التصريف الثالث: installed."],
+14:["عند التركيز على مدة استمرت قبل حدث ماضٍ آخر نستخدم Past Perfect Continuous.",
+   "القطار غادر قبل وصولنا، فالحدث الأسبق: had + V3.",
+   "الكلام كله في الماضي (was tired)، فنستخدم had been وليس has been.",
+   "اللحية نبتت قبل اللقاء، فالحدث الأسبق: had grown.",
+   "صيغة Past Perfect Continuous هي had been + V-ing: raining.",
+   "مع By the time + ماضٍ: الحدث الأسبق بـ had + V3.",
+   "know فعل حالة، فلا يأتي في المستمر: had known."],
+15:["الفعل suggest لا يأخذ مفعولاً + to؛ بل يتبعه V-ing أو جملة that.",
+   "deny + V-ing، وليس to + V1.",
+   "advise + شخص + to + V1.",
+   "refuse + to + V1، وليس V-ing.",
+   "remind + شخص + to + V1.",
+   "warn + شخص + not to + V1.",
+   "promise + to + V1، وليس V-ing."],
+16:["لا نستخدم very قبل صيغة المقارنة؛ نستخدم much أو far أو a lot.",
+   "fast كلمة قصيرة، ومقارنتها faster وليس more fast.",
+   "قبل more expensive نستخدم much أو far، وليس very.",
+   "التركيب as ... as: الثانية as وليست than.",
+   "التركيب المزدوج يحتاج The في أول كل جزء.",
+   "large كلمة قصيرة، ومقارنتها larger.",
+   "بعد far وقبل than نحتاج صيغة المقارنة: easier."],
+17:["الجسر بُني (مبني للمجهول)، لذلك نبدأ بالتصريف الثالث Built وليس Building.",
+   "النشرة كُتبت (وقع عليها الفعل)، فنبدأ بـ Written.",
+   "بعد Having يأتي التصريف الثالث: finished.",
+   "نحن الذين لا نعرف (الفاعل يقوم بالفعل): Not knowing.",
+   "الفندق موقعه محدد (وقع عليه الفعل): Located.",
+   "هو الذي أضاع الجواز (معلوم): Having lost، بدون been.",
+   "الجملة المختصرة تبدأ بـ V-ing: Feeling."],
+18:["الفعل live يدل على حالة (state) وليس عادة متكررة، لذا لا يصح استخدام would معه.",
+   "عادة في الماضي انتهت: used to، بحرف d.",
+   "عادة في الماضي: used to + V1 بدون was. أما was used to فمعناها «كان متعوّداً» ويتبعها V-ing.",
+   "be used to = متعوّد على، ويتبعها V-ing.",
+   "بعد get used to يأتي V-ing: driving.",
+   "have هنا للملكية (حالة)، فلا تأتي مع would.",
+   "بعد used to يأتي الفعل بأصله: go."],
+19:["The number of تُعامل معاملة المفرد (is)، أما a number of فتعامل معاملة الجمع (are).",
+   "Everyone مفرد دائماً: has.",
+   "Each of + جمع، والفعل مفرد: has.",
+   "A number of = عدة، فالفعل جمع: have.",
+   "الفاعل الحقيقي The results جمع (وليس test)، فالفعل are.",
+   "الفاعل الحقيقي The list مفرد: is.",
+   "One of + جمع، والفعل يتبع One: speaks."],
+20:["المفاهيم العامة المجردة لا تأخذ the في الإنجليزية.",
+   "الكلام عن الحياة بشكل عام، فلا نضع the.",
+   "البيئة شيء واحد معروف: the environment.",
+   "the + صفة = فئة من الناس: the elderly.",
+   "الصبر مفهوم مجرد عام، فلا يأخذ the.",
+   "الكلام عن الأطباء والمعلمين بشكل عام، فالجمع بدون the.",
+   "البطالة مفهوم عام غير معدود، فلا يأخذ the."],
+21:["advice غير معدودة فلا تسبقها a ولا تُجمع بـ s.",
+   "information غير معدودة، فلا تُجمع بـ s.",
+   "furniture غير معدودة، فلا تُجمع بـ s.",
+   "luggage غير معدودة، فالسؤال عنها بـ How much.",
+   "progress غير معدودة، فلا تسبقها a.",
+   "equipment غير معدودة، فلا تُجمع بـ s.",
+   "research غير معدودة: بدون s، وفعلها مفرد (shows)."],
+22:["الصفة القوية exhausted لا تُسبق بـ very، بل بـ absolutely أو completely.",
+   "أنا الذي شعر بالملل: bored. أما boring فتصف الشيء الممل.",
+   "الخبر هو سبب خيبة الأمل، فصفته ‎-ing: disappointing.",
+   "freezing صفة قوية، فلا تُسبق بـ very.",
+   "التعليمات هي سبب الحيرة، فصفتها ‎-ing: confusing.",
+   "amazing صفة قوية، فلا تُسبق بـ very.",
+   "هي التي شعرت بالإحراج: embarrassed."],
+23:["few بدون a تحمل معنى سلبياً (قليل جداً)، بينما a few تعني بعض الأصدقاء بشكل إيجابي.",
+   "المعنى سلبي (لا أمل تقريباً): little بدون a.",
+   "المعنى إيجابي (عندنا بعض الوقت): a little.",
+   "مع Neither نستخدم nor وليس or.",
+   "مع either نستخدم or وليس nor.",
+   "المعنى سلبي (الحضور قليل جداً): Few بدون A.",
+   "experience هنا غير معدودة: little وليس few."],
+24:["unless تحمل النفي داخلها (= if not)، لذا لا نضع نفياً آخر بعدها.",
+   "بعد in case نستخدم المضارع البسيط، وليس will.",
+   "التركيب الكامل: as long as.",
+   "Unless فيها النفي، فلا نضيف don't بعدها.",
+   "provided معناها «بشرط أن»، والمعنى هنا «إلا إذا»: unless.",
+   "بعد Unless نستخدم المضارع البسيط، وليس will.",
+   "التركيب in case بدون the."],
+25:["لا نكرر الفاعل it بعد جملة What matters most؛ نضع is مباشرة.",
+   "للعاقل في جملة It was ... نستخدم who أو that، وليس which.",
+   "بعد What I need يأتي is مباشرة، بدون it.",
+   "في جملة It is ... نستخدم that، وليس what.",
+   "الخبر مفرد (the price)، فالفعل was وليس were.",
+   "بعد It was + زمن نستخدم that، وليس which.",
+   "بعد What هنا ترتيب الجملة عادي (فاعل ثم فعل)، وليس ترتيب السؤال."],
+26:["عند البدء بـ Not only نقلب الجملة كالسؤال: فعل مساعد + فاعل + فعل.",
+   "بعد Never في أول الجملة: have قبل الفاعل.",
+   "بعد Rarely نحتاج فعلاً مساعداً قبل الفاعل: does she take.",
+   "مع فعل be يتقدم الفعل نفسه على الفاعل: was the hotel.",
+   "بعد Seldom نحتاج فعلاً مساعداً قبل الفاعل: do we receive.",
+   "بعد Never before: had قبل الفاعل.",
+   "بعد does يرجع الفعل لأصله: speak."],
+27:["المبني للمجهول مع الأفعال الناقصة يتطلب وجود be قبل التصريف الثالث.",
+   "الطريق يُصلَّح (وقع عليه الفعل) الآن: is being + V3.",
+   "المريض هو الذي يُفحص: should have been + V3.",
+   "بعد must be يأتي التصريف الثالث: switched.",
+   "المجهول المستمر في الماضي: was being + V3.",
+   "بعد will be يأتي التصريف الثالث: sent.",
+   "المجهول المستمر: is being + V3."],
+28:["للمواقف غير الحقيقية بعد as if / Suppose نستخدم الماضي البسيط (V2).",
+   "هي ليست المديرة (غير حقيقي). بعد as if نستخدم V2 وليس would: were.",
+   "بعد Suppose لا نستخدم would. الموقف متخيَّل، فنستخدم V2: won.",
+   "بعد could يأتي الفعل بأصله بدون to: could travel.",
+   "بعد as though نحتاج فعلاً مصرّفاً. هو لا يملك الملايين، فنستخدم V2: had.",
+   "أنا لست طفلاً (غير حقيقي). بعد as if نستخدم V2: were، وليس be.",
+   "بعد didn't يرجع الفعل لأصله: have. والماضي هنا لموقف متخيَّل."]
+};
+/* الترجمة تحت التصحيح اختيارية، وهذي الصفحة ما فيها ترجمة للحين */
+const TR={};
+/* كلمات تدل على القاعدة */
+const SIG={
+  10:['now','today'],
+  11:['I wish',"It's high time","I'd rather"],
+  13:['by next Friday','by the time','this time tomorrow'],
+  14:['by the time','already','for an hour'],
+  18:['when I was young','every summer','but now'],
+  26:['Never','Rarely','Seldom','Not only'],
+  28:['as if','as though','Suppose','Imagine']
+};
+
+/* ---------- أدوات ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+/* العدد والمعدود: مفرد مع 1، مثنى مع 2، جمع من 3 إلى 10، ومفرد من 11. كل قائمة = [مفرد، مثنى، جمع، واحد] */
+const NOUN={
+  card:['بطاقة','بطاقتين','بطاقات','بطاقة واحدة'],
+  day:['يوم','يومين','أيام','يوم واحد'],
+  time:['مرة','مرتين','مرات','مرة واحدة'],
+  ques:['سؤال','سؤالين','أسئلة','سؤال واحد']
+};
+const pick=(n,f)=>n===2?f[1]:(n>=3&&n<=10)||n===0?f[2]:f[0];
+function count(n,k,bold){
+  const f=NOUN[k];
+  if(n===1)return f[3];
+  if(n===2)return f[1];
+  return (bold?'<b class="num-ltr">'+n+'</b>':n)+' '+pick(n,f);
+}
+const WIDE=window.matchMedia('(min-width: 920px)');
+
+/* عزل الإنجليزي داخل النص العربي حتى لا تنقلب الأسهم وعلامات الترقيم */
+function mix(s){
+  s=String(s);
+  const re=/[('’\-]?[A-Za-z](?:[A-Za-z0-9'’+\/\-.,?!()→·:=| ]*[A-Za-z0-9)?!])?/g;
+  let out='',last=0,m;
+  while((m=re.exec(s))){
+    let run=m[0];
+    let o=(run.match(/\(/g)||[]).length,c=(run.match(/\)/g)||[]).length;
+    while(c>o&&/\)[.,: ]*$/.test(run)){run=run.replace(/[.,: ]*\)[.,: ]*$/,'');c--;}   /* قوس إغلاق فُتح في النص العربي يبقى خارج المقطع */
+    if(o>c&&run.charAt(0)==='('){out+=esc(s.slice(last,m.index+1));last=m.index+1;run=run.slice(1);m.index++;}
+    run=run.replace(/[.,: ]+$/,'');
+    out+=esc(s.slice(last,m.index))+'<bdi class="en" dir="ltr">'+esc(run)+'</bdi>';
+    last=m.index+run.length;re.lastIndex=last;
+  }
+  return out+esc(s.slice(last));
+}
+
+/* SIG (كلمات تدل على القاعدة) و fl (عناوين سطور الصيغة) معرّفة مع المحتوى فوق */
+const ICON={
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  chk:'<svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+
+/* check:start — بطاقات القاعدة. رقم البطاقة حسب موقعها: t<id>k، t<id>f<i>، t<id>q<i> */
+function itemsOf(tp){
+  const a=[{id:'t'+tp.id+'k',t:tp,kind:'k',i:0}];
+  tp.fx.forEach((_,i)=>a.push({id:'t'+tp.id+'f'+i,t:tp,kind:'f',i:i}));
+  tp.qz.forEach((_,i)=>a.push({id:'t'+tp.id+'q'+i,t:tp,kind:'q',i:i}));
+  return a;
+}
+/* check:end */
+const ALL=TOPICS.reduce((a,tp)=>a.concat(itemsOf(tp)),[]);
+const SEQ={};TOPICS.forEach((t,i)=>{SEQ[t.id]=i+1;});
+
+/* ---------- الحفظ ---------- */
+const KEY='omar_b2_grammar_v1';   /* المفتاح الوحيد اللي تقرأه وتكتبه هذي الصفحة */
+let S={items:{},sound:true,updatedAt:0,log:{},theme:null,voice:'us'};   /* نفس شكل خريطة القواعد: x حقل اختياري داخل البطاقة (انظر lapse). النطق هنا أمريكي إلا إذا غيّرته */
+function loadLocal(){
+  try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object'&&o.items)S=Object.assign(S,o);}}catch(e){}
+  if(!S.log||typeof S.log!=='object')S.log={};
+  const old=today()-120;Object.keys(S.log).forEach(k=>{if(+k<old)delete S.log[k];});
+}
+function snapshot(){return {items:S.items,sound:S.sound,updatedAt:S.updatedAt,log:S.log,theme:S.theme,voice:S.voice};}
+function save(){
+  S.updatedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+}
+
+/* ---------- المظهر ---------- */
+/* بدون اختيار محفوظ يتبع المظهر إعداد الجهاز. أول ما تضغط زر المظهر ينحفظ اختيارك ويبقى */
+const SYS_DARK=window.matchMedia('(prefers-color-scheme: dark)');
+function currentTheme(){return document.documentElement.getAttribute('data-theme')||(SYS_DARK.matches?'dark':'light');}
+function applyTheme(){
+  const t=S.theme==='light'||S.theme==='dark'?S.theme:SYS_DARK.matches?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  const b=$('#btn-theme');if(b)b.innerHTML=t==='dark'?ICON.sun:ICON.moon;
+}
+
+/* ---------- التقدّم ---------- */
+/* check:start — الدرجات والإتقان. كل بطاقة {b,d,r,w}: b الدرجة 0..4، d يوم المراجعة القادمة، r عدد الصح، w عدد الغلط */
+const IV=[0,1,3,7,21];           /* أيام الانتظار بعد كل إجابة صحيحة، حسب الدرجة الجديدة */
+const MASTER_B=3;                /* البطاقة متقنة من الدرجة 3: صح في 3 أيام مختلفة، بدون مساعدة (كشف الحل ينحسب غلط) */
+const MASTER_PCT=85;             /* القاعدة متقنة إذا 85% من بطاقاتها متقنة وما فيها غلط في آخر مراجعة */
+/* x حقل اختياري في البطاقة (v1.2): 1 = آخر مراجعة غلط وما تصححت، 2 = غلط اليوم وتصحح في نفس الجلسة.
+   البيانات القديمة ما فيها x، وهناك b=0 مع w>0 كان معناها أن آخر إجابة غلط. */
+function lapse(r){return !r?0:r.x===1||r.x===2?r.x:r.b===0&&r.w>0?1:0;}
+function gradeItem(items,id,ok,t){
+  let r=items[id];const fresh=!r;
+  if(!r)r=items[id]={b:0,d:t,r:0,w:0};
+  const x=lapse(r),slipToday=(x===1&&r.d===t)||(x===2&&r.d===t+1);
+  if(ok){
+    r.r++;
+    if(x===1&&r.d===t){r.x=2;r.d=t+1;}   /* صحّحها بعد ما شاف الحل في نفس الجلسة: ترجع بكرة والدرجة كما هي */
+    else if(fresh||r.d<=t){r.b=Math.min(r.b+1,4);r.d=t+IV[r.b];delete r.x;}
+  }else{
+    r.w++;
+    if(!slipToday)r.b=Math.max(r.b-1,0);  /* الغلط ينزّل البطاقة درجة وحدة، مرة وحدة في اليوم */
+    r.x=1;r.d=t;
+  }
+  return r;
+}
+function ruleState(tp,items,t){
+  const its=itemsOf(tp),n=its.length;let sum=0,seen=0,due=0,wrong=0,good=0,slip=false;
+  its.forEach(it=>{const r=items[it.id];if(!r)return;
+    seen++;sum+=Math.min(r.b,MASTER_B);if(r.d<=t)due++;wrong+=r.w;if(r.b>=MASTER_B)good++;if(lapse(r))slip=true;});
+  const mastered=!slip&&good*100>=MASTER_PCT*n;
+  return {pct:mastered?1:Math.min(sum/(MASTER_B*n),.99),seen:seen,due:due,wrong:wrong,good:good,n:n,
+          state:mastered?'mastered':seen===0?'new':due>0?'due':'learning'};
+}
+/* نجاح «أعرفها، اختبرني» من أول محاولة = اليوم الأول من الثلاثة فقط، وليس إتقاناً.
+   البطاقات اللي انسألت أخذت درجتها من gradeItem. والباقي يرتفع هنا للدرجة 1 ويرجع بكرة، ثم بعدها بـ 3 أيام.
+   البطاقة اللي درجتها أعلى، أو عليها غلط ما تصحح، تبقى كما هي: الاختبار ما ينزّل ولا يمسح غلط */
+function testOutPass(tp,items,t){
+  itemsOf(tp).forEach(it=>{
+    const r=items[it.id];
+    if(!r)items[it.id]={b:1,d:t+1,r:0,w:0};
+    else if(r.b===0&&!lapse(r)){r.b=1;r.d=t+1;}
+  });
+}
+/* check:end */
+function grade(id,ok){
+  const t=today();gradeItem(S.items,id,ok,t);
+  const L=S.log[t]||(S.log[t]=[0,0]);L[0]++;if(ok)L[1]++;
+  save();
+}
+const activeErr=r=>lapse(r)===1;   /* «خطأ ما اختفى»: غلط وما تصحح بعد */
+function stat(tp){return ruleState(tp,S.items,today());}
+function totals(){
+  const t=today();let mastered=0,due=0,active=0,seen=0,sum=0;
+  TOPICS.forEach(tp=>{const st=stat(tp);if(st.state==='mastered')mastered++;sum+=st.pct;});
+  ALL.forEach(it=>{const r=S.items[it.id];if(r){seen++;if(r.d<=t)due++;if(activeErr(r))active++;}});
+  return {mastered:mastered,due:due,active:active,seen:seen,overall:Math.round(sum/TOPICS.length*100)};
+}
+function streak(){let n=0,d=today();if(!S.log[d])d--;while(S.log[d]&&S.log[d][0]>0){n++;d--;}return n;}
+function nextTopic(){return TOPICS.find(tp=>stat(tp).seen===0)||null;}
+
+/* ---------- الصوت والنطق ---------- */
+let actx=null;
+function beep(kind){
+  if(!S.sound)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!actx)actx=new AC();
+    if(actx.state==='suspended')actx.resume();
+    const now=actx.currentTime;
+    const tone=(f,at,dur,type,vol)=>{const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);
+      o.type=type;o.frequency.setValueAtTime(f,now+at);g.gain.setValueAtTime(vol,now+at);g.gain.exponentialRampToValueAtTime(0.01,now+at+dur);o.start(now+at);o.stop(now+at+dur);};
+    if(kind==='ok'){tone(523,0,.12,'sine',.18);tone(784,.1,.18,'sine',.18);}
+    else if(kind==='bad'){tone(200,0,.22,'triangle',.16);}
+    else if(kind==='done'){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.22,'triangle',.16));}
+  }catch(e){}
+}
+const canSpeak=('speechSynthesis' in window)&&(typeof window.SpeechSynthesisUtterance!=='undefined');
+function spk(text){return canSpeak?'<button type="button" class="spk" data-act="speak" data-say="'+esc(text)+'" aria-label="استمع للجملة">'+ICON.spk+'</button>':'';}
+/* الأصوات تتحمّل متأخرة: في متصفحات أندرويد getVoices() ترجع فاضية عند أول ضغطة، فنحدّث القائمة مع voiceschanged */
+let VOICES=[];
+function loadVoices(){try{VOICES=window.speechSynthesis.getVoices()||[];}catch(e){VOICES=[];}}
+if(canSpeak){
+  loadVoices();
+  try{
+    if(window.speechSynthesis.addEventListener)window.speechSynthesis.addEventListener('voiceschanged',loadVoices);
+    else window.speechSynthesis.onvoiceschanged=loadVoices;
+  }catch(e){}
+}
+const accent=()=>S.voice==='us'?'us':'gb';
+function pickVoice(){
+  if(!VOICES.length)loadVoices();
+  const lang=v=>String(v.lang||'').replace('_','-').toLowerCase();
+  const want=accent()==='us'?'en-us':'en-gb';
+  const best=a=>a.find(v=>v.localService)||a[0];
+  const exact=VOICES.filter(v=>lang(v)===want),en=VOICES.filter(v=>/^en(-|$)/.test(lang(v)));
+  /* ما فيه صوت باللهجة المطلوبة: أقرب صوت إنجليزي. والقائمة فاضية: المحرك يختار حسب u.lang */
+  return exact.length?best(exact):en.length?best(en):null;
+}
+function speak(text){
+  if(!canSpeak)return;
+  try{
+    const u=new SpeechSynthesisUtterance(text);u.lang=accent()==='us'?'en-US':'en-GB';u.rate=.92;
+    const v=pickVoice();if(v)u.voice=v;
+    window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- الرأس ---------- */
+function actionsHtml(tt){
+  const nx=nextTopic();
+  if(tt.due>0)return '<button type="button" class="btn primary" data-act="review">راجع اليوم <span class="num-ltr">('+Math.min(tt.due,20)+')</span></button>'+
+    (nx?'<button type="button" class="btn" data-act="next-rule">قاعدة جديدة</button>':'<button type="button" class="btn" data-act="mixed">تدريب مختلط</button>');
+  if(nx)return '<button type="button" class="btn primary" data-act="next-rule">'+(tt.seen?'القاعدة التالية':'ابدأ أول قاعدة')+'</button><button type="button" class="btn" data-act="mixed">تدريب مختلط</button>';
+  return '<button type="button" class="btn primary" data-act="mixed">تدريب مختلط</button>';
+}
+function renderHead(){
+  const tt=totals(),sk=streak();
+  $('#hero-main').innerHTML=
+    '<div class="bigring" style="--p:'+tt.overall+'"><button type="button" data-act="goto-next" aria-label="التقدّم الكلي '+tt.overall+' بالمئة. اذهب للقاعدة التالية"><b class="num-ltr">'+tt.overall+'%</b><span>التقدّم</span></button></div>'+
+    '<div class="stats">'+
+      '<div class="stat s-ok"><b>'+tt.mastered+' / '+TOPICS.length+'</b><span>قاعدة متقنة</span></div>'+
+      '<div class="stat s-due"><b>'+tt.due+'</b><span>للمراجعة اليوم</span></div>'+
+      '<div class="stat s-bad"><b>'+tt.active+'</b><span>'+pick(tt.active,['خطأ ما اختفى','خطأين ما اختفوا','أخطاء ما اختفت'])+'</span></div>'+
+      '<div class="stat s-fire"><b>'+sk+'</b><span>'+pick(sk,['يوم متتالي','يومين متتاليين','أيام متتالية'])+'</span></div>'+
+    '</div>';
+  const h=actionsHtml(tt);
+  $('#actions').innerHTML=h;$('#dock').innerHTML=h;
+  $('#btn-diag').hidden=!TOPICS.some(tp=>stat(tp).seen===0);
+}
+
+/* ---------- الخريطة ---------- */
+let filter='all',query='',view='map';
+const collapsed=new Set();
+const STATE_AR={new:'جديد',learning:'قيد التعلّم',due:'عليه مراجعة',mastered:'متقن'};
+function ring(pct){
+  const r=34,C=2*Math.PI*r;
+  return '<svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="trk" cx="40" cy="40" r="'+r+'"/>'+
+    '<circle class="prg" cx="40" cy="40" r="'+r+'" stroke-dasharray="'+(pct*C).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 40 40)"/></svg>';
+}
+function matches(tp,st){
+  const f=filter==='all'||(filter==='due'&&st.due>0)||(filter==='mastered'&&st.state==='mastered');
+  if(!f)return false;
+  if(!query)return true;
+  return arNorm(tp.ar+' '+tp.en+' '+tp.ex+' '+tp.key+' '+tp.f.join(' ')).indexOf(query)>-1;
+}
+function renderMap(){
+  const tt=totals(),nx=nextTopic(),filtering=!!query||filter!=='all';
+  $('#root').innerHTML='<span class="r-phone">البداية: <span class="en" dir="ltr">B1</span></span>'+
+    '<span class="r-desk"><span class="r-title">قواعد الإنجليزية</span><span class="r-level" dir="ltr">B1 → B2</span>'+
+    '<span class="r-count"><span class="num-ltr">'+tt.mastered+' / '+TOPICS.length+'</span> متقن</span></span>';
+  const A=$('#side-a'),B=$('#side-b');A.innerHTML='';B.innerHTML='';
+  let shown=0;
+  BRANCHES.forEach((br,i)=>{
+    const tps=TOPICS.filter(t=>t.b===br.id);
+    let m=0,sum=0,row=0,leaves='';
+    tps.forEach(tp=>{
+      const st=stat(tp);if(st.state==='mastered')m++;sum+=st.pct;
+      if(filtering&&!matches(tp,st))return;
+      const isNext=!filtering&&nx&&nx.id===tp.id;
+      const chip=st.state==='mastered'?'<span class="st-chip ok">متقن</span>':
+        st.due>0?'<span class="st-chip due">راجع <span class="num-ltr">'+st.due+'</span></span>':
+        st.seen?'<span class="st-chip"><span class="num-ltr">'+Math.round(st.pct*100)+'%</span></span>':'';
+      leaves+='<button type="button" class="leaf st-'+st.state+(row%2?' flip':'')+(isNext?' next':'')+(st.due>0?' has-due':'')+'" data-act="open-topic" data-t="'+tp.id+'" aria-label="'+esc(tp.en+'، '+tp.ar+'، '+STATE_AR[st.state])+'">'+
+        '<span class="station">'+ring(st.pct)+(st.state==='mastered'?ICON.chk:'<span class="st-num">'+SEQ[tp.id]+'</span>')+
+        (isNext?'<span class="flag">'+(tt.seen?'التالي':'ابدأ هنا')+'</span>':'')+'</span>'+
+        '<span class="leaf-txt"><span class="en" dir="ltr">'+esc(tp.en)+'</span><span class="ar">'+esc(tp.ar)+'</span>'+
+        '<span class="tags"><span class="lv">'+esc(tp.lv)+'</span>'+chip+'</span></span></button>';
+      row++;shown++;
+    });
+    if(filtering&&!row)return;
+    const el=document.createElement('section');
+    el.className='branch'+(collapsed.has(br.id)&&!filtering?' collapsed':'');
+    el.style.setProperty('--bc',br.color);
+    el.dataset.color=br.color;
+    el.innerHTML='<button type="button" class="bnode" data-act="toggle-branch" data-b="'+br.id+'" aria-expanded="'+(!collapsed.has(br.id))+'">'+
+      '<span class="num">'+(i+1)+'</span><span class="b-txt"><span class="b-ar">'+esc(br.ar)+'</span><span class="b-en en" dir="ltr">'+esc(br.en)+'</span>'+
+      '<span class="b-bar"><i style="width:'+Math.round(sum/tps.length*100)+'%"></i></span></span>'+
+      '<span class="b-count">'+m+' / '+tps.length+'</span><span class="chev" aria-hidden="true"></span></button><div class="leaves">'+leaves+'</div>';
+    (i<Math.ceil(BRANCHES.length/2)?A:B).appendChild(el);
+  });
+  if(!shown)A.innerHTML='<div class="empty">ما فيه قاعدة تطابق البحث أو التصفية.</div>';
+  $('#btn-fold').textContent=collapsed.size>=BRANCHES.length?'فتح الكل':'طي الكل';
+  queueWires();
+}
+let wireRaf=0;
+function queueWires(){cancelAnimationFrame(wireRaf);wireRaf=requestAnimationFrame(drawWires);}
+function drawWires(){
+  const map=$('#map'),svg=$('#wires');
+  if(!map||!map.offsetParent)return;
+  const mr=map.getBoundingClientRect();
+  if(!mr.width)return;
+  svg.setAttribute('width',mr.width);svg.setAttribute('height',mr.height);
+  svg.setAttribute('viewBox','0 0 '+mr.width+' '+mr.height);
+  const box=el=>{const r=el.getBoundingClientRect();return {l:r.left-mr.left,r:r.right-mr.left,t:r.top-mr.top,b:r.bottom-mr.top,cx:(r.left+r.right)/2-mr.left,cy:(r.top+r.bottom)/2-mr.top};};
+  const n=v=>v.toFixed(1);
+  let h='';
+  const path=(d,color,w,op,dash)=>{h+='<path d="'+d+'" fill="none" stroke-linecap="round" stroke-width="'+w+'" opacity="'+op+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' style="stroke:'+color+'"/>';};
+  const stateOp=lf=>lf.classList.contains('st-mastered')?1:lf.classList.contains('st-new')?.28:.7;
+  const branches=$$('.branch',map);
+  if(WIDE.matches){
+    const root=box($('#root'));
+    const hlink=(a,b)=>{let sx,ex;if(b.cx<a.cx){sx=a.l;ex=b.r;}else{sx=a.r;ex=b.l;}const mx=(sx+ex)/2;
+      return 'M'+n(sx)+' '+n(a.cy)+' C'+n(mx)+' '+n(a.cy)+' '+n(mx)+' '+n(b.cy)+' '+n(ex)+' '+n(b.cy);};
+    branches.forEach(br=>{
+      const color=br.dataset.color,bn=box($('.bnode',br));
+      path(hlink(root,bn),color,4,.85);
+      if(!br.classList.contains('collapsed'))$$('.leaf',br).forEach(lf=>path(hlink(bn,box(lf)),color,2.5,stateOp(lf)));
+    });
+  }else{
+    const pts=[];
+    /* الطريق يمشي في الفراغ بين الصفوف: نزول، انعطاف، عبور أفقي، انعطاف، نزول. فلا يمر فوق أي نص */
+    const rb=box($('#root'));pts.push({x:rb.cx,yIn:rb.t,yOut:rb.b,top:rb.t,bot:rb.b});
+    branches.forEach(br=>{
+      const color=br.dataset.color,bn=box($('.bnode',br));
+      pts.push({x:bn.cx,yIn:bn.t,yOut:bn.b,top:bn.t,bot:bn.b,color:color,op:.6});
+      if(!br.classList.contains('collapsed'))$$('.leaf',br).forEach(lf=>{const sb=box($('.station',lf)),lb=box(lf);pts.push({x:sb.cx,yIn:sb.cy,yOut:sb.cy,top:lb.t,bot:lb.b,color:color,op:stateOp(lf)});});
+    });
+    const fb=box($('#finish'));pts.push({x:fb.cx,yIn:fb.t,yOut:fb.b,top:fb.t,bot:fb.b});
+    for(let i=1;i<pts.length;i++){
+      const a=pts[i-1],b=pts[i];
+      let d;
+      if(Math.abs(a.x-b.x)<2)d='M'+n(a.x)+' '+n(a.yOut)+' L'+n(b.x)+' '+n(b.yIn);
+      else{
+        const yb=(a.bot+b.top)/2,dir=b.x<a.x?-1:1;
+        const r=Math.max(3,Math.min(24,Math.abs(b.x-a.x)/2,yb-a.yOut,b.yIn-yb));
+        d='M'+n(a.x)+' '+n(a.yOut)+' L'+n(a.x)+' '+n(yb-r)+' Q'+n(a.x)+' '+n(yb)+' '+n(a.x+dir*r)+' '+n(yb)+
+          ' L'+n(b.x-dir*r)+' '+n(yb)+' Q'+n(b.x)+' '+n(yb)+' '+n(b.x)+' '+n(yb+r)+' L'+n(b.x)+' '+n(b.yIn);
+      }
+      path(d,'var(--track)',12,1);
+      if(b.color)path(d,b.color,5,b.op);
+      else path(d,'var(--muted)',3,.5,'2 10');
+    }
+  }
+  svg.innerHTML=h;
+}
+
+/* ---------- تقدّمي وأخطائي ---------- */
+function renderProgress(){
+  const t=today(),wd=['ح','ن','ث','ر','خ','ج','س'];
+  let week='',wn=0,wok=0;
+  for(let d=t-6;d<=t;d++){
+    const L=S.log[d]||[0,0];wn+=L[0];wok+=L[1];
+    const dow=new Date(d*864e5).getUTCDay();
+    week+='<div class="day'+(L[0]?' on':'')+(d===t?' today':'')+'"><i>'+(L[0]||'')+'</i><span>'+wd[dow]+'</span></div>';
+  }
+  const rows=TOPICS.map(tp=>({tp:tp,w:stat(tp).wrong})).filter(x=>x.w>0).sort((a,b)=>b.w-a.w);
+  const active=ALL.filter(it=>activeErr(S.items[it.id]));
+  let h='<h2>آخر 7 أيام</h2><div class="card"><div class="week">'+week+'</div>'+
+    '<p class="weekline">'+(wn?'جاوبت '+count(wn,'card',true)+' هذا الأسبوع، <b class="num-ltr">'+Math.round(wok/wn*100)+'%</b> منها صح. سلسلتك: '+count(streak(),'day',true)+'.':'ما سجّلت تدريب هذا الأسبوع. جلسة قصيرة اليوم تبدأ السلسلة.')+'</p></div>';
+  h+='<h2>وين تغلط أكثر</h2><p class="sub">عدد مرات الخطأ في كل قاعدة. اضغط القاعدة لمراجعتها.</p>';
+  if(!rows.length)h+='<div class="empty">ما سجّلت أخطاء للحين. كل جملة تغلط فيها تنحسب هنا تحت قاعدتها.</div>';
+  else{
+    const max=rows[0].w;
+    h+=rows.map(x=>'<button type="button" class="err-row" data-act="open-topic" data-t="'+x.tp.id+'">'+
+      '<span class="nm"><span class="en" dir="ltr">'+esc(x.tp.en)+'</span></span>'+
+      '<span class="track"><i style="width:'+Math.max(6,Math.round(x.w/max*100))+'%"></i></span>'+
+      '<span class="n">'+x.w+'</span></button>').join('');
+  }
+  h+='<h2>أخطاء ما اختفت <span class="num-ltr">('+active.length+')</span></h2>';
+  if(!active.length)h+='<div class="empty">ما فيه أخطاء نشطة. الخطأ يطلع من هنا لما تصححه صح.</div>';
+  else{
+    h+='<div class="row"><button type="button" class="btn primary" data-act="drill-active">درّب عليها الآن <span class="num-ltr">('+Math.min(active.length,20)+')</span></button></div>';
+    h+=active.map(it=>{
+      const r=S.items[it.id];
+      const head=it.kind==='k'?'<p class="act-k">بطاقة القاعدة: <bdi class="en" dir="ltr">'+esc(it.t.en)+'</bdi></p>':
+        '<p class="sent" dir="ltr">'+esc(it.kind==='f'?it.t.fx[it.i][0]:it.t.qz[it.i][0])+'</p>';
+      return '<div class="act-item">'+head+'<p class="meta"><span class="en" dir="ltr">'+esc(it.t.en)+'</span> · غلطت فيها '+count(r.w,'time')+'</p></div>';
+    }).join('');
+  }
+  $('#view-err').innerHTML=h;
+}
+
+/* ---------- نافذة القاعدة ---------- */
+let sheetTopic=null,resetTimer=0;
+const RESET_TXT='صفّر تقدّم القاعدة';
+const line=(arr,tag)=>arr.map(x=>x[1]?'<'+tag+'>'+esc(x[0])+'</'+tag+'>':esc(x[0])).join(' ');
+function formulaHtml(tp){
+  const cls={p:'f0',n:'f1',w:'f2'},fl=tp.fl||[];
+  return tp.f.map((v,i)=>!v||v==='-'?'':'<div class="f-row">'+(fl[i]?'<span class="f-tag '+cls[fl[i][1]]+'">'+mix(fl[i][0])+'</span>':'')+'<code>'+esc(v)+'</code></div>').join('');
+}
+function whyHtml(tp,i){
+  const tr=(TR[tp.id]||[])[i],w=(WHY[tp.id]||[])[i];
+  return (tr?'<p class="tr">'+esc(tr)+'</p>':'')+(w?'<p class="why"><b>ليش؟</b>'+mix(w)+'</p>':'');
+}
+function pairHtml(p,tp,i){
+  const good=[].concat(p[1])[0],d=diffWords(p[0].split(' '),good.split(' '));
+  return '<div class="pair"><p class="sent was"><span class="mk">✕</span>'+line(d[0],'del')+'</p>'+
+    '<p class="sent now"><span class="mk">✓</span>'+line(d[1],'ins')+spk(good)+'</p>'+whyHtml(tp,i)+'</div>';
+}
+function openSheet(id){
+  const tp=TOPICS.find(t=>t.id===id);if(!tp)return;
+  sheetTopic=tp;
+  const br=BRANCHES.find(b=>b.id===tp.b),st=stat(tp),P=$('#sheet-panel');
+  P.style.setProperty('--bc',br.color);
+  const sig=SIG[tp.id]?'<div class="sig"><span class="sig-l">كلمات تدل عليها</span>'+SIG[tp.id].map(w=>'<span class="sig-w en" dir="ltr">'+esc(w)+'</span>').join('')+'</div>':'';
+  P.innerHTML=
+    '<div class="p-head"><div><div class="p-sub"><span>'+esc(br.ar)+'</span><span class="lv">'+esc(tp.lv)+'</span><span class="st-chip'+(st.state==='mastered'?' ok':st.due?' due':'')+'">'+STATE_AR[st.state]+'</span></div>'+
+      '<h2 dir="ltr">'+esc(tp.en)+'</h2><div class="p-ar">'+esc(tp.ar)+'</div></div>'+
+      '<button type="button" class="x" data-act="close-sheet" aria-label="إغلاق">✕</button></div>'+
+    '<div class="meter"><span>التقدّم</span><span class="track"><i style="width:'+Math.round(st.pct*100)+'%"></i></span><span class="num-ltr">'+Math.round(st.pct*100)+'%</span></div>'+
+    '<div class="row"><button type="button" class="btn primary" data-act="drill-topic">احفظها ودرّبها <span class="num-ltr">('+st.n+')</span></button>'+
+      (st.state==='mastered'||st.seen>=st.n?'':'<button type="button" class="btn" data-act="test-out">أعرفها، اختبرني</button>')+'</div>'+
+    '<div class="box"><h4>الشرح</h4><p>'+mix(tp.ex)+'</p>'+sig+'</div>'+
+    '<div class="box"><h4>الصيغة</h4><div class="formula">'+formulaHtml(tp)+'</div></div>'+
+    '<div class="box key"><h4>المفتاح</h4><p>'+mix(tp.key)+'</p></div>'+
+    '<div class="box"><h4>أخطاء شائعة وتصحيحها</h4>'+tp.fx.slice(0,2).map((p,i)=>pairHtml(p,tp,i)).join('')+'</div>'+
+    (st.seen?'<div class="row"><button type="button" class="btn small ghost" data-act="reset-topic">'+RESET_TXT+'</button></div>':'');
+  showOverlay('#sheet');
+}
+/* النوافذ: نحفظ العنصر اللي فتح النافذة ونرجّع له التركيز عند الإغلاق، و Tab يدور داخل النافذة المفتوحة */
+const OPENER={};
+const shown=el=>!!(el&&el.isConnected&&el.getClientRects().length);
+function showOverlay(sel){
+  const ov=$(sel);
+  if(ov.hidden){
+    const a=document.activeElement,d=a&&a!==document.body&&a.dataset?a.dataset:null;
+    /* الخريطة تُعاد رسمها بعد التدريب، فنحفظ وصف الزر أيضاً حتى نلقاه بعد إعادة الرسم */
+    OPENER[sel]=d?{el:a,key:a.id?'#'+a.id:d.act?'[data-act="'+d.act+'"]'+(d.t?'[data-t="'+d.t+'"]':''):''}:null;
+  }
+  ov.hidden=false;document.documentElement.classList.add('lock');
+  const p=$('.panel',ov);p.scrollTop=0;const x=$('.x',p);if(x)x.focus({preventScroll:true});
+}
+function refocus(sel){
+  const o=OPENER[sel];OPENER[sel]=null;if(!o)return;
+  const el=shown(o.el)?o.el:o.key?$$(o.key).find(shown):null;
+  if(el)try{el.focus({preventScroll:true});}catch(e){}
+}
+function hideOverlay(sel,keep){
+  $(sel).hidden=true;
+  if($('#sheet').hidden&&$('#drill').hidden&&$('#menu').hidden)document.documentElement.classList.remove('lock');
+  if(!keep)refocus(sel);
+}
+function trapTab(e){
+  const ov=['#menu','#drill','#sheet'].map(x=>$(x)).find(x=>!x.hidden);if(!ov)return;
+  const f=$$('button,textarea,input,select,a[href],[tabindex]:not([tabindex="-1"])',ov).filter(x=>!x.disabled&&shown(x));
+  if(!f.length){e.preventDefault();return;}
+  const first=f[0],last=f[f.length-1],a=document.activeElement;
+  if(!ov.contains(a)){e.preventDefault();(e.shiftKey?last:first).focus();}
+  else if(e.shiftKey&&a===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
+}
+
+/* ---------- الإعدادات والنسخ الاحتياطي ---------- */
+function openMenu(msg,act){
+  $('#menu-panel').innerHTML=
+    '<div class="p-head"><div><h2 style="font-family:var(--font-d)">الإعدادات</h2></div><button type="button" class="x" data-act="close-menu" aria-label="إغلاق">✕</button></div>'+
+    '<div class="box"><div class="set-row"><span>صوت الإجابات</span><button type="button" class="btn small" data-act="sound">'+(S.sound?'شغّال':'مقفّل')+'</button></div></div>'+
+    '<div class="box"><div class="set-row"><span>المظهر</span><button type="button" class="btn small" data-act="theme">'+(currentTheme()==='dark'?'ليلي':'نهاري')+'</button></div></div>'+
+    (canSpeak?'<div class="box"><div class="set-row"><span>لهجة النطق</span><button type="button" class="btn small" data-act="voice">'+(accent()==='us'?'أمريكي':'بريطاني')+'</button></div>'+
+      '<p class="note" style="margin-top:8px">الصوت نفسه من جهازك. إذا ما فيه صوت بهذي اللهجة، ينطق الجهاز بأقرب صوت إنجليزي عنده.</p></div>':'')+
+    '<div class="box"><h4>نسخة احتياطية من تقدّمك</h4><p class="note">التقدّم محفوظ في هذا المتصفح فقط. انسخ النص واحفظه عندك، والصقه هنا على أي جهاز ثاني لاسترجاعه.</p>'+
+      '<textarea class="backup" id="backup" spellcheck="false" autocomplete="off" aria-label="نص النسخة الاحتياطية">'+esc(JSON.stringify(snapshot()))+'</textarea>'+
+      '<div class="row" style="margin-top:10px"><button type="button" class="btn small" data-act="copy-backup">انسخ النص</button><button type="button" class="btn small" data-act="import-backup">استرجع من النص</button></div>'+
+      '<p class="note" id="backup-msg" role="status" style="margin-top:8px">'+esc(msg||'')+'</p></div>';
+  showOverlay('#menu');
+  const b=act&&$('#menu-panel [data-act="'+act+'"]');if(b)b.focus({preventScroll:true});   /* بعد تغيير إعداد يبقى التركيز على زره */
+}
+function importBackup(){
+  const msg=$('#backup-msg');
+  try{
+    const o=JSON.parse($('#backup').value);
+    if(!o||typeof o!=='object'||!o.items||typeof o.items!=='object')throw new Error('shape');
+    S=Object.assign({items:{},sound:true,updatedAt:0,log:{},theme:null,voice:'us'},o);
+    if(!S.log)S.log={};
+    save();applyTheme();renderAll();openMenu('تم الاسترجاع: '+count(Object.keys(S.items).length,'card')+'.');
+  }catch(e){msg.textContent='النص مو نسخة صحيحة. الصق النص كاملاً مثل ما نسخته.';}
+}
+function copyBackup(){
+  const ta=$('#backup'),msg=$('#backup-msg');
+  const done=()=>{msg.textContent='انتسخ. احفظه في الملاحظات أو أرسله لنفسك.';};
+  const manual=()=>{ta.focus();ta.select();msg.textContent='حدّدت لك النص. انسخه من قائمة الجوال.';};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done,manual);else manual();}catch(e){manual();}
+}
+
+/* ---------- التدريب ---------- */
+let D=null;
+function startDrill(title,items,mode,topic){
+  if(!items.length)return;
+  D={title:title,queue:items.map(it=>Object.assign({},it)),pos:0,first:0,firstOk:0,missed:[],passed:[],okIds:[],missIds:[],aside:0,answered:false,pending:null,mode:mode||'normal',topic:topic||null};
+  const from=$('#sheet').hidden?null:OPENER['#sheet'];   /* التدريب انفتح من نافذة القاعدة: نرجع لاحقاً للزر اللي فتحها */
+  hideOverlay('#sheet',true);
+  showOverlay('#drill');
+  if(from)OPENER['#drill']=from;
+  renderDrill();
+}
+function pickMixed(n){
+  const t=today(),perTopic={};
+  const scored=ALL.map(it=>{const r=S.items[it.id];
+    let s;if(!r)s=2+Math.random();else if(r.d<=t)s=4+(r.w>0?1:0)+Math.random();else s=Math.random()*.5;
+    return {it:it,s:s};}).sort((a,b)=>b.s-a.s);
+  const out=[];
+  for(const x of scored){const k=x.it.t.id;perTopic[k]=perTopic[k]||0;if(perTopic[k]>=2)continue;perTopic[k]++;out.push(x.it);if(out.length>=n)break;}
+  return shuffle(out);
+}
+/* التشخيص يلف على المجموعات بالدور: قاعدة من كل مجموعة، ثم الثانية من كل مجموعة، وهكذا */
+function pickDiagnostic(n){
+  const rows=BRANCHES.map(br=>TOPICS.filter(tp=>tp.b===br.id&&stat(tp).seen===0)),out=[];
+  for(let k=0;out.length<n&&rows.some(r=>r.length>k);k++)rows.forEach(r=>{if(r[k]&&out.length<n)out.push(r[k]);});
+  return out.map(tp=>{const i=Math.floor(Math.random()*tp.fx.length);return {id:'t'+tp.id+'f'+i,t:tp,kind:'f',i:i};});
+}
+function pickTestOut(tp){
+  const its=itemsOf(tp),f=shuffle(its.filter(x=>x.kind==='f')).slice(0,4),q=shuffle(its.filter(x=>x.kind==='q')).slice(0,1);
+  return shuffle(f.concat(q));
+}
+/* check:start — tests/b2-check.mjs يشغّل هذا المقطع كما هو، فلا تستخدم فيه DOM */
+/* في الوضع الدقيق (strict) المسافات الداخلية تبقى كما كتبها المتعلم */
+function clean(s,strict){
+  s=String(s).replace(/[‘’ʼ]/g,"'").replace(/[“”]/g,'"');
+  return (strict?s.replace(/\s/g,' '):s.replace(/\s+/g,' ')).trim();
+}
+function expand(s){
+  return s.toLowerCase()
+    .replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not')
+    .replace(/n't\b/g,' not').replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will');
+}
+const strip=s=>s.replace(/\s[-–—]\s/g,' ').replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();
+const SHORT_S=/\b(it|he|she|that|there|what|who|where|here)'s\b/g;
+function norm(s,strict){
+  s=clean(s,strict);
+  if(strict)return s;
+  return strip(expand(s).replace(SHORT_S,'$1 is').replace(/'d\b/g,' would'));
+}
+/* ‎'s و ‎'d لهما قراءتان. has / had تُختصران فقط وهما فعل مساعد، أي قبل تصريف ثالث:
+   He's just arrived = He has just arrived. أما has to و has two phones فلا تُختصران. */
+const V3=new Set(('been become begun bought broken brought built caught chosen come cost cut done drawn driven drunk eaten fallen felt '+
+  'forgotten fought found flown given gone got gotten grown had heard held hit hurt kept known led left lent let lost made meant met paid '+
+  'put quit read run rung said sat seen sent set shown shut slept sold spent spoken stood sung swum taken taught thought thrown told '+
+  'understood won worn written').split(' '));
+const MID=new Set('not just already never ever also still always only really recently probably'.split(' '));
+function perfectAfter(rest,had){
+  const w=strip(rest).split(' ');let i=0;
+  while(i<w.length&&MID.has(w[i]))i++;
+  const x=w[i]||'';
+  if(had&&x==='better')return true;
+  return V3.has(x)||(/[a-z]{2}ed$/.test(x)&&!/^(need|feed|speed|seed|bleed|breed|hundred)$/.test(x));
+}
+/* كل القراءات الممكنة لما كتبه المتعلم */
+function readings(s,strict){
+  s=clean(s,strict);
+  if(strict)return [s];
+  s=expand(s);
+  const re=/\b(it|he|she|that|there|what|who|where|here)'s\b|'d\b/g;
+  let outs=[''],last=0,m;
+  while((m=re.exec(s))){
+    const head=s.slice(last,m.index),had=m[0]==="'d";
+    const a=had?' would':m[1]+' is',b=had?' had':m[1]+' has';
+    const both=outs.length<32&&perfectAfter(s.slice(re.lastIndex),had);
+    outs=both?outs.map(o=>o+head+a).concat(outs.map(o=>o+head+b)):outs.map(o=>o+head+a);
+    last=re.lastIndex;
+  }
+  return outs.map(o=>strip(o+s.slice(last)));
+}
+function accepts(val,goods,strict){
+  const r=readings(val,strict);
+  return [].concat(goods).some(g=>r.indexOf(norm(g,strict))>-1);
+}
+/* أخطاء الإملاء: حرف زايد أو ناقص أو مختلف، أو حرفين متبادلين، في كلمة وحدة فقط.
+   ترجع الكلمة الصحيحة، أو '' إذا الفرق ممكن يكون هو القاعدة نفسها. ولا تُستخدم في القواعد الدقيقة. */
+function osa(a,b){
+  if(Math.abs(a.length-b.length)>1)return 2;
+  const D=[];for(let i=0;i<=a.length;i++){D.push([i]);for(let j=1;j<=b.length;j++)D[i].push(i?0:j);}
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    D[i][j]=Math.min(D[i-1][j]+1,D[i][j-1]+1,D[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])D[i][j]=Math.min(D[i][j],D[i-2][j-2]+1);
+  }
+  return D[a.length][b.length];
+}
+/* كلمات القواعد نفسها: حرف واحد فيها يغيّر المعنى (than/then، a/an، either/neither، come/came...) */
+const FUNC=new Set(('a an the this that these those there their theirs they them he him his she her hers we us our ours you your yours '+
+  'it its i me my mine myself himself herself who whom whose which what where when why how than then so such too to two of off on in '+
+  'at by for from with into onto about as and or nor but if not no none any some many much few little more most less either neither '+
+  'both each every all one is are am was were be been being has have had do does did done will would shall should can could may might '+
+  'must ought use used get got let lets yet still just already ever never also only very well good better best').split(' '));
+const IRREG=new Set(('go went come came become became begin began break broke bring buy build catch choose chose drink drank drive drove '+
+  'eat ate fall fell feel find fly flew forget forgot give gave grow grew hear hold keep know knew lead leave lend lose make meet pay '+
+  'ride rode ring rang rise rose run ran say see saw sell send sing sang sit sat sleep speak spoke spend stand swim swam take took teach '+
+  'tell think throw threw wake woke wear wore win write wrote').split(' '));
+const ENDS=['iest','ing','ied','ies','est','ier','ed','es','er','ly','s','d'];
+const stemLen=w=>{for(const e of ENDS)if(w.length-e.length>=2&&w.slice(-e.length)===e)return w.length-e.length;return w.length;};
+function slipOK(T,W,badOnly){
+  if(W.length<4||!/^[a-z']+$/.test(T)||!/^[a-z']+$/.test(W)||osa(T,W)!==1)return false;
+  if(FUNC.has(W)||FUNC.has(T)||IRREG.has(T)||V3.has(T))return false;   /* الكلمة المكتوبة كلمة قواعد حقيقية */
+  if(badOnly.some(x=>osa(T,x)<=1))return false;                       /* قريبة من الكلمة الغلط في السؤال */
+  let i=0;while(i<T.length&&T[i]===W[i])i++;
+  return i<Math.min(stemLen(T),stemLen(W));                            /* الفرق قبل نهاية الكلمة (-s, -ed, -ing...) */
+}
+function typoFix(val,goods,strict,bad){
+  if(strict)return '';
+  const low=x=>strip(clean(x,false).toLowerCase()),tok=x=>x?x.split(' '):[];
+  const badT=tok(low(bad)).concat(tok(norm(bad,false)));
+  for(const g of [].concat(goods)){
+    const pairs=[[tok(low(val)),tok(low(g)),tok(strip(clean(g,false)))]];
+    readings(val,false).forEach(rd=>{const n=tok(norm(g,false));pairs.push([tok(rd),n,n]);});
+    for(const [a,b,show] of pairs){
+      if(a.length!==b.length)continue;
+      const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);
+      if(diff.length!==1)continue;
+      const k=diff[0];
+      if(slipOK(a[k],b[k],badT.filter(x=>b.indexOf(x)<0)))return show[k];
+    }
+  }
+  return '';
+}
+/* البحث العربي: أ إ آ = ا، ة = ه، ى = ي، وبدون تشكيل أو تطويل */
+const arNorm=x=>String(x).toLowerCase().replace(/[\u064B-\u0652\u0670\u0640\u200E\u200F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+/* الجملة النموذجية بعد سؤال الاختيار: بدون مسافة قبل علامة الترقيم */
+function fullSentence(q,opt){
+  if(q.indexOf('______')<0)return opt;
+  const parts=opt.split(' / '),blanks=q.split('______').length-1;
+  let k=0;
+  const s=blanks>1&&parts.length===blanks?q.replace(/______/g,()=>parts[k++]):q.replace('______',opt);
+  return s.replace(/\s+([.,?!;:])/g,'$1').replace(/\s+/g,' ').trim();
+}
+/* check:end */
+function diffWords(a,b){
+  const n=a.length,m=b.length,L=[];
+  for(let i=0;i<=n;i++){L.push(new Array(m+1).fill(0));}
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ra=[],rb=[];let i=0,j=0;
+  while(i<n&&j<m){
+    if(a[i]===b[j]){ra.push([a[i],0]);rb.push([b[j],0]);i++;j++;}
+    else if(L[i+1][j]>=L[i][j+1]){ra.push([a[i],1]);i++;}
+    else{rb.push([b[j],1]);j++;}
+  }
+  while(i<n)ra.push([a[i++],1]);
+  while(j<m)rb.push([b[j++],1]);
+  return [ra,rb];
+}
+const cur=()=>D.queue[D.pos];
+function drillTop(){
+  const total=D.queue.length,done=Math.min(D.pos,total);
+  return '<div class="d-top"><span class="d-title">'+mix(D.title)+'</span><span class="d-count">'+Math.min(D.pos+1,total)+' / '+total+'</span>'+
+    '<button type="button" class="x" data-act="close-drill" aria-label="إنهاء التدريب">✕</button></div>'+
+    '<div class="d-bar"><i style="width:'+Math.round(done/total*100)+'%"></i></div>';
+}
+function renderDrill(){
+  const P=$('#drill-panel');
+  if(D.pos>=D.queue.length){renderSummary();return;}
+  const it=cur(),tp=it.t;D.answered=false;D.pending=null;
+  const again=it.again?' (محاولة ثانية)':'';
+  let h=drillTop();
+  if(it.kind==='f'){
+    const bad=tp.fx[it.i][0];
+    h+='<p class="kicker">في الجملة خطأ. صحّحه بالكتابة'+again+'</p>'+
+       '<p class="badline">'+esc(bad)+'</p>'+
+       '<textarea id="ans" rows="3" dir="ltr" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="اكتب الجملة الصحيحة">'+esc(bad)+'</textarea>'+
+       '<p class="hint" id="hint">'+(tp.strict?'هنا التصحيح بالحرف: نقطة، ثم مسافة واحدة بالضبط، ثم حرف كبير.':'')+'</p>'+
+       '<div id="fb"></div>'+
+       '<div class="row" id="d-actions"><button type="button" class="btn primary" data-act="check">تحقق</button><button type="button" class="btn ghost" data-act="reveal">ما أعرف، ورّني</button></div>';
+  }else if(it.kind==='k'){
+    h+='<p class="kicker">تذكّر القاعدة'+again+'</p>'+
+       '<div class="kcard"><p class="k-en" dir="ltr">'+esc(tp.en)+'</p><p class="k-ar">'+esc(tp.ar)+'</p></div>'+
+       '<p class="kicker" style="font-weight:400">قل المفتاح والصيغة من ذاكرتك، ثم اكشف وقارن.</p>'+
+       '<div id="fb"></div>'+
+       '<div class="row" id="d-actions"><button type="button" class="btn primary" data-act="k-show">اكشف القاعدة</button></div>';
+  }else{
+    const q=tp.qz[it.i];
+    if(!it.order)it.order=shuffle(q[1].map((_,k)=>k));
+    h+='<p class="kicker">اختر الإجابة الصحيحة'+again+'</p>'+
+       '<p class="q">'+esc(q[0])+'</p>'+
+       '<div class="opts">'+it.order.map(o=>'<button type="button" class="opt" data-act="opt" data-o="'+o+'">'+esc(q[1][o])+'</button>').join('')+'</div>'+
+       '<div id="fb"></div><div class="row" id="d-actions"></div>';
+  }
+  P.innerHTML=h;P.scrollTop=0;
+  const ans=$('#ans');
+  if(ans&&window.matchMedia('(pointer: fine)').matches){ans.focus();ans.setSelectionRange(ans.value.length,ans.value.length);}
+}
+function ruleLine(tp){return '<p class="rule"><b dir="ltr">'+esc(tp.en)+'</b>'+mix(tp.key)+'</p>';}
+function afterAnswer(){
+  const nb=$('[data-act="next"]');if(nb)nb.focus({preventScroll:true});
+  $('#fb').scrollIntoView({block:'nearest'});
+}
+function fixFeedback(ok,val,revealed,typo){
+  const it=cur(),tp=it.t,pair=tp.fx[it.i],bad=pair[0],goods=[].concat(pair[1]);
+  D.answered=true;D.pending=ok;
+  const d=diffWords(bad.split(' '),goods[0].split(' '));
+  let h='<div class="fb '+(ok?'good':'bad')+'" role="status"><p class="fb-title">'+(ok?'صحيح':revealed?'هذا التصحيح':'مو صحيح')+'</p>';
+  if(typo)h+='<p class="spell">انتبه للإملاء: <bdi class="en" dir="ltr">'+esc(typo)+'</bdi></p>';
+  if((!ok&&!revealed)||typo)h+='<p class="fb-label">كتبت</p><p class="sent"'+(tp.strict?' style="white-space:pre-wrap"':'')+'>'+esc(val)+'</p>';
+  h+='<p class="fb-label">الخطأ ثم التصحيح</p><p class="sent was"><span class="mk">✕</span>'+line(d[0],'del')+'</p><p class="sent now"><span class="mk">✓</span>'+line(d[1],'ins')+spk(goods[0])+'</p>';
+  h+=whyHtml(tp,it.i);
+  if(goods.length>1)h+='<p class="fb-label">ومقبول أيضاً</p>'+goods.slice(1).map(g=>'<p class="sent">'+esc(g)+'</p>').join('');
+  h+=ruleLine(tp)+'</div>';
+  $('#fb').innerHTML=h;
+  $('#ans').disabled=true;$('#hint').textContent='';
+  $('#d-actions').innerHTML='<button type="button" class="btn primary" data-act="next">التالي</button>'+
+    (ok||revealed?'':D.mode==='normal'?'<button type="button" class="btn ghost" data-act="override">إجابتي صحيحة، احسبها</button>':
+      '<button type="button" class="btn ghost" data-act="aside">استبعد السؤال، لا لي ولا علي</button>');
+  beep(ok?'ok':'bad');afterAnswer();
+}
+function checkFix(){
+  if(!D||D.answered)return;
+  const it=cur();if(it.kind!=='f')return;
+  const tp=it.t,pair=tp.fx[it.i],strict=!!tp.strict,val=$('#ans').value;
+  if(!val.trim())return;
+  if(norm(val,strict)===norm(pair[0],strict)){$('#hint').textContent='ما غيّرت شي. في الجملة خطأ، عدّله ثم اضغط تحقق.';return;}
+  if(accepts(val,pair[1],strict)){fixFeedback(true,val,false);return;}
+  const fix=typoFix(val,pair[1],strict,pair[0]);
+  fixFeedback(!!fix,val,false,fix);
+}
+function keyReveal(){
+  if(!D||D.answered)return;
+  const it=cur(),tp=it.t;if(it.kind!=='k')return;
+  $('#fb').innerHTML='<div class="kstack"><div class="box key"><h4>المفتاح</h4><p>'+mix(tp.key)+'</p></div>'+
+    '<div class="box"><h4>الصيغة</h4><div class="formula">'+formulaHtml(tp)+'</div></div>'+
+    '<div class="box"><h4>مثال</h4>'+pairHtml(tp.fx[0],tp,0)+'</div></div>';
+  $('#d-actions').innerHTML='<button type="button" class="btn primary" data-act="k-yes">حافظها</button><button type="button" class="btn" data-act="k-no">لسا ما حفظتها</button>';
+  $('#fb').scrollIntoView({block:'nearest'});
+}
+function keyAnswer(ok){
+  if(!D||D.answered||cur().kind!=='k')return;
+  D.answered=true;D.pending=ok;if(ok)beep('ok');nextItem();
+}
+function answerOpt(o,btn){
+  if(!D||D.answered)return;
+  const it=cur(),q=it.t.qz[it.i],ok=o===0;
+  D.answered=true;D.pending=ok;
+  $$('.opt',$('#drill-panel')).forEach(b=>{b.disabled=true;if(+b.dataset.o===0)b.classList.add('right');});
+  if(!ok)btn.classList.add('wrong');
+  const full=fullSentence(q[0],q[1][0]);
+  $('#fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'" role="status"><p class="fb-title">'+(ok?'صحيح':'مو صحيح')+'</p>'+
+    '<p class="sent now"><span class="mk">✓</span>'+esc(full)+spk(full)+'</p><p style="margin:4px 0 0;font-size:16px">'+mix(q[2])+'</p>'+ruleLine(it.t)+'</div>';
+  $('#d-actions').innerHTML='<button type="button" class="btn primary" data-act="next">التالي</button>';
+  beep(ok?'ok':'bad');afterAnswer();
+}
+function commit(){
+  if(!D||!D.answered||D.pending===null)return;
+  const it=cur();
+  grade(it.id,D.pending);
+  if(!it.again){
+    D.first++;
+    if(D.pending){D.firstOk++;D.okIds.push(it.id);if(D.passed.indexOf(it.t.id)<0)D.passed.push(it.t.id);}
+    else{D.missIds.push(it.id);if(D.missed.indexOf(it.t.id)<0)D.missed.push(it.t.id);if(D.mode==='normal')D.queue.push(Object.assign({},it,{again:true,order:null}));}
+  }
+  D.answered=false;D.pending=null;
+}
+function nextItem(){if(!D)return;commit();D.pos++;renderDrill();}
+function topicBtn(tp){return '<button type="button" class="btn" data-act="open-topic" data-t="'+tp.id+'"><span class="en" dir="ltr">'+esc(tp.en)+'</span> · '+esc(tp.ar)+'</button>';}
+const TEST_MIN=4;   /* أسئلة محسوبة على الأقل (5، أو 4 إذا استبعدت سؤال) وكلها صح */
+function passTestOut(tp){testOutPass(tp,S.items,today());save();}
+function renderSummary(){
+  const miss=D.missed.map(id=>TOPICS.find(t=>t.id===id));
+  let h='<div class="d-top"><span class="d-title">'+mix(D.title)+'</span><button type="button" class="x" data-act="close-drill" aria-label="إغلاق">✕</button></div>'+
+    '<p class="kicker">من أول محاولة</p><p class="sum-score">'+D.firstOk+' / '+D.first+'</p>';
+  if(D.aside)h+='<p class="kicker" style="font-weight:400">استبعدت '+count(D.aside,'ques')+'، وما انحسبت في النتيجة.</p>';
+  if(D.mode==='testout'){
+    if(D.first>=TEST_MIN&&D.firstOk===D.first){
+      passTestOut(D.topic);
+      h+='<p class="verdict ok">نجحت. انحسب لك اليوم الأول من ثلاثة.</p><p class="kicker" style="font-weight:400">القاعدة ما انحسبت متقنة للحين. بترجع لك للمراجعة في يومين مختلفين: بكرة، ثم بعدها بثلاثة أيام. إذا جاوبتها صح فيهما تنحسب متقنة.</p>';
+    }else if(D.first<TEST_MIN&&D.firstOk===D.first){
+      h+='<p class="verdict no">الاختبار ما اكتمل.</p><p class="kicker" style="font-weight:400">النجاح يحتاج '+count(TEST_MIN,'ques')+' محسوبة على الأقل وكلها صح. جرّب الاختبار مرة ثانية.</p>'+
+        '<div class="miss">'+topicBtn(D.topic)+'</div>';
+    }else{
+      h+='<p class="verdict no">لسا ما ثبتت.</p><p class="kicker" style="font-weight:400">الجمل اللي غلطت فيها دخلت «راجع اليوم». درّب القاعدة كاملة ثم جرّب مرة ثانية.</p>'+
+        '<div class="miss">'+topicBtn(D.topic)+'</div>';
+    }
+  }else if(D.mode==='diag'){
+    h+='<p class="kicker">هذا تشخيص: جملة وحدة من كل قاعدة.</p>';
+    if(miss.length)h+='<p class="kicker">قواعد تحتاج شغل. ابدأ فيها:</p><div class="miss">'+miss.map(topicBtn).join('')+'</div>';
+    h+='<p class="kicker" style="font-weight:400">اللي جاوبتها صح بترجع لك بكرة للتأكيد، واللي غلطت فيها دخلت «راجع اليوم».</p>';
+  }else if(miss.length){
+    /* grade(): الغلط يخلي البطاقة مستحقة اليوم، وتصحيحها في المحاولة الثانية يأجّلها لبكرة */
+    const t=today(),open=D.missIds.filter(id=>{const r=S.items[id];return r&&r.d<=t;}).length;
+    h+='<p class="kicker">قواعد غلطت فيها. اضغط للمراجعة:</p><div class="miss">'+miss.map(topicBtn).join('')+'</div>'+
+      '<p class="kicker" style="font-weight:400">'+
+      (open===0?'البطاقات اللي غلطت فيها صحّحتها في المحاولة الثانية، وبترجع لك بكرة للتأكيد.':
+       open===D.missIds.length?'البطاقات اللي غلطت فيها موجودة الحين في «راجع اليوم».':
+       'اللي صحّحتها في المحاولة الثانية بترجع لك بكرة، والباقي ('+count(open,'card')+') موجود الحين في «راجع اليوم».')+'</p>';
+  }else{
+    h+='<p class="verdict ok">ولا غلطة.</p><p class="kicker" style="font-weight:400">البطاقات هذي بترجع لك بعد أيام للتأكيد.</p>';
+  }
+  h+='<div class="row"><button type="button" class="btn primary" data-act="close-drill">رجوع للخريطة</button>'+
+    (D.mode==='diag'&&TOPICS.some(tp=>stat(tp).seen===0)?'<button type="button" class="btn" data-act="diag">كمّل التشخيص</button>':'<button type="button" class="btn" data-act="mixed">تدريب مختلط</button>')+'</div>';
+  $('#drill-panel').innerHTML=h;
+  beep('done');
+}
+function closeDrill(){
+  if(D&&D.answered)commit();
+  D=null;hideOverlay('#drill',true);renderAll();refocus('#drill');
+}
+
+/* ---------- العرض العام ---------- */
+function renderAll(){
+  renderHead();
+  if(view==='map')renderMap();else renderProgress();
+}
+function setView(v){
+  view=v;
+  $('#view-map').hidden=v!=='map';$('#view-err').hidden=v!=='err';$('#map-tools').hidden=v!=='map';
+  $$('[data-act="view"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+  renderAll();
+}
+function gotoNext(){
+  const nx=nextTopic()||TOPICS.find(tp=>stat(tp).due>0);
+  if(!nx)return;
+  if(view!=='map')setView('map');
+  if(collapsed.has(nx.b)||query||filter!=='all'){
+    collapsed.delete(nx.b);query='';filter='all';$('#search').value='';
+    $$('[data-act="filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f==='all')));
+    renderMap();
+  }
+  requestAnimationFrame(()=>{const el=$('.leaf[data-t="'+nx.id+'"]');if(el)el.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){hideOverlay('#sheet');return;}
+  if(e.target.id==='menu'){hideOverlay('#menu');return;}
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const act=el.dataset.act;
+  if(act==='speak'){e.stopPropagation();speak(el.dataset.say);}
+  else if(act==='open-topic'){if(D){closeDrill();}openSheet(+el.dataset.t);}
+  else if(act==='toggle-branch'){const id=+el.dataset.b;if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id);renderMap();}
+  else if(act==='fold-all'){if(collapsed.size>=BRANCHES.length)collapsed.clear();else BRANCHES.forEach(b=>collapsed.add(b.id));renderMap();}
+  else if(act==='view')setView(el.dataset.v);
+  else if(act==='filter'){filter=el.dataset.f;$$('[data-act="filter"]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));renderMap();}
+  else if(act==='goto-next')gotoNext();
+  else if(act==='next-rule'){const nx=nextTopic();if(nx){if(D)closeDrill();openSheet(nx.id);}}
+  else if(act==='review'){const t=today();startDrill('مراجعة اليوم',shuffle(ALL.filter(it=>{const r=S.items[it.id];return r&&r.d<=t;})).slice(0,20));}
+  else if(act==='mixed'){startDrill('تدريب مختلط',pickMixed(10));}
+  else if(act==='diag'){startDrill('تشخيص سريع',pickDiagnostic(12),'diag');}
+  else if(act==='drill-active'){startDrill('أخطاء ما اختفت',shuffle(ALL.filter(it=>activeErr(S.items[it.id]))).slice(0,20));}
+  else if(act==='drill-topic'){if(sheetTopic){const its=itemsOf(sheetTopic);startDrill(sheetTopic.en,[its[0]].concat(shuffle(its.slice(1))));}}
+  else if(act==='test-out'){if(sheetTopic)startDrill('اختبار: '+sheetTopic.en,pickTestOut(sheetTopic),'testout',sheetTopic);}
+  else if(act==='reset-topic'){
+    if(!sheetTopic)return;
+    if(el.dataset.armed){clearTimeout(resetTimer);itemsOf(sheetTopic).forEach(it=>{delete S.items[it.id];});save();renderAll();openSheet(sheetTopic.id);}
+    else{   /* الضغطة الأولى تجهّز الزر فقط. بدون ضغطة ثانية خلال 4 ثواني يرجع كما كان */
+      el.dataset.armed='1';el.classList.add('danger');el.textContent='متأكد؟ اضغط مرة ثانية وينمسح تقدّمها';
+      clearTimeout(resetTimer);
+      resetTimer=setTimeout(()=>{if(el.isConnected){delete el.dataset.armed;el.classList.remove('danger');el.textContent=RESET_TXT;}},4000);
+    }
+  }
+  else if(act==='close-sheet')hideOverlay('#sheet');
+  else if(act==='close-drill')closeDrill();
+  else if(act==='menu')openMenu();
+  else if(act==='close-menu')hideOverlay('#menu');
+  else if(act==='copy-backup')copyBackup();
+  else if(act==='import-backup')importBackup();
+  else if(act==='theme'){S.theme=currentTheme()==='dark'?'light':'dark';save();applyTheme();if(!$('#menu').hidden)openMenu('','theme');queueWires();}
+  else if(act==='sound'){S.sound=!S.sound;save();if(S.sound)beep('ok');if(!$('#menu').hidden)openMenu('','sound');}
+  else if(act==='voice'){S.voice=accent()==='us'?'gb':'us';save();openMenu('','voice');speak('This is how the sentences will sound.');}
+  else if(act==='check')checkFix();
+  else if(act==='reveal'){if(D&&!D.answered)fixFeedback(false,'',true);}
+  else if(act==='override'){if(D&&D.answered&&D.mode==='normal'){D.pending=true;el.remove();const f=$('#fb .fb');f.classList.remove('bad');f.classList.add('good');$('.fb-title',f).textContent='انحسبت صحيحة';afterAnswer();}}
+  else if(act==='aside'){if(D&&D.answered&&D.mode!=='normal'&&D.pending!==null){D.pending=null;D.aside++;el.remove();const f=$('#fb .fb');f.classList.remove('bad');f.classList.add('aside');$('.fb-title',f).textContent='انستبعد السؤال: ما ينحسب لك ولا عليك';afterAnswer();}}
+  else if(act==='next')nextItem();
+  else if(act==='k-show')keyReveal();
+  else if(act==='k-yes')keyAnswer(true);
+  else if(act==='k-no')keyAnswer(false);
+  else if(act==='opt')answerOpt(+el.dataset.o,el);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('#menu').hidden)hideOverlay('#menu');else if(!$('#sheet').hidden)hideOverlay('#sheet');else if(!$('#drill').hidden)closeDrill();return;}
+  if(e.key==='Tab'){trapTab(e);return;}
+  if(e.key==='Enter'&&e.target.id==='ans'&&!e.shiftKey){e.preventDefault();checkFix();}
+});
+$('#search').addEventListener('input',e=>{query=arNorm(e.target.value).replace(/\s+/g,' ').trim();renderMap();});
+if(window.ResizeObserver)new ResizeObserver(queueWires).observe($('#map'));
+window.addEventListener('resize',queueWires);
+if(WIDE.addEventListener)WIDE.addEventListener('change',queueWires);
+const onSystemTheme=()=>{if(!S.theme){applyTheme();if(!$('#menu').hidden)openMenu('','theme');}};
+if(SYS_DARK.addEventListener)SYS_DARK.addEventListener('change',onSystemTheme);else if(SYS_DARK.addListener)SYS_DARK.addListener(onSystemTheme);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueWires);
+
+loadLocal();
+applyTheme();
+renderAll();
+})();
+</script>
+</body>
+</html>

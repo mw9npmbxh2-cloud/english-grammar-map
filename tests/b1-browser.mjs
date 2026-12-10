@@ -360,6 +360,8 @@ if (want('audio')) {
   await open(p, 'l3'); await pickSet(p, 'l3-a');
   ok(same(await btns(), ['Play']) && /plays twice, as in the exam/.test(await p.textContent('#audio')), 'audio: before the start there is one Play button ' + await btns());
   await p.click('[data-act=audio]'); await p.waitForSelector('.playing .eq');
+  // the same box first says "Starting the audio…": wait for the speech to start before reading it (a slow machine is still starting here)
+  await p.waitForFunction(() => /Audio is playing/.test((document.querySelector('.playing') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
   ok((await p.textContent('.playing')).includes('Audio is playing'), 'audio: "Audio is playing" indicator');
   ok(same(await btns(), ['Pause', 'Replay', 'Skip']), 'practice: Pause, Replay and Skip while a recording plays ' + await btns());
   await finished();
