@@ -68,6 +68,8 @@ The page reads the scripts aloud with the browser's own speech engine (no audio 
 
 **Progress backup** (home screen): “Export progress” saves a JSON file with the keys above from an explicit allowlist (everything except `omar_b1_backup_v1`). “Import progress” checks the file, shows what it holds and asks before it replaces anything; “Cancel” and invalid files change nothing. The page never reads or writes the Grammar Map's storage key.
 
+The same file also carries the progress of the other study apps, each under its own key and copied unchanged: `omar_b2_grammar_v1` (B2 Grammar) and `omar_vocab_v1` (Vocabulary). They are on the allowlist (`BK_APPS`), are checked for shape before an import, and a damaged value stops the whole import. A backup made before these apps existed is still read; it names neither key, so their progress on the device stays as it is. `grammar_map_v2` is never exported or imported.
+
 ## Vocabulary
 
 Everything the learner reads is in one JSON block in `vocabulary.html` (`<script type="application/json" id="vocab-data">`).
@@ -101,6 +103,8 @@ node tests/vocab-browser.mjs # Vocabulary in headless Chromium at phone width (n
 ```
 
 `tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,voice,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.
+
+The same checks run in GitHub Actions on every pull request and on `main` (`.github/workflows/checks.yml`). The workflow only tests; it deploys nothing.
 
 Passing checks do not prove that an answer key is right, and a headless browser is not a phone: the teacher reviews the keys, and real voices, file download and import are checked by hand on the device.
 

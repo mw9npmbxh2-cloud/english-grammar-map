@@ -3039,7 +3039,20 @@ function arHtml(t){
 }
 /* ---- Progress backup. Only the keys in this list are ever exported or imported; every other key in the browser is left alone. ---- */
 var BK_FIXED=['omar_b1_trainer_v1','omar_b1_fulltest_v1','omar_b1_w1','omar_b1_w2'];
-function backupKeys(drafts){return BK_FIXED.concat((drafts||[]).filter(function(k,i,a){return /^omar_b1_[ws]_[a-z0-9-]+$/.test(k)&&BK_FIXED.indexOf(k)<0&&a.indexOf(k)===i}))}
+/* The other study apps of this site (B2 Grammar, Vocabulary): their progress travels in the same file. Each is one JSON value under its own key.
+   This page only copies these two values out and back in; it never changes them. */
+var BK_APPS=['omar_b2_grammar_v1','omar_vocab_v1'];
+function backupKeys(drafts){return BK_FIXED.concat((drafts||[]).filter(function(k,i,a){return /^omar_b1_[ws]_[a-z0-9-]+$/.test(k)&&BK_FIXED.indexOf(k)<0&&a.indexOf(k)===i})).concat(BK_APPS)}
+/* true when a stored value of one of the other apps is whole (checked before an import) */
+function bkAppOk(k,v){
+ var o,num=function(x){return typeof x==='number'&&isFinite(x)&&x>=0};
+ try{o=JSON.parse(v)}catch(e){return false}
+ if(!o||typeof o!=='object'||Array.isArray(o)||!o.items||typeof o.items!=='object'||Array.isArray(o.items))return false;
+ var card=function(r){return !!r&&typeof r==='object'&&!Array.isArray(r)&&num(r.b)&&r.b<=4&&num(r.d)&&num(r.r)&&num(r.w)};
+ if(k==='omar_b2_grammar_v1')return Object.keys(o.items).every(function(id){return /^t\d{1,3}(k|[fq]\d{1,2})$/.test(id)&&card(o.items[id])});
+ if(k==='omar_vocab_v1')return o.v===1&&Object.keys(o.items).every(function(id){var r=o.items[id];return /^[a-z]\d{2,3}$/.test(id)&&card(r)&&[0,1,2,3].indexOf(r.s)>=0&&num(r.n)&&Array.isArray(r.c)});
+ return false;
+}
 function backupMake(keys,get,now){
  var out={app:'b1-practice',format:1,exportedAt:new Date(now).toISOString(),keys:{}};
  keys.forEach(function(k){var v=get(k);if(typeof v==='string')out.keys[k]=v});
@@ -3054,6 +3067,9 @@ function backupSummary(k){
  if(w)parts.push(w+' writing draft'+(w>1?'s':''));
  if(sp)parts.push(sp+' speaking note'+(sp>1?'s':''));
  if(k.omar_b1_fulltest_v1)parts.push('full test record');
+ var items=function(key){try{return Object.keys(JSON.parse(k[key]).items).length}catch(e){return -1}},g=items('omar_b2_grammar_v1'),v=items('omar_vocab_v1');
+ if(g>=0)parts.push('B2 grammar ('+g+' card'+(g===1?'':'s')+')');
+ if(v>=0)parts.push('vocabulary ('+v+' word'+(v===1?'':'s')+')');
  return parts.join(', ')||'nothing';
 }
 /* reads a backup file. {ok:true,keys:{key:string},skipped:[names],exportedAt} or {ok:false,error:text}. Nothing is stored here. */
@@ -3076,6 +3092,7 @@ function backupRead(text,keys){
    try{o=JSON.parse(v)}catch(e){o=null}
    if(!ftWhole(o)){bad='The full test record in this backup is damaged.';return}
   }
+  if(BK_APPS.indexOf(k)>=0&&!bkAppOk(k,v)){bad='The '+(k==='omar_vocab_v1'?'vocabulary':'B2 grammar')+' progress in this backup is damaged.';return}
   if(v.length>200000&&k!=='omar_b1_trainer_v1'&&k!=='omar_b1_fulltest_v1'){bad='A text in this backup is too long.';return}
   out[k]=v;
  });
@@ -3584,7 +3601,7 @@ function bkNote(field,info){var m=bkMeta();m.v=1;m[field]=info;try{localStorage.
 function bkWhen(t){var d=new Date(t);if(isNaN(d))return 'unknown date';try{return d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return d.toISOString().slice(0,16).replace('T',' ')}}
 function bkData(){return backupMake(backupKeys(allDraftKeys()),bkGet,Date.now())}
 function backupHtml(){
- var m=bkMeta(),h='<h2>Progress backup</h2><p class="pmeta">Your progress is kept only in this browser. Export it to a file to keep a copy, or to move it to another phone or computer.</p>';
+ var m=bkMeta(),h='<h2>Progress backup</h2><p class="pmeta">Your progress is kept only in this browser. Export it to a file to keep a copy, or to move it to another phone or computer. The file also holds your B2 Grammar and Vocabulary progress.</p>';
  if(BK.pending){
   var now={};Object.keys(BK.pending.keys).forEach(function(k){var v=bkGet(k);if(typeof v==='string')now[k]=v});
   h+='<div class="bkask" role="alertdialog" aria-labelledby="bkq"><p id="bkq"><b>Replace the progress on this device?</b></p>'+
