@@ -53,5 +53,7 @@ jobs:
         run: node tests/vocab-browser.mjs
       - name: Export / Import across the pages
         run: node tests/backup-browser.mjs
+      - name: Back button, restore, way home, landing page
+        run: node tests/pages-browser.mjs
       - name: B1 practice
         run: node tests/b1-browser.mjs

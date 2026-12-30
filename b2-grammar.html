@@ -70,6 +70,8 @@ bdi.en{font-weight:500}
   radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 0) 0 0/28px 28px}
 .wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:14px 14px 116px}
 
+.back{display:inline-block;padding:6px 2px 10px;color:var(--accent);font-family:var(--font-d);font-weight:600;font-size:15px;text-decoration:none}
+
 /* hero */
 .hero{position:relative;overflow:hidden;border-radius:28px;padding:20px 18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .hero::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.16;pointer-events:none;-webkit-mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 62%);mask-image:radial-gradient(120% 95% at 100% 0%,#000 0%,transparent 62%)}
@@ -289,6 +291,8 @@ bdi.en{font-weight:500}
 .note{margin:0;font-size:14px;color:var(--muted)}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .backup{width:100%;min-height:110px;font-family:var(--font-mono);font-size:13px;direction:ltr;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--sunken);resize:vertical}
+.ask{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.ask b{font-family:var(--font-d);font-weight:600}
 
 /* drill */
 .d-top{display:flex;align-items:center;gap:12px}
@@ -332,6 +336,7 @@ bdi.en{font-weight:500}
 <body>
 <div class="bgfx" aria-hidden="true"></div>
 <div class="wrap">
+  <a class="back" href="index.html">‹ كل التطبيقات</a>
   <header class="hero">
     <div class="hero-top">
       <div class="brand">
@@ -379,7 +384,7 @@ bdi.en{font-weight:500}
   </main>
 
   <footer class="foot">
-    <span>التقدّم محفوظ على هذا الجهاز. النسخة الاحتياطية في الإعدادات هنا، أو من صفحة <a href="b1-training.html" style="color:var(--accent)">تدريب <bdi dir="ltr">B1</bdi></a> بزر <bdi dir="ltr">Export progress</bdi>.</span>
+    <span><span id="sync">التقدّم محفوظ على هذا الجهاز.</span> النسخة الاحتياطية في الإعدادات هنا، أو من صفحة <a href="b1-training.html" style="color:var(--accent)">تدريب <bdi dir="ltr">B1</bdi></a> بزر <bdi dir="ltr">Export progress</bdi>.</span>
     <span>تدريب على قواعد مستوى <bdi dir="ltr">B2</bdi>: 28 قاعدة في 4 مجموعات. القواعد وأمثلتها من مسودة صاحب الموقع، والتمارين الإضافية مكتوبة لهذا الموقع ولم يراجعها المعلّم بعد.</span>
     <span>القاعدة تنحسب متقنة لما تجاوب بطاقاتها صح في 3 أيام مختلفة، بدون ما تشوف الحل. والنجاح في «أعرفها، اختبرني» ينحسب اليوم الأول منها فقط.</span>
     <span>بعض ما يُحسب خطأ هنا مقبول في الكلام الأمريكي اليومي.</span>
@@ -1089,10 +1094,13 @@ function loadLocal(){
   const old=today()-120;Object.keys(S.log).forEach(k=>{if(+k<old)delete S.log[k];});
 }
 function snapshot(){return {items:S.items,sound:S.sound,updatedAt:S.updatedAt,log:S.log,theme:S.theme,voice:S.voice};}
-function save(){
-  S.updatedAt=Date.now();
-  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+let saveFailed=false;
+function put(o){o.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(o));return true;}catch(e){return false;}}
+/* السطر اللي تحت الصفحة: يقول إذا المتصفح ما يحفظ، ويرجع كما كان أول ما يشتغل الحفظ */
+function saveLine(){
+  $('#sync').textContent=saveFailed?'المتصفح ما يحفظ التقدّم (وضع خاص أو التخزين مقفّل). تقدر تتدرب، بس ما ينحفظ.':'التقدّم محفوظ على هذا الجهاز.';
 }
+function save(){saveFailed=!put(S);saveLine();}
 
 /* ---------- المظهر ---------- */
 /* بدون اختيار محفوظ يتبع المظهر إعداد الجهاز. أول ما تضغط زر المظهر ينحفظ اختيارك ويبقى */
@@ -1421,7 +1429,7 @@ function showOverlay(sel){
     /* الخريطة تُعاد رسمها بعد التدريب، فنحفظ وصف الزر أيضاً حتى نلقاه بعد إعادة الرسم */
     OPENER[sel]=d?{el:a,key:a.id?'#'+a.id:d.act?'[data-act="'+d.act+'"]'+(d.t?'[data-t="'+d.t+'"]':''):''}:null;
   }
-  ov.hidden=false;document.documentElement.classList.add('lock');
+  ov.hidden=false;document.documentElement.classList.add('lock');syncStep();
   const p=$('.panel',ov);p.scrollTop=0;const x=$('.x',p);if(x)x.focus({preventScroll:true});
 }
 function refocus(sel){
@@ -1433,7 +1441,25 @@ function hideOverlay(sel,keep){
   $(sel).hidden=true;
   if($('#sheet').hidden&&$('#drill').hidden&&$('#menu').hidden)document.documentElement.classList.remove('lock');
   if(!keep)refocus(sel);
+  Promise.resolve().then(syncStep);   /* بعد ما يخلص الضغط كله: يمكن تنفتح نافذة ثانية مكانها */
 }
+/* زر الرجوع في الجوال: النافذة المفتوحة لها خطوة وحدة في سجل المتصفح، والرجوع يقفلها مثل زر ✕ بالضبط.
+   إذا انقفلت بغير الرجوع نسحب خطوتها، فما يبقى رجوع زايد. ونافذة تفتح مكان نافذة (تدريب من بطاقة القاعدة) تستعمل نفس الخطوة */
+let stepping=false;   /* طلبنا history.back() وما وصل popstate للحين */
+const hasStep=()=>!!(history.state&&history.state.layer);
+const anyOpen=()=>['#menu','#sheet','#drill'].some(s=>!$(s).hidden);
+function syncStep(){
+  if(stepping)return;
+  try{
+    if(anyOpen()){if(!hasStep())history.pushState({layer:1},'');}
+    else if(hasStep()){stepping=true;history.back();}
+  }catch(e){stepping=false;}
+}
+function closeTop(){if(!$('#menu').hidden)hideOverlay('#menu');else if(!$('#sheet').hidden)hideOverlay('#sheet');else if(!$('#drill').hidden)closeDrill();}
+window.addEventListener('popstate',()=>{
+  if(stepping)stepping=false;else if(!hasStep())closeTop();
+  syncStep();   /* «للأمام» على خطوة قديمة ما يفتح نافذة فاضية: نرجع عنها */
+});
 function trapTab(e){
   const ov=['#menu','#drill','#sheet'].map(x=>$(x)).find(x=>!x.hidden);if(!ov)return;
   const f=$$('button,textarea,input,select,a[href],[tabindex]:not([tabindex="-1"])',ov).filter(x=>!x.disabled&&shown(x));
@@ -1446,6 +1472,7 @@ function trapTab(e){
 
 /* ---------- الإعدادات والنسخ الاحتياطي ---------- */
 function openMenu(msg,act){
+  RESTORE=null;
   $('#menu-panel').innerHTML=
     '<div class="p-head"><div><h2 style="font-family:var(--font-d)">الإعدادات</h2></div><button type="button" class="x" data-act="close-menu" aria-label="إغلاق">✕</button></div>'+
     '<div class="box"><div class="set-row"><span>صوت الإجابات</span><button type="button" class="btn small" data-act="sound">'+(S.sound?'شغّال':'مقفّل')+'</button></div></div>'+
@@ -1453,21 +1480,52 @@ function openMenu(msg,act){
     (canSpeak?'<div class="box"><div class="set-row"><span>لهجة النطق</span><button type="button" class="btn small" data-act="voice">'+(accent()==='us'?'أمريكي':'بريطاني')+'</button></div>'+
       '<p class="note" style="margin-top:8px">الصوت نفسه من جهازك. إذا ما فيه صوت بهذي اللهجة، ينطق الجهاز بأقرب صوت إنجليزي عنده.</p></div>':'')+
     '<div class="box"><h4>نسخة احتياطية من تقدّمك</h4><p class="note">التقدّم محفوظ في هذا المتصفح فقط. انسخ النص واحفظه عندك، والصقه هنا على أي جهاز ثاني لاسترجاعه.</p>'+
-      '<textarea class="backup" id="backup" spellcheck="false" autocomplete="off" aria-label="نص النسخة الاحتياطية">'+esc(JSON.stringify(snapshot()))+'</textarea>'+
-      '<div class="row" style="margin-top:10px"><button type="button" class="btn small" data-act="copy-backup">انسخ النص</button><button type="button" class="btn small" data-act="import-backup">استرجع من النص</button></div>'+
+      '<div id="backup-form"><textarea class="backup" id="backup" spellcheck="false" autocomplete="off" aria-label="نص النسخة الاحتياطية">'+esc(JSON.stringify(snapshot()))+'</textarea>'+
+      '<div class="row" style="margin-top:10px"><button type="button" class="btn small" data-act="copy-backup">انسخ النص</button><button type="button" class="btn small" data-act="import-backup">استرجع من النص</button></div></div>'+
+      '<div id="backup-ask" class="ask" role="alertdialog" aria-labelledby="ask-q" aria-describedby="ask-n" hidden><p id="ask-q"><b>نستبدل تقدّمك الحالي؟</b></p><p id="ask-n"></p>'+
+      '<div class="row"><button type="button" class="btn small danger" data-act="restore-yes">استبدل</button><button type="button" class="btn small" data-act="restore-no">إلغاء</button></div></div>'+
       '<p class="note" id="backup-msg" role="status" style="margin-top:8px">'+esc(msg||'')+'</p></div>';
   showOverlay('#menu');
   const b=act&&$('#menu-panel [data-act="'+act+'"]');if(b)b.focus({preventScroll:true});   /* بعد تغيير إعداد يبقى التركيز على زره */
 }
-function importBackup(){
-  const msg=$('#backup-msg');
-  try{
-    const o=JSON.parse($('#backup').value);
-    if(!o||typeof o!=='object'||!o.items||typeof o.items!=='object')throw new Error('shape');
-    S=Object.assign({items:{},sound:true,updatedAt:0,log:{},theme:null,voice:'us'},o);
-    if(!S.log)S.log={};
-    save();applyTheme();renderAll();openMenu('تم الاسترجاع: '+count(Object.keys(S.items).length,'card')+'.');
-  }catch(e){msg.textContent='النص مو نسخة صحيحة. الصق النص كاملاً مثل ما نسخته.';}
+/* check:start — فحص نص النسخة قبل ما يلمس التقدّم (بدون DOM) */
+/* بطاقة كاملة كما تحفظها هذي الصفحة. نفس الشرط في bkAppOk داخل b1-training.html */
+function cardOk(r){
+  const num=x=>typeof x==='number'&&isFinite(x)&&x>=0;
+  return !!r&&typeof r==='object'&&!Array.isArray(r)&&num(r.b)&&r.b<=4&&num(r.d)&&num(r.r)&&num(r.w);
+}
+/* {o, n عدد البطاقات} أو {bad:'shape'|'other'}. رقم بطاقة ما عمره كان في هذي الصفحة = النص من صفحة ثانية.
+   خريطة القواعد وقواعد B2 تشتركان في أغلب الأرقام: نص كل أرقامه مشتركة ما ينعرف من أي صفحة */
+function readBackup(text){
+  let o=null;try{o=JSON.parse(text);}catch(e){}
+  const it=o&&typeof o==='object'&&!Array.isArray(o)?o.items:null;
+  if(!it||typeof it!=='object'||Array.isArray(it))return {bad:'shape'};
+  const ids=Object.keys(it),mine=new Set();
+  TOPICS.forEach(tp=>itemsOf(tp).forEach(x=>mine.add(x.id)));
+  if(!ids.every(id=>cardOk(it[id])))return {bad:'shape'};
+  if(ids.some(id=>!mine.has(id)))return {bad:'other'};
+  return {o:o,n:ids.length};
+}
+/* check:end */
+let RESTORE=null;   /* نسخة مقروءة تنتظر الجواب */
+function sayBackup(t){const m=$('#backup-msg');m.textContent=t;m.scrollIntoView({block:'nearest'});}
+function showAsk(on){$('#backup-form').hidden=on;$('#backup-ask').hidden=!on;}
+function askRestore(){
+  const r=readBackup($('#backup').value);
+  if(r.bad){sayBackup(r.bad==='other'?'هذا النص مو من هذي الصفحة. استرجعه في الصفحة اللي نسخته منها. ما تغيّر شي هنا.':'النص مو نسخة صحيحة. الصق النص كاملاً مثل ما نسخته. ما تغيّر شي.');return;}
+  RESTORE=r;$('#backup-msg').textContent='';
+  $('#ask-n').innerHTML='في النص: '+count(r.n,'card',true)+'.<br>على الجهاز: '+count(Object.keys(S.items).length,'card',true)+'.';
+  showAsk(true);$('[data-act="restore-no"]').focus();
+}
+function cancelRestore(){RESTORE=null;showAsk(false);sayBackup('ما تغيّر شي.');$('[data-act="import-backup"]').focus({preventScroll:true});}
+function doRestore(){
+  const r=RESTORE;if(!r)return;RESTORE=null;
+  const next=Object.assign({items:{},sound:true,updatedAt:0,log:{},theme:null,voice:'us'},r.o);
+  if(!next.log||typeof next.log!=='object')next.log={};
+  /* S ما يتغير إلا بعد ما ينحفظ الجديد. إذا فشل الحفظ يبقى القديم في الصفحة وفي المتصفح */
+  if(!put(next)){showAsk(false);sayBackup('المتصفح ما قدر يحفظ النسخة، فرجّعنا تقدّمك القديم كما كان.');$('[data-act="import-backup"]').focus({preventScroll:true});return;}
+  S=next;saveFailed=false;saveLine();applyTheme();renderAll();
+  openMenu('تم الاسترجاع: '+count(r.n,'card')+'.');sayBackup($('#backup-msg').textContent);
 }
 function copyBackup(){
   const ta=$('#backup'),msg=$('#backup-msg');
@@ -1839,7 +1897,9 @@ document.addEventListener('click',e=>{
   else if(act==='menu')openMenu();
   else if(act==='close-menu')hideOverlay('#menu');
   else if(act==='copy-backup')copyBackup();
-  else if(act==='import-backup')importBackup();
+  else if(act==='import-backup')askRestore();
+  else if(act==='restore-yes')doRestore();
+  else if(act==='restore-no')cancelRestore();
   else if(act==='theme'){S.theme=currentTheme()==='dark'?'light':'dark';save();applyTheme();if(!$('#menu').hidden)openMenu('','theme');queueWires();}
   else if(act==='sound'){S.sound=!S.sound;save();if(S.sound)beep('ok');if(!$('#menu').hidden)openMenu('','sound');}
   else if(act==='voice'){S.voice=accent()==='us'?'gb':'us';save();openMenu('','voice');speak('This is how the sentences will sound.');}
@@ -1854,7 +1914,7 @@ document.addEventListener('click',e=>{
   else if(act==='opt')answerOpt(+el.dataset.o,el);
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!$('#menu').hidden)hideOverlay('#menu');else if(!$('#sheet').hidden)hideOverlay('#sheet');else if(!$('#drill').hidden)closeDrill();return;}
+  if(e.key==='Escape'){closeTop();return;}
   if(e.key==='Tab'){trapTab(e);return;}
   if(e.key==='Enter'&&e.target.id==='ans'&&!e.shiftKey){e.preventDefault();checkFix();}
 });
@@ -1869,6 +1929,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueWires);
 loadLocal();
 applyTheme();
 renderAll();
+syncStep();   /* تحديث الصفحة ونافذة مفتوحة: الصفحة تبدأ نظيفة بدون خطوتها */
 })();
 </script>
 </body>

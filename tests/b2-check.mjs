@@ -39,11 +39,11 @@ const blocks = script.split('/* check:start').slice(1).map(b => {
   if (j < 0) { console.error('check:start without check:end'); process.exit(1); }
   return '/* check:start' + b.slice(0, j);
 });
-if (blocks.length < 3) { console.error(`expected 3 check blocks, found ${blocks.length}`); process.exit(1); }
+if (blocks.length < 4) { console.error(`expected 4 check blocks, found ${blocks.length}`); process.exit(1); }
 const app = new Function(
   `'use strict';${data}\n${blocks.join('\n')}\n` +
-  'return {BRANCHES,TOPICS,WHY,TR,SIG,IV,MASTER_B,MASTER_PCT,norm,accepts,fullSentence,typoFix,itemsOf,gradeItem,ruleState,testOutPass,lapse,arNorm};')();
-const { BRANCHES, TOPICS, WHY, TR, SIG, IV, MASTER_B, MASTER_PCT, norm, accepts, fullSentence, typoFix, itemsOf, gradeItem, ruleState, testOutPass, lapse, arNorm } = app;
+  'return {BRANCHES,TOPICS,WHY,TR,SIG,IV,MASTER_B,MASTER_PCT,norm,accepts,fullSentence,typoFix,itemsOf,gradeItem,ruleState,testOutPass,lapse,arNorm,readBackup};')();
+const { BRANCHES, TOPICS, WHY, TR, SIG, IV, MASTER_B, MASTER_PCT, norm, accepts, fullSentence, typoFix, itemsOf, gradeItem, ruleState, testOutPass, lapse, arNorm, readBackup } = app;
 const rule = id => TOPICS.find(t => t.id === id);
 const goodsOf = p => [].concat(p[1]);
 
@@ -362,6 +362,16 @@ for (const re of [/grammar_map_v2/, /omar_b1_/, /omar_vocab/, /sessionStorage/, 
     if (!bk.bkAppOk('omar_b2_grammar_v1', saved)) fail('storage', 'the backup refuses a real saved state of this page');
     if (bk.bkAppOk('omar_b2_grammar_v1', saved.replace('"t1k"', '"zz"'))) fail('storage', 'the backup accepts a card id this page never writes');
   }
+}
+// the backup text in Settings is checked by the same rule, and a text of the Grammar Map is refused when its ids show it
+{
+  const c = { b: 1, d: T, r: 1, w: 0 }, one = (id, r) => readBackup(JSON.stringify({ items: { t1k: c, [id]: r } }));
+  const all = {}; TOPICS.forEach(tp => itemsOf(tp).forEach(x => { all[x.id] = c; }));
+  eq('storage', [readBackup(JSON.stringify({ items: all })).n, readBackup('{"items":{}}').n, one('t2f6', { ...c, x: 1 }).n], [280, 0, 2], 'restore: this page\'s texts are read');
+  eq('storage', ['', 'x', 'null', '[]', '{"sound":true}', '{"items":[]}', '{"items":"x"}'].map(t => readBackup(t).bad), Array(7).fill('shape'), 'restore: not a backup');
+  eq('storage', ['x', null, [1], { d: 1, r: 1, w: 0 }, { ...c, b: 9 }, { ...c, b: '1' }, { ...c, d: null }].map(r => one('t2k', r).bad), Array(7).fill('shape'), 'restore: one damaged card stops it');
+  eq('storage', ['t29k', 't52q1', 't17f7', 'h01'].map(id => one(id, c).bad), Array(4).fill('other'), 'restore: ids of another page');
+  n9 += 4;
 }
 section('storage (only omar_b2_grammar_v1; state accepted by the backup)', n9, mark);
 
