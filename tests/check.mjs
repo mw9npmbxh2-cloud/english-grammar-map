@@ -32,11 +32,11 @@ const blocks = script.split('/* check:start').slice(1).map(b => {
   if (j < 0) { console.error('check:start without check:end'); process.exit(1); }
   return '/* check:start' + b.slice(0, j);
 });
-if (blocks.length < 3) { console.error(`expected 3 check blocks, found ${blocks.length}`); process.exit(1); }
+if (blocks.length < 4) { console.error(`expected 4 check blocks, found ${blocks.length}`); process.exit(1); }
 const app = new Function(
   `'use strict';${data}\n${blocks.join('\n')}\n` +
-  'return {BRANCHES,TOPICS,WHY,TR,norm,accepts,fullSentence,typoFix,itemsOf,gradeItem,ruleState,testOutPass,lapse,arNorm};')();
-const { BRANCHES, TOPICS, WHY, TR, norm, accepts, fullSentence, typoFix, itemsOf, gradeItem, ruleState, testOutPass, lapse, arNorm } = app;
+  'return {BRANCHES,TOPICS,WHY,TR,norm,accepts,fullSentence,typoFix,itemsOf,gradeItem,ruleState,testOutPass,lapse,arNorm,readBackup};')();
+const { BRANCHES, TOPICS, WHY, TR, norm, accepts, fullSentence, typoFix, itemsOf, gradeItem, ruleState, testOutPass, lapse, arNorm, readBackup } = app;
 const rule = id => TOPICS.find(t => t.id === id);
 
 // ---- 1. shape of every rule -------------------------------------------------------------
@@ -260,6 +260,29 @@ for (const [q, id] of search) {
 }
 eq('search', arNorm('أإآةىـّ'), 'اااهي', 'arNorm letters'); n9++;
 section('Arabic search normalisation', n9, mark);
+
+// ---- 10. a backup is checked before it replaces anything: the text in Settings here, the file on the B1 page ----
+mark = fails.length;
+let n10 = 0;
+{
+  const mk = readFileSync(fileURLToPath(new URL('../b1-training.html', import.meta.url)), 'utf8').match(/\/\*B1-MARK-START[\s\S]*?\*\/([\s\S]*?)\/\*B1-MARK-END\*\//);
+  const { bkAppOk } = new Function(mk[1] + '\nreturn {bkAppOk:bkAppOk};')();
+  const one = r => JSON.stringify({ items: { t1k: r } }), both = (text, want, msg) => { n10++; eq('backup', [!readBackup(text).bad, bkAppOk('grammar_map_v2', text)], [want, want], msg + ' [text, file]'); };
+  // everything any version of this page has saved, and everything it can still use
+  both('{"items":{}}', true, 'no cards yet');
+  both(JSON.stringify({ items: { t1k: { b: 3, d: T, r: 0, w: 0 }, t1f0: { b: 0, d: T, r: 0, w: 2 }, t52q1: { b: 4, d: T, r: 9, w: 1 } }, sound: true, updatedAt: 1, log: {} }), true, 'v1.0 cards: no x, no theme, no voice');
+  both(JSON.stringify({ items: { t1k: { b: 2, d: T, r: 1, w: 1, x: 2 } }, log: [1, 2], theme: 'dark', voice: 'x' }), true, 'v1.2 card with x; an odd log is not a reason to refuse');
+  both(one({ b: 5, d: T, r: 7, w: 1 }), true, 'a step above 4 (the page counts it as 4)');
+  both(one({ b: 1, d: T }), true, 'no counts (the page starts them again)'); both(one({ b: 1, d: null, r: null, w: null }), true, 'null counts (how a browser stores NaN)');
+  both(one(null), true, 'null card = never answered');
+  { const items = {}; TOPICS.forEach(tp => itemsOf(tp).forEach((x, k) => gradeItem(items, x.id, k % 4 !== 0, T))); testOutPass(rule(28), items, T); both(JSON.stringify({ items }), true, 'every card of the page'); }
+  // what it cannot use
+  for (const [t, m] of [['', 'empty'], ['x', 'not JSON'], ['null', 'null'], ['[]', 'a list'], ['{"sound":true}', 'no items'], ['{"items":null}', 'items null'], ['{"items":[]}', 'items is a list'], ['{"items":5}', 'items is a number'],
+    [one('x'), 'card is text'], [one(7), 'card is a number'], [one([1, 2]), 'card is a list'], [one({ d: T, r: 1, w: 0 }), 'no step'], [one({ b: '3', d: T, r: 1, w: 0 }), 'step is text'], [one({ b: 1, d: {}, r: 1, w: 0 }), 'day is an object'], [one({ b: 1, d: T, r: 'x', w: 0 }), 'count is text']]) both(t, false, m);
+  // the text of another page: an id that this page never had. Shared ids cannot be told apart.
+  eq('backup', ['t1f6', 't53k', 't2a', 'h01'].map(id => readBackup(JSON.stringify({ items: { t1k: { b: 1, d: 1, r: 1, w: 0 }, [id]: { b: 1, d: 1, r: 1, w: 0 } } })).bad), Array(4).fill('other'), 'ids of another page'); n10++;
+}
+section('backup is checked before it replaces anything', n10, mark);
 
 // ---- result -------------------------------------------------------------------------------
 console.log(`\n${TOPICS.length} rules, ${fxTotal} correction sentences, ${qzTotal} quiz questions.`);

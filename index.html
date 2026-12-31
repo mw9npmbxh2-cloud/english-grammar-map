@@ -7,40 +7,60 @@
 <title>تعلّم الإنجليزي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Landing page only: links to the study apps. No scripts, no storage. */
-:root{color-scheme:light;--bg:#f7f6f2;--card:#ffffff;--ink:#1d1f22;--soft:#5d6168;--line:#e2ded5;--a:#2f6f8f;--b:#c8385a;--c:#5b4bc4;--d:#2e7d4f}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16171a;--card:#202226;--ink:#ecebe7;--soft:#a9adb3;--line:#33363b;--a:#7cc0e0;--b:#f0798f;--c:#a99cf5;--d:#7fd3a0}}
+/* Landing page only: links to the study apps. No scripts, no storage.
+   Page, cards, ink and fonts are those of grammar-map.html, b2-grammar.html and vocabulary.html. --c1 to --c4: one colour per app. */
+:root{
+  --bg:#f1f4fa; --surface:rgba(255,255,255,.88); --ink:#0f172a; --muted:#55627a;
+  --a1:#0284c7; --glow1:rgba(14,165,233,.16); --glow2:rgba(147,51,234,.12); --dot:rgba(15,23,42,.07);
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px -12px rgba(15,23,42,.18);
+  --c1:#2f6f8f; --c2:#5b4bc4; --c3:#c8385a; --c4:#2e7d4f;
+  --font-d:"Readex Pro","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-b:"IBM Plex Sans Arabic","Readex Pro","Segoe UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#060a13; --surface:rgba(16,25,41,.82); --ink:#eef3fa; --muted:#96a3b8;
+    --a1:#38bdf8; --glow1:rgba(56,189,248,.17); --glow2:rgba(192,132,252,.15); --dot:rgba(148,163,184,.13);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7);
+    --c1:#7cc0e0; --c2:#a99cf5; --c3:#f0798f; --c4:#7fd3a0;
+    color-scheme:dark;
+  }
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
-main{width:100%;max-width:720px}
-h1{font-size:clamp(30px,7vw,44px);line-height:1.1;margin:0 0 6px}
-p.sub{margin:0 0 26px;color:var(--soft)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(70% 45% at 92% -6%,var(--glow1),transparent 70%),
+  radial-gradient(62% 46% at -8% 104%,var(--glow2),transparent 70%),
+  radial-gradient(circle at 1px 1px,var(--dot) 1px,transparent 0) 0 0/28px 28px}
+main{position:relative;z-index:1;width:100%;max-width:720px}
+h1{margin:0 0 4px;font-family:var(--font-d);font-size:clamp(28px,7vw,36px);font-weight:700;line-height:1.25}
+p.sub{margin:0 0 22px;color:var(--muted)}
 .go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:560px){.go{grid-template-columns:1fr}}
-a.card{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-inline-start:8px solid var(--a);color:inherit;text-decoration:none}
-a.card.b{border-inline-start-color:var(--b)}
-a.card:focus-visible{outline:3px solid var(--a);outline-offset:3px}
-a.card b{font-size:24px;line-height:1.2}
-a.card span{color:var(--soft)}
-a.card i{margin-top:auto;font-style:normal;font-weight:600;color:var(--a)}
-a.card.b i{color:var(--b)}
-a.card.c{border-inline-start-color:var(--c)}
-a.card.c i{color:var(--c)}
-a.card.d{border-inline-start-color:var(--d)}
-a.card.d i{color:var(--d)}
+a.card{--bc:var(--c1);display:flex;flex-direction:column;gap:4px;min-height:140px;padding:18px;border-radius:22px;background:var(--surface);border:1.5px solid var(--bc);box-shadow:0 16px 36px -22px var(--bc),var(--shadow);color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+a.card.b2{--bc:var(--c2)} a.card.b1{--bc:var(--c3)} a.card.voc{--bc:var(--c4)}
+a.card:active{transform:scale(.985)}
+a.card:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+a.card b{font-family:var(--font-d);font-size:22px;font-weight:600;line-height:1.4}
+a.card span{color:var(--muted);font-size:15px}
+a.card i{margin-top:auto;padding-top:8px;font-family:var(--font-d);font-style:normal;font-weight:600;color:var(--bc)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"></div>
 <main>
  <h1>تعلّم الإنجليزي</h1>
  <p class="sub">موقعي الشخصي للمذاكرة.</p>
  <nav class="go" aria-label="التطبيقات">
   <a class="card" href="grammar-map.html"><b>خريطة القواعد</b><span>Grammar Map · قواعد A2 إلى B1</span><i>ادخل ←</i></a>
-  <a class="card c" href="b2-grammar.html"><b>قواعد B2</b><span>B2 Grammar · قواعد اختبار B2 First</span><i>ادخل ←</i></a>
-  <a class="card b" href="b1-training.html"><b>تدريب B1</b><span>B1 Training · قراءة، استماع، كلام، كتابة</span><i>ادخل ←</i></a>
-  <a class="card d" href="vocabulary.html"><b>المفردات</b><span>Vocabulary · خمس كلمات جديدة كل يوم، B1 إلى B2</span><i>ادخل ←</i></a>
+  <a class="card b2" href="b2-grammar.html"><b>قواعد B2</b><span>B2 Grammar · قواعد اختبار B2 First</span><i>ادخل ←</i></a>
+  <a class="card b1" href="b1-training.html"><b>تدريب B1</b><span>B1 Training · قراءة، استماع، كلام، كتابة</span><i>ادخل ←</i></a>
+  <a class="card voc" href="vocabulary.html"><b>المفردات</b><span>Vocabulary · خمس كلمات جديدة كل يوم، B1 إلى B2</span><i>ادخل ←</i></a>
  </nav>
 </main>
 </body>

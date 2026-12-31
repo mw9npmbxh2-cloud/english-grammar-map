@@ -832,7 +832,7 @@ function showOverlay(sel){
   const ov=$(sel);
   if(ov.hidden){const a=document.activeElement,d=a&&a!==document.body&&a.dataset?a.dataset:null;
     OPENER[sel]=d?{el:a,key:d.act?'[data-act="'+d.act+'"]'+(d.id?'[data-id="'+d.id+'"]':''):''}:null;}
-  ov.hidden=false;document.documentElement.classList.add('lock');
+  ov.hidden=false;document.documentElement.classList.add('lock');syncStep();
   const p=$('.panel',ov);p.scrollTop=0;const x=$('.x',p);if(x)x.focus({preventScroll:true});
 }
 function refocus(sel){
@@ -844,7 +844,25 @@ function hideOverlay(sel,keep){
   $(sel).hidden=true;
   if($('#sheet').hidden&&$('#drill').hidden&&$('#menu').hidden)document.documentElement.classList.remove('lock');
   if(!keep)refocus(sel);
+  Promise.resolve().then(syncStep);   /* after the whole click: another window may open in its place */
 }
+/* The phone's Back button: an open window has one step in the browser's history, and Back closes it exactly like its ✕.
+   Closed in any other way, its step is taken back, so no extra Back is left. A window that takes another one's place uses the same step. */
+let stepping=false;   /* history.back() was asked for and its popstate has not arrived yet */
+const hasStep=()=>!!(history.state&&history.state.layer);
+const anyOpen=()=>['#menu','#sheet','#drill'].some(s=>!$(s).hidden);
+function syncStep(){
+  if(stepping)return;
+  try{
+    if(anyOpen()){if(!hasStep())history.pushState({layer:1},'');}
+    else if(hasStep()){stepping=true;history.back();}
+  }catch(e){stepping=false;}
+}
+function closeTop(){if(!$('#menu').hidden)hideOverlay('#menu');else if(!$('#sheet').hidden)hideOverlay('#sheet');else if(!$('#drill').hidden)closeDrill();}
+window.addEventListener('popstate',()=>{
+  if(stepping)stepping=false;else if(!hasStep())closeTop();
+  syncStep();   /* Forward onto an old step does not open an empty window: the page steps back from it */
+});
 function trapTab(e){
   const ov=['#menu','#drill','#sheet'].map(x=>$(x)).filter(x=>!x.hidden)[0];if(!ov)return;
   const f=$$('button,textarea,input,select,a[href]',ov).filter(x=>!x.disabled&&visible(x));
@@ -1064,7 +1082,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.set)setOption(t.dataset.set,t.value);});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!$('#menu').hidden)hideOverlay('#menu');else if(!$('#sheet').hidden)hideOverlay('#sheet');else if(!$('#drill').hidden)closeDrill();return;}
+  if(e.key==='Escape'){closeTop();return;}
   if(e.key==='Tab'){trapTab(e);return;}
   if(e.key==='Enter'&&e.target.id==='ans'){e.preventDefault();checkAnswer();}
 });
@@ -1073,6 +1091,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech(
 
 load();
 renderAll();
+syncStep();   /* reloaded with a window open: the page starts clean, without that window's step */
 })();
 </script>
 </body>

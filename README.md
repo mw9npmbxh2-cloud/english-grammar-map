@@ -10,7 +10,11 @@ A personal English study site for one user. Static files, no build step, served 
 | `b1-training.html` | B1 practice: an exam-style simulator in the B1 Preliminary format (not an official test). | the `omar_b1_*` keys listed below |
 | `vocabulary.html` | Vocabulary: 100 word clusters (B1, some B2), five new a day, typed practice, American audio. | `omar_vocab_v1` |
 
-All files share one origin, so the browser keeps the Grammar Map progress after the move. Never rename the storage keys. Each page reads and writes only its own key.
+All files share one origin, so the browser keeps the Grammar Map progress after the move. Never rename the storage keys. Each page reads and writes only its own key; the one exception is the backup on the B1 page, which copies the keys of the other apps out and back in.
+
+**The phone's Back button** (`grammar-map.html`, `b2-grammar.html`, `vocabulary.html`): Back closes the open window (sheet, settings or drill) exactly like its ✕, so a given answer is kept; with nothing open it leaves the page. The page keeps one history step while a window is open and takes it back when the window is closed in any other way. `b1-training.html` handles Back with its own links.
+
+**Restore from text** (Settings of the Grammar Map and B2 Grammar): the text is checked first, then the page asks, with the number of cards in the text and on the device. Nothing is replaced before “استبدل”, and if the browser cannot save, the old progress stays. A text with a card id that the page never had belongs to another page and is refused. The two pages share 255 card ids (rules 1–28) and the same format, so a text that holds only shared ids cannot be told apart. If the browser stops saving, the line at the bottom of the page says so.
 
 ## B2 Grammar Map
 
@@ -81,9 +85,9 @@ The page reads the scripts aloud with the browser's own speech engine (no audio 
 | `omar_b1_backup_v1` | Dates of the last export and import on this device. Never exported. |
 | `omar_b1_voice` | Listening voice and speed chosen on this device: `{v:1, f, m, rate}` (`f`, `m` = voice names, `''` = automatic). Written only when a choice is made. Never exported. |
 
-**Progress backup** (home screen): “Export progress” saves a JSON file with the keys above from an explicit allowlist (everything except `omar_b1_backup_v1`). “Import progress” checks the file, shows what it holds and asks before it replaces anything; “Cancel” and invalid files change nothing. The page never reads or writes the Grammar Map's storage key.
+**Progress backup** (home screen): “Export progress” saves a JSON file with the keys above from an explicit allowlist (everything except `omar_b1_backup_v1`). “Import progress” checks the file, shows what it holds and asks before it replaces anything; “Cancel” and invalid files change nothing. No other key in the browser is exported or imported.
 
-The same file also carries the progress of the other study apps, each under its own key and copied unchanged: `omar_b2_grammar_v1` (B2 Grammar) and `omar_vocab_v1` (Vocabulary). They are on the allowlist (`BK_APPS`), are checked for shape before an import, and a damaged value stops the whole import. A backup made before these apps existed is still read; it names neither key, so their progress on the device stays as it is. `grammar_map_v2` is never exported or imported.
+The same file also carries the progress of the other study apps, each under its own key and copied unchanged: `grammar_map_v2` (Grammar Map), `omar_b2_grammar_v1` (B2 Grammar) and `omar_vocab_v1` (Vocabulary). They are on the allowlist (`BK_APPS`), are checked for shape before an import, and a damaged value stops the whole import. A Grammar Map value is refused only when its page could not use it (`cardOk` in `grammar-map.html`), so cards saved by its older versions pass. An older backup is still read; the progress of an app that it does not name stays as it is on the device.
 
 ## Vocabulary
 
@@ -119,7 +123,8 @@ node tests/b1-browser.mjs   # B1 practice in headless Chromium (needs Playwright
 node tests/vocab-check.mjs  # Vocabulary: every cluster, levels against the CEFR-J snapshot, typed-answer rules, states, storage key
 node tests/vocab-browser.mjs # Vocabulary in headless Chromium at phone width (needs Playwright)
 node tests/b2-browser.mjs   # B2 Grammar in headless Chromium at phone width (needs Playwright)
-node tests/backup-browser.mjs # Export on one device, Import on another: B2 Grammar and Vocabulary progress travel in the file
+node tests/backup-browser.mjs # Export on one device, Import on another: the progress of all four apps travels in the file
+node tests/pages-browser.mjs # Back button, restore from text, "not saved" line, way home and landing page, at 360, 390 and 673 px, light and dark
 ```
 
 `tests/b1-browser.mjs` answers and checks every practice set at several screen sizes, tests stored progress against a fixture, the audio sequence with a simulated speech engine, the backup and both full tests. `--only=fixture,sets,rules,audio,voice,robust,backup,fulltest` runs some sections; `--shots=DIR` saves screenshots.

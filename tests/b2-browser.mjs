@@ -298,7 +298,7 @@ let saved;
   const backup = await p.inputValue('#backup');
   await p.evaluate(k => localStorage.removeItem(k), KEY); await p.reload(); await p.waitForSelector('.leaf');
   eq(await p.locator('.leaf.st-new').count(), 28, 'backup text: after a wipe the map is empty');
-  await p.click('[data-act="menu"]'); await p.fill('#backup', backup); await p.click('[data-act="import-backup"]');
+  await p.click('[data-act="menu"]'); await p.fill('#backup', backup); await p.click('[data-act="import-backup"]'); await p.click('[data-act="restore-yes"]');
   eq(JSON.parse((await store(p))[KEY]).items, JSON.parse(before).items, 'backup text: the same cards are back');
   await p.fill('#backup', '{"items":'); await p.click('[data-act="import-backup"]');
   ok(/مو نسخة صحيحة/.test(await text(p, '#backup-msg')), 'backup text: a damaged text is refused');
